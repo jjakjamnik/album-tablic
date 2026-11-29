@@ -163,6 +163,7 @@ const FIXED_COUNTRY_STARS = {
 
     // 5 GWIAZDEK
     "AL": 5,
+    "MD": 5,
     "IS": 5,
     "AD": 5,
     "AM": 5,
