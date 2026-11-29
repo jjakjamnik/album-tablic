@@ -4,7 +4,7 @@
    WERSJA 4.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5-moldova-five-stars-1";
+const CACHE_NAME = "album-tablic-v4.5-refactor-1";
 
 const APP_SHELL_FILES = [
     "./",
@@ -18,6 +18,12 @@ const APP_SHELL_FILES = [
     "./plates.css",
 
     "./script.js",
+    "./album-cards.js",
+    "./album-stats.js",
+    "./album-special-views.js",
+    "./album-navigation.js",
+    "./album-form.js",
+    "./album-renderer.js",
     "./auth.js",
     "./paper.js",
     "./cards.js",
