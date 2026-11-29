@@ -89,6 +89,7 @@ async function geocodeLocation(
         RS: "Serbia",
         SI: "Slovenia",
         ME: "Montenegro",
+        MD: "Moldova",
         GR: "Greece"
 
     };
