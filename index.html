@@ -83,7 +83,11 @@
 
                 <div class="cover-auth-logged-in" id="cover-auth-logged-in" hidden>
                     <p id="cover-auth-user"></p>
-                    <a href="album.html" class="cover-auth-button cover-auth-open">OTWÓRZ SWÓJ ALBUM →</a>
+                    <div class="start-menu" aria-label="Wybierz sposób rozpoczęcia">
+                        <a class="start-menu-option start-menu-camera" href="scan.html"><span class="start-menu-icon">📷</span><strong>ZDJĘCIE TABLICY</strong><small>Odczytaj numer i rozpoznaj kraj</small></a>
+                        <a class="start-menu-option start-menu-manual" href="album.html?mode=add"><span class="start-menu-icon">✍️</span><strong>WPISZ RĘCZNIE</strong><small>Dodaj tablicę samodzielnie</small></a>
+                        <a class="start-menu-option start-menu-album" href="album.html"><span class="start-menu-icon">📖</span><strong>OTWÓRZ ALBUM</strong><small>Przeglądaj swoją kolekcję</small></a>
+                    </div>
                     <button class="cover-auth-link" id="logout-submit" type="button">WYLOGUJ SIĘ</button>
                 </div>
 
@@ -96,9 +100,7 @@
                 <p class="cover-auth-status" id="cover-auth-status" role="status" aria-live="polite">Po zalogowaniu otworzysz swoją prywatną kolekcję.</p>
             </section>
 
-            <a href="album.html" class="open-album-button" id="open-album-button" hidden>
-                OTWÓRZ ALBUM →
-            </a>
+            
 
         </header>
 
