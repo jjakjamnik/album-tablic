@@ -63,8 +63,11 @@
             <summary>⌕ WYSZUKIWARKA KOLEKCJI</summary>
             <div class="album-search-content">
                 <div class="album-search-fields">
-                    <label>NUMER TABLICY / MIASTO / REGION / DEPARTAMENT
+                    <label>POCHODZENIE TABLICY — NUMER / MIASTO / REGION
                         <input id="album-search-query" type="search" placeholder="Np. ZS 12345, Dortmund, Bayern, 75..." autocomplete="off">
+                    </label>
+                    <label>MIASTO ZNALEZIENIA
+                        <input id="album-search-found-city" type="search" placeholder="Np. Goleniów — gdziekolwiek znaleziono" autocomplete="off">
                     </label>
                     <label>KRAJ ZNALEZIENIA
                         <input id="album-search-found-country" type="search" list="global-country-options" placeholder="Wpisz kraj lub kod" autocomplete="off">
@@ -158,7 +161,8 @@
                             KRAJ POCHODZENIA
                         </label>
 
-                        <input type="text" id="sticker-country-search" list="global-country-options" placeholder="Wpisz nazwę lub kod kraju" autocomplete="off" required>
+                        <input type="text" id="sticker-country-search" placeholder="Wpisz nazwę lub kod kraju" autocomplete="off" aria-autocomplete="list" aria-expanded="false" required>
+                        <div id="sticker-country-search-options" class="global-country-suggestions" role="listbox" hidden></div>
                         <select id="sticker-country" name="country" hidden aria-hidden="true" tabindex="-1">
                             <option value="">— WYBIERZ KRAJ —</option>
                         </select>
@@ -212,7 +216,8 @@
                             KRAJ ZNALEZIENIA
                         </label>
 
-                        <input type="text" id="sticker-location-country-search" list="global-country-options" placeholder="Wpisz nazwę lub kod kraju" autocomplete="off" required>
+                        <input type="text" id="sticker-location-country-search" placeholder="Wpisz nazwę lub kod kraju" autocomplete="off" aria-autocomplete="list" aria-expanded="false" required>
+                        <div id="sticker-location-country-search-options" class="global-country-suggestions" role="listbox" hidden></div>
                         <select id="sticker-location-country" name="location_country" hidden aria-hidden="true" tabindex="-1">
                             <option value="">— WYBIERZ KRAJ —</option>
                         </select>

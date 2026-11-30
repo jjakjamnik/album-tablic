@@ -154,3 +154,13 @@
 .album-search-empty{grid-column:1/-1;margin:8px 0;padding:18px;border:1px dashed #b8a783;color:#66583f;text-align:center;font-size:12px}
 @media(max-width:850px){.album-search-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.album-search-content{padding:0 11px 13px}.album-search-fields{grid-template-columns:1fr;gap:10px}.album-search-reset{width:100%}}
+
+
+/* WYSZUKIWANE PODPOWIEDZI PAŃSTW W FORMULARZU */
+.album-form-field{position:relative}
+.global-country-suggestions{position:absolute;top:calc(100% - 1px);left:0;right:0;z-index:30;max-height:260px;overflow-y:auto;border:1px solid #b8a783;border-radius:0 0 5px 5px;background:#fffdf6;box-shadow:0 8px 18px rgba(30,25,17,.18)}
+.global-country-suggestion{display:block;width:100%;padding:9px 12px;border:0;border-bottom:1px solid rgba(184,167,131,.28);background:transparent;color:#302719;text-align:left;font:inherit;font-size:12px;cursor:pointer}
+.global-country-suggestion:hover,.global-country-suggestion.is-active{background:#e9dfc9}
+.album-search-fields{grid-template-columns:minmax(210px,1.6fr) minmax(190px,1.3fr) minmax(170px,1fr) minmax(140px,.8fr) auto}
+@media(max-width:1050px){.album-search-fields{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.album-search-fields{grid-template-columns:1fr}}

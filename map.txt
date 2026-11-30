@@ -1,5 +1,5 @@
 ALBUM TABLIC — MAPA PROJEKTU
-WERSJA 5.0 — STRUKTURA PO REFAKTORYZACJI
+WERSJA 5.0 — POPRAWKI WYSZUKIWANIA I PODPOWIEDZI
 Data: 30.11.2026
 
 ============================================================
@@ -216,7 +216,10 @@ NOWE MODUŁY:
 - js/album-search.js — wyszukiwarka prywatnej kolekcji.
 
 ZMIANY:
-- Wyszukiwanie po numerze tablicy, mieście, regionie, departamencie i kraju znalezienia.
+- Osobne wyszukiwanie pochodzenia tablicy oraz miasta, w którym ją znaleziono.
+- Wyszukiwanie po numerze tablicy, regionie, departamencie i kraju znalezienia.
+- Wyszukiwanie tekstowe uruchamia się od dwóch wpisanych znaków.
+- Podpowiedzi państw w formularzu rozwijają się automatycznie podczas wpisywania.
 - Filtr kraju znalezienia oraz rzadkości 1–5 gwiazdek.
 - Państwa świata są dostępne w formularzu przez podpowiedzi; europejski spis treści pozostaje bez zmian.
 - Karta wysuwa się lekko do góry z kieszonki po najechaniu.
