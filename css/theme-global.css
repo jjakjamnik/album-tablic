@@ -387,3 +387,54 @@ html[data-album-theme="night"] body :is(button,input[type="button"],input[type="
 html[data-album-theme] body :is(button,input[type="button"],input[type="submit"],.back,.action,.send,.friend,.tab,.country-back,#album-logout-button,.help-footer a,.friend-gallery-pagination button,.row-actions button,.scanner-actions a):hover:not(:disabled) {
   filter:brightness(1.07); transform:translateY(-1px);
 }
+
+
+/* v8.3 — końcowe reguły motywów: ładowane po stylach każdej podstrony */
+html[data-album-theme="light"] body,
+html[data-album-theme="light"] body :is(h1,h2,h3,h4,p,label,.muted,.empty,.rowtext small,.section-label,.friend-gallery-tools label,.friend-page-info,.friend-page-status) {
+  color: #382b1e;
+}
+html[data-album-theme="light"] body :is(.brand,.hero h1,.panel h2,.collection-heading-row h2) { color:#382b1e !important; }
+html[data-album-theme="light"] body :is(.eyebrow,.tag,.section-label) { color:#916b32 !important; }
+html[data-album-theme="light"] body :is(.hero,.panel,.collection-panel) { border-color:#cbb58e !important; }
+html[data-album-theme="dark"] body,
+html[data-album-theme="dark"] body :is(h1,h2,h3,h4,p,label,.muted,.empty,.rowtext small,.section-label,.friend-gallery-tools label,.friend-page-info,.friend-page-status) {
+  color:#edf0f3;
+}
+html[data-album-theme="dark"] body :is(.brand,.hero h1,.panel h2,.collection-heading-row h2) { color:#edf0f3 !important; }
+html[data-album-theme="dark"] body :is(.eyebrow,.tag,.section-label) { color:#c2a16d !important; }
+html[data-album-theme="dark"] body :is(.hero,.panel,.collection-panel) { border-color:#697783 !important; }
+html[data-album-theme="night"] body,
+html[data-album-theme="night"] body :is(h1,h2,h3,h4,p,label,.muted,.empty,.rowtext small,.section-label,.friend-gallery-tools label,.friend-page-info,.friend-page-status) {
+  color:#dce7f3;
+}
+html[data-album-theme="night"] body :is(.brand,.hero h1,.panel h2,.collection-heading-row h2) { color:#dce7f3 !important; }
+html[data-album-theme="night"] body :is(.eyebrow,.tag,.section-label) { color:#9db7d2 !important; }
+html[data-album-theme="night"] body :is(.hero,.panel,.collection-panel) { border-color:#496987 !important; }
+
+html[data-album-theme="light"] body :is(button,input[type="button"],input[type="submit"],.back,.action,.send,.friend,.tab,.country-back,#album-logout-button,.help-footer a,.friend-gallery-pagination button,.row-actions button,.scanner-actions a) {
+  color:#392b1d !important; background:linear-gradient(180deg,#fffaf0,#e6d7bd) !important;
+  border:1px solid #b99d70 !important; border-radius:6px !important;
+}
+html[data-album-theme="dark"] body :is(button,input[type="button"],input[type="submit"],.back,.action,.send,.friend,.tab,.country-back,#album-logout-button,.help-footer a,.friend-gallery-pagination button,.row-actions button,.scanner-actions a) {
+  color:#f0f2f4 !important; background:linear-gradient(180deg,#46515c,#303942) !important;
+  border:1px solid #697783 !important; border-radius:6px !important;
+}
+html[data-album-theme="night"] body :is(button,input[type="button"],input[type="submit"],.back,.action,.send,.friend,.tab,.country-back,#album-logout-button,.help-footer a,.friend-gallery-pagination button,.row-actions button,.scanner-actions a) {
+  color:#e2edf8 !important; background:linear-gradient(180deg,#29445f,#1b324b) !important;
+  border:1px solid #496987 !important; border-radius:6px !important;
+}
+html[data-album-theme] body :is(button,input[type="button"],input[type="submit"],.back,.action,.send,.friend,.tab,.country-back,#album-logout-button,.help-footer a,.friend-gallery-pagination button,.row-actions button,.scanner-actions a) {
+  font-family:inherit !important; font-weight:800 !important; letter-spacing:.075em !important;
+  text-transform:uppercase !important; box-shadow:0 2px 5px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+html[data-album-theme] body :is(button,.back,.action,.send,.friend,.tab,.country-back):hover:not(:disabled) {
+  filter:brightness(1.07); transform:translateY(-1px);
+}
+.collection-heading-row { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:16px !important; margin-bottom:12px !important; }
+.collection-heading-row h2 { margin:0 !important; min-width:0 !important; }
+.collection-heading-row #close-friend-collection { flex:0 0 auto !important; white-space:nowrap !important; }
+@media(max-width:700px) {
+  .collection-heading-row { align-items:flex-start !important; flex-direction:column !important; gap:9px !important; }
+  .collection-heading-row #close-friend-collection { width:100% !important; }
+}
