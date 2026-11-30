@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-notification-book-badge";
+const CACHE_NAME = "album-tablic-v8.0-loading-screen";
 
 const APP_SHELL_FILES = [
     "./",
