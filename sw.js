@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-plate-flex-fix";
+const CACHE_NAME = "album-tablic-v8.0-main-menu-tiles";
 
 const APP_SHELL_FILES = [
     "./",
