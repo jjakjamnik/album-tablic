@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-loading-screen";
+const CACHE_NAME = "album-tablic-v8.0-private-messages";
 
 const APP_SHELL_FILES = [
     "./",
@@ -13,6 +13,8 @@ const APP_SHELL_FILES = [
     "./scan.html",
     "./album.html",
     "./friends/index.html",
+    "./messages/index.html",
+    "./messages/messages.js",
     "./manifest.json",
 
     "./css/style.css",
