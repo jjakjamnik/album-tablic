@@ -184,8 +184,14 @@ document.addEventListener(
         void recalculateLegacyRoadDistanceCards();
 
 
+        // Globalne listy państw są niezależne od europejskiego spisu treści.
+        if (typeof initializeGlobalCountryPickers === "function") initializeGlobalCountryPickers();
+
         // Obsługa formularza jest wydzielona do osobnego modułu.
         initializeAlbumFormController();
+
+        // Wyszukiwarka działa wyłącznie na prywatnej kolekcji zalogowanego użytkownika.
+        if (typeof initializeAlbumSearch === "function") initializeAlbumSearch();
 
         /* =================================================
            PIERWSZE RENDEROWANIE

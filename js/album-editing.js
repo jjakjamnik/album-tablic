@@ -69,10 +69,11 @@ function editSticker(
 
 
     if (countrySelect) {
-
-        countrySelect.value =
-            sticker.country;
-
+        if (typeof setGlobalCountryPickerValue === "function") {
+            setGlobalCountryPickerValue("sticker-country", sticker.country);
+        } else {
+            countrySelect.value = sticker.country;
+        }
     }
 
 
@@ -115,8 +116,11 @@ function editSticker(
     }
 
     if (locationCountrySelect) {
-        locationCountrySelect.value =
-            sticker.location_country || "";
+        if (typeof setGlobalCountryPickerValue === "function") {
+            setGlobalCountryPickerValue("sticker-location-country", sticker.location_country || "");
+        } else {
+            locationCountrySelect.value = sticker.location_country || "";
+        }
     }
 
 

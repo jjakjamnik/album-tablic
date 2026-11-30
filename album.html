@@ -40,7 +40,7 @@
             </div>
 
             <div class="album-subtitle">
-                EUROPEJSKA KOLEKCJA · ALBUM 3.0
+                EUROPEJSKA KOLEKCJA · ALBUM 5.0
             </div>
         </div>
 
@@ -57,6 +57,35 @@
 
 
     <main class="album-v3-main">
+
+
+        <details id="album-search-panel" class="album-search-panel">
+            <summary>⌕ WYSZUKIWARKA KOLEKCJI</summary>
+            <div class="album-search-content">
+                <div class="album-search-fields">
+                    <label>NUMER TABLICY / MIASTO / REGION / DEPARTAMENT
+                        <input id="album-search-query" type="search" placeholder="Np. ZS 12345, Dortmund, Bayern, 75..." autocomplete="off">
+                    </label>
+                    <label>KRAJ ZNALEZIENIA
+                        <input id="album-search-found-country" type="search" list="global-country-options" placeholder="Wpisz kraj lub kod" autocomplete="off">
+                    </label>
+                    <label>RZADKOŚĆ
+                        <select id="album-search-stars">
+                            <option value="">Wszystkie gwiazdki</option>
+                            <option value="1">★ 1 gwiazdka</option>
+                            <option value="2">★★ 2 gwiazdki</option>
+                            <option value="3">★★★ 3 gwiazdki</option>
+                            <option value="4">★★★★ 4 gwiazdki</option>
+                            <option value="5">★★★★★ 5 gwiazdek</option>
+                        </select>
+                    </label>
+                    <button type="button" id="album-search-reset" class="album-search-reset">WYCZYŚĆ FILTRY</button>
+                </div>
+                <p id="album-search-count" class="album-search-count" aria-live="polite"></p>
+                <div id="album-search-results" class="sticker-grid album-search-results"></div>
+            </div>
+        </details>
+        <datalist id="global-country-options"></datalist>
 
         <!-- =========================================
              PIERWSZA ROZKŁADÓWKA
@@ -125,68 +154,13 @@
 
                     <div class="album-form-field">
 
-                        <label for="sticker-country">
+                        <label for="sticker-country-search">
                             KRAJ POCHODZENIA
                         </label>
 
-                        <select
-                            id="sticker-country"
-                            name="country"
-                            required
-                        >
+                        <input type="text" id="sticker-country-search" list="global-country-options" placeholder="Wpisz nazwę lub kod kraju" autocomplete="off" required>
+                        <select id="sticker-country" name="country" hidden aria-hidden="true" tabindex="-1">
                             <option value="">— WYBIERZ KRAJ —</option>
-
-                            <option value="AL">🇦🇱 Albania</option>
-                            <option value="AD">🇦🇩 Andora</option>
-                            <option value="AM">🇦🇲 Armenia</option>
-                            <option value="AT">🇦🇹 Austria</option>
-                            <option value="AZ">🇦🇿 Azerbejdżan</option>
-                            <option value="BE">🇧🇪 Belgia</option>
-                            <option value="BY">🇧🇾 Białoruś</option>
-                            <option value="BA">🇧🇦 Bośnia i Hercegowina</option>
-                            <option value="BG">🇧🇬 Bułgaria</option>
-                            <option value="HR">🇭🇷 Chorwacja</option>
-                            <option value="ME">🇲🇪 Czarnogóra</option>
-                            <option value="CY">🇨🇾 Cypr</option>
-                            <option value="CZ">🇨🇿 Czechy</option>
-                            <option value="DK">🇩🇰 Dania</option>
-                            <option value="EE">🇪🇪 Estonia</option>
-                            <option value="FI">🇫🇮 Finlandia</option>
-                            <option value="FR">🇫🇷 Francja</option>
-                            <option value="GR">🇬🇷 Grecja</option>
-                            <option value="GE">🇬🇪 Gruzja</option>
-                            <option value="ES">🇪🇸 Hiszpania</option>
-                            <option value="NL">🇳🇱 Holandia</option>
-                            <option value="IE">🇮🇪 Irlandia</option>
-                            <option value="IS">🇮🇸 Islandia</option>
-                            <option value="KZ">🇰🇿 Kazachstan</option>
-                            <option value="XK">🇽🇰 Kosowo</option>
-                            <option value="LI">🇱🇮 Liechtenstein</option>
-                            <option value="LT">🇱🇹 Litwa</option>
-                            <option value="LU">🇱🇺 Luksemburg</option>
-                            <option value="LV">🇱🇻 Łotwa</option>
-                            <option value="MK">🇲🇰 Macedonia Północna</option>
-                            <option value="MT">🇲🇹 Malta</option>
-                            <option value="MD">🇲🇩 Mołdawia</option>
-                            <option value="MC">🇲🇨 Monako</option>
-                            <option value="DE">🇩🇪 Niemcy</option>
-                            <option value="NO">🇳🇴 Norwegia</option>
-                            <option value="PL">🇵🇱 Polska</option>
-                            <option value="PT">🇵🇹 Portugalia</option>
-                            <option value="RU">🇷🇺 Rosja</option>
-                            <option value="RO">🇷🇴 Rumunia</option>
-                            <option value="SM">🇸🇲 San Marino</option>
-                            <option value="RS">🇷🇸 Serbia</option>
-                            <option value="SK">🇸🇰 Słowacja</option>
-                            <option value="SI">🇸🇮 Słowenia</option>
-                            <option value="CH">🇨🇭 Szwajcaria</option>
-                            <option value="SE">🇸🇪 Szwecja</option>
-                            <option value="TR">🇹🇷 Turcja</option>
-                            <option value="UA">🇺🇦 Ukraina</option>
-                            <option value="VA">🇻🇦 Watykan</option>
-                            <option value="HU">🇭🇺 Węgry</option>
-                            <option value="GB">🇬🇧 Wielka Brytania</option>
-                            <option value="IT">🇮🇹 Włochy</option>
                         </select>
 
                     </div>
@@ -234,63 +208,13 @@
 
                     <div class="album-form-field album-form-field--spaced">
 
-                        <label for="sticker-location-country">
+                        <label for="sticker-location-country-search">
                             KRAJ ZNALEZIENIA
                         </label>
 
-                        <select id="sticker-location-country" name="location_country" required>
+                        <input type="text" id="sticker-location-country-search" list="global-country-options" placeholder="Wpisz nazwę lub kod kraju" autocomplete="off" required>
+                        <select id="sticker-location-country" name="location_country" hidden aria-hidden="true" tabindex="-1">
                             <option value="">— WYBIERZ KRAJ —</option>
-<option value="AL">🇦🇱 Albania</option>
-<option value="AD">🇦🇩 Andora</option>
-<option value="AM">🇦🇲 Armenia</option>
-<option value="AT">🇦🇹 Austria</option>
-<option value="AZ">🇦🇿 Azerbejdżan</option>
-<option value="BE">🇧🇪 Belgia</option>
-<option value="BY">🇧🇾 Białoruś</option>
-<option value="BA">🇧🇦 Bośnia i Hercegowina</option>
-<option value="BG">🇧🇬 Bułgaria</option>
-<option value="HR">🇭🇷 Chorwacja</option>
-<option value="ME">🇲🇪 Czarnogóra</option>
-<option value="CY">🇨🇾 Cypr</option>
-<option value="CZ">🇨🇿 Czechy</option>
-<option value="DK">🇩🇰 Dania</option>
-<option value="EE">🇪🇪 Estonia</option>
-<option value="FI">🇫🇮 Finlandia</option>
-<option value="FR">🇫🇷 Francja</option>
-<option value="GR">🇬🇷 Grecja</option>
-<option value="GE">🇬🇪 Gruzja</option>
-<option value="ES">🇪🇸 Hiszpania</option>
-<option value="NL">🇳🇱 Holandia</option>
-<option value="IE">🇮🇪 Irlandia</option>
-<option value="IS">🇮🇸 Islandia</option>
-<option value="KZ">🇰🇿 Kazachstan</option>
-<option value="XK">🇽🇰 Kosowo</option>
-<option value="LI">🇱🇮 Liechtenstein</option>
-<option value="LT">🇱🇹 Litwa</option>
-<option value="LU">🇱🇺 Luksemburg</option>
-<option value="LV">🇱🇻 Łotwa</option>
-<option value="MK">🇲🇰 Macedonia Północna</option>
-<option value="MT">🇲🇹 Malta</option>
-<option value="MD">🇲🇩 Mołdawia</option>
-<option value="MC">🇲🇨 Monako</option>
-<option value="DE">🇩🇪 Niemcy</option>
-<option value="NO">🇳🇴 Norwegia</option>
-<option value="PL">🇵🇱 Polska</option>
-<option value="PT">🇵🇹 Portugalia</option>
-<option value="RU">🇷🇺 Rosja</option>
-<option value="RO">🇷🇴 Rumunia</option>
-<option value="SM">🇸🇲 San Marino</option>
-<option value="RS">🇷🇸 Serbia</option>
-<option value="SK">🇸🇰 Słowacja</option>
-<option value="SI">🇸🇮 Słowenia</option>
-<option value="CH">🇨🇭 Szwajcaria</option>
-<option value="SE">🇸🇪 Szwecja</option>
-<option value="TR">🇹🇷 Turcja</option>
-<option value="UA">🇺🇦 Ukraina</option>
-<option value="VA">🇻🇦 Watykan</option>
-<option value="HU">🇭🇺 Węgry</option>
-<option value="GB">🇬🇧 Wielka Brytania</option>
-<option value="IT">🇮🇹 Włochy</option>
                         </select>
 
                     </div>
@@ -831,7 +755,7 @@
         <span>·</span>
         EUROPA
         <span>·</span>
-        3.0
+        5.0
     </footer>
 
 </div>
@@ -866,6 +790,7 @@
 <script src="./js/distance.js"></script>
 
 <script src="./countries/uzbekistan.js"></script>
+<script src="./js/global-countries.js"></script>
 <script src="./js/album-form.js"></script>
 <script src="./js/album-form-controller.js"></script>
 <script src="./js/album-cards.js"></script>
@@ -877,6 +802,7 @@
 <script src="./js/album-rarity.js"></script>
 <script src="./js/album-editing.js"></script>
 <script src="./js/album-collection.js"></script>
+<script src="./js/album-search.js"></script>
 <script src="./js/script.js"></script>
     <script src="./js/paper.js"></script>
 

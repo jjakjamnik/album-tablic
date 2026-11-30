@@ -507,16 +507,11 @@
 /* PODŚWIETLENIE */
 
 .sticker:hover {
-    transform: translateY(-3px);
     filter: brightness(1.06);
-
-    box-shadow:
-        0 13px 24px rgba(0,0,0,0.32),
-        0 3px 7px rgba(0,0,0,0.18);
 }
 
 .sticker:hover .plate {
-    transform: translateY(-1px);
+    transform: none;
 }
 
 /* TABLET */
@@ -726,24 +721,24 @@
 
 @media (hover: hover) and (pointer: fine) {
     .album-pocket:hover {
-        transform: translateY(-5px) scale(1.025);
         z-index: 30;
-
         box-shadow:
             inset 0 1px 3px rgba(255,255,255,.55),
             inset 0 -3px 6px rgba(0,0,0,.10),
             0 9px 18px rgba(0,0,0,.25);
     }
 
-    /* Nie podnosimy osobno naklejki wewnątrz kieszonki */
-
-    .album-pocket .sticker:hover {
-        transform: none;
-        filter: none;
+    /* Karta delikatnie wysuwa się z kieszonki. */
+    .album-pocket-filled:hover > .sticker {
+        position: relative;
+        z-index: 15;
+        transform: translateY(-12px);
+        filter: brightness(1.06);
+        box-shadow: 0 14px 25px rgba(0,0,0,.34), 0 4px 8px rgba(0,0,0,.2);
     }
 
-    .album-pocket .sticker:hover .plate {
-        transform: none;
+    .album-pocket-filled:hover > .sticker .plate {
+        transform: translateY(-1px);
     }
 }
 

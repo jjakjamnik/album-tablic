@@ -1375,8 +1375,12 @@ main {
 
 .album-footer {
     position: relative;
-
-    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 64px;
+    padding: 18px 30px;
 
     color: var(--ink-muted);
 

@@ -287,6 +287,10 @@
 
         .index-footer {
             box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 58px;
             margin-top: 25px;
             padding: 15px;
             color: #ffffff;
