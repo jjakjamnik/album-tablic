@@ -22,8 +22,10 @@ function initializeAlbumSearch() {
    const searchable=[sticker.plate,sticker.location,sticker.origin,sticker.department,sticker.country,originName,sticker.location_country,foundName].map(normalize).join(" ");
    if(query&&!searchable.includes(query))return false;
    if(foundQuery) {
-    const code=String(sticker.location_country||"").toLowerCase();
-    if(!code.includes(foundQuery)&&!normalize(foundName).includes(foundQuery))return false;
+    const code=String(sticker.location_country||"").toUpperCase();
+    const selectedCode=resolveGlobalCountryCode(foundInput.value);
+    if(selectedCode ? code!==selectedCode :
+      (!code.toLowerCase().includes(foundQuery)&&!normalize(foundName).includes(foundQuery)))return false;
    }
    if(stars&&String(sticker.stars||"")!==stars)return false;
    return true;
