@@ -72,10 +72,20 @@
   }
 
   function makeUserRow(username, detail, actions, userId) {
-    const row = element("div", "row");\n    if (userId) row.dataset.friendId = userId;
+    const row = element("div", "row");
+    if (userId) row.dataset.friendId = userId;
     row.append(element("div", "mini", "👤"));
     const text = element("div", "rowtext");
-    const nameLine = element("div", "friend-name-line");\n    if (userId) {\n      const dot = element("span", "friend-online-indicator");\n      dot.hidden = !state.onlineIds.has(userId);\n      dot.title = dot.hidden ? "Offline" : "Online";\n      dot.setAttribute("aria-label", dot.title);\n      nameLine.append(dot);\n    }\n    nameLine.append(element("b", "", username));\n    text.append(nameLine);
+    const nameLine = element("div", "friend-name-line");
+    if (userId) {
+      const dot = element("span", "friend-online-indicator");
+      dot.hidden = !state.onlineIds.has(userId);
+      dot.title = dot.hidden ? "Offline" : "Online";
+      dot.setAttribute("aria-label", dot.title);
+      nameLine.append(dot);
+    }
+    nameLine.append(element("b", "", username));
+    text.append(nameLine);
     if (detail) text.append(element("small", "", detail));
     row.append(text);
     if (actions) row.append(actions);
@@ -503,7 +513,8 @@
     state.user = auth.data.user;
 
     try {
-      await Promise.all([refreshOwnStats(), loadConnections()]);\n      await startFriendPresence();
+      await Promise.all([refreshOwnStats(), loadConnections()]);
+      await startFriendPresence();
     } catch (error) {
       setStatus("Nie udało się wczytać społeczności: " + (error.message || "błąd połączenia."), "error");
     }
