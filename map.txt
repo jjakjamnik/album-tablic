@@ -1,5 +1,5 @@
 ALBUM TABLIC — MAPA PROJEKTU
-WERSJA 5.0 — WYSZUKIWARKA MOBILNA I STRONICOWANIE
+WERSJA 5.0 — WYSZUKIWARKA KOLEKCJI
 Data: 30.11.2026
 
 ============================================================
@@ -223,6 +223,7 @@ ZMIANY:
 - Pole miasta znalezienia obsługuje także zdarzenia klawiatury i wyszukiwania na urządzeniach mobilnych.
 - Podpowiedzi państw w formularzu rozwijają się automatycznie podczas wpisywania.
 - Filtr kraju znalezienia oraz rzadkości 1–5 gwiazdek.
+- Dodatkowe filtry VIP i GUEST po polu owner (special/guest), niezależne od zwykłych gwiazdek.
 - Państwa świata są dostępne w formularzu przez podpowiedzi; europejski spis treści pozostaje bez zmian.
 - Karta wysuwa się lekko do góry z kieszonki po najechaniu.
 - Oznaczenia wersji na okładce i w albumie zaktualizowane do 5.0.
