@@ -101,7 +101,9 @@ function initializeAlbumSearch() {
     if(selectedCode ? code!==selectedCode :
       (!code.toLowerCase().includes(foundQuery)&&!normalize(foundName).includes(foundQuery)))return false;
    }
-   if(stars&&String(sticker.stars||"")!==stars)return false;
+   if(stars==="VIP"&&sticker.owner!=="special")return false;
+   if(stars==="GUEST"&&sticker.owner!=="guest")return false;
+   if(stars!=="VIP"&&stars!=="GUEST"&&stars&&String(sticker.stars||"")!==stars)return false;
    return true;
   }).sort((a,b)=>String(a.country||"").localeCompare(String(b.country||""))||
    String(a.plate||"").localeCompare(String(b.plate||""),"pl",{numeric:true,sensitivity:"base"}));
