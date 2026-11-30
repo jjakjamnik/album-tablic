@@ -4,9 +4,6 @@
    Ładowany po skryptach danych krajowych i przed script.js.
    ========================================================= */
 
-   ROZPOZNAWANIE POCHODZENIA TABLICY
-   ========================================================= */
-
 function findCity(
     country,
     plate,
@@ -607,4 +604,3 @@ function calculateStarsFromKilometers(
 }
 
 
-/* =========================================================
