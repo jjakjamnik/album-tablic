@@ -111,10 +111,10 @@
     }
 
     function addEuroband(svg) {
-        // Pas z zaokrąglonymi lewymi narożnikami i prostą krawędzią
-        // po prawej; wypełnienie dochodzi do zewnętrznego obrzeża.
+        // Niebieskie pole ma 40 mm szerokości i dochodzi do
+        // wewnętrznego obrzeża; zewnętrzny margines płyty pozostaje biały.
         svgElement("path", {
-            d: "M10 0 H55 V114 H10 A10 10 0 0 1 0 104 V10 A10 10 0 0 1 10 0 Z",
+            d: "M10 7 H47 V107 H10 A3 3 0 0 1 7 104 V10 A3 3 0 0 1 10 7 Z",
             fill: "#063A78"
         }, svg);
 
@@ -122,23 +122,23 @@
         // okrągły układ, a napis PL pozostaje pod symbolem.
         const stars = svgElement("g", {}, svg);
         const cx = 27.5;
-        const cy = 29.5;
-        const orbit = 10.2;
+        const cy = 35;
+        const orbit = 12.5;
         for (let i = 0; i < 12; i++) {
             const angle = -Math.PI / 2 + i * (Math.PI * 2 / 12);
             addStar(
                 stars,
                 cx + Math.cos(angle) * orbit,
                 cy + Math.sin(angle) * orbit,
-                2.05,
-                0.88
+                2.5,
+                1.05
             );
         }
 
         // Znak PL ma 20 mm wysokości i białe wypełnienie.
         const country = svgElement("text", {
             x: 27.5,
-            y: 87,
+            y: 90,
             fill: "#FFFFFF",
             "font-family": "Arial, sans-serif",
             "font-size": 27,
