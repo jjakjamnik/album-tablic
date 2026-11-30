@@ -140,20 +140,20 @@
             );
         }
 
-        // Znak PL ma 20 mm wysokości i białe wypełnienie.
-        const country = svgElement("text", {
-            x: 27.5,
-            y: 90,
+        // Znak PL jako geometria wektorowa z rysunku 8:
+        // wysokość 20 mm, szerokość całkowita 27 mm,
+        // kreska 4 mm; bez zależności od fontu systemowego.
+        const countryMark = svgElement("g", {
             fill: "#FFFFFF",
-            "font-family": "Arial, sans-serif",
-            "font-size": 27,
-            "font-weight": 800,
-            "text-anchor": "middle",
-            "textLength": 27,
-            "lengthAdjust": "spacingAndGlyphs",
+            "fill-rule": "evenodd",
             "aria-hidden": "true"
         }, svg);
-        country.textContent = "PL";
+        svgElement("path", {
+            d: "M14 70 H23.5 C25.71 70 27.5 71.79 27.5 74 V77.25 C27.5 79.46 25.71 81.25 23.5 81.25 H18 V90 H14 Z M18 74 H23.5 V77.25 H18 Z"
+        }, countryMark);
+        svgElement("path", {
+            d: "M29.75 70 H33.75 V86 H41 V90 H29.75 Z"
+        }, countryMark);
     }
 
     function renderPolishStandardPlate(value) {
