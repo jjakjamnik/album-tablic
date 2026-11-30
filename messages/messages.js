@@ -57,6 +57,8 @@ async function start(){
  if(!client){status("Nie udało się uruchomić połączenia z kontem.");return}
  user=await window.albumAuth.requireSession();if(!user)return;
  await loadFriends();await counts();
+ const requestedFriend=new URLSearchParams(window.location.search).get("friend");
+ if(requestedFriend){const match=friends.find(f=>f.user_id===requestedFriend);if(match)await openThread(match);}
  channel=client.channel("private-friend-messages-"+user.id).on("postgres_changes",{event:"*",schema:"public",table:"friend_messages"},async()=>{await counts();await renderFriends();if(activeFriend)await loadMessages()}).subscribe();
 }
 start().catch(e=>status("Błąd: "+e.message));
