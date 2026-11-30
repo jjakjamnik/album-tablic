@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5.0-private-uz-photo-test-1";
+const CACHE_NAME = "album-tablic-v5.0-final-icon-1";
 
 const APP_SHELL_FILES = [
     "./",
@@ -59,9 +59,6 @@ const APP_SHELL_FILES = [
     "./countries/czarnogora.js",
     "./countries/grecja.js",
 
-    "./icons/favicon.png",
-    "./icons/icon-192.png",
-    "./icons/icon-512.png",
     "./icons/Ikona_nowa.jpg"
 ];
 
