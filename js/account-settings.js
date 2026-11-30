@@ -11,13 +11,13 @@
     let activeUser = null, currentProfile = null, selectedAvatarBlob = null, modal = null, form = null;
     const THEME_KEY = "albumTablicTheme";
     function applyAlbumTheme(theme) {
-        const selected = ["light", "dark", "auto"].includes(theme) ? theme : "light";
-        const dark = selected === "dark" || (selected === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.albumTheme = dark ? "dark" : "light";
-        if (document.body) document.body.dataset.albumTheme = dark ? "dark" : "light";
+        const selected = ["light", "dark", "night", "auto"].includes(theme) ? theme : "light";
+        const effective = selected === "auto" ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : selected;
+        document.documentElement.dataset.albumTheme = effective;
+        if (document.body) document.body.dataset.albumTheme = effective;
         try { localStorage.setItem(THEME_KEY, selected); } catch (error) {}
         const color = document.querySelector('meta[name="theme-color"]');
-        if (color) color.setAttribute("content", dark ? "#202a35" : "#0b1f3a");
+        if (color) color.setAttribute("content", effective === "light" ? "#eee6d6" : effective === "night" ? "#14243a" : "#252a30");
     }
     window.applyAlbumTheme = applyAlbumTheme;
     try { applyAlbumTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (error) { applyAlbumTheme("light"); }
@@ -77,7 +77,7 @@
                 '<div class="account-settings-avatar-actions"><label for="account-avatar-file">ZDJĘCIE PROFILOWE</label><input id="account-avatar-file" type="file" accept="image/png,image/jpeg,image/webp"><small>Automatycznie zmniejszamy zdjęcie do maks. 256 × 256 px.</small></div></div>' +
                 '<label class="account-settings-field"><span>LOGIN / NICK</span><input id="account-settings-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="nickname" required><small>3–24 znaki: litery bez polskich znaków, cyfry lub podkreślenie. To również login do konta.</small></label>' +
                 '<label class="account-settings-field"><span>KRAJ DOMOWY</span><select id="account-settings-country"><option value="">— NIE USTAWIONO —</option></select><small>Kraj, który będzie wyświetlany przy Twoim profilu kolekcjonera.</small></label>' +
-                '<label class="account-settings-field account-settings-theme-field"><span>WYGLĄD APLIKACJI</span><select id="account-settings-theme"><option value="light">JASNY — KREMOWY</option><option value="dark">CIEMNY — GRAFITOWO-GRANATOWY</option><option value="auto">AUTOMATYCZNY — WEDŁUG TELEFONU</option></select><small>Motyw zostanie zapamiętany na Twoim koncie.</small></label>' +
+                '<label class="account-settings-field account-settings-theme-field"><span>WYGLĄD APLIKACJI</span><select id="account-settings-theme"><option value="light">JASNY — KREMOWY</option><option value="dark">GRAFITOWY — CIEMNY</option><option value="night">NOCNY — PRZYGASZONY GRANAT</option><option value="auto">AUTOMATYCZNY — WEDŁUG TELEFONU</option></select><small>Motyw zostanie zapamiętany na Twoim koncie.</small></label>' +
                 '<div class="account-settings-notifications"><h3>POWIADOMIENIA</h3><label><input id="account-notify-stickers" type="checkbox"><span>Nowe tablice dodane przez znajomych</span></label><label><input id="account-notify-online" type="checkbox"><span>Znajomi pojawiający się online</span></label><div class="account-settings-push"><button id="account-push-toggle" type="button">WŁĄCZ POWIADOMIENIA PUSH</button><small id="account-push-status" role="status" aria-live="polite">Powiadomienia na telefonie są wyłączone.</small></div><small>Włącz Push, aby otrzymywać wybrane powiadomienia również po zamknięciu albumu.</small></div>' +
                 '<p class="account-settings-status" role="status" aria-live="polite"></p>' +
                 '<footer class="account-settings-footer"><button type="button" class="account-settings-cancel">ANULUJ</button><button type="submit" class="account-settings-save">ZAPISZ ZMIANY</button></footer>' +
@@ -259,7 +259,7 @@
         const savedTheme = activeUser.user_metadata && activeUser.user_metadata.album_theme
             ? activeUser.user_metadata.album_theme
             : (localStorage.getItem(THEME_KEY) || "light");
-        modal.querySelector("#account-settings-theme").value = ["light", "dark", "auto"].includes(savedTheme) ? savedTheme : "light";
+        modal.querySelector("#account-settings-theme").value = ["light", "dark", "night", "auto"].includes(savedTheme) ? savedTheme : "light";
         applyAlbumTheme(savedTheme);
         modal.querySelector("#account-settings-username").value = currentProfile.username || "";
         modal.querySelector("#account-settings-country").value = currentProfile.home_country || "";

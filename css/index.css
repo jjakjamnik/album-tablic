@@ -524,3 +524,27 @@
     box-shadow: 0 2px 9px rgba(0,0,0,.4);
 }
 .start-menu-unread[hidden] { display: none; }
+
+
+/* MOBILNY TOP — uporządkowany status konta i skróty */
+@media (max-width: 700px) {
+  .cover-auth:has(#cover-auth-logged-in:not([hidden])) { width:100%; max-width:100%; padding:16px 13px; margin-bottom:16px; }
+  .cover-auth-logged-in { display:flex; flex-direction:column; align-items:stretch; gap:9px; margin-top:8px; }
+  .cover-auth-logged-in #cover-auth-user { margin:0; text-align:center; font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+  .cover-auth-logged-in .account-identity-row { justify-content:center; flex-wrap:wrap; width:100%; gap:7px; }
+  .cover-auth-logged-in .account-identity-row > #cover-auth-user { flex:0 1 auto; }
+  .cover-auth-logged-in .account-settings-trigger { flex:0 0 34px; }
+  #home-online-count { align-self:center; max-width:100%; text-align:center; justify-content:center; margin:0 auto 3px; padding:7px 10px; font-size:10px; }
+  .start-menu { width:100%; gap:8px; margin:7px auto 4px; }
+  .start-menu-option { min-height:116px; padding:12px 7px; gap:7px; }
+  .start-menu-icon { font-size:25px; }
+  .start-menu-option strong { font-size:9px; letter-spacing:.6px; }
+  .start-menu-option small { font-size:8px; }
+  .cover-auth-logged-in > .cover-auth-link { width:100%; min-height:38px; margin:0; padding:10px 8px; text-align:center; }
+  .cover-auth-logged-in #logout-submit { border:1px solid rgba(169,212,245,.38); border-radius:5px; }
+  .cover-auth-status { margin-top:7px; }
+}
+
+@media (max-width: 700px) {
+  .cover-auth-logged-in[hidden] { display:none !important; }
+}

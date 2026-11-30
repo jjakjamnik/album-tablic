@@ -732,3 +732,57 @@ html[data-album-theme="dark"] .album-v3-header .album-auth-controls button {
     background: linear-gradient(180deg, #3a4e65, #26384d);
     border-color: #6b819a;
 }
+
+
+/* TOP MOBILE — czytelna hierarchia: marka, konto, trzy przyciski */
+@media (max-width: 750px) {
+  .country-header.album-v3-header {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-areas: "heading heading heading" "account account account" "navigation faq logout" !important;
+    align-items: center !important;
+    gap: 10px 7px !important;
+    padding: 17px 14px 21px !important;
+  }
+  .country-header.album-v3-header > div:first-child {
+    grid-area: heading !important;
+    text-align: center;
+  }
+  .country-header.album-v3-header .account-identity-row {
+    grid-area: account !important;
+    justify-self: center !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+    gap: 7px !important;
+  }
+  .country-header.album-v3-header .logged-in-username {
+    max-width: 52vw !important;
+    font-size: 11px !important;
+    text-overflow: ellipsis;
+  }
+  .country-header.album-v3-header > .album-header-nav .country-back:first-child {
+    grid-area: navigation !important;
+    justify-self: stretch !important;
+  }
+  .country-header.album-v3-header > .album-header-nav .country-back:last-child {
+    grid-area: faq !important;
+    justify-self: stretch !important;
+  }
+  .country-header.album-v3-header #album-logout-button {
+    grid-area: logout !important;
+    justify-self: stretch !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .country-header.album-v3-header > .album-header-nav .country-back {
+    width: 100%;
+    min-width: 0;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    text-align: center;
+    font-size: 8px !important;
+  }
+}
+@media (max-width: 380px) {
+  .country-header.album-v3-header { padding-left: 10px !important; padding-right: 10px !important; }
+  .country-header.album-v3-header .logged-in-username { max-width: 48vw !important; }
+}
