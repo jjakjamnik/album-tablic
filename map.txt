@@ -233,3 +233,34 @@ ZMIANY:
 BEZ ZMIAN:
 - Układ europejskiego albumu, kolejność państw, kolekcje GUEST/VIP.
 - Struktura danych, rekordy i polityki RLS w Supabase.
+
+
+============================================================
+8. NOWE MODUŁY — PRZYGOTOWANIE PRZYSZŁYCH FUNKCJI
+============================================================
+
+sounds/
+  Osobny katalog na przyszłą muzykę tła i efekty dźwiękowe.
+  Docelowo planowane podkatalogi music/ i effects/.
+  Na tym etapie nie zawiera aktywnych plików audio.
+
+plates/
+  Miejsce na przyszły generator graficznych wzorów tablic.
+  Planowane oddzielenie szablonów krajowych, fontów i renderer'a
+  od głównego kodu albumu. Moduł nie jest jeszcze podłączony.
+
+friends/
+  Rezerwacja katalogu dla funkcji społecznościowych planowanych
+  na wersję 7.0. Nie zawiera jeszcze aktywnej funkcjonalności.
+
+PRYWATNE ZDJĘCIA KART
+  Fotografie rzeczywistych tablic nie mogą trafiać do publicznego
+  repozytorium GitHub ani do publicznego katalogu countries/.
+  Docelowe przechowywanie: prywatny Supabase Storage z politykami
+  dostępu ograniczającymi odczyt do właściciela zdjęcia.
+  Nie tworzyć bucketu ani zmieniać RLS bez osobnego etapu wdrożenia.
+
+IKONA APARATU — PROTOTYP
+  js/album-cards.js renderuje nieaktywną ikonę aparatu na każdej
+  karcie. Jest to wyłącznie placeholder wizualny; nie otwiera plików,
+  nie wysyła zdjęć i nie zapisuje żadnych danych.

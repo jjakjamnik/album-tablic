@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5.0-temp-icon-1";
+const CACHE_NAME = "album-tablic-v5.0-photo-icons-test-1";
 
 const APP_SHELL_FILES = [
     "./",
