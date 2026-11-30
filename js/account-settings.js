@@ -218,7 +218,6 @@
             setStatus("Nie udało się zmienić ustawień Push: " + (error.message || "spróbuj ponownie."), "error");
         } finally {
             await refreshPushStatus();
-            button.disabled = false;
         }
     }
 
