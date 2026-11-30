@@ -23,7 +23,8 @@ function renderCurrentCountry() {
     const rightGrid = document.getElementById("right-sticker-grid");
 
     if (!legacyGrid || !leftGrid || !rightGrid) return;
-    const currentCountry = getCurrentCountry();
+    // Album renderuje kraje we wspólnej rozkładówce, bez osobnych podstron.
+    const currentCountry = null;
     const albumShell = document.querySelector(".album");
 
     const leftPage = document.querySelector(".album-page-left");

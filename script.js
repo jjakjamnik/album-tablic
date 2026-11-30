@@ -1,23 +1,6 @@
 /* =========================================================
-   ALBUM TABLIC REJESTRACYJNYCH
-   script.js
-   WERSJA 8.0 — SUPABASE
-
-   - SUPABASE JAKO GŁÓWNA BAZA DANYCH
-   - KOMPUTER + TELEFON = TA SAMA KOLEKCJA
-   - KOLEKCJE ODDZIELONE DLA ZALOGOWANYCH UŻYTKOWNIKÓW
-   - ODLEGŁOŚĆ DROGOWA OSRM
-   - STAŁA RZADKOŚĆ DLA KRAJÓW
-   - FRANCJA — WYBÓR DEPARTAMENTU
-   - FRANCJA — PREFEKTURA JAKO PUNKT POCHODZENIA
-   - FRANCJA — KOD DEPARTAMENTU Z PRAWEJ STRONY TABLICY
-   - SŁOWACJA — FALLBACK ★★
-   - IRLANDIA — ROZPOZNAWANIE KODU HRABSTWA
-   - AUTOMATYCZNA AKTUALIZACJA STARYCH KART
-   - KOLOR KARTY WYNIKA Z GWIAZDEK
-   - SPECIAL = ZŁOTA KARTA
-   - EDYCJA KART
-   - DUPLIKATY NIE SĄ DODAWANE
+   ALBUM TABLIC — GŁÓWNY START APLIKACJI
+   Wspólny stan, logowanie i uruchamianie modułów albumu.
    ========================================================= */
 
 
@@ -30,10 +13,6 @@ const SUPABASE_TABLE = "stickers";
 // Użytkownik pobierany z aktywnej sesji Supabase Auth.
 let albumCurrentUser = null;
 
-
-/* =========================================================
-   LOKALNA WERSJA APLIKACJI
-   ========================================================= */
 
 /* =========================================================
    CACHE NAKLEJEK
@@ -223,84 +202,9 @@ document.addEventListener(
 
 
 /* =========================================================
-   SUPABASE — NAGŁÓWKI
-   ========================================================= */
-
-/* =========================================================
-   SUPABASE — POBIERANIE NAKLEJEK ZALOGOWANEGO UŻYTKOWNIKA
-   ========================================================= */
-
-
-
-/* =========================================================
    AKTUALNY KRAJ
    ========================================================= */
 
-function getCurrentCountry() {
-
-    const file =
-        window.location.pathname
-            .split("/")
-            .pop()
-            .toLowerCase();
-
-    const countries = {
-        "ad.html": "AD",
-        "al.html": "AL",
-        "am.html": "AM",
-        "at.html": "AT",
-        "az.html": "AZ",
-        "ba.html": "BA",
-        "be.html": "BE",
-        "bg.html": "BG",
-        "by.html": "BY",
-        "ch.html": "CH",
-        "cy.html": "CY",
-        "cz.html": "CZ",
-        "de.html": "DE",
-        "dk.html": "DK",
-        "ee.html": "EE",
-        "es.html": "ES",
-        "fi.html": "FI",
-        "fr.html": "FR",
-        "gb.html": "GB",
-        "ge.html": "GE",
-        "gr.html": "GR",
-        "hr.html": "HR",
-        "hu.html": "HU",
-        "ie.html": "IE",
-        "is.html": "IS",
-        "it.html": "IT",
-        "kz.html": "KZ",
-        "li.html": "LI",
-        "lt.html": "LT",
-        "lu.html": "LU",
-        "lv.html": "LV",
-        "mc.html": "MC",
-        "md.html": "MD",
-        "me.html": "ME",
-        "mk.html": "MK",
-        "mt.html": "MT",
-        "nl.html": "NL",
-        "no.html": "NO",
-        "pl.html": "PL",
-        "pt.html": "PT",
-        "ro.html": "RO",
-        "rs.html": "RS",
-        "ru.html": "RU",
-        "se.html": "SE",
-        "si.html": "SI",
-        "sk.html": "SK",
-        "sm.html": "SM",
-        "tr.html": "TR",
-        "ua.html": "UA",
-        "va.html": "VA",
-        "xk.html": "XK"
-    };
-
-    return countries[file] || null;
-
-}
 
 
 /* =========================================================
