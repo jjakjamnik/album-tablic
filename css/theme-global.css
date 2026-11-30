@@ -130,3 +130,52 @@ body[data-album-theme="dark"] .account-settings-dialog select { background:#1e24
 body[data-album-theme="night"] .account-settings-dialog { background:#192b42 !important; color:#e0eaf5 !important; border-color:#3e5b79 !important; }
 body[data-album-theme="night"] .account-settings-dialog input,
 body[data-album-theme="night"] .account-settings-dialog select { background:#0d1b2c !important; color:#e4edf7 !important; border-color:#36516d !important; }
+
+
+/* NOCNY wariant albumu: granat przygaszony, bez ostrych kontrastow */
+html[data-album-theme="night"] body {
+  color:#dce7f3;
+  background:radial-gradient(ellipse at 50% -10%,#1b3553 0%,transparent 48%),linear-gradient(135deg,#0d1a2a,#101d30) !important;
+}
+html[data-album-theme="night"] .album {
+  color:#dce7f3;
+  background:linear-gradient(135deg,#1d3046,#17283c 48%,#122238);
+  border-color:rgba(132,164,198,.22);
+}
+html[data-album-theme="night"] .album main,
+html[data-album-theme="night"] .album-v3 .album-frontmatter-page {
+  color:#dce7f3;
+  background:radial-gradient(ellipse at 15% 12%,rgba(255,255,255,.025),transparent 42%),linear-gradient(135deg,#20364e,#192d44 55%,#14263b) !important;
+}
+html[data-album-theme="night"] .album-page-title,
+html[data-album-theme="night"] .album-page-subtitle,
+html[data-album-theme="night"] .album-toc-heading,
+html[data-album-theme="night"] .album-form-field label,
+html[data-album-theme="night"] .album-frontmatter-page { color:#dce7f3; }
+html[data-album-theme="night"] .album-form-field input,
+html[data-album-theme="night"] .album-form-field select,
+html[data-album-theme="night"] .album-search-panel,
+html[data-album-theme="night"] .sticker-form {
+  color:#e4edf7; background:linear-gradient(145deg,#29415c,#20364e) !important; border-color:#3e5b79 !important;
+}
+html[data-album-theme="night"] .album-form-field input,
+html[data-album-theme="night"] .album-form-field select,
+html[data-album-theme="night"] .album-search-fields input,
+html[data-album-theme="night"] .album-search-fields select,
+html[data-album-theme="night"] .sticker-form input,
+html[data-album-theme="night"] .sticker-form select {
+  color:#e8f1fa !important; background:#10243a !important; border-color:#3e5b79 !important;
+}
+html[data-album-theme="night"] .album-toc-link,
+html[data-album-theme="night"] .album-search-panel>summary,
+html[data-album-theme="night"] .album-search-fields label,
+html[data-album-theme="night"] .album-search-count,
+html[data-album-theme="night"] .album-search-page-status,
+html[data-album-theme="night"] .album-form-help-note,
+html[data-album-theme="night"] .album-toc-code { color:#bdcddd !important; }
+html[data-album-theme="night"] .album-toc-link { border-bottom-color:#3e5873; }
+html[data-album-theme="night"] .album-search-empty,
+html[data-album-theme="night"] .global-country-suggestions { color:#dce7f3; background:#14283f; border-color:#3e5b79; }
+html[data-album-theme="night"] .global-country-suggestion { color:#e0eaf5; border-bottom-color:#304963; }
+html[data-album-theme="night"] .global-country-suggestion:hover,
+html[data-album-theme="night"] .global-country-suggestion.is-active { background:#29435f; }
