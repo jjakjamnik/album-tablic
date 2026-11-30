@@ -95,11 +95,15 @@
         </section>
         <section class="panel">
           <h2>POWIADOMIENIA</h2>
-          <p class="muted">Lista zaproszeń odświeża się po wejściu na stronę. Powiadomienia push na ekranie telefonu to osobny etap — nie są jeszcze aktywne.</p>
+          <p class="muted">W ustawieniach konta możesz włączyć powiadomienia o nowych tablicach dodawanych przez znajomych oraz o ich aktywności online.</p>
         </section>
       </div>
         <section class="panel collection-panel" id="friend-collection-panel" hidden>
           <h2 id="friend-collection-title">ALBUM ZNAJOMEGO</h2>
+          <div class="stats friend-collection-stats" aria-label="Uproszczone statystyki kolekcji znajomego">
+            <div class="stat"><b id="friend-flag-count">—</b><span>FLAGI W ALBUMIE</span></div>
+            <div class="stat"><b id="friend-country-count">—</b><span>KRAJE W KOLEKCJI</span></div>
+          </div>
           <button type="button" class="action secondary" id="close-friend-collection">← WRÓĆ DO ZNAJOMYCH</button>
           <div class="friend-gallery-tools"><label for="friend-country-filter">KRAJ / TYP:<select id="friend-country-filter"><option value="ALL">Wszystkie</option></select></label><label for="friend-stars-filter">GWIAZDKI:<select id="friend-stars-filter"><option value="">Wszystkie</option></select></label></div>
           <div id="friend-page-info" class="friend-page-info">Ładowanie…</div>

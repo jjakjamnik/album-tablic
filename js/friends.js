@@ -469,6 +469,8 @@
     const panel = $("friend-collection-panel");
     const list = $("friend-collection-list");
     $("friend-collection-title").textContent = "ALBUM: " + profileName(friendId);
+    $("friend-flag-count").textContent = "—";
+    $("friend-country-count").textContent = "—";
     list.className = "sticker-grid friend-sticker-grid";
     list.replaceChildren(element("div", "empty", "Ładowanie kolekcji…"));
     panel.hidden = false;
@@ -496,6 +498,10 @@
     }
 
     state.collectionCards = cards;
+    const ordinaryCards = cards.filter(card => card.owner !== "guest" && card.owner !== "special");
+    const uniqueCountries = new Set(ordinaryCards.map(card => String(card.country || "").toUpperCase()).filter(Boolean));
+    $("friend-flag-count").textContent = String(cards.length);
+    $("friend-country-count").textContent = String(uniqueCountries.size);
     state.collectionPage = 1;
     state.collectionCountry = "ALL";
     state.collectionStars = "";
