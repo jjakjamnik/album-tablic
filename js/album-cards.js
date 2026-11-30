@@ -41,12 +41,12 @@ function createStickerCard(sticker, cardNumber) {
     countryCode.className = "sticker-country-code";
     countryCode.textContent = sticker.country;
 
-    // Prywatne zdjęcie jest aktywne wyłącznie dla jednej testowej karty UZ.
+    // Każda karta może mieć własne, prywatne zdjęcie.
     const photoIndicator = document.createElement("button");
     photoIndicator.type = "button";
     photoIndicator.className = "sticker-photo-indicator is-empty";
     photoIndicator.textContent = "📷";
-    photoIndicator.title = "Zdjęcia prywatne — test jednej karty UZ";
+    photoIndicator.title = "Prywatne zdjęcie tej karty";
     photoIndicator.setAttribute("aria-label", "Prywatne zdjęcie tablicy");
     if (typeof window.initializePrivateStickerPhoto === "function") {
         window.initializePrivateStickerPhoto(sticker, photoIndicator);
