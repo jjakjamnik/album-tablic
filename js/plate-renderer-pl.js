@@ -85,6 +85,7 @@
     function addRegistrationGlyph(parent, char, x, width) {
         const isDigit = /[0-9]/.test(char);
         const baseline = 96;
+        const fontSize = 110;
 
         // Każdy znak ma własne pole o normatywnej szerokości.
         // textLength nie zmienia odstępów pomiędzy osobnymi znakami.
@@ -173,6 +174,15 @@
         }, svg);
 
         addEuroband(svg);
+
+        // Odtworzenie zewnętrznej krawędzi nad niebieskim polem.
+        svgElement("rect", {
+            x: 0.5, y: 0.5, width: 519, height: 113,
+            rx: 10, ry: 10,
+            fill: "none",
+            stroke: "#171717",
+            "stroke-width": 1
+        }, svg);
 
         // Obrzeże wewnętrzne w odległości 7 mm od krawędzi.
         // Po lewej stronie przykrywa je niebieskie pole UE, zgodnie
