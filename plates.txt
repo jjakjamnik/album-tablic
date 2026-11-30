@@ -560,3 +560,14 @@ https://api.sejm.gov.pl/eli/acts/DU/2024/1709/text/O/D20241709.pdf#page=79
   zgodności wizualnej 1:1.
 - Nie wykonano jeszcze porównania renderu z fotografią ZGL 85675 ani
   testu wizualnego w przeglądarce. Nie scalać do main przed tym testem.
+
+
+11.5 Współrzędne testowe ZGL 85675
+Dla formatu 3L+5C przy układzie 520 × 114 mm:
+- znaki prefiksu: x=55, 110, 165 mm; każdy 47 × 80 mm;
+- pole legalizacyjne: x=220,5 mm, y=42 mm; 18 × 30 mm;
+- cyfry: x=247, 300, 353, 406, 459 mm; każda 43 × 80 mm;
+- prawa krawędź ostatniej cyfry: x=502 mm, czyli 18 mm do prawej
+  krawędzi płyty (spełnia minimum 15 mm z rysunku 9).
+- znak PL jest już rysowany ścieżkami SVG według wymiarów 27 × 20 mm
+  i kreski 4 mm z rysunku 8.
