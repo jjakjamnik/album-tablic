@@ -101,9 +101,14 @@ function initializeAlbumSearch() {
     if(selectedCode ? code!==selectedCode :
       (!code.toLowerCase().includes(foundQuery)&&!normalize(foundName).includes(foundQuery)))return false;
    }
-   if(stars==="VIP"&&sticker.owner!=="special")return false;
-   if(stars==="GUEST"&&sticker.owner!=="guest")return false;
-   if(stars!=="VIP"&&stars!=="GUEST"&&stars&&String(sticker.stars||"")!==stars)return false;
+   if(stars==="VIP")return sticker.owner==="special";
+   if(stars==="GUEST")return sticker.owner==="guest";
+   if(stars) {
+    // Filtry gwiazdek dotyczą wyłącznie zwykłych kart kolekcjonerskich.
+    // VIP ma osobny filtr, a GUEST używa serduszek zamiast gwiazdek.
+    if(sticker.owner==="special"||sticker.owner==="guest")return false;
+    if(String(sticker.stars||"")!==stars)return false;
+   }
    return true;
   }).sort((a,b)=>String(a.country||"").localeCompare(String(b.country||""))||
    String(a.plate||"").localeCompare(String(b.plate||""),"pl",{numeric:true,sensitivity:"base"}));
