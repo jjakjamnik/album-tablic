@@ -31,6 +31,9 @@
         row.appendChild(avatar);
         row.appendChild(placeholder);
         row.appendChild(label);
+        const country = create("span", "account-home-country");
+        country.hidden = true;
+        row.appendChild(country);
         row.appendChild(button);
         label.dataset.settingsReady = "true";
         row.dataset.page = page;
@@ -90,11 +93,17 @@
     function publicAvatarUrl(path) {
         return path ? client.storage.from("avatars").getPublicUrl(path).data.publicUrl : "";
     }
-    function updateAvatarDisplays(path) {
+    function updateAvatarDisplays(path, homeCountry) {
         const url = publicAvatarUrl(path);
         document.querySelectorAll(".account-identity-row").forEach(row => {
             const image = row.querySelector(".account-avatar-small");
             const placeholder = row.querySelector(".account-avatar-placeholder");
+            const country = row.querySelector(".account-home-country");
+            if (country) {
+                country.textContent = homeCountry && typeof window.getGlobalCountryFlag === "function" ? window.getGlobalCountryFlag(homeCountry) : "";
+                country.title = homeCountry ? countryLabel(homeCountry) : "";
+                country.hidden = !homeCountry;
+            }
             if (url) {
                 image.src = url + (url.includes("?") ? "&" : "?") + "v=" + Date.now();
                 image.hidden = false;
@@ -133,7 +142,7 @@
         modal.querySelector("#account-settings-country").value = currentProfile.home_country || "";
         modal.querySelector("#account-notify-stickers").checked = currentProfile.notify_new_stickers !== false;
         modal.querySelector("#account-notify-online").checked = currentProfile.notify_friend_online === true;
-        updateAvatarDisplays(currentProfile.avatar_path || "");
+        updateAvatarDisplays(currentProfile.avatar_path || "", currentProfile.home_country || "");
         selectedAvatarBlob = null;
     }
     async function openSettings() {
@@ -238,7 +247,7 @@
             const albumLabel = document.getElementById("album-auth-email");
             if (homeLabel) homeLabel.textContent = "ZALOGOWANO JAKO: " + username;
             if (albumLabel) albumLabel.textContent = "ZALOGOWANO JAKO: " + username;
-            updateAvatarDisplays(avatarPath);
+            updateAvatarDisplays(avatarPath, homeCountry);
             selectedAvatarBlob = null;
             setStatus("Profil został zapisany.", "success");
             window.setTimeout(closeSettings, 650);
@@ -258,9 +267,9 @@
         client.auth.getSession().then(result => {
             activeUser = result.data && result.data.session ? result.data.session.user : null;
             if (activeUser) {
-                client.from("account_profiles").select("avatar_path").eq("user_id", activeUser.id).maybeSingle()
+                client.from("account_profiles").select("avatar_path, home_country").eq("user_id", activeUser.id).maybeSingle()
                     .then(profileResult => {
-                        if (!profileResult.error && profileResult.data) updateAvatarDisplays(profileResult.data.avatar_path || "");
+                        if (!profileResult.error && profileResult.data) updateAvatarDisplays(profileResult.data.avatar_path || "", profileResult.data.home_country || "");
                     });
             }
         });
