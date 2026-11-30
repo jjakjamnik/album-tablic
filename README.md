@@ -15,8 +15,7 @@ Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako str
 - Logowanie i prywatne kolekcje użytkowników.
 
 ### ver. 4.5
-- Rozwój statystyk i porządkowanie funkcji kolekcji.
-- Przygotowanie kodu do dalszej rozbudowy.
+- Pierwsza wyszukiwarka kolekcji — wyszukiwanie tablic i danych zapisanych na kartach.
 
 ### ver. 5.0
 - Restrukturyzacja projektu: moduły JavaScript, arkusze CSS i dane państw rozdzielone do folderów.
@@ -24,7 +23,7 @@ Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako str
 - Dodanie `map.txt` opisującego strukturę projektu.
 - Globalna lista państw świata w formularzach, niezależna od europejskiego spisu treści.
 - Wyszukiwane pola wyboru kraju pochodzenia i kraju znalezienia.
-- Wyszukiwarka kolekcji: numer tablicy, miasto, region, departament, kraj znalezienia i filtr 1–5 gwiazdek.
+- Rozbudowa wyszukiwarki z wersji 4.5: numer tablicy, miasto, region, departament, kraj znalezienia i filtr 1–5 gwiazdek.
 - Efekt wysuwania karty z kieszonki po najechaniu.
 - Aktualizacja oznaczeń wersji na okładce i w albumie.
 - Poprawione wyśrodkowanie tekstu w stopkach.
