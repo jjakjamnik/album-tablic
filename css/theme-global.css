@@ -179,3 +179,35 @@ html[data-album-theme="night"] .global-country-suggestions { color:#dce7f3; back
 html[data-album-theme="night"] .global-country-suggestion { color:#e0eaf5; border-bottom-color:#304963; }
 html[data-album-theme="night"] .global-country-suggestion:hover,
 html[data-album-theme="night"] .global-country-suggestion.is-active { background:#29435f; }
+
+
+/* FAQ i skaner — te same palety co pozostale ekrany */
+body.help-page[data-album-theme="light"] { background:#eee6d6 !important; color:#342d23 !important; }
+body.help-page[data-album-theme="light"] .help-hero,
+body.help-page[data-album-theme="light"] .help-section { background:#fffaf0 !important; color:#342d23 !important; border-color:#d7c8ad !important; }
+body.help-page[data-album-theme="light"] .help-hero p,
+body.help-page[data-album-theme="light"] .help-section p,
+body.help-page[data-album-theme="light"] .help-section li { color:#655a49 !important; }
+body.help-page[data-album-theme="dark"] { background:#20262d !important; color:#eceff2 !important; }
+body.help-page[data-album-theme="dark"] .help-hero,
+body.help-page[data-album-theme="dark"] .help-section { background:#2b323a !important; color:#eceff2 !important; border-color:#454e58 !important; }
+body.help-page[data-album-theme="night"] { background:#101d30 !important; color:#dce7f3 !important; }
+body.help-page[data-album-theme="night"] .help-hero,
+body.help-page[data-album-theme="night"] .help-section { background:#192b42 !important; color:#dce7f3 !important; border-color:#304963 !important; }
+
+body.scanner-page[data-album-theme="light"] { background:linear-gradient(145deg,#f3eee3,#e5dbc9) !important; color:#342d23 !important; }
+body.scanner-page[data-album-theme="light"] .scanner { background:linear-gradient(145deg,#fffaf0,#eee3d0) !important; color:#342d23 !important; border-color:#cdbb9c !important; box-shadow:0 12px 30px rgba(75,58,35,.12) !important; }
+body.scanner-page[data-album-theme="light"] .scanner p,
+body.scanner-page[data-album-theme="light"] .crop-hint { color:#746b5d !important; }
+body.scanner-page[data-album-theme="light"] #scan-result { background:#f3ead8 !important; border-color:#cdbb9c !important; }
+body.scanner-page[data-album-theme="light"] #scan-result label { color:#66563f !important; }
+body.scanner-page[data-album-theme="light"] #scan-result input,
+body.scanner-page[data-album-theme="light"] #scan-result select { background:#fffdf8 !important; color:#302b24 !important; border-color:#cdbb9c !important; }
+body.scanner-page[data-album-theme="light"] .scanner button,
+body.scanner-page[data-album-theme="light"] .scanner .file-button { background:linear-gradient(#e7d6b3,#d4bd8e) !important; color:#352b1e !important; border-color:#bca276 !important; }
+body.scanner-page[data-album-theme="dark"] { background:#20262d !important; color:#eceff2 !important; }
+body.scanner-page[data-album-theme="dark"] .scanner { background:linear-gradient(145deg,#353e47,#252d35) !important; color:#eceff2 !important; border-color:#697580 !important; }
+body.scanner-page[data-album-theme="dark"] #scan-result { background:#171d23 !important; border-color:#56616d !important; }
+body.scanner-page[data-album-theme="night"] { background:#101d30 !important; color:#dce7f3 !important; }
+body.scanner-page[data-album-theme="night"] .scanner { background:linear-gradient(145deg,#234565,#142b43) !important; color:#e0eaf5 !important; border-color:#587a9b !important; }
+body.scanner-page[data-album-theme="night"] #scan-result { background:#0d1b2c !important; border-color:#36516d !important; }
