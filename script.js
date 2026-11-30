@@ -358,6 +358,13 @@ document.addEventListener(
                         )
                     ) {
 
+                        // Każde ręczne otwarcie formularza rozpoczyna tryb
+                        // dodawania nowej karty, a nie kontynuuje poprzednią edycję.
+                        resetEditMode();
+                        if (saveButton) {
+                            saveButton.textContent = "DODAJ TABLICĘ";
+                        }
+
                         form.removeAttribute(
                             "hidden"
                         );
@@ -1324,6 +1331,40 @@ document.addEventListener(
                     updateCountryCardStates();
 
                     refreshAlbumView();
+
+                    // Po dodaniu nowej karty zawsze wracamy do pierwszej
+                    // rozkładówki i jawnie pokazujemy formularz. Nie opieramy
+                    // widoczności wyłącznie na stanie przycisku lub poprzedniej edycji.
+                    if (!wasEditing) {
+
+                        const frontmatter =
+                            document.getElementById("album-frontmatter");
+
+                        const spread =
+                            document.getElementById("album-spread");
+
+                        const frontmatterNavigation =
+                            document.querySelector(".album-frontmatter-navigation");
+
+                        const pagination =
+                            document.getElementById("album-pagination");
+
+                        if (frontmatter) frontmatter.hidden = false;
+                        if (frontmatterNavigation) frontmatterNavigation.hidden = false;
+                        if (spread) spread.hidden = true;
+                        if (pagination) pagination.hidden = true;
+
+                        if (form) {
+                            form.removeAttribute("hidden");
+                            form.style.removeProperty("display");
+                        }
+
+                        if (addButton) {
+                            addButton.textContent = "− ZAMKNIJ";
+                        }
+
+                        setFrontmatterMobilePage("form");
+                    }
 
                 }
             );
