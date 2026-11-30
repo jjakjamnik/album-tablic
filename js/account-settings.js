@@ -9,6 +9,30 @@
     const VAPID_PUBLIC_KEY = "BFeg9CUeX_V9CbAHYEpIG7_VvDBJcNvcgvSdKqnSky1YsBRCzpAoKO3FAMv-kl297CQIP8ZclYK7pQN468KoO10";
     let pushSubscription = null;
     let activeUser = null, currentProfile = null, selectedAvatarBlob = null, modal = null, form = null;
+    const THEME_KEY = "albumTablicTheme";
+    function applyAlbumTheme(theme) {
+        const selected = ["light", "dark", "auto"].includes(theme) ? theme : "light";
+        const dark = selected === "dark" || (selected === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.albumTheme = dark ? "dark" : "light";
+        if (document.body) document.body.dataset.albumTheme = dark ? "dark" : "light";
+        try { localStorage.setItem(THEME_KEY, selected); } catch (error) {}
+        const color = document.querySelector('meta[name="theme-color"]');
+        if (color) color.setAttribute("content", dark ? "#202a35" : "#0b1f3a");
+    }
+    window.applyAlbumTheme = applyAlbumTheme;
+    try { applyAlbumTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (error) { applyAlbumTheme("light"); }
+    if (window.matchMedia) {
+        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        colorScheme.addEventListener ? colorScheme.addEventListener("change", () => {
+            let selected = "light";
+            try { selected = localStorage.getItem(THEME_KEY) || "light"; } catch (error) {}
+            if (selected === "auto") applyAlbumTheme("auto");
+        }) : colorScheme.addListener(() => {
+            let selected = "light";
+            try { selected = localStorage.getItem(THEME_KEY) || "light"; } catch (error) {}
+            if (selected === "auto") applyAlbumTheme("auto");
+        });
+    }
 
     function create(tag, className, text) {
         const node = document.createElement(tag);
@@ -53,6 +77,7 @@
                 '<div class="account-settings-avatar-actions"><label for="account-avatar-file">ZDJĘCIE PROFILOWE</label><input id="account-avatar-file" type="file" accept="image/png,image/jpeg,image/webp"><small>Automatycznie zmniejszamy zdjęcie do maks. 256 × 256 px.</small></div></div>' +
                 '<label class="account-settings-field"><span>LOGIN / NICK</span><input id="account-settings-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="nickname" required><small>3–24 znaki: litery bez polskich znaków, cyfry lub podkreślenie. To również login do konta.</small></label>' +
                 '<label class="account-settings-field"><span>KRAJ DOMOWY</span><select id="account-settings-country"><option value="">— NIE USTAWIONO —</option></select><small>Kraj, który będzie wyświetlany przy Twoim profilu kolekcjonera.</small></label>' +
+                '<label class="account-settings-field account-settings-theme-field"><span>WYGLĄD APLIKACJI</span><select id="account-settings-theme"><option value="light">JASNY — KREMOWY</option><option value="dark">CIEMNY — GRAFITOWO-GRANATOWY</option><option value="auto">AUTOMATYCZNY — WEDŁUG TELEFONU</option></select><small>Motyw zostanie zapamiętany na Twoim koncie.</small></label>' +
                 '<div class="account-settings-notifications"><h3>POWIADOMIENIA</h3><label><input id="account-notify-stickers" type="checkbox"><span>Nowe tablice dodane przez znajomych</span></label><label><input id="account-notify-online" type="checkbox"><span>Znajomi pojawiający się online</span></label><div class="account-settings-push"><button id="account-push-toggle" type="button">WŁĄCZ POWIADOMIENIA PUSH</button><small id="account-push-status" role="status" aria-live="polite">Powiadomienia na telefonie są wyłączone.</small></div><small>Włącz Push, aby otrzymywać wybrane powiadomienia również po zamknięciu albumu.</small></div>' +
                 '<p class="account-settings-status" role="status" aria-live="polite"></p>' +
                 '<footer class="account-settings-footer"><button type="button" class="account-settings-cancel">ANULUJ</button><button type="submit" class="account-settings-save">ZAPISZ ZMIANY</button></footer>' +
@@ -231,6 +256,11 @@
         if (result.error) throw result.error;
         if (!result.data) throw new Error("Nie znaleziono profilu konta.");
         currentProfile = result.data;
+        const savedTheme = activeUser.user_metadata && activeUser.user_metadata.album_theme
+            ? activeUser.user_metadata.album_theme
+            : (localStorage.getItem(THEME_KEY) || "light");
+        modal.querySelector("#account-settings-theme").value = ["light", "dark", "auto"].includes(savedTheme) ? savedTheme : "light";
+        applyAlbumTheme(savedTheme);
         modal.querySelector("#account-settings-username").value = currentProfile.username || "";
         modal.querySelector("#account-settings-country").value = currentProfile.home_country || "";
         modal.querySelector("#account-notify-stickers").checked = currentProfile.notify_new_stickers !== false;
@@ -307,6 +337,7 @@
         const homeCountry = modal.querySelector("#account-settings-country").value || null;
         const notifyStickers = modal.querySelector("#account-notify-stickers").checked;
         const notifyOnline = modal.querySelector("#account-notify-online").checked;
+        const selectedTheme = modal.querySelector("#account-settings-theme").value;
         if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) {
             setStatus("Login musi mieć 3–24 znaki: litery bez polskich znaków, cyfry lub podkreślenie.", "error");
             return;
@@ -335,8 +366,11 @@
             if (!update.data) throw new Error("Nie udało się zapisać profilu. Odśwież stronę i spróbuj ponownie.");
             currentProfile = { user_id: activeUser.id, username, home_country: homeCountry, avatar_path: avatarPath,
                 notify_new_stickers: notifyStickers, notify_friend_online: notifyOnline };
-            try { await client.auth.updateUser({ data: { username } }); }
-            catch (metadataError) { console.warn("Nie udało się odświeżyć metadanych loginu:", metadataError); }
+            try {
+                const metadataUpdate = await client.auth.updateUser({ data: { username, album_theme: selectedTheme } });
+                if (metadataUpdate.error) console.warn("Nie udało się zapisać motywu na koncie:", metadataUpdate.error);
+            } catch (metadataError) { console.warn("Nie udało się odświeżyć metadanych konta:", metadataError); }
+            applyAlbumTheme(selectedTheme);
             const homeLabel = document.getElementById("cover-auth-user");
             const albumLabel = document.getElementById("album-auth-email");
             if (homeLabel) homeLabel.textContent = "ZALOGOWANO JAKO: " + username;
@@ -361,6 +395,7 @@
         client.auth.getSession().then(result => {
             activeUser = result.data && result.data.session ? result.data.session.user : null;
             if (activeUser) {
+                applyAlbumTheme(activeUser.user_metadata && activeUser.user_metadata.album_theme || localStorage.getItem(THEME_KEY) || "light");
                 client.from("account_profiles").select("avatar_path, home_country").eq("user_id", activeUser.id).maybeSingle()
                     .then(profileResult => {
                         if (!profileResult.error && profileResult.data) updateAvatarDisplays(profileResult.data.avatar_path || "", profileResult.data.home_country || "");
@@ -369,6 +404,7 @@
         });
         client.auth.onAuthStateChange((_event, session) => {
             activeUser = session && session.user ? session.user : null;
+            if (activeUser) applyAlbumTheme(activeUser.user_metadata && activeUser.user_metadata.album_theme || localStorage.getItem(THEME_KEY) || "light");
         });
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize);
