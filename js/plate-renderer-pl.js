@@ -60,25 +60,25 @@
 
         if (prefix.length === 2) {
             patterns.push(
-                { re: /^\\d{5}$/, a: 68, b: 14, c: 42, d: 14 },
-                { re: /^\\d{4}[A-Z]$/, a: 68, b: 14, c: 42, d: 13 },
-                { re: /^\\d{3}[A-Z]{2}$/, a: 68, b: 14, c: 42, d: 12 },
-                { re: /^\\d[A-Z]\\d{3}$/, a: 68, b: 14, c: 42, d: 13 },
-                { re: /^\\d[A-Z]{2}\\d{2}$/, a: 68, b: 14, c: 42, d: 12 }
+                { re: /^\d{5}$/, a: 68, b: 14, c: 42, d: 14 },
+                { re: /^\d{4}[A-Z]$/, a: 68, b: 14, c: 42, d: 13 },
+                { re: /^\d{3}[A-Z]{2}$/, a: 68, b: 14, c: 42, d: 12 },
+                { re: /^\d[A-Z]\d{3}$/, a: 68, b: 14, c: 42, d: 13 },
+                { re: /^\d[A-Z]{2}\d{2}$/, a: 68, b: 14, c: 42, d: 12 }
             );
         }
 
         if (prefix.length === 3) {
             patterns.push(
-                { re: /^[A-Z]\\d{3}$/, a: 68, b: 12, c: 42, d: 13 },
-                { re: /^\\d[A-Z]\\d{2}$/, a: 68, b: 12, c: 42, d: 13 },
-                { re: /^\\d{2}[A-Z]\\d$/, a: 68, b: 12, c: 42, d: 13 },
-                { re: /^\\d{2}[A-Z]{2}$/, a: 68, b: 12, c: 40, d: 12 },
-                { re: /^\\d[A-Z]{2}\\d$/, a: 68, b: 12, c: 40, d: 12 },
-                { re: /^[A-Z]{2}\\d{2}$/, a: 68, b: 12, c: 40, d: 12 },
-                { re: /^\\d{5}$/, a: 55, b: 8, c: 35, d: 10 },
-                { re: /^\\d{4}[A-Z]$/, a: 55, b: 8, c: 35, d: 9 },
-                { re: /^\\d{3}[A-Z]{2}$/, a: 55, b: 8, c: 35, d: 8 }
+                { re: /^[A-Z]\d{3}$/, a: 68, b: 12, c: 42, d: 13 },
+                { re: /^\d[A-Z]\d{2}$/, a: 68, b: 12, c: 42, d: 13 },
+                { re: /^\d{2}[A-Z]\d$/, a: 68, b: 12, c: 42, d: 13 },
+                { re: /^\d{2}[A-Z]{2}$/, a: 68, b: 12, c: 40, d: 12 },
+                { re: /^\d[A-Z]{2}\d$/, a: 68, b: 12, c: 40, d: 12 },
+                { re: /^[A-Z]{2}\d{2}$/, a: 68, b: 12, c: 40, d: 12 },
+                { re: /^\d{5}$/, a: 55, b: 8, c: 35, d: 10 },
+                { re: /^\d{4}[A-Z]$/, a: 55, b: 8, c: 35, d: 9 },
+                { re: /^\d{3}[A-Z]{2}$/, a: 55, b: 8, c: 35, d: 8 }
             );
         }
 
@@ -123,7 +123,7 @@
             fill: "#063A78"
         }, svg);
 
-        // Rozmieszczenie symbolu UE w polu 55 mm; gwiazdy tworzą
+        // Rozmieszczenie symbolu UE w niebieskim polu 40 mm; gwiazdy tworzą
         // okrągły układ, a napis PL pozostaje pod symbolem.
         const stars = svgElement("g", {}, svg);
         const cx = 27.5;
