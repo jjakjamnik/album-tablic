@@ -9,7 +9,7 @@ const CACHE_NAME = "album-tablic-v8.1-complete-themes";
 const APP_SHELL_FILES = [
     "./",
     "./index.html",
-    "./help.html",\n    "./scan.html",
+    "./help.html",
     "./scan.html",
     "./album.html",
     "./friends/index.html",
