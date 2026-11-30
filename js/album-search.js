@@ -19,7 +19,8 @@ function initializeAlbumSearch() {
   const matches=all.filter(sticker=>{
    const foundName=getGlobalCountryName(sticker.location_country);
    const originName=getGlobalCountryName(sticker.country);
-   const searchable=[sticker.plate,sticker.location,sticker.origin,sticker.department,sticker.country,originName,sticker.location_country,foundName].map(normalize).join(" ");
+   const derivedOrigin=sticker.origin||findCity(sticker.country,sticker.plate,sticker.department||"")||"";
+   const searchable=[sticker.plate,sticker.location,derivedOrigin,sticker.department,sticker.country,originName,sticker.location_country,foundName].map(normalize).join(" ");
    const compactPlate=normalize(sticker.plate).replace(/[\\s-]/g,"");
    const compactQuery=query.replace(/[\\s-]/g,"");
    if(query&&!searchable.includes(query)&&!compactPlate.includes(compactQuery))return false;
