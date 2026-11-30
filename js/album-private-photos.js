@@ -46,7 +46,7 @@
                 button.title = "Dodaj prywatne zdjęcie tej tablicy";
                 button.textContent = "📷";
                 button.disabled = false;
-                fileInput.click();
+                alert("Nie znaleziono jeszcze zdjęcia. Dotknij ikonę aparatu ponownie, aby wybrać plik.");
                 return;
             }
 
@@ -175,6 +175,15 @@
 
         button.addEventListener("click", function () {
             activeButton = button;
+
+            // Przy pustej ikonie otwieramy systemowy wybór pliku
+            // synchronicznie w reakcji na dotknięcie (wymóg Androida/iOS).
+            if (!button.classList.contains("is-ready")) {
+                fileInput.value = "";
+                fileInput.click();
+                return;
+            }
+
             void openPrivatePhoto(button);
         });
 
