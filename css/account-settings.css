@@ -635,7 +635,7 @@ html[data-album-theme="dark"] .album-frontmatter-page .album-page-footer {
         display: contents;
     }
     .country-header.album-v3-header > .album-auth-controls[hidden] { display: none !important; }
-    .country-header.album-v3-header #album-auth-email {
+    .country-header.album-v3-header .account-identity-row {
         grid-area: account;
         justify-self: end;
         min-width: 0;
