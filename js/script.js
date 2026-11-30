@@ -210,7 +210,7 @@ document.addEventListener(
                 if (scannedDepartment && scannedCountry === "FR") {
                     if (typeof createFrenchDepartmentSelect === "function") createFrenchDepartmentSelect();
                     const departmentSelect = document.getElementById("french-department");
-                    const departmentCode = scannedDepartment.toUpperCase().match(/2A|2B|\\d{2,3}/);
+                    const departmentCode = scannedDepartment.toUpperCase().match(/2A|2B|\d{2,3}/);
                     if (departmentSelect && departmentCode) departmentSelect.value = departmentCode[0];
                 }
             }
