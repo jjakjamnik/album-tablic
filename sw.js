@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-friend-collection-stats";
+const CACHE_NAME = "album-tablic-v8.0-mobile-logout-row";
 
 const APP_SHELL_FILES = [
     "./",

@@ -357,7 +357,7 @@ body.account-settings-open { overflow: hidden; }
     }
     .country-header.album-v3-header .account-home-country { font-size: 13px; }
     .country-header.album-v3-header #album-logout-button {
-        min-height: 29px;
+        min-height: 33px;
         padding: 5px 9px;
         font-size: 8px;
         letter-spacing: 1px;
@@ -606,20 +606,24 @@ html[data-album-theme="dark"] .album-frontmatter-page .album-page-footer {
 @media (max-width: 750px) {
     .country-header.album-v3-header {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas: "heading account" "navigation navigation";
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas: "heading account account" "navigation faq logout";
         align-items: center;
-        gap: 13px 10px;
+        gap: 13px 8px;
         min-height: 0;
         padding: 20px 20px 25px;
     }
     .country-header.album-v3-header > div:first-child { grid-area: heading; min-width: 0; }
     .country-header.album-v3-header > .album-header-nav {
+        display: contents;
+    }
+    .country-header.album-v3-header > .album-header-nav .country-back:first-child {
         grid-area: navigation;
-        display: flex;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 8px;
+        justify-self: start;
+    }
+    .country-header.album-v3-header > .album-header-nav .country-back:last-child {
+        grid-area: faq;
+        justify-self: start;
     }
     .country-header.album-v3-header > .album-header-nav .country-back {
         min-height: 33px;
@@ -628,16 +632,20 @@ html[data-album-theme="dark"] .album-frontmatter-page .album-page-footer {
         letter-spacing: .08em;
     }
     .country-header.album-v3-header > .album-auth-controls {
+        display: contents;
+    }
+    .country-header.album-v3-header > .album-auth-controls[hidden] { display: none !important; }
+    .country-header.album-v3-header #album-auth-email {
         grid-area: account;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        justify-content: center;
-        gap: 8px;
+        justify-self: end;
         min-width: 0;
         max-width: 48vw;
     }
-    .country-header.album-v3-header > .album-auth-controls[hidden] { display: none !important; }
+    .country-header.album-v3-header #album-logout-button {
+        grid-area: logout;
+        justify-self: end;
+        align-self: center;
+    }
     .country-header.album-v3-header .account-identity-row {
         display: flex;
         flex-wrap: nowrap;
