@@ -4,7 +4,7 @@
    WERSJA 4.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5-modular-core-2";
+const CACHE_NAME = "album-tablic-v5-modular-core-3";
 
 const APP_SHELL_FILES = [
     "./",
@@ -19,6 +19,7 @@ const APP_SHELL_FILES = [
     "./plates.css",
     "./album.css",
 
+    "./album-country-lookup.js",
     "./script.js",
     "./album-form.js",
     "./album-cards.js",
