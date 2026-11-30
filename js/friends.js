@@ -383,6 +383,7 @@
         .eq("user_id", friendId)
         .order("country")
         .order("plate")
+        .order("id")
         .range(from, from + batchSize - 1);
       if (result.error) {
         showEmpty(list, "Nie udało się otworzyć albumu: " + result.error.message);
