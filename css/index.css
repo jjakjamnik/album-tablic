@@ -486,3 +486,18 @@
     background: #ff7777;
     box-shadow: 0 0 7px rgba(255, 100, 100, .55);
 }
+
+
+/* EKRAN ŁADOWANIA — START APLIKACJI */
+.album-loading-screen { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 38%, rgba(39, 91, 143, .48), transparent 48%), linear-gradient(155deg, #102d4b 0%, #091d33 58%, #050f1d 100%); opacity: 1; visibility: visible; transition: opacity .35s ease, visibility .35s ease; }
+.album-loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.album-loading-content { display: flex; width: min(330px, 100%); flex-direction: column; align-items: center; text-align: center; }
+.album-loading-logo { display: block; width: 112px; height: 112px; margin-bottom: 27px; object-fit: cover; border-radius: 50%; clip-path: circle(49%); filter: drop-shadow(0 9px 22px rgba(0, 0, 0, .38)); }
+.album-loading-name { color: #f0f7ff; font-family: 'Keep Calm', Georgia, serif; font-size: 25px; font-weight: 700; letter-spacing: 3px; text-shadow: 0 3px 12px rgba(0, 0, 0, .38); }
+.album-loading-edition { margin-top: 9px; color: #9dc8ee; font-size: 10px; letter-spacing: 3px; }
+.album-loading-message { margin: 43px 0 17px; color: #e2edf8; font-size: 13px; letter-spacing: .3px; }
+.album-loading-track { width: min(220px, 75%); height: 4px; overflow: hidden; border-radius: 10px; background: rgba(192, 220, 246, .2); box-shadow: 0 0 0 1px rgba(158, 200, 237, .12); }
+.album-loading-track span { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #69a9e3, #d5ecff); transform: scaleX(0); transform-origin: left center; animation: album-loading-progress 1.25s ease-out forwards; box-shadow: 0 0 12px rgba(127, 190, 245, .7); }
+.album-loading-caption { margin-top: 18px; color: #829fbb; font-size: 10px; letter-spacing: .5px; }
+@keyframes album-loading-progress { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .album-loading-screen { transition: none; } .album-loading-track span { animation-duration: .2s; } }
