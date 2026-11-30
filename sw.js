@@ -59,7 +59,7 @@ const APP_SHELL_FILES = [
     "./countries/czarnogora.js",
     "./countries/grecja.js",
 
-    "./icons/Ikona_nowa.jpg"
+    "./icons/Gemini_Generated_Image_jfad2gjfad2gjfad.jpg"
 ];
 
 
