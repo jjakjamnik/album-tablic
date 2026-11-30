@@ -500,3 +500,27 @@
 .album-loading-caption { margin-top: 18px; color: #829fbb; font-size: 10px; letter-spacing: .5px; }
 @keyframes album-loading-progress { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .album-loading-screen { transition: none; } .album-loading-track span { animation-duration: .2s; } }
+
+/* Licznik nieprzeczytanych wiadomości przy wejściu do Społeczności */
+.start-menu-community { position: relative; }
+.start-menu-unread {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    z-index: 2;
+    display: grid;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+    place-items: center;
+    box-sizing: border-box;
+    border: 2px solid #f5f0e5;
+    border-radius: 999px;
+    background: #e53935;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 2px 9px rgba(0,0,0,.4);
+}
+.start-menu-unread[hidden] { display: none; }
