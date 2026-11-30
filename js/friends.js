@@ -94,8 +94,9 @@
     const nameLine = element("div", "friend-name-line");
     if (userId) {
       const dot = element("span", "friend-online-indicator");
-      dot.hidden = !state.onlineIds.has(userId);
-      dot.title = dot.hidden ? "Offline" : "Online";
+      const isOnline = state.onlineIds.has(userId);
+      dot.classList.toggle("offline", !isOnline);
+      dot.title = isOnline ? "Online" : "Offline";
       dot.setAttribute("aria-label", dot.title);
       nameLine.append(dot);
     }
@@ -524,8 +525,10 @@
         state.onlineIds = new Set([...onlineKeys].map(key => state.friendPresenceKeys.get(key)).filter(Boolean));
         document.querySelectorAll(".friend-online-indicator").forEach(dot => {
           const userId = dot.closest(".row")?.dataset.friendId;
-          dot.hidden = !userId || !state.onlineIds.has(userId);
-          dot.title = dot.hidden ? "Offline" : "Online";
+          const isOnline = Boolean(userId && state.onlineIds.has(userId));
+          dot.classList.toggle("offline", !isOnline);
+          dot.title = isOnline ? "Online" : "Offline";
+          dot.setAttribute("aria-label", dot.title);
         });
       };
       channel.on("presence", { event: "sync" }, refresh);
