@@ -64,7 +64,7 @@ function initializeGlobalCountryPickers() {
   select.hidden=true;select.required=false;select.tabIndex=-1;select.setAttribute("aria-hidden","true");
   let activeIndex=-1;
   let visibleCountries=[];
-  const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pl").trim();
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pl").trim();
   const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false");activeIndex=-1;};
   const choose=country=>{
    input.value=country.label;select.value=country.code;
