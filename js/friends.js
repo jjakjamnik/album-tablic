@@ -1,0 +1,293 @@
+/* =========================================================
+   ALBUM TABLIC — SPOŁECZNOŚĆ 7.0
+   Wyszukiwanie kolekcjonerów, zaproszenia i znajomi
+   ========================================================= */
+(function () {
+  "use strict";
+
+  const client = window.albumAuth && window.albumAuth.client;
+  const $ = (id) => document.getElementById(id);
+  const state = { user: null, profile: null, incoming: [], outgoing: [], friends: [], relations: [] };
+
+  function setStatus(message, type) {
+    const node = $("community-status");
+    if (!node) return;
+    node.textContent = message || "";
+    node.className = "status" + (type ? " " + type : "");
+  }
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function button(label, className, handler) {
+    const node = element("button", "action " + (className || ""), label);
+    node.type = "button";
+    node.addEventListener("click", handler);
+    return node;
+  }
+
+  function showEmpty(container, message) {
+    container.replaceChildren(element("div", "empty", message));
+  }
+
+  async function loadConnections() {
+    const uid = state.user.id;
+    const [incoming, outgoing, accepted] = await Promise.all([
+      client.from("friend_connections").select("id,requester_id,recipient_id,status,created_at").eq("recipient_id", uid).eq("status", "pending").order("created_at", { ascending: false }),
+      client.from("friend_connections").select("id,requester_id,recipient_id,status,created_at").eq("requester_id", uid).eq("status", "pending").order("created_at", { ascending: false }),
+      client.from("friend_connections").select("id,requester_id,recipient_id,status,created_at").or("requester_id.eq." + uid + ",recipient_id.eq." + uid).eq("status", "accepted").order("created_at", { ascending: false })
+    ]);
+    const failure = incoming.error || outgoing.error || accepted.error;
+    if (failure) throw failure;
+
+    state.incoming = incoming.data || [];
+    state.outgoing = outgoing.data || [];
+    state.friends = accepted.data || [];
+    state.relations = [...state.incoming, ...state.outgoing, ...state.friends];
+
+    const ids = [...new Set(state.relations.map((row) =>
+      row.requester_id === uid ? row.recipient_id : row.requester_id
+    ))];
+    let profiles = [];
+    if (ids.length) {
+      const result = await client.from("account_profiles").select("user_id,username").in("user_id", ids);
+      if (result.error) throw result.error;
+      profiles = result.data || [];
+    }
+    state.profileMap = new Map(profiles.map((profile) => [profile.user_id, profile]));
+    renderConnections();
+  }
+
+  function otherUserId(row) {
+    return row.requester_id === state.user.id ? row.recipient_id : row.requester_id;
+  }
+
+  function profileName(userId) {
+    const profile = state.profileMap && state.profileMap.get(userId);
+    return profile ? profile.username : "Nieznany kolekcjoner";
+  }
+
+  function makeUserRow(username, detail, actions) {
+    const row = element("div", "row");
+    row.append(element("div", "mini", "👤"));
+    const text = element("div", "rowtext");
+    text.append(element("b", "", username));
+    if (detail) text.append(element("small", "", detail));
+    row.append(text);
+    if (actions) row.append(actions);
+    return row;
+  }
+
+  function renderConnections() {
+    const incoming = $("incoming-list");
+    const outgoing = $("outgoing-list");
+    const friends = $("friends-list");
+    incoming.replaceChildren();
+    outgoing.replaceChildren();
+    friends.replaceChildren();
+
+    $("my-friend-count").textContent = String(state.friends.length);
+
+    if (!state.incoming.length) showEmpty(incoming, "Nie masz nowych zaproszeń.");
+    state.incoming.forEach((request) => {
+      const actions = element("div", "row-actions");
+      actions.append(button("AKCEPTUJ", "", () => acceptRequest(request)));
+      actions.append(button("ODRZUĆ", "danger", () => removeConnection(request, "Zaproszenie odrzucone.")));
+      incoming.append(makeUserRow(profileName(request.requester_id), "Wysłano zaproszenie do znajomych.", actions));
+    });
+
+    if (!state.outgoing.length) showEmpty(outgoing, "Nie wysłałeś żadnych zaproszeń.");
+    state.outgoing.forEach((request) => {
+      const actions = element("div", "row-actions");
+      actions.append(button("ANULUJ", "secondary", () => removeConnection(request, "Zaproszenie anulowane.")));
+      outgoing.append(makeUserRow(profileName(request.recipient_id), "Oczekuje na odpowiedź.", actions));
+    });
+
+    if (!state.friends.length) showEmpty(friends, "Lista znajomych jest jeszcze pusta.");
+    state.friends.forEach((friendship) => {
+      const friendId = otherUserId(friendship);
+      const actions = element("div", "row-actions");
+      actions.append(button("ALBUM", "", () => viewFriendCollection(friendId)));
+      actions.append(button("USUŃ", "danger", () => removeConnection(friendship, "Znajomy został usunięty.")));
+      friends.append(makeUserRow(profileName(friendId), "Zaakceptowany znajomy.", actions));
+    });
+  }
+
+  async function refreshOwnStats() {
+    const [profile, count] = await Promise.all([
+      client.from("account_profiles").select("username").eq("user_id", state.user.id).maybeSingle(),
+      client.from("stickers").select("id", { count: "exact", head: true }).eq("user_id", state.user.id)
+    ]);
+    if (profile.error) throw profile.error;
+    if (count.error) throw count.error;
+    state.profile = profile.data;
+    $("my-username").textContent = profile.data ? profile.data.username : "Kolekcjoner";
+    $("my-card-count").textContent = String(count.count || 0);
+  }
+
+  async function searchCollectors(term) {
+    const results = $("friend-search-results");
+    results.replaceChildren();
+    if (term.length < 3) {
+      showEmpty(results, "Wpisz co najmniej 3 znaki.");
+      return;
+    }
+
+    $("friend-search-button").disabled = true;
+    setStatus("Szukam kolekcjonerów…");
+    const result = await client.from("account_profiles")
+      .select("user_id,username")
+      .ilike("username", "%" + term.replace(/[\\%_]/g, "\\$&") + "%")
+      .neq("user_id", state.user.id)
+      .order("username")
+      .limit(15);
+    $("friend-search-button").disabled = false;
+
+    if (result.error) {
+      setStatus("Nie udało się wyszukać użytkowników: " + result.error.message, "error");
+      return;
+    }
+    if (!result.data.length) {
+      showEmpty(results, "Nie znaleziono kolekcjonera o takim nicku.");
+      setStatus("");
+      return;
+    }
+
+    result.data.forEach((profile) => {
+      const relation = state.relations.find((row) =>
+        row.requester_id === profile.user_id || row.recipient_id === profile.user_id
+      );
+      const actions = element("div", "row-actions");
+      let detail = "Kolekcjoner Albumu Tablic";
+      if (!relation) {
+        actions.append(button("DODAJ", "", () => sendRequest(profile)));
+      } else if (relation.status === "accepted") {
+        detail = "Jesteście już znajomymi.";
+        actions.append(button("ALBUM", "", () => viewFriendCollection(profile.user_id)));
+      } else if (relation.requester_id === state.user.id) {
+        detail = "Zaproszenie już wysłane.";
+      } else {
+        detail = "Ta osoba wysłała Ci zaproszenie.";
+        actions.append(button("AKCEPTUJ", "", () => acceptRequest(relation)));
+        actions.append(button("ODRZUĆ", "danger", () => removeConnection(relation, "Zaproszenie odrzucone.")));
+      }
+      results.append(makeUserRow(profile.username, detail, actions));
+    });
+    setStatus("Znaleziono: " + result.data.length + ".", "success");
+  }
+
+  async function sendRequest(profile) {
+    setStatus("Wysyłam zaproszenie…");
+    const result = await client.from("friend_connections").insert({
+      requester_id: state.user.id,
+      recipient_id: profile.user_id,
+      status: "pending"
+    });
+    if (result.error) {
+      const duplicate = result.error.code === "23505";
+      setStatus(duplicate ? "Zaproszenie lub znajomość już istnieje." : "Nie udało się wysłać zaproszenia: " + result.error.message, "error");
+      return;
+    }
+    setStatus("Wysłano zaproszenie do użytkownika " + profile.username + ".", "success");
+    await loadConnections();
+    await searchCollectors($("friend-search-input").value.trim());
+  }
+
+  async function acceptRequest(request) {
+    setStatus("Akceptuję zaproszenie…");
+    const result = await client.from("friend_connections")
+      .update({ status: "accepted", updated_at: new Date().toISOString() })
+      .eq("id", request.id)
+      .eq("recipient_id", state.user.id)
+      .eq("status", "pending")
+      .select("id")
+      .maybeSingle();
+    if (result.error || !result.data) {
+      setStatus("Nie udało się zaakceptować zaproszenia. Odśwież stronę i spróbuj ponownie.", "error");
+      return;
+    }
+    setStatus("Zaproszenie zaakceptowane. Jesteście znajomymi!", "success");
+    await loadConnections();
+    if ($("friend-search-input").value.trim()) await searchCollectors($("friend-search-input").value.trim());
+  }
+
+  async function removeConnection(connection, successMessage) {
+    if (!window.confirm("Na pewno chcesz wykonać tę operację?")) return;
+    setStatus("Aktualizuję listę znajomych…");
+    const result = await client.from("friend_connections").delete().eq("id", connection.id);
+    if (result.error) {
+      setStatus("Nie udało się wykonać operacji: " + result.error.message, "error");
+      return;
+    }
+    setStatus(successMessage, "success");
+    $("friend-collection-panel").hidden = true;
+    await loadConnections();
+    if ($("friend-search-input").value.trim()) await searchCollectors($("friend-search-input").value.trim());
+  }
+
+  async function viewFriendCollection(friendId) {
+    const panel = $("friend-collection-panel");
+    const list = $("friend-collection-list");
+    $("friend-collection-title").textContent = "ALBUM: " + profileName(friendId);
+    list.replaceChildren(element("div", "empty", "Ładowanie kolekcji…"));
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const result = await client.from("stickers")
+      .select("id,country,plate,location,location_country,stars,date,kilometers,owner")
+      .eq("user_id", friendId)
+      .order("country")
+      .limit(300);
+    list.replaceChildren();
+    if (result.error) {
+      showEmpty(list, "Nie udało się otworzyć albumu: " + result.error.message);
+      return;
+    }
+    if (!result.data.length) {
+      showEmpty(list, "Ten album nie zawiera jeszcze kart.");
+      return;
+    }
+    result.data.forEach((card) => {
+      const item = element("div", "plate-card");
+      const title = [card.country, card.plate].filter(Boolean).join(" · ") || "Tablica bez numeru";
+      item.append(element("strong", "", title));
+      const location = [card.location, card.location_country].filter(Boolean).join(", ");
+      const meta = [location, card.stars ? "★".repeat(Math.max(0, Math.min(5, card.stars))) : "", card.kilometers ? Number(card.kilometers).toLocaleString("pl-PL") + " km" : ""].filter(Boolean).join(" · ");
+      if (meta) item.append(element("small", "", meta));
+      list.append(item);
+    });
+  }
+
+  async function initialize() {
+    if (!client) {
+      setStatus("Nie udało się uruchomić połączenia z kontem.", "error");
+      return;
+    }
+    const auth = await client.auth.getUser();
+    if (auth.error || !auth.data.user) {
+      window.location.replace("../index.html?auth=required");
+      return;
+    }
+    state.user = auth.data.user;
+
+    try {
+      await Promise.all([refreshOwnStats(), loadConnections()]);
+    } catch (error) {
+      setStatus("Nie udało się wczytać społeczności: " + (error.message || "błąd połączenia."), "error");
+    }
+
+    $("friend-search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      searchCollectors($("friend-search-input").value.trim());
+    });
+    $("close-friend-collection").addEventListener("click", () => {
+      $("friend-collection-panel").hidden = true;
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", initialize);
+})();
