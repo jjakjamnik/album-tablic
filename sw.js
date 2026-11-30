@@ -4,12 +4,13 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5.0-private-photo-fix-1";
+const CACHE_NAME = "album-tablic-v5.0-community-preview-1";
 
 const APP_SHELL_FILES = [
     "./",
     "./index.html",
     "./album.html",
+    "./friends/index.html",
     "./manifest.json",
 
     "./css/style.css",
