@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-friend-avatars-header";
+const CACHE_NAME = "album-tablic-v8.0-plate-flex-fix";
 
 const APP_SHELL_FILES = [
     "./",
