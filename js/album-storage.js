@@ -155,6 +155,15 @@ async function saveSticker(sticker) {
 
     if (error) throw new Error("Nie udało się zapisać tablicy: " + error.message);
     stickersCache.push(data);
+    window.albumAuth.client.functions.invoke("send-push", {
+        body: { action: "notify", eventType: "new_sticker" }
+    }).then(function (result) {
+        if (result.error || (result.data && result.data.error)) {
+            console.warn("Powiadomienie o nowej tablicy nie zostało wysłane:", result.error || result.data.error);
+        }
+    }).catch(function (error) {
+        console.warn("Powiadomienie o nowej tablicy niedostępne:", error);
+    });
     console.log("Supabase: dodano", data.country, data.plate);
 }
 
