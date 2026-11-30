@@ -128,6 +128,7 @@
         const signupCreateButton = document.getElementById("signup-create");
         const signupCancelButton = document.getElementById("signup-cancel");
         const forgotButton = document.getElementById("forgot-password");
+        const resendConfirmationButton = document.getElementById("resend-confirmation");
         const logoutButton = document.getElementById("logout-submit");
         const recoveryBox = document.getElementById("cover-auth-recovery");
         const newPasswordInput = document.getElementById("new-password");
@@ -161,7 +162,7 @@
                 return;
             }
 
-            setBusy([loginButton, signupButton, forgotButton], true, "LOGOWANIE...");
+            setBusy([loginButton, signupButton, forgotButton, resendConfirmationButton], true, "LOGOWANIE...");
             let result;
 
             try {
@@ -191,12 +192,12 @@
                     });
                 }
             } catch (error) {
-                setBusy([loginButton, signupButton, forgotButton], false);
+                setBusy([loginButton, signupButton, forgotButton, resendConfirmationButton], false);
                 setStatus("Nie udało się zalogować: " + (error.message || "spróbuj ponownie."), "error");
                 return;
             }
 
-            setBusy([loginButton, signupButton, forgotButton], false);
+            setBusy([loginButton, signupButton, forgotButton, resendConfirmationButton], false);
 
             if (result.error || !result.data || !result.data.user) {
                 setStatus("Nie udało się zalogować: " + (result.error?.message || "Nieprawidłowy login lub hasło."), "error");
@@ -286,8 +287,46 @@
             loginFields.hidden = false;
             signupPasswordInput.value = "";
             signupPasswordConfirmInput.value = "";
-            setStatus("Konto zostało utworzone. Sprawdź pocztę, potwierdź adres e-mail, a następnie zaloguj się.", "success");
+            setStatus("Konto zostało utworzone. Sprawdź pocztę. Jeśli wiadomość nie dotarła, użyj opcji WYŚLIJ PONOWNIE LINK POTWIERDZAJĄCY.", "success");
         });
+
+        if (resendConfirmationButton) {
+            resendConfirmationButton.addEventListener("click", async function () {
+                const email = emailInput.value.trim();
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    setStatus("Wpisz adres e-mail użyty podczas rejestracji.", "error");
+                    emailInput.focus();
+                    return;
+                }
+
+                setBusy([loginButton, signupButton, forgotButton, resendConfirmationButton], true, "WYSYŁANIE LINKU...");
+                let result;
+
+                try {
+                    result = await client.auth.resend({
+                        type: "signup",
+                        email: email,
+                        options: {
+                            emailRedirectTo: new URL("./index.html", window.location.href).toString()
+                        }
+                    });
+                } catch (error) {
+                    setBusy([loginButton, signupButton, forgotButton, resendConfirmationButton], false);
+                    setStatus("Nie udało się wysłać linku: " + (error.message || "spróbuj ponownie później."), "error");
+                    return;
+                }
+
+                setBusy([loginButton, signupButton, forgotButton, resendConfirmationButton], false);
+
+                if (result.error) {
+                    setStatus("Nie udało się wysłać linku: " + result.error.message, "error");
+                    return;
+                }
+
+                setStatus("Jeśli konto z tym adresem oczekuje na potwierdzenie, wysłaliśmy nowy link. Sprawdź też SPAM i inne foldery.", "success");
+            });
+        }
 
         forgotButton.addEventListener("click", async function () {
             const email = emailInput.value.trim();
@@ -302,7 +341,7 @@
             const result = await client.auth.resetPasswordForEmail(email, {
                 redirectTo: new URL("./index.html", window.location.href).toString()
             });
-            setBusy([loginButton, signupButton, forgotButton], false);
+            setBusy([loginButton, signupButton, forgotButton, resendConfirmationButton], false);
 
             if (result.error) {
                 setStatus("Nie udało się wysłać wiadomości: " + result.error.message, "error");
