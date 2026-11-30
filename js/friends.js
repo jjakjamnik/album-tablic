@@ -7,7 +7,7 @@
 
   const client = window.albumAuth && window.albumAuth.client;
   const $ = (id) => document.getElementById(id);
-  const state = { user: null, profile: null, incoming: [], outgoing: [], friends: [], relations: [], collectionCards: [], collectionPage: 1, collectionCountry: "ALL", collectionStars: "" };
+  const state = { user: null, profile: null, incoming: [], outgoing: [], friends: [], relations: [], collectionCards: [], collectionPage: 1, collectionCountry: "ALL", collectionStars: "", onlineIds: new Set(), presenceChannel: null, friendPresenceKeys: new Map() };
 
   function setStatus(message, type) {
     const node = $("community-status");
@@ -71,11 +71,11 @@
     return profile ? profile.username : "Nieznany kolekcjoner";
   }
 
-  function makeUserRow(username, detail, actions) {
-    const row = element("div", "row");
+  function makeUserRow(username, detail, actions, userId) {
+    const row = element("div", "row");\n    if (userId) row.dataset.friendId = userId;
     row.append(element("div", "mini", "👤"));
     const text = element("div", "rowtext");
-    text.append(element("b", "", username));
+    const nameLine = element("div", "friend-name-line");\n    if (userId) {\n      const dot = element("span", "friend-online-indicator");\n      dot.hidden = !state.onlineIds.has(userId);\n      dot.title = dot.hidden ? "Offline" : "Online";\n      dot.setAttribute("aria-label", dot.title);\n      nameLine.append(dot);\n    }\n    nameLine.append(element("b", "", username));\n    text.append(nameLine);
     if (detail) text.append(element("small", "", detail));
     row.append(text);
     if (actions) row.append(actions);
@@ -97,14 +97,14 @@
       const actions = element("div", "row-actions");
       actions.append(button("AKCEPTUJ", "", () => acceptRequest(request)));
       actions.append(button("ODRZUĆ", "danger", () => removeConnection(request, "Zaproszenie odrzucone.")));
-      incoming.append(makeUserRow(profileName(request.requester_id), "Wysłano zaproszenie do znajomych.", actions));
+      incoming.append(makeUserRow(profileName(request.requester_id), "Wysłano zaproszenie do znajomych.", actions, request.requester_id));
     });
 
     if (!state.outgoing.length) showEmpty(outgoing, "Nie wysłałeś żadnych zaproszeń.");
     state.outgoing.forEach((request) => {
       const actions = element("div", "row-actions");
       actions.append(button("ANULUJ", "secondary", () => removeConnection(request, "Zaproszenie anulowane.")));
-      outgoing.append(makeUserRow(profileName(request.recipient_id), "Oczekuje na odpowiedź.", actions));
+      outgoing.append(makeUserRow(profileName(request.recipient_id), "Oczekuje na odpowiedź.", actions, request.recipient_id));
     });
 
     if (!state.friends.length) showEmpty(friends, "Lista znajomych jest jeszcze pusta.");
@@ -113,7 +113,7 @@
       const actions = element("div", "row-actions");
       actions.append(button("ALBUM", "", () => viewFriendCollection(friendId)));
       actions.append(button("USUŃ", "danger", () => removeConnection(friendship, "Znajomy został usunięty.")));
-      friends.append(makeUserRow(profileName(friendId), "Zaakceptowany znajomy.", actions));
+      friends.append(makeUserRow(profileName(friendId), "Zaakceptowany znajomy.", actions, friendId));
     });
   }
 
@@ -175,7 +175,7 @@
         actions.append(button("AKCEPTUJ", "", () => acceptRequest(relation)));
         actions.append(button("ODRZUĆ", "danger", () => removeConnection(relation, "Zaproszenie odrzucone.")));
       }
-      results.append(makeUserRow(profile.username, detail, actions));
+      results.append(makeUserRow(profile.username, detail, actions, profile.user_id));
     });
     setStatus("Znaleziono: " + result.data.length + ".", "success");
   }
@@ -458,6 +458,38 @@
   }
 
 
+  async function startFriendPresence() {
+    try {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(state.user.id));
+      const ownKey = Array.from(new Uint8Array(digest)).map(value => value.toString(16).padStart(2, "0")).join("");
+      const friendIds = [...new Set(state.friends.map(otherUserId))];
+      state.friendPresenceKeys.clear();
+      await Promise.all(friendIds.map(async id => {
+        const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(id));
+        state.friendPresenceKeys.set(Array.from(new Uint8Array(hash)).map(value => value.toString(16).padStart(2, "0")).join(""), id);
+      }));
+      if (state.presenceChannel) await client.removeChannel(state.presenceChannel);
+      const channel = client.channel("album-tablic-community-online", { config: { presence: { key: ownKey } } });
+      state.presenceChannel = channel;
+      const refresh = () => {
+        const onlineKeys = new Set();
+        Object.values(channel.presenceState()).flat().forEach(entry => {
+          if (entry && entry.userKey) onlineKeys.add(entry.userKey);
+        });
+        state.onlineIds = new Set([...onlineKeys].map(key => state.friendPresenceKeys.get(key)).filter(Boolean));
+        document.querySelectorAll(".friend-online-indicator").forEach(dot => {
+          const userId = dot.closest(".row")?.dataset.friendId;
+          dot.hidden = !userId || !state.onlineIds.has(userId);
+          dot.title = dot.hidden ? "Offline" : "Online";
+        });
+      };
+      channel.on("presence", { event: "sync" }, refresh);
+      channel.subscribe(status => { if (status === "SUBSCRIBED") refresh(); });
+    } catch (error) {
+      console.warn("Nie udało się pobrać statusów znajomych:", error);
+    }
+  }
+
   async function initialize() {
     if (!client) {
       setStatus("Nie udało się uruchomić połączenia z kontem.", "error");
@@ -471,7 +503,7 @@
     state.user = auth.data.user;
 
     try {
-      await Promise.all([refreshOwnStats(), loadConnections()]);
+      await Promise.all([refreshOwnStats(), loadConnections()]);\n      await startFriendPresence();
     } catch (error) {
       setStatus("Nie udało się wczytać społeczności: " + (error.message || "błąd połączenia."), "error");
     }
