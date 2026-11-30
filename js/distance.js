@@ -333,7 +333,7 @@ function getDistanceStars(
     }
 
 
-    if (kilometers <= 200) {
+    if (kilometers <= 500) {
 
         return 1;
 
