@@ -478,3 +478,63 @@ UWAGA KOŃCOWA
 To dokumentacja projektu generatora, a nie potwierdzenie, że wszystkie
 warianty prawne i historyczne zostały już opisane. Elementy oznaczone
 TODO / PARTIAL wymagają dalszej weryfikacji przed wdrożeniem.
+
+
+======================================================================
+11. ZAWĘŻENIE ZAKRESU WDROŻENIA — UZGODNIONE 2026-12-01
+======================================================================
+
+Zasada zakresu dla pierwszego wydania:
+- jeden kraj = jeden zwykły, współczesny wygląd tablicy;
+- wyłącznie standardowe tablice samochodów osobowych;
+- bez tablic motocyklowych, motorowerowych, zabytkowych, historycznych,
+  dyplomatycznych, tymczasowych, indywidualnych, zmniejszonych i innych
+  wariantów specjalnych;
+- najpierw Polska od początku do końca; pozostałe kraje dopiero po
+  akceptacji polskiego renderera. Holandia jest kandydatem na drugi kraj;
+- nie rozszerzać implementacji na DE/NL/FR w tym samym etapie.
+
+11.1 Wzorzec testowy obowiązkowy
+Numer: ZGL 85675
+Oczekiwane parsowanie:
+- województwo: zachodniopomorskie (Z);
+- wyróżnik powiatu: GL;
+- jednostka: powiat goleniowski;
+- układ: 3 litery + 5 cyfr (3L+5C);
+- wzór tablicy: zwyczajna samochodowa jednorzędowa, 520 × 114 mm.
+
+Zgodnie z tabelą odmian w załączniku nr 12 do Dz.U. 2024 poz. 1709,
+układ 3L+5C odpowiada pozycji 12 tabeli. Dla tej odmiany wartości
+wymiarów rozmieszczenia pól wynoszą: a=55 mm, b=8 mm, c=35 mm,
+d=10 mm. Nie wolno rozkładać ZGL 85675 na dwie równe grupy tekstu
+ani umieszczać arbitralnego separatora / pola legalizacyjnego w połowie.
+Renderer ma odtworzyć pozycje pól z rysunku 9 i tabeli odmian.
+
+11.2 Wymiary i elementy potwierdzone dla standardowej tablicy PL
+- obrys płyty: 520 × 114 mm;
+- narożniki: R10;
+- szerokość ramki obrzeża: 7 mm;
+- materiał płyty: aluminium, grubość 1 mm;
+- tło: biała folia odblaskowa;
+- pole UE: po lewej, niebieskie, z 12 żółtymi gwiazdami i białym PL;
+- wysokość znaków rejestracyjnych: 80 mm;
+- szerokość liter: 47 mm; szerokość cyfr: 43 mm;
+- PL: wysokość 20 mm, grubość kreski 4 mm;
+- układ znaków i odstępy muszą odpowiadać konkretnej odmianie
+  kombinacji liter/cyfr, nie ogólnemu letter-spacing.
+
+11.3 Ważna korekta dotychczasowego prototypu
+Prototyp js/plate-renderer-pl.js jest jedynie szkicem integracyjnym.
+Nie jest zgodny 1:1 z rysunkiem urzędowym: stosuje tekstowy font
+zamiast glifów o wymiarach normatywnych, ma umowną geometrię eurobandu
+i umowne pole legalizacyjne. Nie wolno uznawać go za ukończony renderer.
+Następna implementacja musi bazować na rysunkach 1, 7, 8 i 9
+załącznika nr 12, tabeli odmian oraz oficjalnym wykazie kodów
+z załącznika nr 13.
+
+Źródło główne:
+https://eli.gov.pl/api/acts/DU/2024/1709/text.html
+PDF — załącznik nr 12 (rysunki i geometria):
+https://api.sejm.gov.pl/eli/acts/DU/2024/1709/text/O/D20241709.pdf#page=53
+PDF — załącznik nr 13 (wyróżniki):
+https://api.sejm.gov.pl/eli/acts/DU/2024/1709/text/O/D20241709.pdf#page=79
