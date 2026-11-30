@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v7.1-friend-card-gallery-1";
+const CACHE_NAME = "album-tablic-v7.2-friend-gallery-pages-1";
 
 const APP_SHELL_FILES = [
     "./",

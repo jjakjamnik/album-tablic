@@ -28,7 +28,7 @@
     .notice{font-size:12px;color:#c1d0df;line-height:1.5;background:#0b2037;border-left:3px solid var(--gold);padding:11px 12px;border-radius:5px;margin-top:14px}
     .section-label{color:var(--muted);font-size:10px;letter-spacing:1.5px;margin:0 0 12px}.status{min-height:18px;font-size:12px;color:#b9d8f0;margin-top:12px}.status.error{color:#ffb7bd}.status.success{color:#9be0c4}
     .empty{color:var(--muted);font-size:12px;line-height:1.5;padding:8px 0}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions .action{font-size:10px;padding:7px 9px}
-    .collection-panel[hidden]{display:none}.friend-sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.friend-sticker-grid .sticker{width:100%;min-width:0;min-height:265px;height:auto}.friend-sticker-grid .plate{max-width:100%}
+    .collection-panel[hidden]{display:none}.friend-gallery-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0 8px}.friend-gallery-tools label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}.friend-gallery-tools select{max-width:100%;background:#091d32;border:1px solid #3a5875;border-radius:8px;padding:10px;color:#fff}.friend-page-info{font-size:11px;color:var(--muted);margin:8px 0;text-align:center}.friend-gallery-pagination{display:flex;justify-content:center;gap:9px;margin:12px 0}.friend-gallery-pagination[hidden]{display:none}.friend-gallery-pagination button:disabled{opacity:.4;cursor:default}.friend-sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.friend-sticker-grid .sticker{width:100%;min-width:0;min-height:265px;height:auto}.friend-sticker-grid .plate{max-width:100%}
     @media(max-width:700px){.grid{grid-template-columns:1fr}.community{padding:14px 12px 36px}.hero{padding:22px 18px}.top{margin-bottom:18px}.back{font-size:10px;padding:9px}.stats{gap:6px}.stat{padding:10px 4px}.row{align-items:flex-start}.row-actions{justify-content:flex-end}.friend-sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.friend-sticker-grid .sticker{min-height:235px;padding:11px 8px 9px}}
   </style>
 </head>
@@ -83,7 +83,10 @@
         <section class="panel collection-panel" id="friend-collection-panel" hidden>
           <h2 id="friend-collection-title">ALBUM ZNAJOMEGO</h2>
           <button type="button" class="action secondary" id="close-friend-collection">← WRÓĆ DO ZNAJOMYCH</button>
+          <div class="friend-gallery-tools"><label for="friend-country-filter">POKAŻ KRAJ:<select id="friend-country-filter"><option value="ALL">Wszystkie kraje</option></select></label></div>
+          <div id="friend-page-info" class="friend-page-info">Ładowanie…</div>
           <div id="friend-collection-list"></div>
+          <div class="friend-gallery-pagination"><button type="button" class="action secondary" id="friend-page-previous" disabled>← POPRZEDNIA</button><button type="button" class="action secondary" id="friend-page-next" disabled>NASTĘPNA →</button></div>
           <p class="muted">Podgląd zawiera dane kart, ale nigdy prywatne zdjęcia.</p>
         </section>
         <section class="panel">
