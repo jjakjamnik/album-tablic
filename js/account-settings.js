@@ -73,7 +73,7 @@
     }
     function populateCountries() {
         const select = modal.querySelector("#account-settings-country");
-        const codes = Array.isArray(window.GLOBAL_COUNTRY_CODES) ? window.GLOBAL_COUNTRY_CODES.slice() : ["PL", "DE", "FR", "NL", "GB"];
+        const codes = typeof GLOBAL_COUNTRY_CODES !== "undefined" ? GLOBAL_COUNTRY_CODES.slice() : ["PL", "DE", "FR", "NL", "GB"];
         codes.sort((a, b) => countryName(a).localeCompare(countryName(b), "pl"));
         codes.forEach(code => {
             const option = document.createElement("option");
@@ -161,7 +161,7 @@
     }
 
     async function resizeAvatar(file) {
-        if (!file || !/^image\\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Wybierz zdjęcie w formacie JPG, PNG lub WebP.");
+        if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Wybierz zdjęcie w formacie JPG, PNG lub WebP.");
         let bitmap;
         try { bitmap = await createImageBitmap(file); } catch (error) { throw new Error("Nie udało się odczytać tego zdjęcia."); }
         const side = Math.min(bitmap.width, bitmap.height);
