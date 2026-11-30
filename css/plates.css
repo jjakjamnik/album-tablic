@@ -1693,3 +1693,21 @@
         letter-spacing: 0.55px !important;
     }
 }
+
+
+/* =========================================================
+   FIX — TABLICA NIE MOŻE KURCZYĆ SIĘ W UKŁADZIE FLEX
+   Zachowujemy dotychczasową wysokość: 34px / 29px mobile.
+   ========================================================= */
+
+.sticker .plate {
+    flex: 0 0 34px !important;
+    min-height: 34px !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate {
+        flex-basis: 29px !important;
+        min-height: 29px !important;
+    }
+}
