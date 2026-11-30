@@ -139,3 +139,18 @@
     line-height: 1.4;
     opacity: .72;
 }
+
+
+/* WYSZUKIWARKA KOLEKCJI — WERSJA 5.0 */
+.album-search-panel{margin:0 auto 22px;padding:0;border:1px solid rgba(112,83,48,.3);border-radius:6px;background:rgba(245,240,229,.88);box-shadow:0 4px 12px rgba(30,25,17,.08)}
+.album-search-panel>summary{padding:13px 18px;color:#493a26;font-size:11px;font-weight:900;letter-spacing:1.8px;cursor:pointer;list-style-position:inside}
+.album-search-content{padding:0 18px 18px}
+.album-search-fields{display:grid;grid-template-columns:minmax(220px,2fr) minmax(180px,1fr) minmax(150px,.8fr) auto;align-items:end;gap:12px}
+.album-search-fields label{display:grid;gap:6px;min-width:0;color:#51432f;font-size:9px;font-weight:900;letter-spacing:.8px}
+.album-search-fields input,.album-search-fields select{width:100%;min-width:0;padding:10px 11px;border:1px solid #c9b995;border-radius:4px;background:rgba(255,255,255,.72);color:#302719;font:inherit;font-size:12px}
+.album-search-reset{min-height:37px;padding:8px 12px;border:1px solid #8e754d;border-radius:4px;background:#35452f;color:#fff8e9;font-size:9px;font-weight:900;letter-spacing:.7px;cursor:pointer}
+.album-search-count{min-height:16px;margin:12px 0;color:#66583f;font-size:11px}
+.album-search-results{margin-top:8px}
+.album-search-empty{grid-column:1/-1;margin:8px 0;padding:18px;border:1px dashed #b8a783;color:#66583f;text-align:center;font-size:12px}
+@media(max-width:850px){.album-search-fields{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.album-search-content{padding:0 11px 13px}.album-search-fields{grid-template-columns:1fr;gap:10px}.album-search-reset{width:100%}}
