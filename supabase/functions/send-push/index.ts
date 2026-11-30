@@ -51,8 +51,17 @@ Deno.serve(async (req: Request) => {
       if (!subscription?.endpoint || !subscription?.keys?.p256dh || !subscription?.keys?.auth) {
         return json({ error: "Nieprawidłowa subskrypcja Push." }, 400);
       }
-      if (!String(subscription.endpoint).startsWith("https://")) {
-        return json({ error: "Nieprawidłowy adres subskrypcji." }, 400);
+      let endpointUrl: URL;
+      try { endpointUrl = new URL(String(subscription.endpoint)); }
+      catch (_error) { return json({ error: "Nieprawidłowy adres subskrypcji." }, 400); }
+      const host = endpointUrl.hostname.toLowerCase();
+      const trustedPushHost = host === "fcm.googleapis.com" ||
+        host === "updates.push.services.mozilla.com" ||
+        host.endsWith(".push.services.mozilla.com") ||
+        host === "web.push.apple.com" ||
+        host.endsWith(".notify.windows.com");
+      if (endpointUrl.protocol !== "https:" || !trustedPushHost) {
+        return json({ error: "Adres subskrypcji nie należy do obsługiwanego dostawcy Push." }, 400);
       }
       const { error: deleteError } = await admin.from("push_subscriptions")
         .delete().eq("endpoint", subscription.endpoint);
