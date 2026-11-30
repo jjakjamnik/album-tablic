@@ -608,3 +608,25 @@ html[data-album-theme="night"] body[data-page-type="album"] .album-v3-header .co
 html[data-album-theme="night"] body[data-page-type="album"] .album-v3-header .logged-in-username {
   color:#33ccff !important;
 }
+
+
+/* Doprecyzowanie priorytetów dla podstron — wygrywa z wcześniejszymi
+   lokalnymi kolorami, aby semantyczne role A/B/C były identyczne. */
+html[data-album-theme] body.community-page :is(.brand,h1,h2,h3,h4,.hero h1,.panel h2,.collection-heading-row h2),
+html[data-album-theme] body.messages-page :is(.brand,h1,h2,h3,h4,.hero h1,.panel h2,.thread-head,.collection-heading-row h2),
+html[data-album-theme] body.help-page :is(.help-section h2,.help-section h3,.help-section summary),
+html[data-album-theme] body.scanner-page :is(h1,h2,h3,h4) {
+  color:var(--type-a) !important;
+}
+html[data-album-theme] body.community-page :is(.eyebrow,.section-label,.tag),
+html[data-album-theme] body.messages-page :is(.eyebrow,.section-label,.tag),
+html[data-album-theme] body.help-page :is(.help-eyebrow,.help-hero h1),
+html[data-album-theme] body.scanner-page :is(.eyebrow,.section-label) {
+  color:var(--type-c) !important;
+}
+html[data-album-theme] body.community-page :is(p,.muted,.empty,.rowtext small,.friend-page-info,.friend-page-status),
+html[data-album-theme] body.messages-page :is(p,.muted,.empty,.status,.rowtext small,.brand small),
+html[data-album-theme] body.help-page :is(.help-hero>p,.help-section p,.help-section li,.help-footer),
+html[data-album-theme] body.scanner-page :is(p,.muted,.crop-hint) {
+  color:var(--type-b) !important;
+}
