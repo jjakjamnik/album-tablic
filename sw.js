@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-home-unread-badge";
+const CACHE_NAME = "album-tablic-v8.1-complete-themes";
 
 const APP_SHELL_FILES = [
     "./",
@@ -23,6 +23,7 @@ const APP_SHELL_FILES = [
     "./css/plates.css",
     "./css/album.css",
     "./css/account-settings.css",
+    "./css/theme-global.css",
     "./css/help.css",
     "./js/album-country-lookup.js",
     "./js/global-countries.js",
@@ -41,6 +42,7 @@ const APP_SHELL_FILES = [
     "./js/album-renderer.js",
     "./js/auth.js",
     "./js/account-settings.js",
+    "./js/theme.js",
     "./js/plate-scanner.js",
     "./js/friends.js",
     "./js/paper.js",
