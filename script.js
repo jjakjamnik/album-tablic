@@ -501,6 +501,10 @@ document.addEventListener(
                 "click",
                 async function () {
 
+                    // Zapamiętaj tryb przed zapisem — przy dodawaniu nowej karty
+                    // formularz pozostaje otwarty, a przy edycji zamyka się jak dotychczas.
+                    const wasEditing = Boolean(editingStickerId);
+
                     const country =
                         countrySelect
                             ? countrySelect.value
@@ -1278,18 +1282,20 @@ document.addEventListener(
 
                     if (form) {
 
-                        form.setAttribute(
-                            "hidden",
-                            ""
-                        );
+                        if (wasEditing) {
+                            form.setAttribute("hidden", "");
+                        } else {
+                            form.removeAttribute("hidden");
+                        }
 
                     }
 
 
                     if (addButton) {
 
-                        addButton.textContent =
-                            "+ DODAJ TABLICĘ";
+                        addButton.textContent = wasEditing
+                            ? "+ DODAJ TABLICĘ"
+                            : "− ZAMKNIJ";
 
                     }
 
