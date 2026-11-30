@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5.0-photo-icons-test-1";
+const CACHE_NAME = "album-tablic-v5.0-private-uz-photo-test-1";
 
 const APP_SHELL_FILES = [
     "./",
@@ -29,6 +29,7 @@ const APP_SHELL_FILES = [
     "./js/script.js",
     "./js/album-form.js",
     "./js/album-form-controller.js",
+    "./js/album-private-photos.js",
     "./js/album-cards.js",
     "./js/album-stats.js",
     "./js/album-navigation.js",
