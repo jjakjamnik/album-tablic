@@ -24,6 +24,7 @@ Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako str
 - Globalna lista państw świata w formularzach, niezależna od europejskiego spisu treści.
 - Wyszukiwane pola wyboru kraju pochodzenia i kraju znalezienia.
 - Rozbudowa wyszukiwarki z wersji 4.5: numer tablicy, pochodzenie, osobne miasto znalezienia, kraj znalezienia i filtr 1–5 gwiazdek.
+- Dodatkowe filtry kolekcji specjalnych: VIP i GUEST, niezależne od zwykłej liczby gwiazdek.
 - Wyszukiwanie tekstowe od minimum dwóch znaków.
 - Stronicowanie wyników: 30 kart na stronę na komputerze i 20 na telefonie.
 - Usprawniona obsługa pola miasta znalezienia na urządzeniach mobilnych.
