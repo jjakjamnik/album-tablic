@@ -110,3 +110,23 @@ body.album-index[data-album-theme="night"] .start-menu-option { background:linea
   body.messages-page .compose { align-items:stretch; }
   body.messages-page .send { min-width:72px; }
 }
+
+
+/* Ramy albumu i okno ustawien podazaja za wybranym motywem */
+body[data-page-type="album"][data-album-theme="light"] { background-color:#e9dfcd !important; color:#342d23; }
+body[data-page-type="album"][data-album-theme="dark"] { background-color:#1d232a !important; color:#e8edf1; }
+body[data-page-type="album"][data-album-theme="night"] { background-color:#0d1a2a !important; color:#e0eaf5; }
+body[data-page-type="album"][data-album-theme="light"] .country-header.album-v3-header { background:linear-gradient(145deg,#f8f1e4,#e8dcc6) !important; color:#3e3426 !important; border-color:#c8b58f !important; }
+body[data-page-type="album"][data-album-theme="dark"] .country-header.album-v3-header { background:linear-gradient(145deg,#343d46,#242c34) !important; color:#edf1f4 !important; border-color:#626e79 !important; }
+body[data-page-type="album"][data-album-theme="night"] .country-header.album-v3-header { background:linear-gradient(145deg,#1d3b59,#11263d) !important; color:#e4edf7 !important; border-color:#496b8b !important; }
+body[data-album-theme="light"] .account-settings-dialog { background:#fffaf0 !important; color:#332b20 !important; border-color:#cdbb9c !important; }
+body[data-album-theme="light"] .account-settings-dialog p,
+body[data-album-theme="light"] .account-settings-dialog small { color:#746b5d !important; }
+body[data-album-theme="light"] .account-settings-dialog input,
+body[data-album-theme="light"] .account-settings-dialog select { background:#fffdf8 !important; color:#302b24 !important; border-color:#cdbb9c !important; }
+body[data-album-theme="dark"] .account-settings-dialog { background:#2b323a !important; color:#eceff2 !important; border-color:#59636e !important; }
+body[data-album-theme="dark"] .account-settings-dialog input,
+body[data-album-theme="dark"] .account-settings-dialog select { background:#1e242a !important; color:#f0f2f4 !important; border-color:#59636e !important; }
+body[data-album-theme="night"] .account-settings-dialog { background:#192b42 !important; color:#e0eaf5 !important; border-color:#3e5b79 !important; }
+body[data-album-theme="night"] .account-settings-dialog input,
+body[data-album-theme="night"] .account-settings-dialog select { background:#0d1b2c !important; color:#e4edf7 !important; border-color:#36516d !important; }
