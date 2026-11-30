@@ -7,7 +7,7 @@
 
   const client = window.albumAuth && window.albumAuth.client;
   const $ = (id) => document.getElementById(id);
-  const state = { user: null, profile: null, incoming: [], outgoing: [], friends: [], relations: [] };
+  const state = { user: null, profile: null, incoming: [], outgoing: [], friends: [], relations: [], collectionCards: [], collectionPage: 1, collectionCountry: "ALL" };
 
   function setStatus(message, type) {
     const node = $("community-status");
@@ -300,6 +300,70 @@
     return article;
   }
 
+  const countryNames = {
+    AL:"Albania", AD:"Andora", AM:"Armenia", AT:"Austria", AZ:"Azerbejdżan",
+    BE:"Belgia", BY:"Białoruś", BA:"Bośnia i Hercegowina", BG:"Bułgaria",
+    HR:"Chorwacja", ME:"Czarnogóra", CY:"Cypr", CZ:"Czechy", DK:"Dania",
+    EE:"Estonia", FI:"Finlandia", FR:"Francja", GR:"Grecja", GE:"Gruzja",
+    ES:"Hiszpania", NL:"Holandia", IE:"Irlandia", IS:"Islandia", KZ:"Kazachstan",
+    XK:"Kosowo", LI:"Liechtenstein", LT:"Litwa", LU:"Luksemburg", LV:"Łotwa",
+    MK:"Macedonia Północna", MT:"Malta", MD:"Mołdawia", MC:"Monako",
+    DE:"Niemcy", NO:"Norwegia", PL:"Polska", PT:"Portugalia", RU:"Rosja",
+    RO:"Rumunia", SM:"San Marino", RS:"Serbia", SK:"Słowacja", SI:"Słowenia",
+    CH:"Szwajcaria", SE:"Szwecja", TR:"Turcja", UA:"Ukraina", VA:"Watykan",
+    HU:"Węgry", GB:"Wielka Brytania", IT:"Włochy", UZ:"Uzbekistan"
+  };
+
+  function renderFriendCollection() {
+    const list = $("friend-collection-list");
+    const select = $("friend-country-filter");
+    const info = $("friend-page-info");
+    const previous = $("friend-page-previous");
+    const next = $("friend-page-next");
+    const filtered = state.collectionCountry === "ALL"
+      ? state.collectionCards
+      : state.collectionCards.filter(card => String(card.country || "").toUpperCase() === state.collectionCountry);
+    const perPage = window.matchMedia("(max-width: 700px)").matches ? 20 : 30;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    state.collectionPage = Math.max(1, Math.min(state.collectionPage, totalPages));
+    const start = (state.collectionPage - 1) * perPage;
+    list.replaceChildren();
+
+    if (!filtered.length) {
+      showEmpty(list, state.collectionCountry === "ALL"
+        ? "Ten album nie zawiera jeszcze kart."
+        : "Ten kraj nie ma jeszcze kart w tej kolekcji.");
+    } else {
+      filtered.slice(start, start + perPage).forEach((card, index) => {
+        list.append(createFriendStickerCard(card, start + index + 1));
+      });
+    }
+
+    info.textContent = filtered.length
+      ? "Karty: " + (start + 1) + "–" + Math.min(start + perPage, filtered.length) +
+        " z " + filtered.length + " · strona " + state.collectionPage + " z " + totalPages
+      : "0 kart";
+    previous.disabled = state.collectionPage <= 1;
+    next.disabled = state.collectionPage >= totalPages;
+    previous.hidden = totalPages <= 1;
+    next.hidden = totalPages <= 1;
+  }
+
+  function populateFriendCountryFilter(cards) {
+    const select = $("friend-country-filter");
+    const current = state.collectionCountry;
+    const codes = [...new Set(cards.map(card => String(card.country || "").toUpperCase()).filter(Boolean))]
+      .sort((a, b) => (countryNames[a] || a).localeCompare(countryNames[b] || b, "pl"));
+    select.replaceChildren();
+    select.append(new Option("Wszystkie kraje (" + cards.length + ")", "ALL"));
+    codes.forEach(code => {
+      const count = cards.filter(card => String(card.country || "").toUpperCase() === code).length;
+      select.append(new Option((countryNames[code] || code) + " (" + count + ")", code));
+    });
+    select.value = codes.includes(current) || current === "ALL" ? current : "ALL";
+    state.collectionCountry = select.value;
+  }
+
   async function viewFriendCollection(friendId) {
     const panel = $("friend-collection-panel");
     const list = $("friend-collection-list");
@@ -309,21 +373,31 @@
     panel.hidden = false;
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
 
-    const result = await client.from("stickers")
-      .select("id,country,plate,origin,department,location,location_country,stars,date,kilometers,owner,gift_from")
-      .eq("user_id", friendId)
-      .order("country")
-      .limit(300);
-    list.replaceChildren();
-    if (result.error) {
-      showEmpty(list, "Nie udało się otworzyć albumu: " + result.error.message);
-      return;
+    const columns = "id,country,plate,origin,department,location,location_country,stars,date,kilometers,owner,gift_from";
+    const cards = [];
+    let from = 0;
+    const batchSize = 1000;
+    while (true) {
+      const result = await client.from("stickers")
+        .select(columns)
+        .eq("user_id", friendId)
+        .order("country")
+        .order("plate")
+        .range(from, from + batchSize - 1);
+      if (result.error) {
+        showEmpty(list, "Nie udało się otworzyć albumu: " + result.error.message);
+        return;
+      }
+      cards.push(...(result.data || []));
+      if (!result.data || result.data.length < batchSize) break;
+      from += batchSize;
     }
-    if (!result.data.length) {
-      showEmpty(list, "Ten album nie zawiera jeszcze kart.");
-      return;
-    }
-    result.data.forEach((card, index) => list.append(createFriendStickerCard(card, index + 1)));
+
+    state.collectionCards = cards;
+    state.collectionPage = 1;
+    state.collectionCountry = "ALL";
+    populateFriendCountryFilter(cards);
+    renderFriendCollection();
   }
 
   async function initialize() {
@@ -348,6 +422,10 @@
       event.preventDefault();
       searchCollectors($("friend-search-input").value.trim());
     });
+    $("friend-country-filter").addEventListener("change", () => { state.collectionCountry = $("friend-country-filter").value; state.collectionPage = 1; renderFriendCollection(); });
+    $("friend-page-previous").addEventListener("click", () => { state.collectionPage--; renderFriendCollection(); });
+    $("friend-page-next").addEventListener("click", () => { state.collectionPage++; renderFriendCollection(); });
+    window.addEventListener("resize", () => { if (!$("friend-collection-panel").hidden) renderFriendCollection(); });
     $("close-friend-collection").addEventListener("click", () => {
       $("friend-collection-panel").hidden = true;
     });
