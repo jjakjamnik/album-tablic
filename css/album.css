@@ -1,0 +1,141 @@
+        body[data-page-type="album"] .sticker-actions {
+            display: none !important;
+        }
+
+.album-frontmatter-spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+        .album-frontmatter-page {
+            min-width: 0;
+        }
+
+        .album-add-form {
+            display: grid;
+            gap: 14px;
+            padding: 18px 4px;
+        }
+
+        .album-form-field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .album-form-field label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .album-form-field input,
+        .album-form-field select {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 11px 12px;
+            border: 1px solid #c9b995;
+            border-radius: 5px;
+            background: rgba(255,255,255,.55);
+            color: #302719;
+            font: inherit;
+        }
+
+        .album-form-submit,
+        .album-form-toggle {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid #8e754d;
+            border-radius: 5px;
+            background: #35452f;
+            color: #fff8e9;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .album-form-toggle {
+            margin-bottom: 12px;
+            background: #725b3c;
+        }
+
+        .album-toc-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px 16px;
+            padding: 12px 0;
+        }
+
+        .album-toc-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 3px;
+            border-bottom: 1px dotted #b8a783;
+            color: #463a29;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .album-toc-link:hover {
+            color: #94703b;
+        }
+
+        .album-toc-code {
+            font-size: 10px;
+            opacity: .65;
+        }
+
+        .album-toc-special {
+            margin-top: 16px;
+            padding-top: 10px;
+            border-top: 2px solid #b8a783;
+        }
+
+        .album-toc-heading {
+            margin: 8px 0;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+.album-frontmatter-navigation {
+    position: relative;
+    z-index: 6;
+}
+        
+        .album-frontmatter-page .album-page-footer {
+            margin-top: auto;
+        }
+
+        @media (max-width: 750px), (pointer: coarse) and (max-height: 750px) {
+            .album-frontmatter-spread {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .album-toc-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .album-toc-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+/* Drobne odstępy i notatki pomocnicze formularza. */
+.album-form-field--spaced {
+    margin-top: 12px;
+}
+
+.album-form-help-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.4;
+    opacity: .72;
+}
