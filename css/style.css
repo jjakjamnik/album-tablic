@@ -3640,15 +3640,16 @@ border: 1px solid rgba(255,255,255,.35);
 }
 
 
-/* Zielony status zalogowanego użytkownika w nagłówku albumu */
+/* Czytelny login użytkownika w nagłówku albumu */
 .logged-in-username {
-    color: #8df0ad;
-    font-weight: 700;
-    text-shadow: 0 0 10px rgba(50, 228, 123, .18);
+    color: #fff0b3;
+    font-weight: 800;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 }
 .logged-in-username::before {
     content: "●";
     color: #32e47b;
     margin-right: 7px;
     font-size: .85em;
+    text-shadow: 0 0 7px rgba(50, 228, 123, .6);
 }
