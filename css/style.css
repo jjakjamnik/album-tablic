@@ -3638,3 +3638,17 @@ border: 1px solid rgba(255,255,255,.35);
 [hidden] {
     display: none !important;
 }
+
+
+/* Zielony status zalogowanego użytkownika w nagłówku albumu */
+.logged-in-username {
+    color: #8df0ad;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(50, 228, 123, .18);
+}
+.logged-in-username::before {
+    content: "●";
+    color: #32e47b;
+    margin-right: 7px;
+    font-size: .85em;
+}
