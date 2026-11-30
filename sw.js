@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-private-messages";
+const CACHE_NAME = "album-tablic-v8.0-notification-book-png";
 
 const APP_SHELL_FILES = [
     "./",
@@ -16,7 +16,6 @@ const APP_SHELL_FILES = [
     "./messages/index.html",
     "./messages/messages.js",
     "./manifest.json",
-
     "./css/style.css",
     "./css/index.css",
     "./css/paper.css",
@@ -25,7 +24,6 @@ const APP_SHELL_FILES = [
     "./css/album.css",
     "./css/account-settings.css",
     "./css/help.css",
-
     "./js/album-country-lookup.js",
     "./js/global-countries.js",
     "./js/album-search.js",
@@ -47,7 +45,6 @@ const APP_SHELL_FILES = [
     "./js/friends.js",
     "./js/paper.js",
     "./js/distance.js",
-
     "./countries/austria.js",
     "./countries/bialorus.js",
     "./countries/czechy.js",
@@ -68,110 +65,48 @@ const APP_SHELL_FILES = [
     "./countries/slowenia.js",
     "./countries/czarnogora.js",
     "./countries/grecja.js",
-
     "./icons/app-icon.jpg",
-    "./icons/notification-book.svg"
+    "./icons/notification-book.png"
 ];
 
-
-/* =========================================================
-   INSTALACJA — ZAPIS PODSTAWOWYCH PLIKÓW
-   ========================================================= */
-
 self.addEventListener("install", event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(APP_SHELL_FILES);
-        })
-    );
-
+    event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL_FILES)));
     self.skipWaiting();
 });
 
-
-/* =========================================================
-   AKTYWACJA — USUNIĘCIE STARYCH WERSJI CACHE
-   ========================================================= */
-
 self.addEventListener("activate", event => {
-    event.waitUntil(
-        caches.keys().then(cacheNames => {
-            return Promise.all(
-                cacheNames
-                    .filter(name =>
-                        name.startsWith("album-tablic-") &&
-                        name !== CACHE_NAME
-                    )
-                    .map(name => caches.delete(name))
-            );
-        }).then(() => self.clients.claim())
-    );
+    event.waitUntil(caches.keys().then(cacheNames => Promise.all(
+        cacheNames.filter(name => name.startsWith("album-tablic-") && name !== CACHE_NAME).map(name => caches.delete(name))
+    )).then(() => self.clients.claim()));
 });
-
-
-/* =========================================================
-   SIEĆ I TRYB OFFLINE
-   ========================================================= */
 
 self.addEventListener("fetch", event => {
     const request = event.request;
-
-    if (request.method !== "GET") {
-        return;
-    }
-
+    if (request.method !== "GET") return;
     const requestUrl = new URL(request.url);
-
-    // Supabase, OSRM i pozostałe usługi zewnętrzne
-    // zawsze obsługujemy bezpośrednio przez sieć.
-    if (requestUrl.origin !== self.location.origin) {
-        return;
-    }
-
+    if (requestUrl.origin !== self.location.origin) return;
     event.respondWith((async () => {
         try {
-            // Najpierw próbujemy pobrać aktualny plik.
             const networkResponse = await fetch(request);
-
             if (networkResponse && networkResponse.ok) {
                 const cache = await caches.open(CACHE_NAME);
                 await cache.put(request, networkResponse.clone());
             }
-
             return networkResponse;
         } catch (error) {
-            // Brak sieci: korzystamy z zapisanej kopii.
             const cachedResponse = await caches.match(request);
-
-            if (cachedResponse) {
-                return cachedResponse;
-            }
-
-            // Awaryjnie strona startowa dla nawigacji.
+            if (cachedResponse) return cachedResponse;
             if (request.mode === "navigate") {
                 const startPage = await caches.match("./index.html");
-
-                if (startPage) {
-                    return startPage;
-                }
+                if (startPage) return startPage;
             }
-
-            return new Response(
-                "Brak połączenia z internetem. Otwórz album ponownie, gdy sieć będzie dostępna.",
-                {
-                    status: 503,
-                    statusText: "Offline",
-                    headers: { "Content-Type": "text/plain; charset=utf-8" }
-                }
-            );
+            return new Response("Brak połączenia z internetem. Otwórz album ponownie, gdy sieć będzie dostępna.", {
+                status: 503, statusText: "Offline", headers: { "Content-Type": "text/plain; charset=utf-8" }
+            });
         }
     })());
 });
 
-
-/* =========================================================
-   WEB PUSH — POWIADOMIENIA SYSTEMOWE
-   ========================================================= */
 self.addEventListener("push", event => {
     let payload = {};
     try {
@@ -183,7 +118,7 @@ self.addEventListener("push", event => {
     const options = {
         body: payload.body || "Masz nowe powiadomienie z Albumu Tablic.",
         icon: new URL(payload.icon || "./icons/app-icon.jpg", scope).href,
-        badge: new URL(payload.badge || "./icons/notification-book.svg", scope).href,
+        badge: new URL(payload.badge || "./icons/notification-book.png", scope).href,
         tag: payload.tag || "album-tablic-notification",
         renotify: false,
         data: { url: payload.url || "./friends/index.html" }
@@ -194,9 +129,7 @@ self.addEventListener("push", event => {
 self.addEventListener("notificationclick", event => {
     event.notification.close();
     const targetUrl = new URL(
-        event.notification.data && event.notification.data.url
-            ? event.notification.data.url
-            : "./friends/index.html",
+        event.notification.data && event.notification.data.url ? event.notification.data.url : "./friends/index.html",
         self.registration.scope
     ).href;
     event.waitUntil((async () => {
