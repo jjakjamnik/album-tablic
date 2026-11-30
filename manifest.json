@@ -15,7 +15,7 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "./icons/Ikona_nowa.jpg",
+      "src": "./icons/Gemini_Generated_Image_jfad2gjfad2gjfad.jpg",
       "sizes": "1024x1024",
       "type": "image/jpeg"
     }
@@ -27,7 +27,7 @@
       "url": "./album.html",
       "icons": [
         {
-          "src": "./icons/Ikona_nowa.jpg",
+          "src": "./icons/Gemini_Generated_Image_jfad2gjfad2gjfad.jpg",
           "sizes": "1024x1024",
           "type": "image/jpeg"
         }
