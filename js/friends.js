@@ -138,6 +138,7 @@
       const friendId = otherUserId(friendship);
       const actions = element("div", "row-actions");
       actions.append(button("ALBUM", "", () => viewFriendCollection(friendId)));
+      actions.append(button("WIADOMOŚĆ / CZAT", "secondary", () => { window.location.href = "../messages/index.html?friend=" + encodeURIComponent(friendId); }));
       actions.append(button("USUŃ", "danger", () => removeConnection(friendship, "Znajomy został usunięty.")));
       friends.append(makeUserRow(profileName(friendId), "Zaakceptowany znajomy.", actions, friendId));
     });
