@@ -69,13 +69,17 @@ $("run-ocr").addEventListener("click",async()=>{
  $("run-ocr").disabled=true;
  try{
   const img=await loadImage(sourceImage),sx=selectionBox.x/selection.clientWidth*img.naturalWidth,sy=selectionBox.y/selection.clientHeight*img.naturalHeight,sw=selectionBox.w/selection.clientWidth*img.naturalWidth,sh=selectionBox.h/selection.clientHeight*img.naturalHeight;
-  const leftW=sw*.14,rightW=sw*.14,mainX=sx+leftW,mainW=sw-leftW-rightW;
-  const regions={left:rawRegion(img,sx,sy,leftW,sh),plate:cropRegion(img,mainX,sy,mainW,sh),right:rawRegion(img,sx+sw-rightW,sy,rightW,sh)};
+  const sideW=sw*.17;
+  const leftBlue=hasBlueBand(img,sx,sy,sideW,sh),rightBlue=hasBlueBand(img,sx+sw-sideW,sy,sideW,sh);
+  const leftW=leftBlue?sideW:0,rightW=rightBlue?sideW:0,mainX=sx+leftW,mainW=sw-leftW-rightW;
+  const regions={plate:cropRegion(img,mainX,sy,mainW,sh)};
+  if(leftBlue)regions.left=rawRegion(img,sx,sy,leftW,sh);
+  if(rightBlue)regions.right=rawRegion(img,sx+sw-rightW,sy,rightW,sh);
   const result=await recognizeRegions(regions);
   $("detected-plate").value=result.plate.replace(/\s+/g," ").trim();
-  $("detected-country-code").value=result.left;
+  $("detected-country-code").value=result.left||"";
   $("detected-department").value=result.right.replace(/\s+/g," ").trim();
-  const country=guessCountry(result.left);
+  const country=guessCountry(result.left||"");
   $("detected-country").value=country;
   $("country-confidence").textContent=country?"Kraj zasugerowany na podstawie niebieskiego paska. Sprawdź wynik.":"Nie odczytałem kodu kraju z lewego paska — wybierz kraj ręcznie.";
   $("scan-result").style.display="block";
