@@ -209,8 +209,12 @@
         if (recovery) recovery.hidden = true;
         if (loggedIn) loggedIn.hidden = false;
         if (userLabel) userLabel.textContent = "ZALOGOWANO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
-        updateUsernameLabels(user);
-        startOnlinePresence(user);
+        window.setTimeout(function () {
+            if (cachedUser && cachedUser.id === user.id) {
+                updateUsernameLabels(user);
+                startOnlinePresence(user);
+            }
+        }, 0);
         if (openAlbum) openAlbum.hidden = false;
         setStatus("Twoja kolekcja jest gotowa.", "success");
     }
