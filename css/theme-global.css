@@ -508,3 +508,10 @@ html[data-album-theme="night"] body.community-page .hero h1,
 html[data-album-theme="night"] body.messages-page .hero h1,
 html[data-album-theme="night"] body.community-page .panel h2,
 html[data-album-theme="night"] body.messages-page .panel h2 { color:#33ccff !important; }
+
+/* v8.5 — turkusowy napis albumu i status logowania w trybie nocnym */
+html[data-album-theme="night"] body[data-page-type="album"] .album-v3-header .country-title,
+html[data-album-theme="night"] body[data-page-type="album"] .album-v3-header .logged-in-username {
+  color:#33ccff !important;
+  text-shadow:0 0 10px rgba(51,204,255,.14);
+}
