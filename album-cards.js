@@ -273,8 +273,6 @@ function createStickerActions(sticker) {
             await deleteSticker(sticker);
 
             refreshAlbumView();
-            updateCountryCounters();
-            updateCountryCardStates();
 
         } catch (error) {
 

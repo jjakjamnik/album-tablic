@@ -35,13 +35,6 @@ let albumCurrentUser = null;
    LOKALNA WERSJA APLIKACJI
    ========================================================= */
 
-const STORAGE_VERSION_KEY =
-    "albumStorageVersion";
-
-const STORAGE_VERSION =
-    "8";
-
-
 /* =========================================================
    CACHE NAKLEJEK
    ========================================================= */
@@ -164,8 +157,6 @@ document.addEventListener(
         albumCurrentUser = await window.albumAuth.requireSession();
         if (!albumCurrentUser) return;
 
-        initializeAlbum();
-
         // Nawigacja działa niezależnie od połączenia z Supabase.
         if (typeof initializeAlbumNavigation === "function") {
             initializeAlbumNavigation();
@@ -207,10 +198,6 @@ document.addEventListener(
            ODŚWIEŻENIE ALBUMU PO WCZYTANIU BAZY
            ================================================= */
 
-        updateCountryCounters();
-
-        updateCountryCardStates();
-
         refreshAlbumView();
 
         // Uzupełnij kilometry na starych kartach nowych krajów w tle.
@@ -229,10 +216,6 @@ document.addEventListener(
             createFrenchDepartmentSelect();
         }
 
-        updateCountryCounters();
-
-        updateCountryCardStates();
-
         refreshAlbumView();
 
     }
@@ -247,27 +230,6 @@ document.addEventListener(
    SUPABASE — POBIERANIE NAKLEJEK ZALOGOWANEGO UŻYTKOWNIKA
    ========================================================= */
 
-function initializeAlbum() {
-
-    const currentVersion =
-        localStorage.getItem(
-            STORAGE_VERSION_KEY
-        );
-
-
-    if (
-        currentVersion !==
-        STORAGE_VERSION
-    ) {
-
-        localStorage.setItem(
-            STORAGE_VERSION_KEY,
-            STORAGE_VERSION
-        );
-
-    }
-
-}
 
 
 /* =========================================================
