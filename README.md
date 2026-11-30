@@ -1,0 +1,51 @@
+# Album Tablic — Europejska kolekcja
+
+Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako strona internetowa i PWA; kolekcje są oddzielone dla poszczególnych kont.
+
+## Historia wersji
+
+### ver. 3.0
+- Nowy design kart kolekcjonerskich.
+- Rozbudowa listy państw, m.in. Chiny.
+- Nowy układ albumu i kieszonek.
+
+### ver. 4.0
+- Animacja przewracania papierowych stron.
+- Spis treści i nawigacja po krajach.
+- Logowanie i prywatne kolekcje użytkowników.
+
+### ver. 4.5
+- Rozwój statystyk i porządkowanie funkcji kolekcji.
+- Przygotowanie kodu do dalszej rozbudowy.
+
+### ver. 5.0
+- Restrukturyzacja projektu: moduły JavaScript, arkusze CSS i dane państw rozdzielone do folderów.
+- Usunięcie starych, nieużywanych stron i pozostałości poprzednich wersji.
+- Dodanie `map.txt` opisującego strukturę projektu.
+- Globalna lista państw świata w formularzach, niezależna od europejskiego spisu treści.
+- Wyszukiwane pola wyboru kraju pochodzenia i kraju znalezienia.
+- Wyszukiwarka kolekcji: numer tablicy, miasto, region, departament, kraj znalezienia i filtr 1–5 gwiazdek.
+- Efekt wysuwania karty z kieszonki po najechaniu.
+- Aktualizacja oznaczeń wersji na okładce i w albumie.
+- Poprawione wyśrodkowanie tekstu w stopkach.
+- Odświeżony cache aplikacji PWA.
+
+## Struktura projektu
+- `album.html` — formularz, spis treści i widok kolekcji.
+- `index.html` — okładka i logowanie.
+- `countries/` — dane rozpoznawania tablic poszczególnych państw.
+- `css/` — arkusze stylów.
+- `js/` — logika aplikacji podzielona na moduły.
+- `fonts/` — fonty.
+- `icons/` — ikony PWA.
+- `manifest.json`, `sw.js` — instalacja PWA i cache offline.
+- `map.txt` — szczegółowa mapa plików i przepływu aplikacji.
+
+## Dane i prywatność
+- Uwierzytelnianie zapewnia Supabase Auth.
+- Kolekcje są pobierane i zapisywane dla aktualnie zalogowanego użytkownika.
+- Wyszukiwarka działa wyłącznie na danych prywatnej kolekcji aktualnie zalogowanego użytkownika.
+- Zmiany wersji 5.0 nie wymagają migracji ani modyfikacji tabel, polityk RLS lub rekordów w Supabase.
+
+## Publikacja
+https://jjakjamnik.github.io/album-tablic/
