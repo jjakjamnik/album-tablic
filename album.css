@@ -126,3 +126,16 @@
                 grid-template-columns: 1fr;
             }
         }
+
+/* Drobne odstępy i notatki pomocnicze formularza. */
+.album-form-field--spaced {
+    margin-top: 12px;
+}
+
+.album-form-help-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.4;
+    opacity: .72;
+}
