@@ -244,6 +244,9 @@ function initializeAlbumFormController() {
                     // Zapamiętaj tryb przed zapisem — przy dodawaniu nowej karty
                     // formularz pozostaje otwarty, a przy edycji zamyka się jak dotychczas.
                     const wasEditing = Boolean(editingStickerId);
+                    const existingSticker = wasEditing
+                        ? stickersCache.find(item => String(item.id) === String(editingStickerId))
+                        : null;
 
                     const country =
                         countrySelect
@@ -425,6 +428,20 @@ function initializeAlbumFormController() {
                         );
 
 
+                    // Zmiana samego zapisu tablicy (np. usunięcie spacji)
+                    // nie zmienia trasy. Zachowaj istniejący dystans, jeśli
+                    // kraj pochodzenia i miejsce znalezienia pozostały takie same.
+                    const sameDistanceInputs = Boolean(
+                        existingSticker &&
+                        String(existingSticker.country || "").toUpperCase() === country &&
+                        String(existingSticker.origin || "").trim().toLocaleLowerCase() ===
+                            String(detectedCity || "").trim().toLocaleLowerCase() &&
+                        String(existingSticker.location || "").trim().toLocaleLowerCase() ===
+                            location.trim().toLocaleLowerCase() &&
+                        String(existingSticker.location_country || "").toUpperCase() ===
+                            locationCountry.toUpperCase()
+                    );
+
                     /* =================================================
                        STAŁA RZADKOŚĆ
                        ================================================= */
@@ -497,12 +514,29 @@ function initializeAlbumFormController() {
                     let distanceResult =
                         null;
 
+                    // Przy kosmetycznej edycji numeru zachowujemy dokładnie
+                    // dotychczasową odległość i gwiazdki, bez ponownego
+                    // geokodowania i ryzyka wyzerowania danych przez błąd sieci.
+                    if (
+                        sameDistanceInputs &&
+                        typeof existingSticker.kilometers === "number" &&
+                        Number.isFinite(existingSticker.kilometers)
+                    ) {
+                        distanceResult = {
+                            kilometers: existingSticker.kilometers,
+                            distanceText: formatDistance(existingSticker.kilometers),
+                            stars: existingSticker.stars,
+                            starsText: "★".repeat(Number(existingSticker.stars) || 0)
+                        };
+                    }
+
 
                     /* =================================================
                        KRAJ STAŁY
                        ================================================= */
 
                     if (
+                        !distanceResult &&
                         !detectedCity &&
                         fixedStars !== null
                     ) {
@@ -533,6 +567,7 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     else if (
+                        !distanceResult &&
                         !detectedCity &&
                         fallbackStars !== null
                     ) {
@@ -563,6 +598,7 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     else if (
+                        !distanceResult &&
                         detectedCity
                     ) {
 
@@ -629,6 +665,24 @@ function initializeAlbumFormController() {
                         };
                     }
 
+
+                    // Nie zapisuj edycji, jeśli dla zmienionej trasy
+                    // nie udało się uzyskać nowej odległości. W ten sposób
+                    // chwilowy błąd Nominatim/OSRM nie skasuje poprzednich km.
+                    if (
+                        detectedCity &&
+                        !distanceResult &&
+                        fixedStars === null &&
+                        fallbackStars === null
+                    ) {
+                        saveButton.disabled = false;
+                        saveButton.textContent = oldButtonText;
+                        alert(
+                            "Nie udało się obliczyć odległości drogowej.\n\n" +
+                            "Zmiany nie zostały zapisane, żeby nie utracić dotychczasowych danych. Spróbuj ponownie za chwilę."
+                        );
+                        return;
+                    }
 
                     /* =================================================
                        PRZYCISK
