@@ -50,10 +50,10 @@
         const homeLabel = document.getElementById("cover-auth-user");
         const albumLabel = document.getElementById("album-auth-email");
         if (homeLabel && cachedUser && cachedUser.id === user.id) {
-            homeLabel.textContent = "LOGIN: " + username;
+            homeLabel.textContent = "ZALOGOWANO JAKO: " + username;
         }
         if (albumLabel && cachedUser && cachedUser.id === user.id) {
-            albumLabel.textContent = "LOGIN: " + username;
+            albumLabel.textContent = "ZALOGOWANO JAKO: " + username;
         }
     }
 
@@ -215,7 +215,7 @@
         if (form) form.hidden = true;
         if (recovery) recovery.hidden = true;
         if (loggedIn) loggedIn.hidden = false;
-        if (userLabel) userLabel.textContent = "LOGIN: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
+        if (userLabel) userLabel.textContent = "ZALOGOWANO JAKO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
         window.setTimeout(function () {
             if (cachedUser && cachedUser.id === user.id) {
                 updateUsernameLabels(user);
@@ -530,7 +530,7 @@
         const email = document.getElementById("album-auth-email");
         const logout = document.getElementById("album-logout-button");
 
-        if (email) email.textContent = "LOGIN: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
+        if (email) email.textContent = "ZALOGOWANO JAKO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
         updateUsernameLabels(user);
         startOnlinePresence(user);
         controls.hidden = false;
