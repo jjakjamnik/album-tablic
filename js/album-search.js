@@ -10,7 +10,7 @@ function initializeAlbumSearch() {
  const count=document.getElementById("album-search-count");
  if(!panel||!queryInput||!foundCityInput||!foundInput||!starsSelect||!results)return;
 
- const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pl").trim();
+ const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pl").trim();
 
  function renderResults() {
   const query=normalize(queryInput.value);
@@ -28,8 +28,8 @@ function initializeAlbumSearch() {
    const originName=getGlobalCountryName(sticker.country);
    const derivedOrigin=sticker.origin||findCity(sticker.country,sticker.plate,sticker.department||"")||"";
    const originSearchable=[sticker.plate,derivedOrigin,sticker.department,sticker.country,originName].map(normalize).join(" ");
-   const compactPlate=normalize(sticker.plate).replace(/[\\s-]/g,"");
-   const compactQuery=query.replace(/[\\s-]/g,"");
+   const compactPlate=normalize(sticker.plate).replace(/[\s-]/g,"");
+   const compactQuery=query.replace(/[\s-]/g,"");
    if(query&&!originSearchable.includes(query)&&!compactPlate.includes(compactQuery))return false;
    if(foundCityQuery&&!normalize(sticker.location).includes(foundCityQuery))return false;
    if(foundQuery) {
