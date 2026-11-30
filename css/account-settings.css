@@ -267,3 +267,6 @@
     .account-settings-footer button { flex: 1; padding-inline: 8px; }
     .account-identity-row { gap: 6px; }
 }
+
+body.account-settings-open { overflow: hidden; }
+.account-home-country { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; font-size: 19px; line-height: 1; }
