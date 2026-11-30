@@ -732,7 +732,7 @@
     .album-pocket-filled:hover > .sticker {
         position: relative;
         z-index: 15;
-        transform: translateY(-30px);
+        transform: translateY(-40px);
         filter: brightness(1.06);
         box-shadow: 0 14px 25px rgba(0,0,0,.34), 0 4px 8px rgba(0,0,0,.2);
     }
