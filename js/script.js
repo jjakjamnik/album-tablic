@@ -190,6 +190,28 @@ document.addEventListener(
         // Obsługa formularza jest wydzielona do osobnego modułu.
         initializeAlbumFormController();
 
+        // Dane rozpoznane przez skaner trafiają do formularza, ale użytkownik
+        // nadal sprawdza i zatwierdza je przed zapisaniem karty.
+        const scanParams = new URLSearchParams(window.location.search);
+        const scannedPlate = scanParams.get("scanPlate");
+        const scannedCountry = scanParams.get("scanCountry");
+        if (scannedPlate || scannedCountry) {
+            const plateInput = document.getElementById("sticker-plate");
+            const countryInput = document.getElementById("sticker-country-search");
+            const countrySelect = document.getElementById("sticker-country");
+            if (plateInput && scannedPlate) plateInput.value = scannedPlate;
+            if (countrySelect && scannedCountry) {
+                countrySelect.value = scannedCountry;
+                if (countryInput && typeof getGlobalCountryLabel === "function") {
+                    countryInput.value = getGlobalCountryLabel(scannedCountry);
+                }
+                countrySelect.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            const form = document.getElementById("sticker-form");
+            if (form) form.scrollIntoView({ behavior: "smooth", block: "start" });
+            window.history.replaceState({}, "", window.location.pathname);
+        }
+
         // Wyszukiwarka działa wyłącznie na prywatnej kolekcji zalogowanego użytkownika.
         if (typeof initializeAlbumSearch === "function") initializeAlbumSearch();
 
