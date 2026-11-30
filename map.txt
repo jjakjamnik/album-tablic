@@ -23,6 +23,9 @@ sw.js
   Service Worker. Obsługuje cache aplikacji, aktualizacje PWA i tryb offline.
   Przy zmianie zasobów należy podnieść CACHE_NAME i sprawdzić APP_SHELL_FILES.
 
+README.md
+  Dokumentacja projektu i skrócona historia zmian od wersji 3.0 do 5.0.
+
 
 ============================================================
 2. FOLDER css/ — WYGLĄD APLIKACJI
