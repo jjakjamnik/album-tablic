@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v7.5-scanner-regions-presence-1";
+const CACHE_NAME = "album-tablic-v7.6-global-presence-login-1";
 
 const APP_SHELL_FILES = [
     "./",

@@ -458,52 +458,6 @@
   }
 
 
-  let presenceChannel = null;
-  async function startOnlinePresence() {
-    const target = $("community-online");
-    if (!target || !state.user) return;
-    try {
-      const bytes = new TextEncoder().encode(state.user.id);
-      const digest = await crypto.subtle.digest("SHA-256", bytes);
-      const userKey = Array.from(new Uint8Array(digest)).map(v => v.toString(16).padStart(2, "0")).join("");
-      presenceChannel = client.channel("album-tablic-community-online", {
-        config: { presence: { key: userKey } }
-      });
-      const updateCount = () => {
-        const presence = presenceChannel.presenceState();
-        const uniqueUsers = new Set();
-        Object.values(presence).flat().forEach(entry => {
-          if (entry && entry.userKey) uniqueUsers.add(entry.userKey);
-        });
-        const count = uniqueUsers.size;
-        target.innerHTML = '<span class="online-dot" aria-hidden="true"></span><strong>' + count + '</strong> ' + (count === 1 ? 'osoba online' : 'osób online');
-      };
-      presenceChannel.on("presence", { event: "sync" }, updateCount);
-      const status = await new Promise(resolve => {
-        presenceChannel.subscribe(async stateName => {
-          if (stateName === "SUBSCRIBED") {
-            await presenceChannel.track({ userKey, activeAt: new Date().toISOString() });
-            resolve("SUBSCRIBED");
-          } else if (stateName === "CHANNEL_ERROR" || stateName === "TIMED_OUT") {
-            resolve(stateName);
-          }
-        });
-      });
-      if (status !== "SUBSCRIBED") throw new Error("Nie udało się połączyć ze statusem online.");
-      updateCount();
-    } catch (error) {
-      console.warn("Status online niedostępny:", error);
-      target.innerHTML = '<span class="online-dot offline" aria-hidden="true"></span> Status online niedostępny';
-    }
-  }
-
-  async function stopOnlinePresence() {
-    if (!presenceChannel) return;
-    try { await presenceChannel.untrack(); } catch (error) {}
-    try { await client.removeChannel(presenceChannel); } catch (error) {}
-    presenceChannel = null;
-  }
-
   async function initialize() {
     if (!client) {
       setStatus("Nie udało się uruchomić połączenia z kontem.", "error");
@@ -515,7 +469,6 @@
       return;
     }
     state.user = auth.data.user;
-    startOnlinePresence();
 
     try {
       await Promise.all([refreshOwnStats(), loadConnections()]);
@@ -538,6 +491,5 @@
     });
   }
 
-  window.addEventListener("pagehide", stopOnlinePresence);
   document.addEventListener("DOMContentLoaded", initialize);
 })();

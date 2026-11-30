@@ -349,3 +349,29 @@
 .start-menu-option small{margin-top:4px;color:#b8d7f0;font-size:10px}
 .start-menu-camera{border-color:#9bc9ec;background:linear-gradient(100deg,rgba(35,91,139,.8),rgba(9,28,49,.85))}
 @media(min-width:700px){.start-menu{grid-template-columns:repeat(3,minmax(0,1fr))}.start-menu-option{grid-template-columns:1fr;grid-template-rows:auto auto auto;text-align:center;min-height:132px;justify-items:center;gap:8px}.start-menu-icon{grid-row:auto;font-size:34px}}
+
+
+/* Status zalogowania — zielony jak obecność online */
+#cover-auth-user,
+.logged-in-username {
+    color: #8df0ad;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(50, 228, 123, .18);
+}
+#cover-auth-user::before,
+.logged-in-username::before {
+    content: "●";
+    color: #32e47b;
+    margin-right: 7px;
+    font-size: .85em;
+}
+.start-menu-community {
+    border-color: rgba(75, 190, 125, .72);
+    background: linear-gradient(100deg, rgba(20, 91, 62, .68), rgba(9, 28, 49, .88));
+}
+.start-menu-community:hover {
+    background: linear-gradient(100deg, rgba(27, 119, 78, .82), rgba(12, 42, 54, .92));
+}
+@media(min-width:700px) {
+    .start-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
