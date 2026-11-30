@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-mobile-logout-row";
+const CACHE_NAME = "album-tablic-v8.0-notification-book-badge";
 
 const APP_SHELL_FILES = [
     "./",
@@ -67,7 +67,8 @@ const APP_SHELL_FILES = [
     "./countries/czarnogora.js",
     "./countries/grecja.js",
 
-    "./icons/app-icon.jpg"
+    "./icons/app-icon.jpg",
+    "./icons/notification-book.svg"
 ];
 
 
@@ -180,7 +181,7 @@ self.addEventListener("push", event => {
     const options = {
         body: payload.body || "Masz nowe powiadomienie z Albumu Tablic.",
         icon: new URL(payload.icon || "./icons/app-icon.jpg", scope).href,
-        badge: new URL(payload.badge || "./icons/app-icon.jpg", scope).href,
+        badge: new URL(payload.badge || "./icons/notification-book.svg", scope).href,
         tag: payload.tag || "album-tablic-notification",
         renotify: false,
         data: { url: payload.url || "./friends/index.html" }
