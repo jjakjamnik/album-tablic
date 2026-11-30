@@ -340,14 +340,14 @@ function getDistanceStars(
     }
 
 
-    if (kilometers <= 500) {
+    if (kilometers <= 1000) {
 
         return 2;
 
     }
 
 
-    if (kilometers <= 1000) {
+    if (kilometers <= 1500) {
 
         return 3;
 
@@ -547,25 +547,15 @@ async function calculateStickerDistance(
        GWIAZDKI
        ===================================================== */
 
-    let stars;
+    const fixedStars =
+        typeof getFixedCountryStars === "function"
+            ? getFixedCountryStars(countryCode)
+            : null;
 
-    if (countryCode === "IT") {
-
-        /*
-           Włochy mają zawsze 4 gwiazdki,
-           niezależnie od faktycznej odległości.
-        */
-
-        stars = 4;
-
-    } else {
-
-        stars =
-            getDistanceStars(
-                kilometers
-            );
-
-    }
+    const stars =
+        fixedStars !== null
+            ? fixedStars
+            : getDistanceStars(kilometers);
 
 
     return {
