@@ -501,3 +501,226 @@ html[data-album-theme="dark"] .album-frontmatter-page .album-page-footer {
         transition: background .2s ease, color .2s ease;
     }
 }
+
+
+/* =========================================================
+   NAGŁÓWEK ALBUMU — SYGNATURA I UŁOŻENIE 2026
+   ========================================================= */
+.album-v3-header.country-header {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) auto minmax(260px, 1fr);
+    grid-template-areas: "brand navigation account";
+    align-items: center;
+    column-gap: clamp(18px, 3vw, 42px);
+    min-height: 116px;
+    padding: 22px clamp(24px, 4vw, 58px) 25px;
+    color: #3c3329;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.82), transparent 48%),
+        linear-gradient(115deg, #f3ead9 0%, #e8dcc6 52%, #f0e5d2 100%) !important;
+    border-bottom: 1px solid rgba(112,91,63,.38) !important;
+    box-shadow: inset 0 -7px 16px rgba(111,88,56,.07);
+}
+.album-v3-header > div:first-child {
+    grid-area: brand;
+    min-width: 0;
+}
+.album-v3-header .country-title {
+    color: #33291f !important;
+    font-size: clamp(22px, 2vw, 27px);
+    letter-spacing: .16em;
+    line-height: 1.05;
+}
+.album-v3-header .album-subtitle {
+    margin-top: 8px;
+    color: #8a7049 !important;
+    font-size: 8px;
+    letter-spacing: .19em;
+}
+.album-v3-header .album-header-nav {
+    grid-area: navigation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+}
+.album-v3-header .country-back {
+    min-height: 38px;
+    padding: 0 15px;
+    color: #4a4034 !important;
+    background: linear-gradient(180deg, #fffaf0, #e4d7c1) !important;
+    border: 1px solid #b9a783 !important;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(75,58,35,.10), inset 0 1px 0 rgba(255,255,255,.85);
+    font-size: 9px;
+    letter-spacing: .11em;
+    white-space: nowrap;
+}
+.album-v3-header .country-back:hover {
+    color: #30271f !important;
+    background: linear-gradient(180deg, #fffdf8, #d9c8a9) !important;
+}
+.album-v3-header > .album-auth-controls {
+    grid-area: account;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    min-width: 0;
+}
+.album-v3-header > .album-auth-controls[hidden] { display: none !important; }
+.album-v3-header::after {
+    content: "J JAK JAMNIK  ·  EST. 2026";
+    right: 30px;
+    bottom: 7px;
+    color: rgba(91,73,49,.24);
+    font-family: Georgia, serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    line-height: 1;
+    pointer-events: none;
+}
+.album-v3-header .logged-in-username {
+    color: #59472f;
+    text-shadow: none;
+}
+.album-v3-header .album-auth-controls button {
+    color: #f2e8d7;
+    background: linear-gradient(180deg, #34465a, #223246);
+    border: 1px solid #8797a8;
+    border-radius: 4px;
+    letter-spacing: .08em;
+}
+@media (max-width: 1000px) and (min-width: 751px) {
+    .album-v3-header.country-header {
+        grid-template-columns: minmax(190px, 1fr) auto;
+        grid-template-areas: "brand account" "navigation navigation";
+        row-gap: 13px;
+        padding-bottom: 27px;
+    }
+    .album-v3-header .album-header-nav { justify-content: flex-start; }
+}
+@media (max-width: 750px) {
+    .country-header.album-v3-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "heading account" "navigation navigation";
+        align-items: center;
+        gap: 13px 10px;
+        min-height: 0;
+        padding: 20px 20px 25px;
+    }
+    .country-header.album-v3-header > div:first-child { grid-area: heading; min-width: 0; }
+    .country-header.album-v3-header > .album-header-nav {
+        grid-area: navigation;
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .country-header.album-v3-header > .album-header-nav .country-back {
+        min-height: 33px;
+        padding: 0 11px;
+        font-size: 8px;
+        letter-spacing: .08em;
+    }
+    .country-header.album-v3-header > .album-auth-controls {
+        grid-area: account;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 8px;
+        min-width: 0;
+        max-width: 48vw;
+    }
+    .country-header.album-v3-header > .album-auth-controls[hidden] { display: none !important; }
+    .country-header.album-v3-header .account-identity-row {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 5px;
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+    }
+    .country-header.album-v3-header .account-avatar-small,
+    .country-header.album-v3-header .account-avatar-placeholder,
+    .country-header.album-v3-header .account-settings-trigger {
+        width: 31px;
+        height: 31px;
+        flex-basis: 31px;
+    }
+    .country-header.album-v3-header .account-settings-trigger { font-size: 18px; }
+    .country-header.album-v3-header .logged-in-username {
+        max-width: 28vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 10px;
+        color: #59472f;
+        text-shadow: none;
+    }
+    .country-header.album-v3-header .account-home-country { font-size: 13px; }
+    .country-header.album-v3-header #album-logout-button {
+        min-height: 29px;
+        padding: 5px 9px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+    .country-header.album-v3-header .country-title { font-size: clamp(24px, 7vw, 32px); line-height: 1.1; }
+    .country-header.album-v3-header .album-subtitle { margin-top: 6px; font-size: 7px; letter-spacing: 1.2px; }
+    .country-header.album-v3-header::after {
+        display: block;
+        right: 16px;
+        bottom: 7px;
+        font-size: 7px;
+        letter-spacing: .16em;
+    }
+}
+@media (max-width: 380px) {
+    .country-header.album-v3-header { padding-left: 15px; padding-right: 15px; }
+    .country-header.album-v3-header .account-identity-row { gap: 4px; }
+    .country-header.album-v3-header .account-avatar-small,
+    .country-header.album-v3-header .account-avatar-placeholder,
+    .country-header.album-v3-header .account-settings-trigger { width: 28px; height: 28px; flex-basis: 28px; }
+    .country-header.album-v3-header .logged-in-username { max-width: 24vw; }
+}
+
+/* Motyw ciemny: chłodny granat i grafit zamiast kremu */
+html[data-album-theme="dark"] .album-v3-header.country-header {
+    color: #e6edf5;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(125,155,190,.13), transparent 48%),
+        linear-gradient(115deg, #263548 0%, #1d2a3a 52%, #243247 100%) !important;
+    border-bottom-color: rgba(153,177,204,.35) !important;
+    box-shadow: inset 0 -7px 16px rgba(0,0,0,.16);
+}
+html[data-album-theme="dark"] .album-v3-header .country-title,
+html[data-album-theme="dark"] .album-v3-header .logged-in-username {
+    color: #e7edf5 !important;
+}
+html[data-album-theme="dark"] .album-v3-header .album-subtitle {
+    color: #bda77b !important;
+}
+html[data-album-theme="dark"] .album-v3-header::after {
+    color: rgba(211,222,235,.22);
+}
+html[data-album-theme="dark"] .album-v3-header .country-back {
+    color: #dce6f1 !important;
+    background: linear-gradient(180deg, #3a4b60, #29394d) !important;
+    border-color: #667d96 !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.09);
+}
+html[data-album-theme="dark"] .album-v3-header .country-back:hover {
+    color: #fff !important;
+    background: linear-gradient(180deg, #4a5e75, #34485f) !important;
+}
+html[data-album-theme="dark"] .album-v3-header .album-auth-controls button {
+    color: #eaf1f8;
+    background: linear-gradient(180deg, #3a4e65, #26384d);
+    border-color: #6b819a;
+}
