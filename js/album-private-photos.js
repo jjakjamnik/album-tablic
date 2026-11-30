@@ -50,7 +50,8 @@
                 return;
             }
 
-            window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+            // Nawigacja w tej samej karcie omija blokowanie popupów na telefonach.
+            window.location.assign(data.signedUrl);
         } catch (error) {
             alert("Nie udało się otworzyć prywatnego zdjęcia: " + error.message);
         } finally {
