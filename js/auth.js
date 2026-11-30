@@ -103,6 +103,15 @@
                                     userKey: userKey,
                                     activeAt: new Date().toISOString()
                                 });
+                                client.functions.invoke("send-push", {
+                                    body: { action: "notify", eventType: "friend_online" }
+                                }).then(function (result) {
+                                    if (result.error || (result.data && result.data.error)) {
+                                        console.warn("Powiadomienie o statusie online nie zostało wysłane:", result.error || result.data.error);
+                                    }
+                                }).catch(function (error) {
+                                    console.warn("Powiadomienie o statusie online niedostępne:", error);
+                                });
                                 resolve("SUBSCRIBED");
                             } catch (error) {
                                 resolve("CHANNEL_ERROR");
