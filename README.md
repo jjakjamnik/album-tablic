@@ -25,6 +25,8 @@ Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako str
 - Wyszukiwane pola wyboru kraju pochodzenia i kraju znalezienia.
 - Rozbudowa wyszukiwarki z wersji 4.5: numer tablicy, pochodzenie, osobne miasto znalezienia, kraj znalezienia i filtr 1–5 gwiazdek.
 - Wyszukiwanie tekstowe od minimum dwóch znaków.
+- Stronicowanie wyników: 30 kart na stronę na komputerze i 20 na telefonie.
+- Usprawniona obsługa pola miasta znalezienia na urządzeniach mobilnych.
 - Automatyczne podpowiedzi państw podczas wpisywania w formularzu.
 - Efekt wysuwania karty z kieszonki po najechaniu.
 - Aktualizacja oznaczeń wersji na okładce i w albumie.

@@ -164,3 +164,22 @@
 .album-search-fields{grid-template-columns:minmax(210px,1.6fr) minmax(190px,1.3fr) minmax(170px,1fr) minmax(140px,.8fr) auto}
 @media(max-width:1050px){.album-search-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.album-search-fields{grid-template-columns:1fr}}
+
+
+/* WYSZUKIWARKA — CZYTELNE WYNIKI I STRONICOWANIE */
+.album-search-pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0;padding:9px 0}
+.album-search-page-button{min-height:36px;padding:8px 13px;border:1px solid #8e754d;border-radius:4px;background:#35452f;color:#fff8e9;font-size:10px;font-weight:900;letter-spacing:.5px;cursor:pointer}
+.album-search-page-button:disabled{opacity:.4;cursor:not-allowed}
+.album-search-page-status{color:#66583f;font-size:10px;font-weight:800;letter-spacing:.5px;text-align:center}
+.album-search-results{min-width:0}
+@media(max-width:750px),(pointer:coarse){
+ .album-search-content{padding-left:10px;padding-right:10px}
+ .album-search-fields{grid-template-columns:minmax(0,1fr);width:100%}
+ .album-search-fields label{width:100%;min-width:0}
+ .album-search-fields input,.album-search-fields select{box-sizing:border-box;width:100%;min-width:0;font-size:16px}
+ .album-search-pagination{gap:7px}
+ .album-search-page-button{flex:1 1 0;min-width:0;padding:9px 6px;font-size:9px}
+ .album-search-page-status{flex:1 0 100%;order:-1}
+}
+
+.album-search-pagination[hidden]{display:none}

@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5.0-search-city-autocomplete-2";
+const CACHE_NAME = "album-tablic-v5.0-mobile-search-pagination-3";
 
 const APP_SHELL_FILES = [
     "./",
