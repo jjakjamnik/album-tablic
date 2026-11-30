@@ -1058,11 +1058,6 @@ function initializeAlbumFormController() {
                     editingStickerId =
                         null;
 
-
-                    updateCountryCounters();
-
-                    updateCountryCardStates();
-
                     refreshAlbumView();
 
                     // Po dodaniu nowej karty zawsze wracamy do pierwszej
