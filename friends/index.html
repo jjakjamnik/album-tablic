@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/jpeg" href="../icons/app-icon.jpg">
+  <link rel="stylesheet" href="../css/style.css">
+  <title>Społeczność — Album Tablic</title>
+  <style>
+    :root{color-scheme:dark;--navy:#0b1f3a;--panel:#122b49;--line:#294562;--muted:#a9bbcd;--gold:#e4bd68}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07172a,#102d4b 60%,#0b1f3a);color:#f4f7fb;font-family:Arial,sans-serif;min-height:100vh}
+    .community{max-width:980px;margin:auto;padding:20px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+    .brand{font-weight:800;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:2px;margin-top:4px}
+    a{color:inherit}.back{border:1px solid var(--line);border-radius:9px;padding:10px 13px;text-decoration:none;font-size:12px}
+    .hero{padding:25px 22px;border:1px solid #34516e;border-radius:18px;background:linear-gradient(120deg,#183958,#102741);margin-bottom:18px}
+    .eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(28px,6vw,42px);margin:9px 0}.hero p{color:#c3d1df;line-height:1.55;max-width:650px;margin:0}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:rgba(18,43,73,.92);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}
+    h2{font-size:16px;letter-spacing:.7px;margin:0 0 15px}.profile{display:flex;align-items:center;gap:14px}.avatar{width:58px;height:58px;border-radius:50%;background:#244766;border:2px solid #55718b;display:grid;place-items:center;font-size:25px}
+    .name{font-weight:700;font-size:17px}.muted{color:var(--muted);font-size:12px;margin-top:5px}.pill{display:inline-block;border:1px solid #3c806d;color:#9be0c4;border-radius:99px;padding:5px 9px;font-size:10px;margin-top:8px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#0d223a;border-radius:10px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:10px;color:var(--muted)}
+    .row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid rgba(80,112,143,.35)}.row:first-of-type{border-top:0}.mini{width:37px;height:37px;flex:none;border-radius:50%;background:#254561;display:grid;place-items:center}.rowtext{flex:1;font-size:13px;line-height:1.4}.rowtext small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .tag{font-size:10px;color:var(--gold);border:1px solid #725f3c;padding:4px 7px;border-radius:99px;white-space:nowrap}
+    .search{display:flex;gap:8px}.search input{min-width:0;flex:1;background:#091d32;border:1px solid #3a5875;border-radius:9px;padding:12px;color:white}.search button{background:#d7b66c;color:#17283a;border:0;border-radius:9px;padding:0 14px;font-weight:700}
+    .notice{font-size:12px;color:#c1d0df;line-height:1.5;background:#0b2037;border-left:3px solid var(--gold);padding:11px 12px;border-radius:5px;margin-top:14px}
+    .section-label{color:var(--muted);font-size:10px;letter-spacing:1.5px;margin:0 0 12px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.community{padding:14px 12px 36px}.hero{padding:22px 18px}.top{margin-bottom:18px}.back{font-size:10px;padding:9px}.stats{gap:6px}.stat{padding:10px 4px}}
+  </style>
+</head>
+<body>
+  <main class="community">
+    <header class="top">
+      <div class="brand">ALBUM TABLIC<small>STREFA KOLEKCJONERÓW</small></div>
+      <a class="back" href="../album.html">← WRÓĆ DO ALBUMU</a>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">WERSJA 7.0 · PROJEKT SPOŁECZNOŚCI</div>
+      <h1>Łączy nas pasja do tablic.</h1>
+      <p>Znajdź innych kolekcjonerów, dodaj ich do znajomych i poznawaj ich zbiory. Każdy zachowuje własny album i kontrolę nad swoją prywatnością.</p>
+    </section>
+    <div class="grid">
+      <div>
+        <section class="panel">
+          <h2>TWÓJ PROFIL KOLEKCJONERA</h2>
+          <div class="profile">
+            <div class="avatar">👤</div>
+            <div><div class="name">jjakjamnik</div><div class="muted">🇵🇱 Polska · Kolekcjoner</div><span class="pill">● PROFIL WŁASNY</span></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>237</b><span>TABLIC</span></div>
+            <div class="stat"><b>—</b><span>KRAJE</span></div>
+            <div class="stat"><b>—</b><span>ZNAJOMI</span></div>
+          </div>
+          <div class="notice">Kraj domowy będzie wybierany podczas rejestracji i widoczny na profilu. Nie zmienia kraju pochodzenia ani miejsca znalezienia tablic.</div>
+        </section>
+        <section class="panel">
+          <h2>AKTYWNOŚĆ ZNAJOMYCH</h2>
+          <p class="section-label">PRZYKŁADOWY WYGLĄD TABLICY AKTYWNOŚCI</p>
+          <div class="row"><div class="mini">🚘</div><div class="rowtext"><b>Kolekcjoner123</b> dodał nową tablicę do albumu.<small>Przykładowy wpis · 15 min temu</small></div><span class="tag">NOWA KARTA</span></div>
+          <div class="row"><div class="mini">🏆</div><div class="rowtext"><b>TabliceFan</b> odkrył kolejny kraj w swojej kolekcji.<small>Przykładowy wpis · wczoraj</small></div></div>
+          <div class="row"><div class="mini">🌍</div><div class="rowtext"><b>RoadHunter</b> dołączył do społeczności.<small>Przykładowy wpis · 2 dni temu</small></div></div>
+        </section>
+      </div>
+      <div>
+        <section class="panel">
+          <h2>ZNAJDŹ KOLEKCJONERA</h2>
+          <div class="search"><input type="search" placeholder="Wpisz nick użytkownika" aria-label="Nick użytkownika"><button type="button" disabled title="Funkcja w przygotowaniu">SZUKAJ</button></div>
+          <div class="notice">Wyszukiwarka, zaproszenia i lista znajomych zostaną podłączone do kont użytkowników w kolejnym etapie.</div>
+        </section>
+        <section class="panel">
+          <h2>ZNAJOMI</h2>
+          <p class="muted">Tutaj pojawią się zaakceptowane kontakty, ich status aktywności i skrót do podglądu albumu.</p>
+          <div class="row"><div class="mini">🤝</div><div class="rowtext">Zaproszenia do znajomych<small>Oczekujące i zaakceptowane</small></div></div>
+        </section>
+        <section class="panel">
+          <h2>POWIADOMIENIA NA TELEFONIE</h2>
+          <div class="row"><div class="mini">🔔</div><div class="rowtext"><b>Nowa wiadomość od Kasi</b><small>Przykład powiadomienia systemowego</small></div></div>
+          <div class="row"><div class="mini">📱</div><div class="rowtext"><b>Zaproszenie do znajomych</b><small>Ikona Albumu Tablic i komunikat na ekranie telefonu</small></div></div>
+          <div class="notice">Docelowo: powiadomienia Push także wtedy, gdy aplikacja nie jest otwarta. Użytkownik sam zdecyduje, czy chce je włączyć.</div>
+        </section>
+        <section class="panel">
+          <h2>PRYWATNOŚĆ</h2>
+          <div class="row"><div class="mini">🔒</div><div class="rowtext">Prywatne zdjęcia tablic pozostają prywatne — również przed znajomymi.</div></div>
+          <div class="row"><div class="mini">👥</div><div class="rowtext">Albumy oglądają wyłącznie zaakceptowani znajomi, zgodnie z ustawieniami dostępu.</div></div>
+        </section>
+      </div>
+    </div>
+    <p class="muted" style="text-align:center;margin-top:12px">MAKIETA FUNKCJONALNA · ELEMENTY SPOŁECZNOŚCI NIE SĄ JESZCZE PODŁĄCZONE</p>
+  </main>
+</body>
+</html>
