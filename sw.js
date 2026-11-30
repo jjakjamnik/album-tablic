@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-user-guide-faq";
+const CACHE_NAME = "album-tablic-v8.0-header-signature";
 
 const APP_SHELL_FILES = [
     "./",
