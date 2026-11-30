@@ -23,7 +23,9 @@ Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako str
 - Dodanie `map.txt` opisującego strukturę projektu.
 - Globalna lista państw świata w formularzach, niezależna od europejskiego spisu treści.
 - Wyszukiwane pola wyboru kraju pochodzenia i kraju znalezienia.
-- Rozbudowa wyszukiwarki z wersji 4.5: numer tablicy, miasto, region, departament, kraj znalezienia i filtr 1–5 gwiazdek.
+- Rozbudowa wyszukiwarki z wersji 4.5: numer tablicy, pochodzenie, osobne miasto znalezienia, kraj znalezienia i filtr 1–5 gwiazdek.
+- Wyszukiwanie tekstowe od minimum dwóch znaków.
+- Automatyczne podpowiedzi państw podczas wpisywania w formularzu.
 - Efekt wysuwania karty z kieszonki po najechaniu.
 - Aktualizacja oznaczeń wersji na okładce i w albumie.
 - Poprawione wyśrodkowanie tekstu w stopkach.
