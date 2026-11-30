@@ -99,7 +99,7 @@
                         <a class="start-menu-option start-menu-camera" href="scan.html"><span class="start-menu-icon">📷</span><strong>ZDJĘCIE TABLICY</strong><small>Odczytaj numer i rozpoznaj kraj</small></a>
                         <a class="start-menu-option start-menu-manual" href="album.html?mode=add"><span class="start-menu-icon">✍️</span><strong>WPISZ RĘCZNIE</strong><small>Dodaj tablicę samodzielnie</small></a>
                         <a class="start-menu-option start-menu-album" href="album.html"><span class="start-menu-icon">📖</span><strong>OTWÓRZ ALBUM</strong><small>Przeglądaj swoją kolekcję</small></a>
-                        <a class="start-menu-option start-menu-community" href="./friends/index.html"><span class="start-menu-icon">👥</span><strong>SPOŁECZNOŚĆ</strong><small>Znajdź kolekcjonerów i znajomych</small></a>
+                        <a class="start-menu-option start-menu-community" href="./friends/index.html"><span class="start-menu-icon">👥</span><span class="start-menu-unread" id="home-community-unread" hidden aria-label="Nieprzeczytane wiadomości"></span><strong>SPOŁECZNOŚĆ</strong><small>Znajdź kolekcjonerów i znajomych</small></a>
                     </div>
                     <a class="cover-auth-link" href="./help.html">📘 INSTRUKCJA OBSŁUGI / FAQ</a>
                     <button class="cover-auth-link" id="logout-submit" type="button">WYLOGUJ SIĘ</button>
@@ -129,6 +129,76 @@
 <script src="./js/global-countries.js"></script>
 <script src="./js/auth.js"></script>
 <script src="./js/account-settings.js"></script>
+
+<script>
+(function () {
+    "use strict";
+    var auth = window.albumAuth;
+    if (!auth || !auth.client) return;
+    var client = auth.client;
+    var badge = document.getElementById("home-community-unread");
+    if (!badge) return;
+    var channel = null;
+    var activeUserId = null;
+
+    async function refreshUnread(user) {
+        if (!user || !badge) return;
+        var result = await client.from("friend_messages")
+            .select("id", { count: "exact", head: true })
+            .eq("recipient_id", user.id)
+            .is("read_at", null);
+        if (result.error) {
+            console.warn("Nie udało się pobrać liczby nieprzeczytanych wiadomości:", result.error);
+            return;
+        }
+        var count = result.count || 0;
+        badge.textContent = count > 99 ? "99+" : String(count);
+        badge.hidden = count === 0;
+        badge.setAttribute("aria-label", count + " nieprzeczytanych wiadomości");
+    }
+
+    async function start(user) {
+        if (!user) return;
+        if (activeUserId === user.id && channel) {
+            await refreshUnread(user);
+            return;
+        }
+        if (channel) {
+            await client.removeChannel(channel);
+            channel = null;
+        }
+        activeUserId = user.id;
+        await refreshUnread(user);
+        channel = client.channel("home-message-unread-" + user.id)
+            .on("postgres_changes", {
+                event: "*",
+                schema: "public",
+                table: "friend_messages",
+                filter: "recipient_id=eq." + user.id
+            }, function () { refreshUnread(user); })
+            .subscribe();
+    }
+
+    auth.requireSession().then(function (user) {
+        if (user) start(user);
+    }).catch(function (error) {
+        console.warn("Licznik wiadomości na stronie głównej niedostępny:", error);
+    });
+
+    client.auth.onAuthStateChange(function (event, session) {
+        if (session && session.user) {
+            window.setTimeout(function () { start(session.user); }, 0);
+        } else if (event === "SIGNED_OUT") {
+            if (channel) client.removeChannel(channel);
+            channel = null;
+            activeUserId = null;
+            badge.hidden = true;
+            badge.textContent = "";
+        }
+    });
+})();
+</script>
+
 
 <script>
 (function () {
