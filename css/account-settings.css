@@ -374,3 +374,130 @@ body.account-settings-open { overflow: hidden; }
     .country-header.album-v3-header .account-settings-trigger { width: 28px; height: 28px; flex-basis: 28px; }
     .country-header.album-v3-header .logged-in-username { max-width: 24vw; }
 }
+
+
+/* =========================================================
+   MOTYW CIEMNY — GRAFITOWO-GRANATOWY
+   ========================================================= */
+html[data-album-theme="dark"] body {
+    color: #e7edf5;
+    background:
+        radial-gradient(ellipse at 50% -10%, #344457 0%, transparent 48%),
+        radial-gradient(ellipse at 10% 100%, #172333 0%, transparent 38%),
+        linear-gradient(135deg, #182332, #101722) !important;
+}
+html[data-album-theme="dark"] .album {
+    color: #e7edf5;
+    background: linear-gradient(135deg, #303b49, #252f3c 48%, #1c2633);
+    border-color: rgba(190,210,232,.16);
+}
+html[data-album-theme="dark"] .album main,
+html[data-album-theme="dark"] .album-v3 .album-frontmatter-page {
+    color: #e4ebf3;
+    background:
+        radial-gradient(ellipse at 15% 12%, rgba(255,255,255,.035), transparent 42%),
+        radial-gradient(ellipse at 88% 85%, rgba(0,0,0,.12), transparent 45%),
+        linear-gradient(135deg, #303b49, #263241 55%, #202b39) !important;
+}
+html[data-album-theme="dark"] .album-v3 .album-frontmatter-page::before,
+html[data-album-theme="dark"] .album main::before {
+    opacity: .10;
+    mix-blend-mode: screen;
+}
+html[data-album-theme="dark"] .album-page-title,
+html[data-album-theme="dark"] .album-page-subtitle,
+html[data-album-theme="dark"] .album-toc-heading,
+html[data-album-theme="dark"] .album-form-field label,
+html[data-album-theme="dark"] .album-frontmatter-page,
+html[data-album-theme="dark"] .album-frontmatter-page .album-page-code {
+    color: #e4ebf3;
+}
+html[data-album-theme="dark"] .album-form-field input,
+html[data-album-theme="dark"] .album-form-field select,
+html[data-album-theme="dark"] .album-search-panel,
+html[data-album-theme="dark"] .sticker-form {
+    color: #e8eef6;
+    background: linear-gradient(145deg, #354253, #293545) !important;
+    border-color: #53677e !important;
+}
+html[data-album-theme="dark"] .album-form-field input,
+html[data-album-theme="dark"] .album-form-field select,
+html[data-album-theme="dark"] .album-search-fields input,
+html[data-album-theme="dark"] .album-search-fields select,
+html[data-album-theme="dark"] .sticker-form input,
+html[data-album-theme="dark"] .sticker-form select {
+    color: #f0f4f9 !important;
+    background: #1d2937 !important;
+    border-color: #52657a !important;
+}
+html[data-album-theme="dark"] .album-toc-link,
+html[data-album-theme="dark"] .album-search-panel>summary,
+html[data-album-theme="dark"] .album-search-fields label,
+html[data-album-theme="dark"] .album-search-count,
+html[data-album-theme="dark"] .album-search-page-status,
+html[data-album-theme="dark"] .album-form-help-note,
+html[data-album-theme="dark"] .album-toc-code {
+    color: #c4d0de !important;
+}
+html[data-album-theme="dark"] .album-toc-link {
+    border-bottom-color: #536273;
+}
+html[data-album-theme="dark"] .album-toc-special {
+    border-top-color: #64758a;
+}
+html[data-album-theme="dark"] .album-search-panel {
+    border-color: #53677e !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,.22);
+}
+html[data-album-theme="dark"] .album-search-empty,
+html[data-album-theme="dark"] .global-country-suggestions {
+    color: #dce5ef;
+    background: #202c3a;
+    border-color: #52657a;
+}
+html[data-album-theme="dark"] .global-country-suggestion {
+    color: #e4ebf3;
+    border-bottom-color: #405166;
+}
+html[data-album-theme="dark"] .global-country-suggestion:hover,
+html[data-album-theme="dark"] .global-country-suggestion.is-active {
+    background: #35465a;
+}
+html[data-album-theme="dark"] .account-settings-dialog {
+    color: #e8eef6;
+    background: linear-gradient(145deg, #303d4d, #202b39);
+    border-color: #53677e;
+}
+html[data-album-theme="dark"] .account-settings-header,
+html[data-album-theme="dark"] .account-settings-footer {
+    border-color: #53677e;
+}
+html[data-album-theme="dark"] .account-settings-header h2,
+html[data-album-theme="dark"] .account-settings-field,
+html[data-album-theme="dark"] .account-settings-notifications h3 {
+    color: #e8eef6;
+}
+html[data-album-theme="dark"] .account-settings-field input,
+html[data-album-theme="dark"] .account-settings-field select {
+    color: #f0f4f9;
+    background: #1d2937;
+    border-color: #52657a;
+}
+html[data-album-theme="dark"] .account-settings-field small,
+html[data-album-theme="dark"] .account-settings-header p,
+html[data-album-theme="dark"] .account-settings-notifications small {
+    color: #b7c5d5;
+}
+html[data-album-theme="dark"] .account-settings-overlay {
+    background: rgba(3,8,15,.78);
+}
+html[data-album-theme="dark"] .album-frontmatter-page .album-page-footer {
+    color: #aebdcd;
+    border-color: #52657a;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html[data-album-theme="dark"] .album,
+    html[data-album-theme="dark"] .album main {
+        transition: background .2s ease, color .2s ease;
+    }
+}
