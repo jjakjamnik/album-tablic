@@ -15,6 +15,11 @@
   "orientation": "any",
   "icons": [
     {
+      "src": "./icons/Ikona_nowa.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    },
+    {
       "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
@@ -32,9 +37,9 @@
       "url": "./album.html",
       "icons": [
         {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "src": "./icons/Ikona_nowa.jpg",
+          "sizes": "1024x1024",
+          "type": "image/jpeg"
         }
       ]
     }
