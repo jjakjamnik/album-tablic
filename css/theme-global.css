@@ -515,3 +515,118 @@ html[data-album-theme="night"] body[data-page-type="album"] .album-v3-header .lo
   color:#33ccff !important;
   text-shadow:0 0 10px rgba(51,204,255,.14);
 }
+
+
+/* =========================================================
+   TYPOGRAFIA 8.6 — STAŁE ROLE KOLORÓW WE WSZYSTKICH MOTYWACH
+   A = tekst główny, B = tekst pomocniczy, C = akcent.
+   Te same elementy zachowują tę samą rolę w każdym motywie.
+   ========================================================= */
+
+html[data-album-theme="light"] {
+  --type-a:#382b1e;
+  --type-b:#75634d;
+  --type-c:#916b32;
+}
+html[data-album-theme="dark"] {
+  --type-a:#edf0f3;
+  --type-b:#b8c0c8;
+  --type-c:#d2b17b;
+}
+html[data-album-theme="night"] {
+  --type-a:#dce7f3;
+  --type-b:#aebfd1;
+  --type-c:#33ccff;
+}
+
+/* A — nagłówki i podstawowa treść */
+html[data-album-theme] body :is(
+  h1,h2,h3,h4,
+  .hero h1,.panel h2,.collection-heading-row h2,
+  .album-page-title,.album-toc-heading,
+  .help-section summary,
+  .thread-head,.country-header .brand
+) {
+  color:var(--type-a) !important;
+}
+
+/* B — opisy, metadane i tekst drugiego planu */
+html[data-album-theme] body :is(
+  p,.muted,.empty,.status,
+  small,.rowtext small,
+  .brand small,
+  .album-subtitle,.album-page-footer,
+  .friend-page-info,.friend-page-status,
+  .help-footer,.help-hero>p,
+  .help-section p,.help-section li,
+  .crop-hint,.scanner p
+) {
+  color:var(--type-b) !important;
+}
+
+/* C — akcenty, podpisy sekcji i elementy identyfikacji */
+html[data-album-theme] body :is(
+  .eyebrow,.help-eyebrow,
+  .section-label,.tag,
+  .album-page-subtitle,.album-page-code,
+  .country-header .country-title,
+  .logged-in-username
+) {
+  color:var(--type-c) !important;
+}
+
+/* Podpisy i opisy formularzy mają tę samą hierarchię w każdym motywie. */
+html[data-album-theme] body :is(
+  .album-form-field label,
+  .album-form-intro,
+  .album-toc-list,
+  .album-page-header .album-page-subtitle
+) {
+  color:var(--type-b) !important;
+}
+
+/* Zachowujemy czytelność pól formularzy i tekstu wpisywanego przez użytkownika. */
+html[data-album-theme] body :is(input,textarea,select) {
+  color:var(--type-a);
+}
+html[data-album-theme] body :is(input,textarea,select)::placeholder {
+  color:var(--type-b);
+  opacity:.78;
+}
+
+/* Akcent nazwy albumu i statusu konta: złoto w jasnym/ciemnym,
+   turkus w nocnym — ta sama rola C, inna paleta motywu. */
+html[data-album-theme="light"] body[data-page-type="album"] .album-v3-header .country-title,
+html[data-album-theme="light"] body[data-page-type="album"] .album-v3-header .logged-in-username {
+  color:#916b32 !important;
+}
+html[data-album-theme="dark"] body[data-page-type="album"] .album-v3-header .country-title,
+html[data-album-theme="dark"] body[data-page-type="album"] .album-v3-header .logged-in-username {
+  color:#d2b17b !important;
+}
+html[data-album-theme="night"] body[data-page-type="album"] .album-v3-header .country-title,
+html[data-album-theme="night"] body[data-page-type="album"] .album-v3-header .logged-in-username {
+  color:#33ccff !important;
+}
+
+
+/* Doprecyzowanie priorytetów dla podstron — wygrywa z wcześniejszymi
+   lokalnymi kolorami, aby semantyczne role A/B/C były identyczne. */
+html[data-album-theme] body.community-page :is(.brand,h1,h2,h3,h4,.hero h1,.panel h2,.collection-heading-row h2),
+html[data-album-theme] body.messages-page :is(.brand,h1,h2,h3,h4,.hero h1,.panel h2,.thread-head,.collection-heading-row h2),
+html[data-album-theme] body.help-page :is(.help-section h2,.help-section h3,.help-section summary),
+html[data-album-theme] body.scanner-page :is(h1,h2,h3,h4) {
+  color:var(--type-a) !important;
+}
+html[data-album-theme] body.community-page :is(.eyebrow,.section-label,.tag),
+html[data-album-theme] body.messages-page :is(.eyebrow,.section-label,.tag),
+html[data-album-theme] body.help-page :is(.help-eyebrow,.help-hero h1),
+html[data-album-theme] body.scanner-page :is(.eyebrow,.section-label) {
+  color:var(--type-c) !important;
+}
+html[data-album-theme] body.community-page :is(p,.muted,.empty,.rowtext small,.friend-page-info,.friend-page-status),
+html[data-album-theme] body.messages-page :is(p,.muted,.empty,.status,.rowtext small,.brand small),
+html[data-album-theme] body.help-page :is(.help-hero>p,.help-section p,.help-section li,.help-footer),
+html[data-album-theme] body.scanner-page :is(p,.muted,.crop-hint) {
+  color:var(--type-b) !important;
+}
