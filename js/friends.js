@@ -7,7 +7,7 @@
 
   const client = window.albumAuth && window.albumAuth.client;
   const $ = (id) => document.getElementById(id);
-  const state = { user: null, profile: null, incoming: [], outgoing: [], friends: [], relations: [], collectionCards: [], collectionPage: 1, collectionCountry: "ALL" };
+  const state = { user: null, profile: null, incoming: [], outgoing: [], friends: [], relations: [], collectionCards: [], collectionPage: 1, collectionCountry: "ALL", collectionStars: "" };
 
   function setStatus(message, type) {
     const node = $("community-status");
@@ -314,54 +314,109 @@
     HU:"Węgry", GB:"Wielka Brytania", IT:"Włochy", UZ:"Uzbekistan"
   };
 
+  const friendMobileQuery = window.matchMedia("(max-width: 750px), (pointer: coarse)");
+
+  function friendPageSize() {
+    return friendMobileQuery.matches ? 20 : 30;
+  }
+
+  function getFilteredFriendCards() {
+    return state.collectionCards.filter(card => {
+      const owner = String(card.owner || "").toLowerCase();
+      const country = String(card.country || "").toUpperCase();
+      if (state.collectionCountry === "GUEST" && owner !== "guest") return false;
+      if (state.collectionCountry === "VIP" && owner !== "special") return false;
+      if (state.collectionCountry !== "ALL" && state.collectionCountry !== "GUEST" &&
+          state.collectionCountry !== "VIP" &&
+          (owner === "guest" || owner === "special" || country !== state.collectionCountry)) return false;
+      if (state.collectionStars) {
+        if (owner === "guest" || owner === "special") return false;
+        if (String(Number(card.stars) || 0) !== state.collectionStars) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderFriendPagination(navId, totalPages, total, pageSize) {
+    const nav = $(navId);
+    if (!nav) return;
+    nav.replaceChildren();
+    if (totalPages <= 1) { nav.hidden = true; return; }
+    nav.hidden = false;
+    const start = (state.collectionPage - 1) * pageSize + 1;
+    const end = Math.min(state.collectionPage * pageSize, total);
+    const previous = button("← POPRZEDNIA", "secondary", () => {
+      state.collectionPage--;
+      renderFriendCollection();
+    });
+    previous.disabled = state.collectionPage === 1;
+    const status = element("span", "friend-page-status",
+      "STRONA " + state.collectionPage + " / " + totalPages + " · " + start + "–" + end + " Z " + total);
+    const next = button("NASTĘPNA →", "secondary", () => {
+      state.collectionPage++;
+      renderFriendCollection();
+    });
+    next.disabled = state.collectionPage === totalPages;
+    nav.append(previous, status, next);
+  }
+
   function renderFriendCollection() {
     const list = $("friend-collection-list");
-    const select = $("friend-country-filter");
-    const info = $("friend-page-info");
-    const previous = $("friend-page-previous");
-    const next = $("friend-page-next");
-    const filtered = state.collectionCountry === "ALL"
-      ? state.collectionCards
-      : state.collectionCards.filter(card => String(card.country || "").toUpperCase() === state.collectionCountry);
-    const perPage = window.matchMedia("(max-width: 700px)").matches ? 20 : 30;
-    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    const filtered = getFilteredFriendCards();
+    const pageSize = friendPageSize();
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
     state.collectionPage = Math.max(1, Math.min(state.collectionPage, totalPages));
-    const start = (state.collectionPage - 1) * perPage;
+    const start = (state.collectionPage - 1) * pageSize;
     list.replaceChildren();
-
-    if (!filtered.length) {
-      showEmpty(list, state.collectionCountry === "ALL"
-        ? "Ten album nie zawiera jeszcze kart."
-        : "Ten kraj nie ma jeszcze kart w tej kolekcji.");
+    if (!total) {
+      showEmpty(list, "Nie znaleziono kart dla wybranych filtrów.");
     } else {
-      filtered.slice(start, start + perPage).forEach((card, index) => {
+      filtered.slice(start, start + pageSize).forEach((card, index) => {
         list.append(createFriendStickerCard(card, start + index + 1));
       });
     }
-
-    info.textContent = filtered.length
-      ? "Karty: " + (start + 1) + "–" + Math.min(start + perPage, filtered.length) +
-        " z " + filtered.length + " · strona " + state.collectionPage + " z " + totalPages
-      : "0 kart";
-    previous.disabled = state.collectionPage <= 1;
-    next.disabled = state.collectionPage >= totalPages;
-    previous.hidden = totalPages <= 1;
-    next.hidden = totalPages <= 1;
+    $("friend-page-info").textContent = total
+      ? "Znaleziono: " + total + " kart · Wyświetlane " + (start + 1) + "–" +
+        Math.min(start + pageSize, total) + " · " + pageSize + " na stronę"
+      : "Znaleziono: 0 kart";
+    renderFriendPagination("friend-pagination-top", totalPages, total, pageSize);
+    renderFriendPagination("friend-pagination-bottom", totalPages, total, pageSize);
   }
 
-  function populateFriendCountryFilter(cards) {
-    const select = $("friend-country-filter");
-    const current = state.collectionCountry;
-    const codes = [...new Set(cards.map(card => String(card.country || "").toUpperCase()).filter(Boolean))]
+  function populateFriendFilters(cards) {
+    const countrySelect = $("friend-country-filter");
+    const starsSelect = $("friend-stars-filter");
+    const currentCountry = state.collectionCountry;
+    const codes = [...new Set(cards
+      .filter(card => card.owner !== "guest" && card.owner !== "special")
+      .map(card => String(card.country || "").toUpperCase()).filter(Boolean))]
       .sort((a, b) => (countryNames[a] || a).localeCompare(countryNames[b] || b, "pl"));
-    select.replaceChildren();
-    select.append(new Option("Wszystkie kraje (" + cards.length + ")", "ALL"));
+    countrySelect.replaceChildren();
+    countrySelect.append(new Option("Wszystkie kraje (" + cards.length + ")", "ALL"));
     codes.forEach(code => {
-      const count = cards.filter(card => String(card.country || "").toUpperCase() === code).length;
-      select.append(new Option((countryNames[code] || code) + " (" + count + ")", code));
+      const count = cards.filter(card => card.owner !== "guest" && card.owner !== "special" &&
+        String(card.country || "").toUpperCase() === code).length;
+      countrySelect.append(new Option((countryNames[code] || code) + " (" + count + ")", code));
     });
-    select.value = codes.includes(current) || current === "ALL" ? current : "ALL";
-    state.collectionCountry = select.value;
+    const guestCount = cards.filter(card => card.owner === "guest").length;
+    const vipCount = cards.filter(card => card.owner === "special").length;
+    countrySelect.append(new Option("GUEST (" + guestCount + ")", "GUEST"));
+    countrySelect.append(new Option("VIP (" + vipCount + ")", "VIP"));
+    countrySelect.value = [...countrySelect.options].some(option => option.value === currentCountry)
+      ? currentCountry : "ALL";
+    state.collectionCountry = countrySelect.value;
+
+    starsSelect.replaceChildren();
+    starsSelect.append(new Option("Wszystkie", ""));
+    for (let stars = 1; stars <= 5; stars++) {
+      const count = cards.filter(card => card.owner !== "guest" && card.owner !== "special" &&
+        Number(card.stars) === stars).length;
+      starsSelect.append(new Option("★".repeat(stars) + " (" + count + ")", String(stars)));
+    }
+    starsSelect.value = state.collectionStars;
+    starsSelect.disabled = state.collectionCountry === "GUEST" || state.collectionCountry === "VIP";
+    if (starsSelect.disabled) { starsSelect.value = ""; state.collectionStars = ""; }
   }
 
   async function viewFriendCollection(friendId) {
@@ -397,7 +452,8 @@
     state.collectionCards = cards;
     state.collectionPage = 1;
     state.collectionCountry = "ALL";
-    populateFriendCountryFilter(cards);
+    state.collectionStars = "";
+    populateFriendFilters(cards);
     renderFriendCollection();
   }
 
@@ -423,10 +479,12 @@
       event.preventDefault();
       searchCollectors($("friend-search-input").value.trim());
     });
-    $("friend-country-filter").addEventListener("change", () => { state.collectionCountry = $("friend-country-filter").value; state.collectionPage = 1; renderFriendCollection(); });
-    $("friend-page-previous").addEventListener("click", () => { state.collectionPage--; renderFriendCollection(); });
-    $("friend-page-next").addEventListener("click", () => { state.collectionPage++; renderFriendCollection(); });
-    window.addEventListener("resize", () => { if (!$("friend-collection-panel").hidden) renderFriendCollection(); });
+    $("friend-country-filter").addEventListener("change", () => { state.collectionCountry = $("friend-country-filter").value; state.collectionPage = 1; const stars = $("friend-stars-filter"); stars.disabled = state.collectionCountry === "GUEST" || state.collectionCountry === "VIP"; if (stars.disabled) { stars.value = ""; state.collectionStars = ""; } renderFriendCollection(); });
+    $("friend-stars-filter").addEventListener("change", () => { state.collectionStars = $("friend-stars-filter").value; state.collectionPage = 1; renderFriendCollection(); });
+    const refreshFriendPageSize = () => { if (!$("friend-collection-panel").hidden) { state.collectionPage = 1; renderFriendCollection(); } };
+    if (typeof friendMobileQuery.addEventListener === "function") friendMobileQuery.addEventListener("change", refreshFriendPageSize);
+    else if (typeof friendMobileQuery.addListener === "function") friendMobileQuery.addListener(refreshFriendPageSize);
+    window.addEventListener("resize", refreshFriendPageSize, { passive: true });
     $("close-friend-collection").addEventListener("click", () => {
       $("friend-collection-panel").hidden = true;
     });
