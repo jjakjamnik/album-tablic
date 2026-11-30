@@ -202,3 +202,25 @@ UWAGA O STARYCH PLIKACH
 - Stary cards.js został usunięty.
 - Aktualny system kart to js/album-cards.js.
 - Główne widoki krajów są renderowane wewnątrz album.html.
+
+
+========================================
+AKTUALIZACJA — WERSJA 5.0
+========================================
+
+NOWE MODUŁY:
+- js/global-countries.js — globalna lista państw i wyszukiwane pola wyboru.
+- js/album-search.js — wyszukiwarka prywatnej kolekcji.
+
+ZMIANY:
+- Wyszukiwanie po numerze tablicy, mieście, regionie, departamencie i kraju znalezienia.
+- Filtr kraju znalezienia oraz rzadkości 1–5 gwiazdek.
+- Państwa świata są dostępne w formularzu przez podpowiedzi; europejski spis treści pozostaje bez zmian.
+- Karta wysuwa się lekko do góry z kieszonki po najechaniu.
+- Oznaczenia wersji na okładce i w albumie zaktualizowane do 5.0.
+- Wyśrodkowanie tekstu w stopkach.
+- Service Worker otrzymał nową wersję cache.
+
+BEZ ZMIAN:
+- Układ europejskiego albumu, kolejność państw, kolekcje GUEST/VIP.
+- Struktura danych, rekordy i polityki RLS w Supabase.
