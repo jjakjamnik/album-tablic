@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v7.8-account-settings";
+const CACHE_NAME = "album-tablic-v7.9-web-push";
 
 const APP_SHELL_FILES = [
     "./",
@@ -160,5 +160,48 @@ self.addEventListener("fetch", event => {
                 }
             );
         }
+    })());
+});
+
+
+/* =========================================================
+   WEB PUSH — POWIADOMIENIA SYSTEMOWE
+   ========================================================= */
+self.addEventListener("push", event => {
+    let payload = {};
+    try {
+        payload = event.data ? event.data.json() : {};
+    } catch (error) {
+        payload = { title: "Album Tablic", body: event.data ? event.data.text() : "Masz nowe powiadomienie." };
+    }
+    const scope = self.registration.scope;
+    const options = {
+        body: payload.body || "Masz nowe powiadomienie z Albumu Tablic.",
+        icon: new URL(payload.icon || "./icons/app-icon.jpg", scope).href,
+        badge: new URL(payload.badge || "./icons/app-icon.jpg", scope).href,
+        tag: payload.tag || "album-tablic-notification",
+        renotify: false,
+        data: { url: payload.url || "./friends/index.html" }
+    };
+    event.waitUntil(self.registration.showNotification(payload.title || "Album Tablic", options));
+});
+
+self.addEventListener("notificationclick", event => {
+    event.notification.close();
+    const targetUrl = new URL(
+        event.notification.data && event.notification.data.url
+            ? event.notification.data.url
+            : "./friends/index.html",
+        self.registration.scope
+    ).href;
+    event.waitUntil((async () => {
+        const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        for (const client of windows) {
+            if ("focus" in client && new URL(client.url).origin === self.location.origin) {
+                await client.navigate(targetUrl);
+                return client.focus();
+            }
+        }
+        return self.clients.openWindow(targetUrl);
     })());
 });
