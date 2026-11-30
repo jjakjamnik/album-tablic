@@ -544,8 +544,13 @@
     client.auth.onAuthStateChange(function (event, session) {
         cachedUser = session && session.user ? session.user : null;
         if (cachedUser) {
-            startOnlinePresence(cachedUser);
-            updateUsernameLabels(cachedUser);
+            const activeUser = cachedUser;
+            window.setTimeout(function () {
+                if (cachedUser && cachedUser.id === activeUser.id) {
+                    startOnlinePresence(activeUser);
+                    updateUsernameLabels(activeUser);
+                }
+            }, 0);
         } else if (event === "SIGNED_OUT") {
             stopOnlinePresence();
         }
