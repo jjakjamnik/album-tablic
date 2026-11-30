@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-distance-star-thresholds";
+const CACHE_NAME = "album-tablic-v8.0-star-reconciliation";
 
 const APP_SHELL_FILES = [
     "./",
