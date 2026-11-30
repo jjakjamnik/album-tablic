@@ -50,23 +50,27 @@
         const homeLabel = document.getElementById("cover-auth-user");
         const albumLabel = document.getElementById("album-auth-email");
         if (homeLabel && cachedUser && cachedUser.id === user.id) {
-            homeLabel.textContent = "ZALOGOWANO: " + username;
+            homeLabel.textContent = "LOGIN: " + username;
         }
         if (albumLabel && cachedUser && cachedUser.id === user.id) {
-            albumLabel.textContent = "ZALOGOWANO: " + username;
+            albumLabel.textContent = "LOGIN: " + username;
         }
     }
 
     function updateCommunityOnlineCount() {
-        const target = document.getElementById("community-online");
-        if (!target || !presenceChannel) return;
+        const targets = [
+            document.getElementById("community-online"),
+            document.getElementById("home-online-count")
+        ].filter(Boolean);
+        if (!targets.length || !presenceChannel) return;
         const uniqueUsers = new Set();
         Object.values(presenceChannel.presenceState()).flat().forEach(function (entry) {
             if (entry && entry.userKey) uniqueUsers.add(entry.userKey);
         });
         const count = uniqueUsers.size;
-        target.innerHTML = '<span class="online-dot" aria-hidden="true"></span><strong>' +
+        const markup = '<span class="online-dot" aria-hidden="true"></span><strong>' +
             count + '</strong> ' + (count === 1 ? 'osoba online' : 'osób online');
+        targets.forEach(function (target) { target.innerHTML = markup; });
     }
 
     async function startOnlinePresence(user) {
@@ -113,8 +117,11 @@
                 updateCommunityOnlineCount();
             } catch (error) {
                 console.warn("Status online niedostępny:", error);
-                const target = document.getElementById("community-online");
-                if (target) target.innerHTML = '<span class="online-dot offline" aria-hidden="true"></span> Status online niedostępny';
+                [document.getElementById("community-online"), document.getElementById("home-online-count")]
+                    .filter(Boolean)
+                    .forEach(function (target) {
+                        target.innerHTML = '<span class="online-dot offline" aria-hidden="true"></span> Status online niedostępny';
+                    });
                 if (presenceChannel) {
                     try { await client.removeChannel(presenceChannel); } catch (removeError) {}
                 }
@@ -208,7 +215,7 @@
         if (form) form.hidden = true;
         if (recovery) recovery.hidden = true;
         if (loggedIn) loggedIn.hidden = false;
-        if (userLabel) userLabel.textContent = "ZALOGOWANO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
+        if (userLabel) userLabel.textContent = "LOGIN: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
         window.setTimeout(function () {
             if (cachedUser && cachedUser.id === user.id) {
                 updateUsernameLabels(user);
@@ -523,7 +530,7 @@
         const email = document.getElementById("album-auth-email");
         const logout = document.getElementById("album-logout-button");
 
-        if (email) email.textContent = "ZALOGOWANO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
+        if (email) email.textContent = "LOGIN: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
         updateUsernameLabels(user);
         startOnlinePresence(user);
         controls.hidden = false;

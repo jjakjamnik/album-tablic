@@ -375,3 +375,54 @@
 @media(min-width:700px) {
     .start-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+
+/* Login i licznik obecności na stronie startowej */
+#cover-auth-user,
+.logged-in-username {
+    display: inline-block;
+    margin: 0 auto 8px;
+    padding: 8px 13px;
+    color: #fff0b3;
+    background: rgba(3, 12, 24, .72);
+    border: 1px solid rgba(255, 220, 125, .55);
+    border-radius: 6px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+}
+#cover-auth-user::before,
+.logged-in-username::before {
+    content: "●";
+    color: #32e47b;
+    margin-right: 8px;
+    font-size: .85em;
+    text-shadow: 0 0 7px rgba(50, 228, 123, .6);
+}
+.home-online-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 0 auto 12px;
+    padding: 6px 12px;
+    color: #bdf5d0;
+    background: rgba(7, 37, 29, .82);
+    border: 1px solid rgba(91, 220, 145, .5);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #32e47b;
+    box-shadow: 0 0 8px rgba(50, 228, 123, .75);
+}
+.online-dot.offline {
+    background: #ff7777;
+    box-shadow: 0 0 7px rgba(255, 100, 100, .55);
+}
