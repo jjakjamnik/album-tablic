@@ -1,10 +1,10 @@
 /* =========================================================
    ALBUM TABLIC REJESTRACYJNYCH
    SERVICE WORKER — PWA
-   WERSJA 4.0
+   WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5-modular-core-13";
+const CACHE_NAME = "album-tablic-v5.0-global-search-1";
 
 const APP_SHELL_FILES = [
     "./",
@@ -20,6 +20,8 @@ const APP_SHELL_FILES = [
     "./css/album.css",
 
     "./js/album-country-lookup.js",
+    "./js/global-countries.js",
+    "./js/album-search.js",
     "./js/album-storage.js",
     "./js/album-rarity.js",
     "./js/album-editing.js",
