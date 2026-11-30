@@ -144,7 +144,7 @@
             "font-size": 27,
             "font-weight": 800,
             "text-anchor": "middle",
-            "textLength": 29,
+            "textLength": 27,
             "lengthAdjust": "spacingAndGlyphs",
             "aria-hidden": "true"
         }, svg);
