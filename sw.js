@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5.0-search-vip-guest-4";
+const CACHE_NAME = "album-tablic-v5.0-temp-icon-1";
 
 const APP_SHELL_FILES = [
     "./",
@@ -60,7 +60,8 @@ const APP_SHELL_FILES = [
 
     "./icons/favicon.png",
     "./icons/icon-192.png",
-    "./icons/icon-512.png"
+    "./icons/icon-512.png",
+    "./icons/Ikona_nowa.jpg"
 ];
 
 
