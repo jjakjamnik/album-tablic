@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5.0-community-preview-1";
+const CACHE_NAME = "album-tablic-v7.0-friends-1";
 
 const APP_SHELL_FILES = [
     "./",
@@ -36,6 +36,7 @@ const APP_SHELL_FILES = [
     "./js/album-navigation.js",
     "./js/album-renderer.js",
     "./js/auth.js",
+    "./js/friends.js",
     "./js/paper.js",
     "./js/distance.js",
 

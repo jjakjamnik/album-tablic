@@ -19,13 +19,15 @@
     .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:rgba(18,43,73,.92);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}
     h2{font-size:16px;letter-spacing:.7px;margin:0 0 15px}.profile{display:flex;align-items:center;gap:14px}.avatar{width:58px;height:58px;border-radius:50%;background:#244766;border:2px solid #55718b;display:grid;place-items:center;font-size:25px}
     .name{font-weight:700;font-size:17px}.muted{color:var(--muted);font-size:12px;margin-top:5px}.pill{display:inline-block;border:1px solid #3c806d;color:#9be0c4;border-radius:99px;padding:5px 9px;font-size:10px;margin-top:8px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#0d223a;border-radius:10px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:10px;color:var(--muted)}
-    .row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid rgba(80,112,143,.35)}.row:first-of-type{border-top:0}.mini{width:37px;height:37px;flex:none;border-radius:50%;background:#254561;display:grid;place-items:center}.rowtext{flex:1;font-size:13px;line-height:1.4}.rowtext small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px}.stat{background:#0d223a;border-radius:10px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:10px;color:var(--muted)}
+    .row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid rgba(80,112,143,.35)}.row:first-of-type{border-top:0}.mini{width:37px;height:37px;flex:none;border-radius:50%;background:#254561;display:grid;place-items:center}.rowtext{flex:1;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}.rowtext small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
     .tag{font-size:10px;color:var(--gold);border:1px solid #725f3c;padding:4px 7px;border-radius:99px;white-space:nowrap}
-    .search{display:flex;gap:8px}.search input{min-width:0;flex:1;background:#091d32;border:1px solid #3a5875;border-radius:9px;padding:12px;color:white}.search button{background:#d7b66c;color:#17283a;border:0;border-radius:9px;padding:0 14px;font-weight:700}
+    .search{display:flex;gap:8px}.search input{min-width:0;flex:1;background:#091d32;border:1px solid #3a5875;border-radius:9px;padding:12px;color:white}.action{background:#d7b66c;color:#17283a;border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}.action.secondary{background:#294562;color:#f4f7fb;border:1px solid #46627e}.action.danger{background:#542d37;color:#ffdce2;border:1px solid #82414e}.action:disabled{opacity:.55;cursor:wait}
     .notice{font-size:12px;color:#c1d0df;line-height:1.5;background:#0b2037;border-left:3px solid var(--gold);padding:11px 12px;border-radius:5px;margin-top:14px}
-    .section-label{color:var(--muted);font-size:10px;letter-spacing:1.5px;margin:0 0 12px}
-    @media(max-width:700px){.grid{grid-template-columns:1fr}.community{padding:14px 12px 36px}.hero{padding:22px 18px}.top{margin-bottom:18px}.back{font-size:10px;padding:9px}.stats{gap:6px}.stat{padding:10px 4px}}
+    .section-label{color:var(--muted);font-size:10px;letter-spacing:1.5px;margin:0 0 12px}.status{min-height:18px;font-size:12px;color:#b9d8f0;margin-top:12px}.status.error{color:#ffb7bd}.status.success{color:#9be0c4}
+    .empty{color:var(--muted);font-size:12px;line-height:1.5;padding:8px 0}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions .action{font-size:10px;padding:7px 9px}
+    .collection-panel[hidden]{display:none}.plate-card{background:#0d223a;border:1px solid #294562;border-radius:10px;padding:11px;margin:9px 0}.plate-card strong{display:block;font-size:15px;letter-spacing:.5px}.plate-card small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.community{padding:14px 12px 36px}.hero{padding:22px 18px}.top{margin-bottom:18px}.back{font-size:10px;padding:9px}.stats{gap:6px}.stat{padding:10px 4px}.row{align-items:flex-start}.row-actions{justify-content:flex-end}}
   </style>
 </head>
 <body>
@@ -35,9 +37,9 @@
       <a class="back" href="../album.html">← WRÓĆ DO ALBUMU</a>
     </header>
     <section class="hero">
-      <div class="eyebrow">WERSJA 7.0 · PROJEKT SPOŁECZNOŚCI</div>
+      <div class="eyebrow">WERSJA 7.0 · SPOŁECZNOŚĆ</div>
       <h1>Łączy nas pasja do tablic.</h1>
-      <p>Znajdź innych kolekcjonerów, dodaj ich do znajomych i poznawaj ich zbiory. Każdy zachowuje własny album i kontrolę nad swoją prywatnością.</p>
+      <p>Wyszukuj kolekcjonerów, wysyłaj zaproszenia i buduj własną listę znajomych. Albumy pozostają oddzielne, a prywatne zdjęcia nie są udostępniane.</p>
     </section>
     <div class="grid">
       <div>
@@ -45,48 +47,59 @@
           <h2>TWÓJ PROFIL KOLEKCJONERA</h2>
           <div class="profile">
             <div class="avatar">👤</div>
-            <div><div class="name">jjakjamnik</div><div class="muted">🇵🇱 Polska · Kolekcjoner</div><span class="pill">● PROFIL WŁASNY</span></div>
+            <div><div class="name" id="my-username">Ładowanie profilu…</div><div class="muted">Konto kolekcjonera</div><span class="pill">● PROFIL WŁASNY</span></div>
           </div>
           <div class="stats">
-            <div class="stat"><b>237</b><span>TABLIC</span></div>
-            <div class="stat"><b>—</b><span>KRAJE</span></div>
-            <div class="stat"><b>—</b><span>ZNAJOMI</span></div>
+            <div class="stat"><b id="my-card-count">—</b><span>TABLIC W ALBUMIE</span></div>
+            <div class="stat"><b id="my-friend-count">—</b><span>ZNAJOMYCH</span></div>
           </div>
-          <div class="notice">Kraj domowy będzie wybierany podczas rejestracji i widoczny na profilu. Nie zmienia kraju pochodzenia ani miejsca znalezienia tablic.</div>
         </section>
         <section class="panel">
-          <h2>AKTYWNOŚĆ ZNAJOMYCH</h2>
-          <p class="section-label">PRZYKŁADOWY WYGLĄD TABLICY AKTYWNOŚCI</p>
-          <div class="row"><div class="mini">🚘</div><div class="rowtext"><b>Kolekcjoner123</b> dodał nową tablicę do albumu.<small>Przykładowy wpis · 15 min temu</small></div><span class="tag">NOWA KARTA</span></div>
-          <div class="row"><div class="mini">🏆</div><div class="rowtext"><b>TabliceFan</b> odkrył kolejny kraj w swojej kolekcji.<small>Przykładowy wpis · wczoraj</small></div></div>
-          <div class="row"><div class="mini">🌍</div><div class="rowtext"><b>RoadHunter</b> dołączył do społeczności.<small>Przykładowy wpis · 2 dni temu</small></div></div>
+          <h2>ZAPROSZENIA PRZYCHODZĄCE</h2>
+          <div id="incoming-list" class="empty">Ładowanie…</div>
+        </section>
+        <section class="panel">
+          <h2>WYSŁANE ZAPROSZENIA</h2>
+          <div id="outgoing-list" class="empty">Ładowanie…</div>
+        </section>
+        <section class="panel">
+          <h2>TWOI ZNAJOMI</h2>
+          <div id="friends-list" class="empty">Ładowanie…</div>
         </section>
       </div>
       <div>
         <section class="panel">
           <h2>ZNAJDŹ KOLEKCJONERA</h2>
-          <div class="search"><input type="search" placeholder="Wpisz nick użytkownika" aria-label="Nick użytkownika"><button type="button" disabled title="Funkcja w przygotowaniu">SZUKAJ</button></div>
-          <div class="notice">Wyszukiwarka, zaproszenia i lista znajomych zostaną podłączone do kont użytkowników w kolejnym etapie.</div>
+          <form id="friend-search-form" class="search">
+            <input id="friend-search-input" type="search" placeholder="Wpisz nick użytkownika" aria-label="Nick użytkownika" minlength="3" maxlength="24" autocomplete="off">
+            <button class="action" id="friend-search-button" type="submit">SZUKAJ</button>
+          </form>
+          <div id="friend-search-results" aria-live="polite"></div>
+          <p class="status" id="community-status" role="status" aria-live="polite"></p>
+          <div class="notice">Wyszukiwarka pokazuje wyłącznie nicki. Adresy e-mail i prywatne zdjęcia nie są udostępniane.</div>
+        </section>
+        <section class="panel collection-panel" id="friend-collection-panel" hidden>
+          <h2 id="friend-collection-title">ALBUM ZNAJOMEGO</h2>
+          <button type="button" class="action secondary" id="close-friend-collection">← WRÓĆ DO ZNAJOMYCH</button>
+          <div id="friend-collection-list"></div>
+          <p class="muted">Podgląd zawiera dane kart, ale nigdy prywatne zdjęcia.</p>
         </section>
         <section class="panel">
-          <h2>ZNAJOMI</h2>
-          <p class="muted">Tutaj pojawią się zaakceptowane kontakty, ich status aktywności i skrót do podglądu albumu.</p>
-          <div class="row"><div class="mini">🤝</div><div class="rowtext">Zaproszenia do znajomych<small>Oczekujące i zaakceptowane</small></div></div>
+          <h2>JAK TO DZIAŁA?</h2>
+          <div class="row"><div class="mini">🔎</div><div class="rowtext">Wyszukaj osobę po dokładnym nicku lub jego fragmencie.</div></div>
+          <div class="row"><div class="mini">🤝</div><div class="rowtext">Wyślij zaproszenie. Druga osoba może je zaakceptować albo odrzucić.</div></div>
+          <div class="row"><div class="mini">📖</div><div class="rowtext">Po akceptacji możecie przeglądać swoje kolekcje.</div></div>
+          <div class="row"><div class="mini">🔒</div><div class="rowtext">Prywatne zdjęcia tablic pozostają prywatne — także przed znajomymi.</div></div>
         </section>
         <section class="panel">
-          <h2>POWIADOMIENIA NA TELEFONIE</h2>
-          <div class="row"><div class="mini">🔔</div><div class="rowtext"><b>Nowa wiadomość od Kasi</b><small>Przykład powiadomienia systemowego</small></div></div>
-          <div class="row"><div class="mini">📱</div><div class="rowtext"><b>Zaproszenie do znajomych</b><small>Ikona Albumu Tablic i komunikat na ekranie telefonu</small></div></div>
-          <div class="notice">Docelowo: powiadomienia Push także wtedy, gdy aplikacja nie jest otwarta. Użytkownik sam zdecyduje, czy chce je włączyć.</div>
-        </section>
-        <section class="panel">
-          <h2>PRYWATNOŚĆ</h2>
-          <div class="row"><div class="mini">🔒</div><div class="rowtext">Prywatne zdjęcia tablic pozostają prywatne — również przed znajomymi.</div></div>
-          <div class="row"><div class="mini">👥</div><div class="rowtext">Albumy oglądają wyłącznie zaakceptowani znajomi, zgodnie z ustawieniami dostępu.</div></div>
+          <h2>POWIADOMIENIA</h2>
+          <p class="muted">Lista zaproszeń odświeża się po wejściu na stronę. Powiadomienia push na ekranie telefonu to osobny etap — nie są jeszcze aktywne.</p>
         </section>
       </div>
     </div>
-    <p class="muted" style="text-align:center;margin-top:12px">MAKIETA FUNKCJONALNA · ELEMENTY SPOŁECZNOŚCI NIE SĄ JESZCZE PODŁĄCZONE</p>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/friends.js"></script>
 </body>
 </html>
