@@ -312,10 +312,10 @@ async function getRoadDistance(
    GWIAZDKI NA PODSTAWIE KILOMETRÓW
    =========================================================
 
-   0 - 200 km       → ★
-   201 - 500 km     → ★★
-   501 - 1000 km    → ★★★
-   1001 - 2000 km   → ★★★★
+   0 - 500 km       → ★
+   501 - 1000 km    → ★★
+   1001 - 1500 km   → ★★★
+   1501 - 2000 km   → ★★★★
    ponad 2000 km    → ★★★★★
    ========================================================= */
 
@@ -333,21 +333,21 @@ function getDistanceStars(
     }
 
 
-    if (kilometers <= 200) {
+    if (kilometers <= 500) {
 
         return 1;
 
     }
 
 
-    if (kilometers <= 500) {
+    if (kilometers <= 1000) {
 
         return 2;
 
     }
 
 
-    if (kilometers <= 1000) {
+    if (kilometers <= 1500) {
 
         return 3;
 
@@ -445,9 +445,9 @@ function formatDistanceStars(
 
    {
        kilometers: 420,
-       stars: 2,
+       stars: 1,
        distanceText: "420 km",
-       starsText: "★★"
+       starsText: "★"
    }
 
    ========================================================= */
@@ -547,25 +547,15 @@ async function calculateStickerDistance(
        GWIAZDKI
        ===================================================== */
 
-    let stars;
+    const fixedStars =
+        typeof getFixedCountryStars === "function"
+            ? getFixedCountryStars(countryCode)
+            : null;
 
-    if (countryCode === "IT") {
-
-        /*
-           Włochy mają zawsze 4 gwiazdki,
-           niezależnie od faktycznej odległości.
-        */
-
-        stars = 4;
-
-    } else {
-
-        stars =
-            getDistanceStars(
-                kilometers
-            );
-
-    }
+    const stars =
+        fixedStars !== null
+            ? fixedStars
+            : getDistanceStars(kilometers);
 
 
     return {
