@@ -82,7 +82,7 @@
         avatar.textContent = "";
         avatar.classList.add("mini-has-avatar");
         const image = element("img");
-        image.src = avatarUrl + (avatarUrl.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(profile.avatar_path);
+        image.src = avatarUrl + (avatarUrl.includes("?") ? "&" : "?") + "v=" + Date.now();
         image.alt = "";
         image.loading = "lazy";
         image.onerror = () => { avatar.replaceChildren(); avatar.textContent = "👤"; avatar.classList.remove("mini-has-avatar"); };
@@ -158,7 +158,7 @@
         const avatarUrl = client.storage.from("avatars").getPublicUrl(profile.data.avatar_path).data.publicUrl;
         if (avatarUrl) {
           const image = element("img");
-          image.src = avatarUrl + (avatarUrl.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(profile.data.avatar_path);
+          image.src = avatarUrl + (avatarUrl.includes("?") ? "&" : "?") + "v=" + Date.now();
           image.alt = "Awatar profilu";
           image.onerror = () => { ownAvatar.replaceChildren(); ownAvatar.textContent = "👤"; };
           ownAvatar.append(image);
