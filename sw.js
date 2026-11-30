@@ -4,11 +4,12 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-dark-theme-card-lift";
+const CACHE_NAME = "album-tablic-v8.0-user-guide-faq";
 
 const APP_SHELL_FILES = [
     "./",
     "./index.html",
+    "./help.html",
     "./scan.html",
     "./album.html",
     "./friends/index.html",
@@ -21,6 +22,7 @@ const APP_SHELL_FILES = [
     "./css/plates.css",
     "./css/album.css",
     "./css/account-settings.css",
+    "./css/help.css",
 
     "./js/album-country-lookup.js",
     "./js/global-countries.js",

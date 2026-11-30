@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f3a">
+<script>try{var t=localStorage.getItem("albumTablicTheme")||"light";var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.albumTheme=d?"dark":"light";}catch(e){}</script>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Instrukcja obsługi i FAQ — Album Tablic</title>
+<link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./css/help.css"><link rel="icon" type="image/jpeg" href="./icons/app-icon.jpg">
+</head>
+<body class="help-page">
+<main class="help-shell">
+<header class="help-hero">
+<div class="help-eyebrow">EUROPEAN REGISTRATION PLATES COLLECTION</div>
+<h1>INSTRUKCJA OBSŁUGI</h1>
+<p>Witaj w Albumie Tablic! Tutaj znajdziesz wyjaśnienie najważniejszych funkcji, zasad kolekcjonowania i oznaczeń na kartach.</p>
+<nav class="help-nav"><a href="./index.html">← MENU GŁÓWNE</a><a href="./album.html">OTWÓRZ ALBUM →</a></nav>
+</header>
+<section class="help-section"><h2>📖 1. Czym jest Album Tablic?</h2>
+<p>To prywatny album kolekcjonerski, w którym zapisujesz tablice rejestracyjne spotkane na drodze. Każda karta opisuje tablicę, jej kraj pochodzenia, miejsce znalezienia i — jeśli da się ją ustalić — odległość oraz rzadkość.</p>
+<p>Kolekcja jest przypisana do konta. Po zalogowaniu widzisz swoje karty, a inni użytkownicy nie dopisują niczego do Twojego albumu.</p></section>
+<section class="help-section"><h2>➕ 2. Jak dodać nową tablicę?</h2>
+<ol><li><strong>Zdjęcie tablicy</strong> — uruchom skaner i zrób zdjęcie albo wybierz je z telefonu. Odczyt numeru i kraju jest pomocą, dlatego przed zapisaniem sprawdź rozpoznane dane.</li>
+<li><strong>Wpisz ręcznie</strong> — przejdź do formularza i samodzielnie uzupełnij dane.</li>
+<li>Wybierz kraj, wpisz numer oraz miejscowość lub region pochodzenia tablicy, jeśli jest znany.</li>
+<li>Uzupełnij miejsce znalezienia i kraj, w którym tablica została zauważona. To ważne, bo ta sama nazwa miasta może występować w różnych państwach.</li>
+<li>Zapisz kartę. Aplikacja sprawdzi duplikaty i spróbuje obliczyć odległość oraz liczbę gwiazdek.</li></ol>
+<p><strong>Wskazówka:</strong> kraj pochodzenia mówi, skąd jest tablica. Kraj znalezienia mówi, gdzie ją spotkałeś. To dwa różne pola.</p></section>
+<section class="help-section help-stars"><h2>⭐ 3. Co oznaczają gwiazdki?</h2>
+<p><strong>Gwiazdki oznaczają rzadkość kolekcjonerską.</strong> Nie oceniają jakości tablicy, jej stanu, wyglądu ani tego, czy jest ładna. Im więcej gwiazdek, tym rzadsza jest tablica według zasad przyjętych w albumie.</p>
+<div class="rarity-list">
+<div><span>★</span><strong>1 gwiazdka</strong><small>podstawowy poziom rzadkości</small></div><div><span>★★</span><strong>2 gwiazdki</strong><small>nieco rzadsze</small></div><div><span>★★★</span><strong>3 gwiazdki</strong><small>rzadkie</small></div><div><span>★★★★</span><strong>4 gwiazdki</strong><small>bardzo rzadkie</small></div><div><span>★★★★★</span><strong>5 gwiazdek</strong><small>najwyższy poziom rzadkości</small></div>
+</div>
+<h3>Jak aplikacja przyznaje gwiazdki?</h3>
+<p>Dla większości krajów system bierze pod uwagę <strong>odległość drogową</strong> między rozpoznaną miejscowością pochodzenia tablicy a miejscem, w którym ją znaleziono. Trasa jest wyznaczana automatycznie na podstawie danych mapowych.</p>
+<div class="distance-table"><div><strong>Do 200 km</strong><span>★</span></div><div><strong>201–500 km</strong><span>★★</span></div><div><strong>501–1000 km</strong><span>★★★</span></div><div><strong>1001–2000 km</strong><span>★★★★</span></div><div><strong>Powyżej 2000 km</strong><span>★★★★★</span></div></div>
+<p>To odległość drogowa, a nie linia prosta. Przykład: jeśli tablica pochodzi z miasta w Niemczech, a została znaleziona w Szczecinie, aplikacja próbuje obliczyć trasę między tymi miejscami.</p>
+<h3>Kraje ze stałą liczbą gwiazdek</h3><p>Dla części państw obowiązuje ustalona wartość — niezależna od wyliczonej trasy:</p>
+<ul class="fixed-stars"><li><strong>★ 1:</strong> Szwecja (SE), Dania (DK)</li><li><strong>★★ 2:</strong> Belgia (BE), Holandia (NL), Łotwa (LV), Litwa (LT)</li><li><strong>★★★ 3:</strong> Finlandia (FI), Hiszpania (ES), Estonia (EE), Luksemburg (LU), Węgry (HU), Włochy (IT)</li><li><strong>★★★★ 4:</strong> Portugalia (PT), Bośnia i Hercegowina (BA), Malta (MT)</li><li><strong>★★★★★ 5:</strong> Albania (AL), Mołdawia (MD), Islandia (IS), Andora (AD), Armenia (AM), Cypr (CY), Gruzja (GE), Liechtenstein (LI), Monako (MC), San Marino (SM)</li></ul>
+<p>Dla Słowacji (SK) istnieje wartość awaryjna 2 gwiazdek, gdy nie ma danych potrzebnych do normalnego rozpoznania pochodzenia. Jeśli trasa dla pozostałych krajów nie może zostać obliczona, karta może nie otrzymać automatycznej liczby gwiazdek. Warto wtedy sprawdzić wpisane miejscowości i kraj znalezienia.</p>
+<p class="help-note">Gwiazdki są umowną skalą naszej kolekcji. Nie są oficjalną klasyfikacją państw ani statystyką liczby zarejestrowanych pojazdów.</p></section>
+<section class="help-section"><h2>💛 4. Czym są VIP i GUEST?</h2>
+<p>VIP i GUEST to specjalne rodzaje kart. <strong>Nie są częścią zwykłej skali 1–5 gwiazdek</strong> i dlatego mają osobne filtry w wyszukiwarce.</p>
+<div class="special-cards"><article><div class="special-symbol vip">★★★★★</div><h3>VIP</h3><p>Specjalna, wyróżniona część własnej kolekcji. Karty VIP mają złote oznaczenie i pięć gwiazdek jako symbol kolekcji specjalnej — nie oznacza to automatycznie zwykłej rzadkości pięciogwiazdkowej.</p></article><article><div class="special-symbol guest">♥ ♥ ♥ ♥ ♥</div><h3>GUEST</h3><p>Karty gościnne / otrzymane od innych osób. Są oznaczone serduszkami, a na karcie może pojawić się informacja, od kogo pochodzi prezent.</p></article></div></section>
+<section class="help-section"><h2>🔎 5. Wyszukiwarka i przeglądanie albumu</h2><ul><li>Wyszukuj po numerze tablicy, kraju pochodzenia, regionie lub miejscu znalezienia.</li><li>Możesz filtrować karty według liczby gwiazdek.</li><li>VIP i GUEST wybiera się osobno — nie są zwykłymi poziomami gwiazdek.</li><li>Spis treści pozwala przejść do wybranego kraju lub specjalnej kolekcji.</li><li>Na komputerze album pokazuje rozkładówkę, a na telefonie jedną stronę. Przyciski nawigacji służą do przechodzenia dalej i wstecz.</li></ul></section>
+<section class="help-section"><h2>✏️ 6. Edycja, usuwanie i zdjęcia</h2><p>Jeśli zauważysz błąd, otwórz edycję karty i popraw dane. Możesz też usunąć kartę ze swojej kolekcji. Zmiana kraju, miejscowości pochodzenia lub miejsca znalezienia może spowodować ponowne wyliczenie odległości i gwiazdek.</p><p>Jeśli przy karcie dostępna jest funkcja zdjęcia, możesz dołączyć fotografię konkretnej tablicy, aby zachować jej rzeczywisty wygląd i okoliczności znalezienia.</p></section>
+<section class="help-section"><h2>👥 7. Społeczność i znajomi</h2><p>W części Społeczność możesz wyszukiwać innych kolekcjonerów, wysyłać i przyjmować zaproszenia do znajomych oraz przeglądać kolekcje zaakceptowanych znajomych. Twoje karty nie są przez to przenoszone do ich albumów — każdy użytkownik zachowuje własną kolekcję.</p><p>Zielona kropka oznacza, że znajomy jest online. Szara kropka oznacza, że aktualnie jest offline.</p></section>
+<section class="help-section"><h2>⚙️ 8. Ustawienia konta i motyw</h2><p>Otwórz ikonę koła zębatego przy swoim koncie, aby przejść do ustawień profilu. Możesz tam zarządzać dostępnymi ustawieniami konta i wybrać wygląd aplikacji:</p><ul><li><strong>Jasny</strong> — klasyczne kremowe strony albumu.</li><li><strong>Ciemny</strong> — grafitowo-granatowe tła i powierzchnie.</li><li><strong>Automatyczny</strong> — wygląd dopasowany do ustawień telefonu lub komputera.</li></ul><p>Kolory samych kart i tablic pozostają oryginalne niezależnie od wybranego motywu.</p></section>
+<section class="help-section"><h2>❓ 9. Najczęstsze pytania</h2>
+<details><summary>Dlaczego karta nie ma gwiazdek?</summary><p>Aplikacja mogła nie rozpoznać miejscowości pochodzenia albo nie udało się obliczyć trasy. Sprawdź nazwę miasta, kod kraju i miejsce znalezienia. Dla części państw liczba gwiazdek jest stała i może być widoczna nawet wtedy, gdy odległość nie jest znana.</p></details>
+<details><summary>Dlaczego dwie tablice z tego samego kraju mają różną liczbę gwiazdek?</summary><p>Jeżeli kraj nie ma stałej wartości, liczy się odległość drogowa między miejscem pochodzenia a miejscem znalezienia. Dwie tablice z tego samego państwa mogą więc mieć inną rzadkość.</p></details>
+<details><summary>Czy pięć gwiazdek oznacza, że tablica jest najlepsza?</summary><p>Nie. To najwyższy poziom rzadkości w naszej umownej skali, a nie ocena jakości lub stanu tablicy.</p></details>
+<details><summary>Dlaczego VIP ma pięć gwiazdek, a GUEST serduszka?</summary><p>To odrębne oznaczenia kolekcji specjalnych. Nie należy ich porównywać ze zwykłymi gwiazdkami przyznawanymi za rzadkość.</p></details>
+<details><summary>Co zrobić, jeśli aplikacja źle rozpoznała kraj lub miasto?</summary><p>Otwórz edycję karty i popraw dane. Szczególnie ważny jest kraj znalezienia — pomaga odróżnić miejscowości o tej samej nazwie.</p></details>
+<details><summary>Czy znajomy może zmienić albo usunąć moje karty?</summary><p>Nie. Każde konto ma własną kolekcję. Przeglądanie albumu znajomego nie daje prawa do edytowania jego kart.</p></details>
+<details><summary>Czy aplikacja działa na telefonie?</summary><p>Tak. Możesz korzystać z niej w przeglądarce albo zainstalować ją jako aplikację PWA, jeśli przeglądarka wyświetla taką możliwość.</p></details></section>
+<footer class="help-footer"><p>Miłego kolekcjonowania! Każda tablica to kolejna historia i kolejny punkt na mapie.</p><a href="./index.html">WRÓĆ DO MENU GŁÓWNEGO</a></footer>
+</main>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(function(){});});}</script>
+</body></html>
