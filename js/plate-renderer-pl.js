@@ -13,8 +13,6 @@
     const SVG_NS = "http://www.w3.org/2000/svg";
     const VIEW_W = 520;
     const VIEW_H = 114;
-    const GLYPH_TOP = 17;
-    const GLYPH_HEIGHT = 80;
     const LETTER_W = 47;
     const DIGIT_W = 43;
 
@@ -86,7 +84,6 @@
 
     function addRegistrationGlyph(parent, char, x, width) {
         const isDigit = /[0-9]/.test(char);
-        const fontSize = 110;
         const baseline = 96;
 
         // Każdy znak ma własne pole o normatywnej szerokości.
@@ -109,20 +106,15 @@
         // Zachowujemy jawne metadane wymiarowe do dalszego zastąpienia
         // fontu glifami wektorowymi z rysunku 7.
         text.setAttribute("data-glyph-width-mm", String(width));
-        text.setAttribute("data-glyph-height-mm", String(GLYPH_HEIGHT));
         text.setAttribute("data-glyph-kind", isDigit ? "digit" : "letter");
     }
 
     function addEuroband(svg) {
-        const clip = svgElement("clipPath", { id: "pl-band-clip" }, svg);
-        svgElement("rect", {
-            x: 0, y: 0, width: 55, height: 114, rx: 10, ry: 10
-        }, clip);
-
-        svgElement("rect", {
-            x: 0, y: 0, width: 55, height: 114,
-            fill: "#063A78",
-            "clip-path": "url(#pl-band-clip)"
+        // Pas z zaokrąglonymi lewymi narożnikami i prostą krawędzią
+        // po prawej; wypełnienie dochodzi do zewnętrznego obrzeża.
+        svgElement("path", {
+            d: "M10 0 H55 V114 H10 A10 10 0 0 1 0 104 V10 A10 10 0 0 1 10 0 Z",
+            fill: "#063A78"
         }, svg);
 
         // Rozmieszczenie symbolu UE w polu 55 mm; gwiazdy tworzą
