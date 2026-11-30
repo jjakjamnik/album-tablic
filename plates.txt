@@ -1,0 +1,480 @@
+ALBUM TABLIC — PLAN X
+SPECYFIKACJA TECHNICZNA GENERATORA TABLIC
+Plik roboczy: plates.txt
+Stan: 0.1 — dokumentacja startowa dla Polski, Niemiec, Holandii i Francji
+Kolejność wdrażania: PL → DE → NL → FR
+
+======================================================================
+0. CEL I ZASADY PROJEKTU
+======================================================================
+
+Generator ma odtwarzać wygląd tablic rejestracyjnych możliwie wiernie:
+- właściwe proporcje i kształt tablicy;
+- krój pisma, grubość, szerokość i wysokość znaków;
+- odstępy między znakami i grupami;
+- podział tablicy na pola;
+- oznaczenia kraju / UE;
+- kody regionów, departamentów, miast i powiatów;
+- pieczęcie, naklejki, herby, logotypy i inne symbole;
+- warianty historyczne i specjalne, gdy zostaną dodane.
+
+Nie budujemy jednej uniwersalnej tablicy z podmienianym tekstem. Każdy kraj ma własny renderer i zestaw reguł. Wspólna jest jedynie infrastruktura.
+
+Zasada nadrzędna:
+Wpisany numer → normalizacja → rozpoznanie kraju i wzoru → parsowanie pól → ustalenie lokalizacji (jeżeli kod na to pozwala) → wybór szablonu → render SVG → zapis/wyświetlenie na karcie.
+
+Generator nie może dopowiadać informacji, których nie da się wywnioskować z samego numeru. Ma rozróżniać:
+1) lokalizację zakodowaną w numerze;
+2) oznaczenie terytorialne wybrane przez właściciela;
+3) lokalizację znalezienia tablicy (osobne dane albumu);
+4) dane potwierdzone i dane jedynie prawdopodobne.
+
+Jeżeli numer pasuje do kilku wzorów albo nie pozwala ustalić miasta, aplikacja ma poprosić o wybór / dodatkowe dane. Nie wolno przedstawiać przypuszczenia jako pewnika.
+
+======================================================================
+1. ARCHITEKTURA MODUŁU
+======================================================================
+
+Docelowy podział plików (propozycja; nie oznacza, że wszystkie pliki
+powstają w tym etapie):
+
+/plates/
+  README.txt                 — skrót zasad modułu
+  countries/
+    PL/
+      rules.json             — formaty, kody, warianty
+      renderer.js            — rysowanie tablic PL
+      data/
+        regions.json         — województwa, powiaty, miasta
+      assets/                — symbole i grafiki o potwierdzonym pochodzeniu
+    DE/
+      rules.json
+      renderer.js
+      data/
+        district-codes.json  — wyróżniki administracyjne (np. DO = Dortmund)
+      assets/
+    NL/
+      rules.json
+      renderer.js
+      data/
+        series.json          — serie / warianty numeracji
+      assets/
+    FR/
+      rules.json
+      renderer.js
+      data/
+        departments.json    — departamenty i regiony
+      assets/
+  core/
+    normalize.js             — normalizacja wpisanego numeru
+    identify.js              — identyfikacja kraju / wariantu
+    parse.js                 — parsowanie pól numeru
+    render.js                — wspólny interfejs SVG
+    confidence.js             — poziom pewności i obsługa niejednoznaczności
+    schema.json              — kontrakt danych wejściowych i wyjściowych
+
+Pierwszy etap: dokumentacja w tym pliku. Kod generatora będzie tworzony
+dopiero po zatwierdzeniu i sprawdzeniu danych oraz wzorów graficznych.
+
+Wewnętrzny format wyniku rozpoznania (propozycja):
+{
+  country: "DE",
+  countryName: "Deutschland",
+  plateType: "standard",
+  formatId: "DE_STANDARD_CURRENT",
+  rawInput: "DO AB 1234",
+  normalizedInput: "DOAB1234",
+  displayText: "DO AB 1234",
+  parsed: {
+    districtCode: "DO",
+    districtName: "Dortmund",
+    suffixLetters: "AB",
+    serialDigits: "1234"
+  },
+  location: {
+    name: "Dortmund",
+    level: "city",
+    source: "registration-code"
+  },
+  confidence: "high",
+  warnings: [],
+  renderer: "DE"
+}
+
+Powyższy obiekt jest przykładem kontraktu, nie gotowym parserem.
+Dane lokalizacji muszą pochodzić z kontrolowanej tabeli kodów.
+
+======================================================================
+2. WSPÓLNE WYMAGANIA TECHNICZNE
+======================================================================
+
+2.1 Renderowanie
+- Preferowany format wyjściowy: SVG.
+- SVG powinien być skalowalny bez utraty ostrości.
+- Wszystkie pozycje, rozmiary i odstępy definiować w jednostkach
+  projektowych, przeliczanych proporcjonalnie do wymiaru bazowego.
+- Tekst nie może być rozmieszczany automatycznie przez zwykły
+  letter-spacing bez sprawdzenia wzoru kraju.
+- Każdy znak powinien móc mieć indywidualną pozycję i szerokość.
+- Symbole (EU, kraj, pieczęcie, herb, hologramy) to osobne warstwy SVG.
+- Warstwy muszą mieć jawne nazwy i kolejność rysowania.
+- Zachować oddzielne warianty: jednorzędowy, dwurzędowy, motocyklowy,
+  zmniejszony, historyczny, tymczasowy i inne — jeśli występują.
+
+2.2 Typografia
+- Nie zakładać, że Arial, Roboto ani systemowy sans-serif odtworzy
+  prawdziwy krój tablicy.
+- Dla każdego wzoru ustalić legalnie dostępny font albo przygotować
+  własne wektorowe glify na podstawie dozwolonej dokumentacji.
+- Zapisać osobno wysokość glifu, szerokość, grubość kreski,
+  światło wewnętrzne, kerning i odstęp między grupami.
+- Font podobny wizualnie nie może być opisywany jako oryginalny.
+- W przypadku krojów regulowanych normą należy odnotować źródło normy
+  i ograniczenia licencyjne.
+
+2.3 Rozpoznawanie
+- Najpierw normalizacja: wielkie litery, usunięcie przypadkowych spacji
+  i separatorów, zachowanie oryginalnego zapisu do wyświetlenia.
+- Nie usuwać znaków, które mają znaczenie w konkretnym kraju.
+- Parsery krajowe muszą być niezależne.
+- Kolejność dopasowania: dokładne formaty → formaty historyczne /
+  specjalne → wynik niejednoznaczny → brak rozpoznania.
+- Nie rozpoznawać kraju wyłącznie po kolorze karty lub miejscu znalezienia.
+- Nie wyprowadzać miasta z numeru, jeśli system danego kraju nie koduje
+  miasta w numerze.
+
+2.4 Dane i wersjonowanie
+- Każda reguła ma mieć źródło, datę weryfikacji i status:
+  VERIFIED / PARTIAL / TODO.
+- Dane kodów administracyjnych muszą być osobnymi plikami, a nie
+  zaszyte w rendererze.
+- Zmiany wzorów tablic nie mogą zmieniać interpretacji starych numerów.
+- Przechowywać formatId / wersję wzoru, by istniejące karty nie
+  zmieniały wyglądu po aktualizacji reguł.
+- Jeśli numer nie jest pewny, przechować ręczne potwierdzenie użytkownika.
+
+2.5 Karta albumu
+- Karta ma korzystać z wygenerowanego SVG lub jego bezpiecznej kopii.
+- Generator nie zmienia sposobu zapisu naklejek w Supabase bez osobnego
+  planu migracji.
+- Dane rozpoznane (kraj, miasto, wariant) mogą zasilać istniejące pola,
+  ale najpierw trzeba sprawdzić aktualny schemat tabeli stickers.
+- Ręczna korekta musi pozostać możliwa.
+- Zdjęcie oryginalnej tablicy, jeśli użytkownik je doda, jest źródłem
+  porównawczym, a nie automatycznie zastępowane przez render.
+
+======================================================================
+3. POLSKA (PL) — PIERWSZA DO WDROŻENIA
+======================================================================
+
+3.1 Identyfikacja
+- W zwykłym współczesnym systemie pierwsza litera jest wyróżnikiem
+  województwa.
+- Druga litera albo druga i trzecia litera identyfikują powiat / miasto
+  na prawach powiatu.
+- Kolejne znaki są wyróżnikiem pojazdu.
+- Z samego prefiksu można więc w wielu przypadkach ustalić region,
+  a następnie konkretny powiat lub miasto.
+- Konieczna jest pełna tabela oficjalnych wyróżników; nie wystarczy
+  lista popularnych miast.
+
+3.2 Zestaw znaków i formaty
+- Przepisy wskazują zestaw 25 liter: A–Z z wyłączeniem O i Q
+  (lista ustawowa: A, B, C, D, E, F, G, H, I, J, K, L, M, N,
+  P, R, S, T, U, V, W, X, Y, Z) oraz cyfry 0–9.
+- Wyróżnik pojazdu ma kilka dopuszczonych układów, zależnych m.in.
+  od jedno- lub dwuliterowego wyróżnika powiatu.
+- Nie ograniczać parsera do jednego wzoru typu ABC 1234.
+- Osobno obsłużyć tablice zwyczajne, indywidualne, zabytkowe,
+  tymczasowe, dyplomatyczne i inne przewidziane przepisami.
+
+3.3 Wygląd / renderer
+- Bazowy współczesny wzór: jasne odblaskowe tło, czarne znaki,
+  niebieski euroband z oznaczeniem PL po lewej.
+- Wymiary i glify należy pobrać z aktualnego polskiego rozporządzenia,
+  w szczególności załączników z rysunkami i wymiarami.
+- Dla standardowej tablicy samochodowej rozróżnić format jednorzędowy,
+  dwurzędowy i zmniejszony.
+- Rozmieszczenie znaków ma uwzględniać rzeczywiste odmiany kombinacji,
+  a nie jedną stałą siatkę.
+
+3.4 Automatyczne rozpoznanie lokalizacji
+- Prefiks województwa + wyróżnik powiatu/miasta → słownik kodów.
+- Wynik np. "Z…": województwo zachodniopomorskie; kolejne litery
+  doprecyzowują powiat/miasto.
+- Nie wpisywać pełnej listy kodów na podstawie pamięci — musi być
+  sprawdzona z aktualnym wykazem urzędowym.
+- Stare systemy / historyczne tablice mogą wymagać osobnych reguł.
+
+3.5 Status
+- Reguły ogólne: VERIFIED — na podstawie aktualnego polskiego aktu.
+- Pełna tabela wyróżników powiatów: TODO — do zebrania i walidacji.
+- Dokładne profile SVG i glify: TODO — do opracowania na podstawie
+  rysunków technicznych i wzorcowych zdjęć.
+
+======================================================================
+4. NIEMCY (DE) — DRUGIE WDROŻENIE
+======================================================================
+
+4.1 Identyfikacja
+- Standardowy numer składa się z wyróżnika okręgu rejestracyjnego
+  (Unterscheidungszeichen), pieczęci / plakietek oraz numeru
+  identyfikacyjnego (Erkennungsnummer).
+- Wyróżnik administracyjny ma zwykle 1–3 litery.
+- To właśnie ten pierwszy kod pozwala rozpoznać miasto lub okręg.
+- Przykład: DO = Dortmund.
+- Kody trzeba przechowywać w słowniku wraz z nazwą i typem jednostki.
+- Niektóre kody są historyczne, ponownie wprowadzone albo współdzielone
+  w ramach reform; słownik musi mieć status i okres obowiązywania.
+
+4.2 Format numeru
+- Po kodzie okręgu występują pieczęcie, następnie kombinacja liter
+  i cyfr; liczba znaków zależy od dostępnego miejsca i wariantu.
+- Mogą występować oznaczenia specjalne, m.in. H (pojazd zabytkowy),
+  E (pojazd elektryczny), sezonowy okres użytkowania oraz inne
+  warianty regulowane.
+- Parser ma odróżniać zwykły numer od H, E, sezonowego i historycznego.
+- Separatory wpisywane przez użytkownika mogą być różne; zachować
+  prawidłowy układ wizualny tablicy.
+
+4.3 Wygląd / renderer
+- Standardowa tablica ma euroband z literą D po lewej.
+- Wyróżnik miasta/okręgu jest przed pieczęciami.
+- Dwie okrągłe pieczęcie urzędowe są elementami graficznymi
+  rozmieszczonymi w obszarze rozdziału kodu i numeru.
+- Współczesne tablice używają pisma FE-Schrift; przepisy dopuszczają
+  również określone warianty pisma zgodne z DIN 1451 dla wskazanych
+  przypadków.
+- Nie zastępować FE-Schrift przypadkowym fontem. Trzeba ustalić
+  dostępny legalnie wzór lub wykonać glify wektorowe.
+- Dla standardowego jednorzędowego wzoru maksymalny wymiar określony
+  w przepisach to 520 × 110 mm. Istnieją inne rozmiary i warianty.
+
+4.4 Automatyczne rozpoznanie lokalizacji
+- Pierwsze 1–3 litery przed pieczęcią → słownik kodów.
+- Przykład testowy: DO AB 1234 → Dortmund (kod DO), dalsza część
+  jest numerem identyfikacyjnym.
+- Nie interpretować końcowej kombinacji jako miasta.
+- W przypadku kodów historycznych zwracać nazwę i informację
+  o statusie kodu, nie udawać aktualnego przypisania.
+
+4.5 Status
+- Konstrukcja i rozmiary: VERIFIED — niemiecka FZV, załącznik 4.
+- FE-Schrift i warianty pisma: VERIFIED — FZV.
+- Pełna lista kodów okręgów: TODO — import i walidacja danych.
+- Dokładna geometria pieczęci, font i odstępy SVG: PARTIAL / TODO.
+
+======================================================================
+5. HOLANDIA (NL) — TRZECIE WDROŻENIE
+======================================================================
+
+5.1 Identyfikacja
+- Współczesne tablice samochodów osobowych nie kodują miasta
+  ani prowincji w taki sposób jak tablice niemieckie czy polskie.
+- Numer jest częścią krajowej serii wydawanej przez RDW.
+- Nie wolno wyciągać z samego numeru lokalizacji typu Amsterdam,
+  Rotterdam czy Utrecht.
+- Można rozpoznać serię / kategorię pojazdu na podstawie układu
+  znaków, jeśli dany układ jest potwierdzony w danych RDW.
+- Numery motocykli, motorowerów, pojazdów użytkowych, przyczep
+  i innych kategorii mogą stosować inne serie.
+
+5.2 Serie
+- RDW publikuje przegląd serii numeracyjnych.
+- Dla samochodów osobowych opublikowane układy obejmują m.in.:
+  XX-99-99; 99-99-XX; 99-XX-99; XX-99-XX; XX-XX-99;
+  99-XX-XX; 99-XXX-9; 9-XXX-99; XX-999-X; X-999-XX;
+  XXX-99-X.
+- Seria XXX-99-X rozpoczęła się 04.06.2024 (seria 11).
+- Litera X oznacza literę, 9 oznacza cyfrę.
+- Nie wszystkie kategorie pojazdów przechodzą na nową serię
+  jednocześnie.
+- Listę należy aktualizować na podstawie oficjalnego zestawienia RDW.
+
+5.3 Wygląd / renderer
+- Typowa współczesna tablica samochodowa: żółte odblaskowe tło,
+  czarne znaki, czarna ramka.
+- Po lewej niebieski pas UE z symbolem UE i oznaczeniem NL.
+- Na tablicy mogą występować dodatkowe oznaczenia producenta,
+  laminowania i kod duplikatu; ich obecność i pozycja zależą od typu
+  oraz historii tablicy.
+- Nie rysować dodatkowych kodów jako części numeru rejestracyjnego.
+- Istnieją inne kolory i typy: m.in. białe, ciemnoniebieskie
+  historyczne i tablice specjalne. Wymagają osobnych szablonów.
+
+5.4 Automatyczne rozpoznanie
+- Dopasować układ do oficjalnej serii RDW.
+- Rozpoznać kategorię tylko wtedy, gdy reguła pierwszej litery /
+  serii jest potwierdzona.
+- Lokalizacja: "nie wynika z numeru" dla standardowych tablic osobowych.
+- Ewentualne dane z zewnętrznej bazy pojazdów to oddzielna funkcja,
+  nie część parsera i nie założenie generatora.
+
+5.5 Status
+- Wygląd i elementy żółtej tablicy: VERIFIED — RDW / Rijksoverheid.
+- Serie samochodów: VERIFIED — oficjalny wykaz RDW, ale wymaga
+  aktualizacji danych w projekcie.
+- Pełna typografia i wymiary: TODO — do udokumentowania.
+- Warianty pojazdów i historyczne: PARTIAL / TODO.
+
+======================================================================
+6. FRANCJA (FR) — CZWARTE WDROŻENIE
+======================================================================
+
+6.1 Identyfikacja — współczesny system SIV
+- Standardowy format: AA-123-AA (2 litery, 3 cyfry, 2 litery).
+- System jest krajową serią chronologiczną.
+- Numer nie koduje departamentu ani miasta.
+- Nie wolno wyprowadzać miejsca rejestracji / zamieszkania właściciela
+  z samego numeru SIV.
+
+6.2 Oznaczenie terytorialne
+- Po lewej znajduje się niebieski euroband z symbolem UE i literą F.
+- Po prawej znajduje się niebieskie pole z identyfikatorem terytorialnym:
+  numer departamentu oraz oficjalne logo regionu.
+- Właściciel może wybrać identyfikator terytorialny; nie musi on
+  odpowiadać miejscu zamieszkania ani miejscu rejestracji pojazdu.
+- To kluczowa różnica: departament po prawej stronie jest oznaczeniem
+  wybranym, a nie dowodem pochodzenia auta.
+- Renderer musi mieć osobne pole na numer departamentu i logo regionu.
+
+6.3 Wygląd / renderer
+- Współczesna tablica SIV: białe tło, czarne znaki, niebieskie pola
+  po lewej i prawej stronie.
+- Układ numeru: AA-123-AA.
+- Prawy identyfikator terytorialny jest symetrycznie zestawiony
+  z polem UE po lewej.
+- Nie wolno zastępować oficjalnego logo regionu przypadkową flagą.
+- Dobór fontu, proporcji i dokładnych odstępów wymaga dokumentacji
+  technicznej / legalnych wzorców.
+
+6.4 Starszy system FNI
+- Starsze tablice mogą mieć format typu 123 AB 45.
+- FNI nie ma identyfikatora terytorialnego SIV po prawej.
+- Wymaga osobnego parsera i osobnego szablonu.
+- Nie należy traktować numeru departamentu w starym formacie jako
+  równoważnego z prawym identyfikatorem terytorialnym współczesnego SIV.
+
+6.5 Automatyczne rozpoznanie
+- Współczesny numer AA-123-AA → Francja / SIV.
+- Numer nie pozwala ustalić departamentu.
+- Departament i region muszą pochodzić z odczytu prawego pola tablicy,
+  ręcznego wyboru użytkownika lub zdjęcia (jeśli w przyszłości
+  wdrożymy rozpoznawanie obrazu).
+- Jeśli użytkownik wpisze samo AA-123-AA, generator powinien poprosić
+  o identyfikator terytorialny albo użyć neutralnego szablonu
+  z wyraźnie oznaczonym brakiem danych — nigdy nie zgadywać.
+
+6.6 Status
+- Format SIV i zasada wyboru identyfikatora: VERIFIED — ANTS /
+  Service-Public / przepisy francuskie.
+- Format FNI: VERIFIED — Service-Public.
+- Pełna lista departamentów, regionów i oficjalnych logotypów: TODO.
+- Geometria, typografia i warianty historyczne: PARTIAL / TODO.
+
+======================================================================
+7. AUTOMATYZACJA — PRZYKŁADOWE PRZYPADKI
+======================================================================
+
+Przypadek A:
+Wejście: DO AB 1234
+Wynik: Niemcy; kod DO; Dortmund; standardowy wariant, jeśli reszta
+spełnia reguły. Renderer DE. Miasto można pokazać automatycznie.
+
+Przypadek B:
+Wejście: GD 279AV
+Wynik: Polska; GD = Gdańsk; województwo pomorskie; dalsza część
+numeru parsowana zgodnie z polskim wzorem. Renderer PL.
+
+Przypadek C:
+Wejście: XXX-99-X (konkretny numer zgodny z serią)
+Wynik: Holandia; seria RDW; bez automatycznego miasta. Renderer NL.
+
+Przypadek D:
+Wejście: AB-123-CD
+Wynik: Francja; SIV; brak możliwości ustalenia departamentu z numeru.
+Aplikacja prosi o prawy identyfikator terytorialny. Renderer FR.
+
+======================================================================
+8. TESTY I KRYTERIA AKCEPTACJI
+======================================================================
+
+Dla każdego kraju przygotować zestaw:
+- poprawnych numerów współczesnych;
+- numerów z alternatywnymi odstępami / separatorami;
+- numerów historycznych;
+- numerów specjalnych;
+- błędnych numerów;
+- numerów niejednoznacznych;
+- przykładów z prawdziwymi zdjęciami do porównania.
+
+Testy parsera:
+- prawidłowy kraj i format;
+- prawidłowe rozpoznanie kodu lokalizacji, jeśli występuje;
+- brak fałszywej lokalizacji w NL i FR SIV;
+- obsługa kodów historycznych;
+- jawna niepewność przy niejednoznacznych wpisach.
+
+Testy renderera:
+- porównanie proporcji z referencyjnym zdjęciem;
+- porównanie położenia znaków i odstępów;
+- porównanie eurobandu i oznaczeń bocznych;
+- kontrola czytelności po zmniejszeniu do rozmiaru karty;
+- brak obcinania tablicy na karcie desktop i mobile.
+
+Warunek ukończenia kraju:
+Parser i renderer muszą przejść testy. Sama poprawna identyfikacja kraju
+nie oznacza, że grafika jest gotowa.
+
+======================================================================
+9. ŹRÓDŁA OFICJALNE I REFERENCYJNE
+======================================================================
+
+POLSKA
+- Rozporządzenie Ministra Infrastruktury z 8.11.2024 r.:
+  https://api.sejm.gov.pl/eli/acts/DU/2024/1709/text.html
+- Dziennik Ustaw, publikacja aktu:
+  https://www.dziennikustaw.gov.pl/D2024000170901.pdf
+
+NIEMCY
+- Fahrzeug-Zulassungsverordnung (FZV), Anlage 4 — wymiary i czcionki:
+  https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html
+- FZV, Anlage 17 — Schrift / FE-Schrift:
+  https://www.gesetze-im-internet.de/fzv_2023/anlage_17.html
+
+HOLANDIA
+- RDW — elementy tablicy i litery / cyfry:
+  https://www.rdw.nl/de-kentekenplaat/cijfers-en-letters-op-de-kentekenplaat
+- RDW — oficjalny przegląd serii:
+  https://www.rdw.nl/de-kentekenplaat/overzicht-van-kentekenseries
+- Rijksoverheid — rodzaje tablic:
+  https://www.rijksoverheid.nl/themas/verkeer-en-vervoer/voertuigen-op-de-weg/vraag-en-antwoord/auto/welke-kentekenplaten-zijn-verkrijgbaar
+
+FRANCJA
+- ANTS — system SIV:
+  https://immatriculation.ants.gouv.fr/tout-savoir/le-systeme-d-immatriculation-d-un-vehicule-siv
+- Service-Public — tablice SIV i FNI:
+  https://www.service-public.gouv.fr/particuliers/vosdroits/F20319
+- Légifrance — identyfikator terytorialny:
+  https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000041887883/2026-09-03
+
+Źródła są punktem wyjścia. Przed implementacją należy sprawdzić aktualność
+przepisów, rysunki techniczne, załączniki oraz prawa do używanych krojów
+pisma, logotypów i symboli.
+
+======================================================================
+10. NASTĘPNE KROKI
+======================================================================
+
+1. Polska: pełna tabela wyróżników województw, powiatów i miast.
+2. Polska: zebranie oficjalnych wymiarów i glifów; pierwszy renderer.
+3. Niemcy: baza kodów miast / okręgów, zaczynając od Dortmund (DO),
+   oraz wzór FE-Schrift, pieczęcie i warianty.
+4. Holandia: mapowanie serii RDW, wzór żółtej tablicy i kategorie.
+5. Francja: baza departamentów i logotypów regionów, SIV oraz FNI.
+6. Zestaw testowych zdjęć i porównanie wygenerowanych SVG z oryginałami.
+
+UWAGA KOŃCOWA
+To dokumentacja projektu generatora, a nie potwierdzenie, że wszystkie
+warianty prawne i historyczne zostały już opisane. Elementy oznaczone
+TODO / PARTIAL wymagają dalszej weryfikacji przed wdrożeniem.
