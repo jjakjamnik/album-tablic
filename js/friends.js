@@ -200,7 +200,7 @@
   async function acceptRequest(request) {
     setStatus("Akceptuję zaproszenie…");
     const result = await client.from("friend_connections")
-      .update({ status: "accepted", updated_at: new Date().toISOString() })
+      .update({ status: "accepted" })
       .eq("id", request.id)
       .eq("recipient_id", state.user.id)
       .eq("status", "pending")
