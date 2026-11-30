@@ -4,11 +4,12 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v7.3-friend-gallery-filters-1";
+const CACHE_NAME = "album-tablic-v7.4-start-menu-scanner-1";
 
 const APP_SHELL_FILES = [
     "./",
     "./index.html",
+    "./scan.html",
     "./album.html",
     "./friends/index.html",
     "./manifest.json",
@@ -36,6 +37,7 @@ const APP_SHELL_FILES = [
     "./js/album-navigation.js",
     "./js/album-renderer.js",
     "./js/auth.js",
+    "./js/plate-scanner.js",
     "./js/friends.js",
     "./js/paper.js",
     "./js/distance.js",
