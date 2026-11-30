@@ -6,6 +6,8 @@
     "use strict";
     if (!window.albumAuth || !window.albumAuth.client) return;
     const client = window.albumAuth.client;
+    const VAPID_PUBLIC_KEY = "BFeg9CUeX_V9CbAHYEpIG7_VvDBJcNvcgvSdKqnSky1YsBRCzpAoKO3FAMv-kl297CQIP8ZclYK7pQN468KoO10";
+    let pushSubscription = null;
     let activeUser = null, currentProfile = null, selectedAvatarBlob = null, modal = null, form = null;
 
     function create(tag, className, text) {
@@ -51,7 +53,7 @@
                 '<div class="account-settings-avatar-actions"><label for="account-avatar-file">ZDJĘCIE PROFILOWE</label><input id="account-avatar-file" type="file" accept="image/png,image/jpeg,image/webp"><small>Automatycznie zmniejszamy zdjęcie do maks. 256 × 256 px.</small></div></div>' +
                 '<label class="account-settings-field"><span>LOGIN / NICK</span><input id="account-settings-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="nickname" required><small>3–24 znaki: litery bez polskich znaków, cyfry lub podkreślenie. To również login do konta.</small></label>' +
                 '<label class="account-settings-field"><span>KRAJ DOMOWY</span><select id="account-settings-country"><option value="">— NIE USTAWIONO —</option></select><small>Kraj, który będzie wyświetlany przy Twoim profilu kolekcjonera.</small></label>' +
-                '<div class="account-settings-notifications"><h3>POWIADOMIENIA</h3><label><input id="account-notify-stickers" type="checkbox"><span>Nowe tablice dodane przez znajomych</span></label><label><input id="account-notify-online" type="checkbox"><span>Znajomi pojawiający się online</span></label><small>Preferencje zapisujemy na koncie. Dostarczanie powiadomień Push włączymy po skonfigurowaniu usługi powiadomień.</small></div>' +
+                '<div class="account-settings-notifications"><h3>POWIADOMIENIA</h3><label><input id="account-notify-stickers" type="checkbox"><span>Nowe tablice dodane przez znajomych</span></label><label><input id="account-notify-online" type="checkbox"><span>Znajomi pojawiający się online</span></label><div class="account-settings-push"><button id="account-push-toggle" type="button">WŁĄCZ POWIADOMIENIA PUSH</button><small id="account-push-status" role="status" aria-live="polite">Powiadomienia na telefonie są wyłączone.</small></div><small>Włącz Push, aby otrzymywać wybrane powiadomienia również po zamknięciu albumu.</small></div>' +
                 '<p class="account-settings-status" role="status" aria-live="polite"></p>' +
                 '<footer class="account-settings-footer"><button type="button" class="account-settings-cancel">ANULUJ</button><button type="submit" class="account-settings-save">ZAPISZ ZMIANY</button></footer>' +
               '</form></section>';
@@ -63,6 +65,7 @@
         document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) closeSettings(); });
         modal.querySelector("#account-avatar-file").addEventListener("change", handleAvatarSelection);
         form.addEventListener("submit", saveSettings);
+        modal.querySelector("#account-push-toggle").addEventListener("click", togglePushSubscription);
         populateCountries();
     }
 
@@ -128,6 +131,96 @@
         }
     }
 
+
+    function base64UrlToUint8Array(value) {
+        const padding = "=".repeat((4 - value.length % 4) % 4);
+        const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+        const raw = window.atob(base64);
+        return Uint8Array.from(raw, character => character.charCodeAt(0));
+    }
+
+    async function invokePush(action, extra) {
+        const result = await client.functions.invoke("send-push", {
+            body: Object.assign({ action: action }, extra || {})
+        });
+        if (result.error) throw result.error;
+        if (result.data && result.data.error) throw new Error(result.data.error);
+        return result.data;
+    }
+
+    async function refreshPushStatus() {
+        const button = modal.querySelector("#account-push-toggle");
+        const status = modal.querySelector("#account-push-status");
+        pushSubscription = null;
+        if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+            button.disabled = true;
+            button.textContent = "PUSH NIEDOSTĘPNY";
+            status.textContent = "Ta przeglądarka nie obsługuje powiadomień Push. Otwórz album w Chrome lub zainstalowanej aplikacji.";
+            return;
+        }
+        if (Notification.permission === "denied") {
+            button.disabled = true;
+            button.textContent = "PUSH ZABLOKOWANY";
+            status.textContent = "Powiadomienia są zablokowane w ustawieniach przeglądarki. Zmień uprawnienie dla tej strony w ustawieniach telefonu.";
+            return;
+        }
+        try {
+            const registration = await navigator.serviceWorker.ready;
+            pushSubscription = await registration.pushManager.getSubscription();
+            button.disabled = false;
+            button.textContent = pushSubscription ? "WYŁĄCZ POWIADOMIENIA PUSH" : "WŁĄCZ POWIADOMIENIA PUSH";
+            status.textContent = pushSubscription
+                ? "Push jest aktywny na tym urządzeniu."
+                : Notification.permission === "granted"
+                    ? "Telefon zezwala na powiadomienia. Kliknij, aby aktywować Push."
+                    : "Kliknij, aby zezwolić aplikacji na wysyłanie powiadomień.";
+        } catch (error) {
+            button.disabled = true;
+            button.textContent = "PUSH NIEDOSTĘPNY";
+            status.textContent = "Nie udało się sprawdzić usługi powiadomień. Odśwież aplikację.";
+        }
+    }
+
+    async function togglePushSubscription() {
+        const button = modal.querySelector("#account-push-toggle");
+        button.disabled = true;
+        try {
+            const registration = await navigator.serviceWorker.ready;
+            pushSubscription = await registration.pushManager.getSubscription();
+            if (pushSubscription) {
+                await invokePush("unsubscribe", { endpoint: pushSubscription.endpoint });
+                await pushSubscription.unsubscribe();
+                pushSubscription = null;
+                setStatus("Powiadomienia Push zostały wyłączone na tym urządzeniu.", "success");
+            } else {
+                let permission = Notification.permission;
+                if (permission !== "granted") permission = await Notification.requestPermission();
+                if (permission !== "granted") {
+                    throw new Error("Nie przyznano zgody na powiadomienia. Możesz ją zmienić w ustawieniach telefonu.");
+                }
+                const subscription = await registration.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: base64UrlToUint8Array(VAPID_PUBLIC_KEY)
+                });
+                try {
+                    await invokePush("subscribe", {
+                        subscription: subscription.toJSON(),
+                        userAgent: navigator.userAgent
+                    });
+                } catch (error) {
+                    await subscription.unsubscribe();
+                    throw error;
+                }
+                pushSubscription = subscription;
+                setStatus("Powiadomienia Push zostały włączone na tym urządzeniu.", "success");
+            }
+        } catch (error) {
+            setStatus("Nie udało się zmienić ustawień Push: " + (error.message || "spróbuj ponownie."), "error");
+        } finally {
+            await refreshPushStatus();
+        }
+    }
+
     async function loadProfile() {
         const sessionResult = await client.auth.getSession();
         activeUser = sessionResult.data && sessionResult.data.session ? sessionResult.data.session.user : null;
@@ -144,6 +237,7 @@
         modal.querySelector("#account-notify-online").checked = currentProfile.notify_friend_online === true;
         updateAvatarDisplays(currentProfile.avatar_path || "", currentProfile.home_country || "");
         selectedAvatarBlob = null;
+        await refreshPushStatus();
     }
     async function openSettings() {
         createModal();

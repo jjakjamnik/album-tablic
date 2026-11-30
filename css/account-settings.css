@@ -270,3 +270,31 @@
 
 body.account-settings-open { overflow: hidden; }
 .account-home-country { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; font-size: 19px; line-height: 1; }
+
+
+.account-settings-push {
+    display: grid;
+    gap: 7px;
+    padding-top: 3px;
+}
+.account-settings-push button {
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid rgba(126, 220, 166, .55);
+    border-radius: 6px;
+    color: #eafff0;
+    background: linear-gradient(145deg, #17643f, #10452e);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+}
+.account-settings-push button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+.account-settings-push small {
+    color: #aebfd0;
+    font-size: 10px;
+    line-height: 1.45;
+}
