@@ -1,0 +1,1103 @@
+/* =========================================================
+   ALBUM TABLIC — KONTROLER FORMULARZA
+   Obsługa dodawania, edycji i zapisu kart.
+   Uruchamiany po zalogowaniu i pobraniu kolekcji.
+   ========================================================= */
+
+function initializeAlbumFormController() {
+        /* =================================================
+           ELEMENTY FORMULARZA
+           ================================================= */
+
+        const addButton =
+            document.getElementById(
+                "add-sticker-btn"
+            );
+
+        const form =
+            document.getElementById(
+                "sticker-form"
+            );
+
+        const saveButton =
+            document.getElementById(
+                "save-sticker-btn"
+            );
+
+        const countrySelect =
+            document.getElementById(
+                "sticker-country"
+            );
+
+        const plateInput =
+            document.getElementById(
+                "sticker-plate"
+            );
+
+        const locationInput =
+            document.getElementById(
+                "sticker-location"
+            );
+
+        const locationCountrySelect =
+            document.getElementById(
+                "sticker-location-country"
+            );
+
+        const ownerSelect =
+            document.getElementById(
+                "sticker-owner"
+            );
+
+        const giftFromField =
+            document.getElementById("guest-source-field");
+
+        const giftFromInput =
+            document.getElementById("sticker-gift-from");
+
+        function updateGuestSourceVisibility() {
+            if (giftFromField) {
+                giftFromField.hidden =
+                    !ownerSelect || ownerSelect.value !== "guest";
+            }
+        }
+
+        if (ownerSelect) {
+            ownerSelect.addEventListener(
+                "change",
+                updateGuestSourceVisibility
+            );
+        }
+
+        updateGuestSourceVisibility();
+
+
+        /* =================================================
+           OTWIERANIE FORMULARZA
+           ================================================= */
+
+        if (
+            addButton &&
+            form
+        ) {
+
+            addButton.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        form.hasAttribute(
+                            "hidden"
+                        )
+                    ) {
+
+                        // Każde ręczne otwarcie formularza rozpoczyna tryb
+                        // dodawania nowej karty, a nie kontynuuje poprzednią edycję.
+                        resetEditMode();
+                        if (saveButton) {
+                            saveButton.textContent = "DODAJ TABLICĘ";
+                        }
+
+                        form.removeAttribute(
+                            "hidden"
+                        );
+
+                        addButton.textContent =
+                            "− ZAMKNIJ";
+
+                        if (typeof createFrenchDepartmentSelect === "function") {
+            createFrenchDepartmentSelect();
+        }
+                        updateGuestSourceVisibility();
+
+                    }
+
+                    else {
+
+                        form.setAttribute(
+                            "hidden",
+                            ""
+                        );
+
+                        addButton.textContent =
+                            "+ DODAJ TABLICĘ";
+
+                        resetEditMode();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           ROZPOZNAWANIE TABLICY
+           ================================================= */
+
+        if (
+            plateInput &&
+            countrySelect
+        ) {
+
+            plateInput.addEventListener(
+                "input",
+                function () {
+
+                    const plate =
+                        plateInput.value.trim();
+
+
+                    if (!plate) {
+                        return;
+                    }
+
+
+                    const frenchDepartmentSelect =
+                        document.getElementById(
+                            "french-department"
+                        );
+
+
+                    const frenchDepartment =
+                        countrySelect.value === "FR" &&
+                        frenchDepartmentSelect
+                            ? frenchDepartmentSelect.value
+                            : "";
+
+
+                    findCity(
+                        countrySelect.value,
+                        plate,
+                        frenchDepartment
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           ZMIANA KRAJU
+           ================================================= */
+
+        if (
+            countrySelect &&
+            plateInput
+        ) {
+
+            countrySelect.addEventListener(
+                "change",
+                function () {
+
+                    if (typeof createFrenchDepartmentSelect === "function") {
+            createFrenchDepartmentSelect();
+        }
+
+
+                    const plate =
+                        plateInput.value.trim();
+
+
+                    if (!plate) {
+                        return;
+                    }
+
+
+                    const frenchDepartmentSelect =
+                        document.getElementById(
+                            "french-department"
+                        );
+
+
+                    const frenchDepartment =
+                        countrySelect.value === "FR" &&
+                        frenchDepartmentSelect
+                            ? frenchDepartmentSelect.value
+                            : "";
+
+
+                    findCity(
+                        countrySelect.value,
+                        plate,
+                        frenchDepartment
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           ZAPIS / EDYCJA
+           ================================================= */
+
+        if (saveButton) {
+
+            saveButton.addEventListener(
+                "click",
+                async function () {
+
+                    // Zapamiętaj tryb przed zapisem — przy dodawaniu nowej karty
+                    // formularz pozostaje otwarty, a przy edycji zamyka się jak dotychczas.
+                    const wasEditing = Boolean(editingStickerId);
+
+                    const country =
+                        countrySelect
+                            ? countrySelect.value
+                            : "";
+
+
+                    const plate =
+                        plateInput
+                            ? plateInput.value
+                                .trim()
+                                .toUpperCase()
+                            : "";
+
+
+                    const location =
+                        locationInput
+                            ? locationInput.value.trim()
+                            : "";
+
+                    const locationCountry =
+                        locationCountrySelect
+                            ? locationCountrySelect.value
+                            : "";
+
+
+                    const owner =
+                        country === "UZ"
+                            ? "special"
+                            : ownerSelect
+                                ? ownerSelect.value
+                                : "green";
+
+                    const giftFrom =
+                        owner === "guest" && giftFromInput
+                            ? giftFromInput.value.trim()
+                            : "";
+
+
+                    /* -------------------------------------
+                       FRANCJA
+                       ------------------------------------- */
+
+                    const frenchDepartmentSelect =
+                        document.getElementById(
+                            "french-department"
+                        );
+
+
+                    const frenchDepartment =
+                        country === "FR" &&
+                        frenchDepartmentSelect
+                            ? frenchDepartmentSelect.value
+                            : "";
+
+
+                    /* -------------------------------------
+                       WALIDACJA KRAJU
+                       ------------------------------------- */
+
+                    if (!country) {
+
+                        alert(
+                            "Wybierz kraj."
+                        );
+
+                        return;
+
+                    }
+
+
+                    /* -------------------------------------
+                       WALIDACJA TABLICY
+                       ------------------------------------- */
+
+                    if (!plate) {
+
+                        alert(
+                            "Wpisz numer tablicy."
+                        );
+
+                        if (plateInput) {
+                            plateInput.focus();
+                        }
+
+                        return;
+
+                    }
+
+
+                    /* -------------------------------------
+                       WALIDACJA MIEJSCA
+                       ------------------------------------- */
+
+                    if (!location) {
+
+                        alert(
+                            "Wpisz miejsce, w którym znalazłeś tablicę."
+                        );
+
+                        if (locationInput) {
+                            locationInput.focus();
+                        }
+
+                        return;
+
+                    }
+
+                    if (!locationCountry) {
+                        alert("Wybierz kraj, w którym znalazłeś tablicę.");
+                        if (locationCountrySelect) locationCountrySelect.focus();
+                        return;
+                    }
+
+
+                    /* -------------------------------------
+                       FRANCJA
+                       ------------------------------------- */
+
+                    if (
+                        country === "FR" &&
+                        !frenchDepartment
+                    ) {
+
+                        alert(
+                            "Wybierz departament dla francuskiej tablicy."
+                        );
+
+                        if (
+                            frenchDepartmentSelect
+                        ) {
+
+                            frenchDepartmentSelect.focus();
+
+                        }
+
+                        return;
+
+                    }
+
+
+                    /* =================================================
+                       DUPLIKAT
+                       ================================================= */
+
+                    const duplicate =
+                        findDuplicateSticker(
+                            country,
+                            plate,
+                            editingStickerId
+                        );
+
+
+                    if (duplicate) {
+
+                        alert(
+                            "Ta tablica jest już w kolekcji!\n\n" +
+                            country +
+                            " " +
+                            plate +
+                            "\n\n" +
+                            "Nie dodaję duplikatu."
+                        );
+
+                        return;
+
+                    }
+
+
+                    /* =================================================
+                       POCHODZENIE
+                       ================================================= */
+
+                    const detectedCity =
+                        findCity(
+                            country,
+                            plate,
+                            frenchDepartment
+                        );
+
+
+                    /* =================================================
+                       STAŁA RZADKOŚĆ
+                       ================================================= */
+
+                    const fixedStars =
+                        getFixedCountryStars(
+                            country
+                        );
+
+
+                    /* =================================================
+                       FALLBACK
+                       ================================================= */
+
+                    const fallbackStars =
+                        getFallbackCountryStars(
+                            country
+                        );
+
+
+                    /* =================================================
+                       BRAK POCHODZENIA
+                       ================================================= */
+
+                    if (
+                        !detectedCity &&
+                        fixedStars === null &&
+                        fallbackStars === null
+                    ) {
+
+                        const continueWithoutOrigin =
+                            confirm(
+                                "Nie udało się rozpoznać miejscowości pochodzenia tablicy.\n\n" +
+                                "Tablica zostanie dodana bez automatycznej odległości.\n\n" +
+                                "Czy chcesz kontynuować?"
+                            );
+
+
+                        if (
+                            !continueWithoutOrigin
+                        ) {
+
+                            return;
+
+                        }
+
+                    }
+
+
+                    /* =================================================
+                       BLOKADA PRZYCISKU
+                       ================================================= */
+
+                    saveButton.disabled =
+                        true;
+
+
+                    const oldButtonText =
+                        saveButton.textContent;
+
+
+                    saveButton.textContent =
+                        "OBLICZANIE ODLEGŁOŚCI...";
+
+
+                    /* =================================================
+                       ODLEGŁOŚĆ
+                       ================================================= */
+
+                    let distanceResult =
+                        null;
+
+
+                    /* =================================================
+                       KRAJ STAŁY
+                       ================================================= */
+
+                    if (
+                        !detectedCity &&
+                        fixedStars !== null
+                    ) {
+
+                        distanceResult = {
+
+                            kilometers:
+                                null,
+
+                            distanceText:
+                                null,
+
+                            stars:
+                                fixedStars,
+
+                            starsText:
+                                "★".repeat(
+                                    fixedStars
+                                )
+
+                        };
+
+                    }
+
+
+                    /* =================================================
+                       FALLBACK
+                       ================================================= */
+
+                    else if (
+                        !detectedCity &&
+                        fallbackStars !== null
+                    ) {
+
+                        distanceResult = {
+
+                            kilometers:
+                                null,
+
+                            distanceText:
+                                null,
+
+                            stars:
+                                fallbackStars,
+
+                            starsText:
+                                "★".repeat(
+                                    fallbackStars
+                                )
+
+                        };
+
+                    }
+
+
+                    /* =================================================
+                       NORMALNE LICZENIE
+                       ================================================= */
+
+                    else if (
+                        detectedCity
+                    ) {
+
+                        try {
+
+                            distanceResult =
+                                await calculateStickerDistance(
+                                    country,
+                                    detectedCity,
+                                    location,
+                                    locationCountry
+                                );
+
+                        }
+
+                        catch (error) {
+
+                            console.error(
+                                "Błąd obliczania odległości:",
+                                error
+                            );
+
+                            distanceResult =
+                                null;
+
+                        }
+
+                    }
+
+
+                    /* =================================================
+                       AWARYJNE GWIAZDKI, GDY TRASY NIE MA
+                       ================================================= */
+
+                    if (
+                        detectedCity &&
+                        distanceResult &&
+                        fixedStars !== null
+                    ) {
+                        distanceResult.stars = fixedStars;
+                        distanceResult.starsText =
+                            "★".repeat(fixedStars);
+                    }
+
+                    if (
+                        !distanceResult &&
+                        fixedStars !== null
+                    ) {
+                        distanceResult = {
+                            kilometers: null,
+                            distanceText: null,
+                            stars: fixedStars,
+                            starsText: "★".repeat(fixedStars)
+                        };
+                    } else if (
+                        !distanceResult &&
+                        fallbackStars !== null
+                    ) {
+                        distanceResult = {
+                            kilometers: null,
+                            distanceText: null,
+                            stars: fallbackStars,
+                            starsText: "★".repeat(fallbackStars)
+                        };
+                    }
+
+
+                    /* =================================================
+                       PRZYCISK
+                       ================================================= */
+
+                    saveButton.disabled =
+                        false;
+
+
+                    saveButton.textContent =
+                        oldButtonText;
+
+
+                    /* =================================================
+                       EDYCJA
+                       ================================================= */
+
+                    if (
+                        editingStickerId
+                    ) {
+
+                        const index =
+                            stickersCache.findIndex(
+                                function (sticker) {
+
+                                    return (
+                                        String(sticker.id) ===
+                                        String(editingStickerId)
+                                    );
+
+                                }
+                            );
+
+
+                        if (
+                            index !== -1
+                        ) {
+
+                            const oldSticker =
+                                stickersCache[index];
+
+
+                            const updatedSticker = {
+
+                                ...oldSticker,
+
+                                country:
+                                    country,
+
+                                plate:
+                                    plate,
+
+                                location:
+                                    location,
+
+                                location_country:
+                                    locationCountry,
+
+                                origin:
+                                    detectedCity ||
+                                    "",
+
+                                department:
+                                    country === "FR"
+                                        ? frenchDepartment
+                                        : oldSticker.department || "",
+
+                                owner:
+                                    owner,
+
+                                gift_from:
+                                    giftFrom || null,
+
+                                kilometers:
+                                    distanceResult
+                                        ? distanceResult.kilometers
+                                        : null,
+
+                                stars:
+                                    distanceResult
+                                        ? distanceResult.stars
+                                        : 0
+
+                            };
+
+
+                            try {
+
+                                await updateStickerInSupabase(
+                                    updatedSticker
+                                );
+
+                                stickersCache[index] =
+                                    updatedSticker;
+
+                            }
+
+                            catch (error) {
+
+                                console.error(
+                                    "Błąd aktualizacji naklejki:",
+                                    error
+                                );
+
+                                alert(
+                                    "Nie udało się zapisać zmian w bazie.\n\n" +
+                                    error.message
+                                );
+
+                                return;
+
+                            }
+
+                        }
+
+
+                        editingStickerId =
+                            null;
+
+
+                        /* -----------------------------------------
+                           KOMUNIKAT
+                           ----------------------------------------- */
+
+                        let message =
+                            "Tablica została zaktualizowana!\n\n" +
+                            country +
+                            " " +
+                            plate +
+                            "\nZnaleziono: " +
+                            location;
+
+
+                        if (
+                            country === "FR" &&
+                            frenchDepartment
+                        ) {
+
+                            message +=
+                                "\nDepartament: " +
+                                frenchDepartment;
+
+                        }
+
+
+                        if (
+                            detectedCity
+                        ) {
+
+                            message +=
+                                "\nPochodzenie: " +
+                                detectedCity;
+
+                        }
+
+
+                        if (
+                            fixedStars !== null ||
+                            fallbackStars !== null
+                        ) {
+
+                            const stars =
+                                fixedStars !== null
+                                    ? fixedStars
+                                    : fallbackStars;
+
+
+                            message +=
+                                "\nRzadkość: " +
+                                "★".repeat(
+                                    stars
+                                );
+
+                        }
+
+                        else if (
+                            distanceResult
+                        ) {
+
+                            message +=
+                                "\nOdległość drogowa: " +
+                                distanceResult.distanceText +
+                                "\nRzadkość: " +
+                                distanceResult.starsText;
+
+                        }
+
+
+                        alert(
+                            message
+                        );
+
+                    }
+
+
+                    /* =================================================
+                       NOWA KARTA
+                       ================================================= */
+
+                    else {
+
+                        const sticker = {
+
+                            id:
+                                generateStickerId(),
+
+                            country:
+                                country,
+
+                            plate:
+                                plate,
+
+                            location:
+                                location,
+
+                            location_country:
+                                locationCountry,
+
+                            origin:
+                                detectedCity ||
+                                "",
+
+                            department:
+                                country === "FR"
+                                    ? frenchDepartment
+                                    : "",
+
+                            owner:
+                                owner,
+
+                            gift_from:
+                                giftFrom || null,
+
+                            date:
+                                new Date()
+                                    .toISOString(),
+
+                            kilometers:
+                                distanceResult
+                                    ? distanceResult.kilometers
+                                    : null,
+
+                            stars:
+                                distanceResult
+                                    ? distanceResult.stars
+                                    : 0
+
+                        };
+
+
+                        try {
+
+                            await saveSticker(
+                                sticker
+                            );
+
+                        }
+
+                        catch (error) {
+
+                            console.error(
+                                "Błąd zapisu naklejki:",
+                                error
+                            );
+
+                            alert(
+                                "Nie udało się zapisać naklejki w bazie.\n\n" +
+                                error.message
+                            );
+
+                            return;
+
+                        }
+
+
+                        /* -----------------------------------------
+                           KOMUNIKAT
+                           ----------------------------------------- */
+
+                        let message =
+                            "Tablica została dodana do kolekcji!\n\n" +
+                            country +
+                            " " +
+                            plate +
+                            "\nZnaleziono: " +
+                            location;
+
+
+                        if (
+                            country === "FR" &&
+                            frenchDepartment
+                        ) {
+
+                            message +=
+                                "\nDepartament: " +
+                                frenchDepartment;
+
+                        }
+
+
+                        if (
+                            detectedCity
+                        ) {
+
+                            message +=
+                                "\nPochodzenie: " +
+                                detectedCity;
+
+                        }
+
+
+                        if (
+                            fixedStars !== null ||
+                            fallbackStars !== null
+                        ) {
+
+                            const stars =
+                                fixedStars !== null
+                                    ? fixedStars
+                                    : fallbackStars;
+
+
+                            message +=
+                                "\nRzadkość: " +
+                                "★".repeat(
+                                    stars
+                                );
+
+                        }
+
+                        else if (
+                            distanceResult
+                        ) {
+
+                            message +=
+                                "\nOdległość drogowa: " +
+                                distanceResult.distanceText +
+                                "\nRzadkość: " +
+                                distanceResult.starsText;
+
+                        }
+
+                        else {
+
+                            message +=
+                                "\nOdległość: nie udało się obliczyć.";
+
+                        }
+
+
+                        alert(
+                            message
+                        );
+
+                    }
+
+
+                    /* =================================================
+                       CZYSZCZENIE
+                       ================================================= */
+
+                    if (plateInput) {
+
+                        plateInput.value =
+                            "";
+
+                    }
+
+
+                    if (locationInput) {
+
+                        locationInput.value =
+                            "";
+
+                    }
+
+                    if (locationCountrySelect) {
+                        locationCountrySelect.value = "";
+                    }
+
+                    if (giftFromInput) {
+                        giftFromInput.value = "";
+                    }
+
+                    if (ownerSelect) {
+                        ownerSelect.value = "green";
+                    }
+
+                    updateGuestSourceVisibility();
+
+
+                    if (form) {
+
+                        if (wasEditing) {
+                            form.setAttribute("hidden", "");
+                        } else {
+                            form.removeAttribute("hidden");
+                        }
+
+                    }
+
+
+                    if (addButton) {
+
+                        addButton.textContent = wasEditing
+                            ? "+ DODAJ TABLICĘ"
+                            : "− ZAMKNIJ";
+
+                    }
+
+
+                    const frenchWrapper =
+                        document.getElementById(
+                            "french-department-wrapper"
+                        );
+
+
+                    if (
+                        frenchWrapper
+                    ) {
+
+                        frenchWrapper.remove();
+
+                    }
+
+
+                    editingStickerId =
+                        null;
+
+                    refreshAlbumView();
+
+                    // Po dodaniu nowej karty zawsze wracamy do pierwszej
+                    // rozkładówki i jawnie pokazujemy formularz. Nie opieramy
+                    // widoczności wyłącznie na stanie przycisku lub poprzedniej edycji.
+                    if (!wasEditing) {
+
+                        const frontmatter =
+                            document.getElementById("album-frontmatter");
+
+                        const spread =
+                            document.getElementById("album-spread");
+
+                        const frontmatterNavigation =
+                            document.querySelector(".album-frontmatter-navigation");
+
+                        const pagination =
+                            document.getElementById("album-pagination");
+
+                        if (frontmatter) frontmatter.hidden = false;
+                        if (frontmatterNavigation) frontmatterNavigation.hidden = false;
+                        if (spread) spread.hidden = true;
+                        if (pagination) pagination.hidden = true;
+
+                        if (form) {
+                            form.removeAttribute("hidden");
+                            form.style.removeProperty("display");
+                        }
+
+                        if (addButton) {
+                            addButton.textContent = "− ZAMKNIJ";
+                        }
+
+                        setFrontmatterMobilePage("form");
+                    }
+
+                }
+            );
+
+        }
+
+
+}
