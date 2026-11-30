@@ -54,7 +54,7 @@
     ))];
     let profiles = [];
     if (ids.length) {
-      const result = await client.from("account_profiles").select("user_id,username").in("user_id", ids);
+      const result = await client.from("account_profiles").select("user_id,username,avatar_path").in("user_id", ids);
       if (result.error) throw result.error;
       profiles = result.data || [];
     }
@@ -74,7 +74,22 @@
   function makeUserRow(username, detail, actions, userId) {
     const row = element("div", "row");
     if (userId) row.dataset.friendId = userId;
-    row.append(element("div", "mini", "👤"));
+    const avatar = element("div", "mini", "👤");
+    const profile = userId && state.profileMap ? state.profileMap.get(userId) : null;
+    if (profile && profile.avatar_path) {
+      const avatarUrl = client.storage.from("avatars").getPublicUrl(profile.avatar_path).data.publicUrl;
+      if (avatarUrl) {
+        avatar.textContent = "";
+        avatar.classList.add("mini-has-avatar");
+        const image = element("img");
+        image.src = avatarUrl + (avatarUrl.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(profile.avatar_path);
+        image.alt = "";
+        image.loading = "lazy";
+        image.onerror = () => { avatar.replaceChildren(); avatar.textContent = "👤"; avatar.classList.remove("mini-has-avatar"); };
+        avatar.append(image);
+      }
+    }
+    row.append(avatar);
     const text = element("div", "rowtext");
     const nameLine = element("div", "friend-name-line");
     if (userId) {
@@ -129,13 +144,31 @@
 
   async function refreshOwnStats() {
     const [profile, count] = await Promise.all([
-      client.from("account_profiles").select("username").eq("user_id", state.user.id).maybeSingle(),
+      client.from("account_profiles").select("username,avatar_path").eq("user_id", state.user.id).maybeSingle(),
       client.from("stickers").select("id", { count: "exact", head: true }).eq("user_id", state.user.id)
     ]);
     if (profile.error) throw profile.error;
     if (count.error) throw count.error;
     state.profile = profile.data;
     $("my-username").textContent = profile.data ? profile.data.username : "Kolekcjoner";
+    const ownAvatar = document.querySelector(".profile .avatar");
+    if (ownAvatar) {
+      ownAvatar.replaceChildren();
+      if (profile.data && profile.data.avatar_path) {
+        const avatarUrl = client.storage.from("avatars").getPublicUrl(profile.data.avatar_path).data.publicUrl;
+        if (avatarUrl) {
+          const image = element("img");
+          image.src = avatarUrl + (avatarUrl.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(profile.data.avatar_path);
+          image.alt = "Awatar profilu";
+          image.onerror = () => { ownAvatar.replaceChildren(); ownAvatar.textContent = "👤"; };
+          ownAvatar.append(image);
+        } else {
+          ownAvatar.textContent = "👤";
+        }
+      } else {
+        ownAvatar.textContent = "👤";
+      }
+    }
     $("my-card-count").textContent = String(count.count || 0);
   }
 
@@ -150,7 +183,7 @@
     $("friend-search-button").disabled = true;
     setStatus("Szukam kolekcjonerów…");
     const result = await client.from("account_profiles")
-      .select("user_id,username")
+      .select("user_id,username,avatar_path")
       .ilike("username", "%" + term.replace(/[\\%_]/g, "\\$&") + "%")
       .neq("user_id", state.user.id)
       .order("username")
@@ -168,6 +201,8 @@
     }
 
     result.data.forEach((profile) => {
+      if (!state.profileMap) state.profileMap = new Map();
+      state.profileMap.set(profile.user_id, profile);
       const relation = state.relations.find((row) =>
         row.requester_id === profile.user_id || row.recipient_id === profile.user_id
       );
