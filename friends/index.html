@@ -13,7 +13,7 @@
   <style>
     :root{color-scheme:dark;--navy:#0b1f3a;--panel:#122b49;--line:#294562;--muted:#a9bbcd;--gold:#e4bd68}
     *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07172a,#102d4b 60%,#0b1f3a);color:#f4f7fb;font-family:Arial,sans-serif;min-height:100vh}
-    .community{max-width:980px;margin:auto;padding:20px 16px 48px}.community:has(.collection-panel:not([hidden])){max-width:1600px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+    .community{max-width:980px;margin:auto;padding:20px 16px 48px}.community:has(.collection-panel:not([hidden])){max-width:1600px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.top-mail{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}.top-mail .back{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;max-width:100%}
     .brand{font-weight:800;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:2px;margin-top:4px}
     a{color:inherit}.back{border:1px solid var(--line);border-radius:9px;padding:10px 13px;text-decoration:none;font-size:12px}
     .hero{padding:25px 22px;border:1px solid #34516e;border-radius:18px;background:linear-gradient(120deg,#183958,#102741);margin-bottom:18px}
@@ -27,10 +27,10 @@
     .search{display:flex;gap:8px}.search input{min-width:0;flex:1;background:#091d32;border:1px solid #3a5875;border-radius:9px;padding:12px;color:white}.action{background:#d7b66c;color:#17283a;border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}.action.secondary{background:#294562;color:#f4f7fb;border:1px solid #46627e}.action.danger{background:#542d37;color:#ffdce2;border:1px solid #82414e}.action:disabled{opacity:.55;cursor:wait}
     .notice{font-size:12px;color:#c1d0df;line-height:1.5;background:#0b2037;border-left:3px solid var(--gold);padding:11px 12px;border-radius:5px;margin-top:14px}
     .section-label{color:var(--muted);font-size:10px;letter-spacing:1.5px;margin:0 0 12px}.status{min-height:18px;font-size:12px;color:#b9d8f0;margin-top:12px}.status.error{color:#ffb7bd}.status.success{color:#9be0c4}
-    .empty{color:var(--muted);font-size:12px;line-height:1.5;padding:8px 0}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions .action{font-size:10px;padding:7px 9px}
+    .empty{color:var(--muted);font-size:12px;line-height:1.5;padding:8px 0}.row-actions{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:6px}.row-actions .action{font-size:10px;padding:7px 9px;white-space:nowrap}
     .collection-panel[hidden]{display:none}.friend-gallery-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0 8px}.friend-gallery-tools label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}.friend-gallery-tools select{max-width:100%;background:#091d32;border:1px solid #3a5875;border-radius:8px;padding:10px;color:#fff}.friend-page-info{font-size:11px;color:var(--muted);margin:8px 0;text-align:center}.friend-gallery-pagination{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}.friend-gallery-pagination[hidden]{display:none}.friend-gallery-pagination button:disabled{opacity:.4;cursor:default}.friend-page-status{font-size:10px;color:var(--muted);text-align:center}.friend-gallery-tools select{min-width:150px}.friend-sticker-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}.collection-panel{grid-column:1/-1;width:100%}.friend-sticker-grid .sticker{width:100%;min-width:0;min-height:265px;height:auto}.friend-sticker-grid .plate{max-width:100%}
     @media(min-width:701px) and (max-width:1100px){.friend-sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    @media(max-width:700px){.grid{grid-template-columns:1fr}.community{padding:14px 12px 36px}.hero{padding:22px 18px}.top{margin-bottom:18px}.back{font-size:10px;padding:9px}.stats{gap:6px}.stat{padding:10px 4px}.row{align-items:flex-start}.row-actions{justify-content:flex-end}.friend-sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.friend-sticker-grid .sticker{min-height:235px;padding:11px 8px 9px}}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.community{padding:14px 12px 36px}.hero{padding:22px 18px}.top{margin-bottom:18px;align-items:flex-start}.top-mail{gap:7px}.back{font-size:10px;padding:9px}.stats{gap:6px}.stat{padding:10px 4px}.row{align-items:center}.row-actions{justify-content:flex-end}.friend-sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.friend-sticker-grid .sticker{min-height:235px;padding:11px 8px 9px}}
   
     .friend-name-line{display:flex;align-items:center;gap:7px;min-width:0}
     .friend-online-indicator{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#32e47b;box-shadow:0 0 8px rgba(50,228,123,.8)}
@@ -45,7 +45,7 @@
       <div class="top-mail"><a class="back" href="../messages/index.html" aria-label="Wiadomości">✉️ WIADOMOŚCI <span id="community-message-unread" class="unread" hidden>0</span></a><a class="back" href="../album.html">← WRÓĆ DO ALBUMU</a></div>
     </header>
     <section class="hero">
-      <div class="eyebrow">WERSJA 7.0 · SPOŁECZNOŚĆ</div>
+      <div class="eyebrow">SPOŁECZNOŚĆ</div>
       <h1>Łączy nas pasja do tablic.</h1>
       <p>Wyszukuj kolekcjonerów, wysyłaj zaproszenia i buduj własną listę znajomych. Albumy pozostają oddzielne, a prywatne zdjęcia nie są udostępniane.</p><div id="community-online" class="online-count" role="status" aria-live="polite"><span class="online-dot" aria-hidden="true"></span>Łączenie ze statusem online…</div>
     </section>

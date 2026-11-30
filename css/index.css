@@ -492,7 +492,6 @@
 .album-loading-screen { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 38%, rgba(39, 91, 143, .48), transparent 48%), linear-gradient(155deg, #102d4b 0%, #091d33 58%, #050f1d 100%); opacity: 1; visibility: visible; transition: opacity .35s ease, visibility .35s ease; }
 .album-loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .album-loading-content { display: flex; width: min(330px, 100%); flex-direction: column; align-items: center; text-align: center; }
-.album-loading-logo { display: block; width: 112px; height: 112px; margin-bottom: 27px; object-fit: cover; border-radius: 50%; clip-path: circle(49%); filter: drop-shadow(0 9px 22px rgba(0, 0, 0, .38)); }
 .album-loading-name { color: #f0f7ff; font-family: 'Keep Calm', Georgia, serif; font-size: 25px; font-weight: 700; letter-spacing: 3px; text-shadow: 0 3px 12px rgba(0, 0, 0, .38); }
 .album-loading-edition { margin-top: 9px; color: #9dc8ee; font-size: 10px; letter-spacing: 3px; }
 .album-loading-message { margin: 43px 0 17px; color: #e2edf8; font-size: 13px; letter-spacing: .3px; }
