@@ -20,7 +20,9 @@ function initializeAlbumSearch() {
    const foundName=getGlobalCountryName(sticker.location_country);
    const originName=getGlobalCountryName(sticker.country);
    const searchable=[sticker.plate,sticker.location,sticker.origin,sticker.department,sticker.country,originName,sticker.location_country,foundName].map(normalize).join(" ");
-   if(query&&!searchable.includes(query))return false;
+   const compactPlate=normalize(sticker.plate).replace(/[\\s-]/g,"");
+   const compactQuery=query.replace(/[\\s-]/g,"");
+   if(query&&!searchable.includes(query)&&!compactPlate.includes(compactQuery))return false;
    if(foundQuery) {
     const code=String(sticker.location_country||"").toUpperCase();
     const selectedCode=resolveGlobalCountryCode(foundInput.value);
