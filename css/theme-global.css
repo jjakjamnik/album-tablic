@@ -314,3 +314,58 @@ body.scanner-page[data-album-theme="light"] label { color:#493722 !important; }
   .collection-heading-row { align-items:flex-start; flex-direction:column; gap:9px; }
   .collection-heading-row #close-friend-collection { width:100%; }
 }
+
+
+/* Mocniejsze selektory: wspolny styl ma pierwszenstwo nad lokalnymi stylami podstron */
+html[data-album-theme="light"] body.community-page :is(.back,.action,.send,.friend,.tab,button),
+html[data-album-theme="light"] body.messages-page :is(.back,.action,.send,.friend,.tab,button),
+html[data-album-theme="light"] body.help-page .help-footer a,
+html[data-album-theme="light"] body.scanner-page :is(button,.scanner-actions a),
+html[data-album-theme="light"] body .album-v3-header :is(.country-back,#album-logout-button) {
+  color:#392b1d !important; background:linear-gradient(180deg,#fffaf0,#e6d7bd) !important;
+  border:1px solid #b99d70 !important; border-radius:6px !important;
+  box-shadow:0 2px 5px rgba(75,58,35,.12),inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+html[data-album-theme="dark"] body.community-page :is(.back,.action,.send,.friend,.tab,button),
+html[data-album-theme="dark"] body.messages-page :is(.back,.action,.send,.friend,.tab,button),
+html[data-album-theme="dark"] body.help-page .help-footer a,
+html[data-album-theme="dark"] body.scanner-page :is(button,.scanner-actions a),
+html[data-album-theme="dark"] body .album-v3-header :is(.country-back,#album-logout-button) {
+  color:#f0f2f4 !important; background:linear-gradient(180deg,#46515c,#303942) !important;
+  border:1px solid #697783 !important; border-radius:6px !important;
+  box-shadow:0 2px 5px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+html[data-album-theme="night"] body.community-page :is(.back,.action,.send,.friend,.tab,button),
+html[data-album-theme="night"] body.messages-page :is(.back,.action,.send,.friend,.tab,button),
+html[data-album-theme="night"] body.help-page .help-footer a,
+html[data-album-theme="night"] body.scanner-page :is(button,.scanner-actions a),
+html[data-album-theme="night"] body .album-v3-header :is(.country-back,#album-logout-button) {
+  color:#e2edf8 !important; background:linear-gradient(180deg,#29445f,#1b324b) !important;
+  border:1px solid #496987 !important; border-radius:6px !important;
+  box-shadow:0 2px 5px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+html[data-album-theme] body.community-page :is(.back,.action,.send,.friend,.tab,button):hover:not(:disabled),
+html[data-album-theme] body.messages-page :is(.back,.action,.send,.friend,.tab,button):hover:not(:disabled),
+html[data-album-theme] body.help-page .help-footer a:hover,
+html[data-album-theme] body.scanner-page :is(button,.scanner-actions a):hover,
+html[data-album-theme] body .album-v3-header :is(.country-back,#album-logout-button):hover {
+  filter:brightness(1.06); transform:translateY(-1px);
+}
+html[data-album-theme="light"] body.community-page .hero,
+html[data-album-theme="light"] body.messages-page .hero,
+html[data-album-theme="light"] body.help-page .help-hero,
+html[data-album-theme="light"] body.scanner-page .scanner {
+  border:1px solid #bda77e !important; box-shadow:0 9px 24px rgba(75,58,35,.1),inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+html[data-album-theme="dark"] body.community-page .hero,
+html[data-album-theme="dark"] body.messages-page .hero,
+html[data-album-theme="dark"] body.help-page .help-hero,
+html[data-album-theme="dark"] body.scanner-page .scanner {
+  border:1px solid #65717c !important; box-shadow:0 9px 24px rgba(0,0,0,.22) !important;
+}
+html[data-album-theme="night"] body.community-page .hero,
+html[data-album-theme="night"] body.messages-page .hero,
+html[data-album-theme="night"] body.help-page .help-hero,
+html[data-album-theme="night"] body.scanner-page .scanner {
+  border:1px solid #496987 !important; box-shadow:0 9px 24px rgba(0,0,0,.25) !important;
+}
