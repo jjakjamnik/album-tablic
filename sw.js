@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-star-reconciliation";
+const CACHE_NAME = "album-tablic-v8.0-card-hover-reveal-40px";
 
 const APP_SHELL_FILES = [
     "./",
