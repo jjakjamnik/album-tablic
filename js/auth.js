@@ -25,6 +25,119 @@
     let sessionPromise = null;
     let passwordRecoveryMode = false;
 
+    let presenceChannel = null;
+    let presenceUserId = null;
+    let presenceStartPromise = null;
+
+    async function resolveUsername(user) {
+        if (!user) return "konto kolekcjonera";
+        try {
+            const result = await client.from("account_profiles")
+                .select("username")
+                .eq("user_id", user.id)
+                .maybeSingle();
+            if (!result.error && result.data && result.data.username) return result.data.username;
+        } catch (error) {
+            console.warn("Nie udało się pobrać loginu profilu:", error);
+        }
+        return user.user_metadata && user.user_metadata.username
+            ? user.user_metadata.username
+            : "konto kolekcjonera";
+    }
+
+    async function updateUsernameLabels(user) {
+        const username = await resolveUsername(user);
+        const homeLabel = document.getElementById("cover-auth-user");
+        const albumLabel = document.getElementById("album-auth-email");
+        if (homeLabel && cachedUser && cachedUser.id === user.id) {
+            homeLabel.textContent = "ZALOGOWANO: " + username;
+        }
+        if (albumLabel && cachedUser && cachedUser.id === user.id) {
+            albumLabel.textContent = "ZALOGOWANO: " + username;
+        }
+    }
+
+    function updateCommunityOnlineCount() {
+        const target = document.getElementById("community-online");
+        if (!target || !presenceChannel) return;
+        const uniqueUsers = new Set();
+        Object.values(presenceChannel.presenceState()).flat().forEach(function (entry) {
+            if (entry && entry.userKey) uniqueUsers.add(entry.userKey);
+        });
+        const count = uniqueUsers.size;
+        target.innerHTML = '<span class="online-dot" aria-hidden="true"></span><strong>' +
+            count + '</strong> ' + (count === 1 ? 'osoba online' : 'osób online');
+    }
+
+    async function startOnlinePresence(user) {
+        if (!user) return;
+        if (presenceChannel && presenceUserId === user.id) return;
+        if (presenceStartPromise) return presenceStartPromise;
+
+        presenceStartPromise = (async function () {
+            try {
+                if (presenceChannel) await stopOnlinePresence();
+                const digest = await crypto.subtle.digest(
+                    "SHA-256",
+                    new TextEncoder().encode(user.id)
+                );
+                const userKey = Array.from(new Uint8Array(digest))
+                    .map(function (value) { return value.toString(16).padStart(2, "0"); })
+                    .join("");
+                const channel = client.channel("album-tablic-community-online", {
+                    config: { presence: { key: userKey } }
+                });
+                presenceChannel = channel;
+                presenceUserId = user.id;
+                channel.on("presence", { event: "sync" }, updateCommunityOnlineCount);
+
+                const result = await new Promise(function (resolve) {
+                    channel.subscribe(async function (status) {
+                        if (status === "SUBSCRIBED") {
+                            try {
+                                await channel.track({
+                                    userKey: userKey,
+                                    activeAt: new Date().toISOString()
+                                });
+                                resolve("SUBSCRIBED");
+                            } catch (error) {
+                                resolve("CHANNEL_ERROR");
+                            }
+                        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+                            resolve(status);
+                        }
+                    });
+                });
+
+                if (result !== "SUBSCRIBED") throw new Error("Nie udało się uruchomić statusu online.");
+                updateCommunityOnlineCount();
+            } catch (error) {
+                console.warn("Status online niedostępny:", error);
+                const target = document.getElementById("community-online");
+                if (target) target.innerHTML = '<span class="online-dot offline" aria-hidden="true"></span> Status online niedostępny';
+                if (presenceChannel) {
+                    try { await client.removeChannel(presenceChannel); } catch (removeError) {}
+                }
+                presenceChannel = null;
+                presenceUserId = null;
+            } finally {
+                presenceStartPromise = null;
+            }
+        })();
+
+        return presenceStartPromise;
+    }
+
+    async function stopOnlinePresence() {
+        const channel = presenceChannel;
+        presenceChannel = null;
+        presenceUserId = null;
+        if (!channel) return;
+        try { await channel.untrack(); } catch (error) {}
+        try { await client.removeChannel(channel); } catch (error) {}
+    }
+
+
     async function requireSession() {
         if (cachedUser) return cachedUser;
         if (sessionPromise) return sessionPromise;
@@ -95,7 +208,9 @@
         if (form) form.hidden = true;
         if (recovery) recovery.hidden = true;
         if (loggedIn) loggedIn.hidden = false;
-        if (userLabel) userLabel.textContent = "ZALOGOWANO: " + (user.email || "konto kolekcjonera");
+        if (userLabel) userLabel.textContent = "ZALOGOWANO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
+        updateUsernameLabels(user);
+        startOnlinePresence(user);
         if (openAlbum) openAlbum.hidden = false;
         setStatus("Twoja kolekcja jest gotowa.", "success");
     }
@@ -404,7 +519,9 @@
         const email = document.getElementById("album-auth-email");
         const logout = document.getElementById("album-logout-button");
 
-        if (email) email.textContent = user.email || "ZALOGOWANO";
+        if (email) email.textContent = "ZALOGOWANO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
+        updateUsernameLabels(user);
+        startOnlinePresence(user);
         controls.hidden = false;
 
         if (logout) {
@@ -426,6 +543,12 @@
 
     client.auth.onAuthStateChange(function (event, session) {
         cachedUser = session && session.user ? session.user : null;
+        if (cachedUser) {
+            startOnlinePresence(cachedUser);
+            updateUsernameLabels(cachedUser);
+        } else if (event === "SIGNED_OUT") {
+            stopOnlinePresence();
+        }
 
         if (event === "SIGNED_IN" && session && session.user &&
             document.getElementById("cover-auth-form") && !passwordRecoveryMode) {
@@ -449,5 +572,12 @@
     document.addEventListener("DOMContentLoaded", function () {
         initializeIndexAuth();
         initializeAlbumAuth();
+        client.auth.getSession().then(function (result) {
+            if (result.data && result.data.session && result.data.session.user) {
+                cachedUser = result.data.session.user;
+                startOnlinePresence(cachedUser);
+                updateUsernameLabels(cachedUser);
+            }
+        });
     });
 })();
