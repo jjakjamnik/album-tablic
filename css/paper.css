@@ -1,0 +1,278 @@
+
+/* =========================================================
+   ALBUM 3.0 — PAPIER KOLEKCJONERSKI
+   Faktura, włókna, zagniecenia i naturalne światło
+   ========================================================= */
+
+.album-v3 .album-page {
+    position: relative;
+    isolation: isolate;
+
+    background-color: var(--page-color, var(--book-paper));
+
+    background-image:
+        radial-gradient(
+            ellipse at 18% 12%,
+            rgba(255,255,255,.22),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(0,0,0,.07),
+            transparent 55%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,.025) 0px,
+            transparent 1px,
+            transparent 5px
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.10),
+            transparent 45%,
+            rgba(0,0,0,.045)
+        );
+}
+
+/* =========================================================
+   WŁÓKNA PAPIERU
+   ========================================================= */
+
+.album-v3 .album-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    pointer-events: none;
+    opacity: .17;
+
+    background-image:
+        radial-gradient(
+            rgba(70,55,35,.22) .45px,
+            transparent .9px
+        ),
+        radial-gradient(
+            rgba(255,255,255,.55) .5px,
+            transparent 1px
+        ),
+        repeating-linear-gradient(
+            92deg,
+            transparent 0px,
+            rgba(80,65,45,.035) 1px,
+            transparent 2px,
+            transparent 13px
+        );
+
+    background-size:
+        7px 7px,
+        11px 11px,
+        100% 100%;
+
+    background-position:
+        1px 2px,
+        4px 5px,
+        0 0;
+
+    mix-blend-mode: multiply;
+}
+
+/* =========================================================
+   NATURALNE ZAGNIECENIA I ZAŁAMANIA ŚWIATŁA
+   ========================================================= */
+
+.album-v3 .album-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    pointer-events: none;
+    opacity: .42;
+
+    background-image:
+        linear-gradient(
+            137deg,
+            transparent 0%,
+            transparent 47%,
+            rgba(70,55,35,.07) 48%,
+            rgba(255,255,255,.19) 48.4%,
+            transparent 49.2%
+        ),
+        linear-gradient(
+            24deg,
+            transparent 0%,
+            transparent 61%,
+            rgba(70,55,35,.045) 61.5%,
+            rgba(255,255,255,.12) 62%,
+            transparent 63%
+        ),
+        radial-gradient(
+            ellipse at 78% 28%,
+            rgba(255,255,255,.12),
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 22% 76%,
+            rgba(65,50,35,.07),
+            transparent 28%
+        );
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%;
+
+    mix-blend-mode: multiply;
+}
+
+/* ZAWARTOŚĆ NAD FAKTURĄ */
+
+.album-v3 .album-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   ALBUM 3.0 — REALISTYCZNE PRZEWRACANIE KARTEK
+   ========================================================= */
+
+.album-v3-main {
+    perspective: 2600px;
+    perspective-origin: 50% 50%;
+    transform-style: preserve-3d;
+}
+
+/* CAŁA OBRACANA KARTKA */
+
+.paper-turn-sheet {
+    position: absolute;
+    z-index: 100;
+
+    display: block;
+    box-sizing: border-box;
+
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+
+    pointer-events: none;
+
+    will-change: transform;
+
+    transition:
+        transform 1500ms cubic-bezier(.45, .05, .2, 1),
+        filter 1500ms ease;
+
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.14));
+}
+
+/* PRZEDNIA STRONA KARTKI */
+
+.paper-turn-front {
+    position: absolute !important;
+    inset: 0;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transform: rotateY(0deg) translateZ(0.5px);
+
+    box-shadow: none !important;
+}
+
+/* TYLNA STRONA KARTKI */
+
+.paper-turn-back {
+    position: absolute;
+    inset: 0;
+
+    box-sizing: border-box;
+
+    background-color: #eee5d2;
+
+    background-image:
+        radial-gradient(
+            ellipse at 20% 15%,
+            rgba(255,255,255,.35),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 90% 90%,
+            rgba(80,60,35,.09),
+            transparent 60%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(80,60,35,.025) 0px,
+            transparent 1px,
+            transparent 5px
+        );
+
+    border: 1px solid rgba(100,80,55,.2);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transform: rotateY(180deg) translateZ(0.5px);
+}
+
+/* PRAWA KARTKA — PRZEWRACANIE W LEWO */
+
+.paper-turn-next {
+    transform-origin: left center;
+    transform: rotateY(0deg);
+}
+
+.paper-turn-next.paper-turn-active {
+    transform: rotateY(-180deg);
+
+    filter: drop-shadow(-8px 4px 10px rgba(0,0,0,.24));
+}
+
+/* LEWA KARTKA — PRZEWRACANIE W PRAWO */
+
+.paper-turn-previous {
+    transform-origin: right center;
+    transform: rotateY(0deg);
+}
+
+.paper-turn-previous.paper-turn-active {
+    transform: rotateY(180deg);
+
+    filter: drop-shadow(8px 4px 10px rgba(0,0,0,.24));
+}
+
+
+/* =========================================================
+   TELEFONY — ANIMACJĘ 3D DOPRACUJEMY OSOBNO
+   ========================================================= */
+
+@media (max-width: 750px) {
+    .paper-turn-sheet {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   OGRANICZENIE RUCHU
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .paper-turn-sheet {
+        transition-duration: 1ms;
+    }
+}
