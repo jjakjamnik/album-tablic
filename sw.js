@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-friend-status-dots";
+const CACHE_NAME = "album-tablic-v8.0-friend-desktop-spread";
 
 const APP_SHELL_FILES = [
     "./",

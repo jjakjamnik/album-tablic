@@ -363,7 +363,7 @@
   const friendMobileQuery = window.matchMedia("(max-width: 750px), (pointer: coarse)");
 
   function friendPageSize() {
-    return friendMobileQuery.matches ? 20 : 30;
+    return friendMobileQuery.matches ? 20 : 60;
   }
 
   function getFilteredFriendCards() {

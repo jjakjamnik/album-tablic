@@ -13,7 +13,7 @@
   <style>
     :root{color-scheme:dark;--navy:#0b1f3a;--panel:#122b49;--line:#294562;--muted:#a9bbcd;--gold:#e4bd68}
     *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07172a,#102d4b 60%,#0b1f3a);color:#f4f7fb;font-family:Arial,sans-serif;min-height:100vh}
-    .community{max-width:980px;margin:auto;padding:20px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+    .community{max-width:980px;margin:auto;padding:20px 16px 48px}.community:has(.collection-panel:not([hidden])){max-width:1900px}.community:has(.collection-panel:not([hidden])) .grid{display:none}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
     .brand{font-weight:800;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:2px;margin-top:4px}
     a{color:inherit}.back{border:1px solid var(--line);border-radius:9px;padding:10px 13px;text-decoration:none;font-size:12px}
     .hero{padding:25px 22px;border:1px solid #34516e;border-radius:18px;background:linear-gradient(120deg,#183958,#102741);margin-bottom:18px}
@@ -28,8 +28,8 @@
     .notice{font-size:12px;color:#c1d0df;line-height:1.5;background:#0b2037;border-left:3px solid var(--gold);padding:11px 12px;border-radius:5px;margin-top:14px}
     .section-label{color:var(--muted);font-size:10px;letter-spacing:1.5px;margin:0 0 12px}.status{min-height:18px;font-size:12px;color:#b9d8f0;margin-top:12px}.status.error{color:#ffb7bd}.status.success{color:#9be0c4}
     .empty{color:var(--muted);font-size:12px;line-height:1.5;padding:8px 0}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions .action{font-size:10px;padding:7px 9px}
-    .collection-panel[hidden]{display:none}.friend-gallery-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0 8px}.friend-gallery-tools label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}.friend-gallery-tools select{max-width:100%;background:#091d32;border:1px solid #3a5875;border-radius:8px;padding:10px;color:#fff}.friend-page-info{font-size:11px;color:var(--muted);margin:8px 0;text-align:center}.friend-gallery-pagination{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}.friend-gallery-pagination[hidden]{display:none}.friend-gallery-pagination button:disabled{opacity:.4;cursor:default}.friend-page-status{font-size:10px;color:var(--muted);text-align:center}.friend-gallery-tools select{min-width:150px}.friend-sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.friend-sticker-grid .sticker{width:100%;min-width:0;min-height:265px;height:auto}.friend-sticker-grid .plate{max-width:100%}
-    @media(max-width:700px){.grid{grid-template-columns:1fr}.community{padding:14px 12px 36px}.hero{padding:22px 18px}.top{margin-bottom:18px}.back{font-size:10px;padding:9px}.stats{gap:6px}.stat{padding:10px 4px}.row{align-items:flex-start}.row-actions{justify-content:flex-end}.friend-sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.friend-sticker-grid .sticker{min-height:235px;padding:11px 8px 9px}}
+    .collection-panel[hidden]{display:none}.friend-gallery-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0 8px}.friend-gallery-tools label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}.friend-gallery-tools select{max-width:100%;background:#091d32;border:1px solid #3a5875;border-radius:8px;padding:10px;color:#fff}.friend-page-info{font-size:11px;color:var(--muted);margin:8px 0;text-align:center}.friend-gallery-pagination{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}.friend-gallery-pagination[hidden]{display:none}.friend-gallery-pagination button:disabled{opacity:.4;cursor:default}.friend-page-status{font-size:10px;color:var(--muted);text-align:center}.friend-gallery-tools select{min-width:150px}.friend-sticker-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;margin-top:16px}.friend-sticker-grid .sticker{width:100%;min-width:0;min-height:265px;height:auto}.friend-sticker-grid .plate{max-width:100%}
+    @media(max-width:700px){.community:has(.collection-panel:not([hidden])){max-width:980px}.community:has(.collection-panel:not([hidden])) .grid{display:grid}.grid{grid-template-columns:1fr}.community{padding:14px 12px 36px}.hero{padding:22px 18px}.top{margin-bottom:18px}.back{font-size:10px;padding:9px}.stats{gap:6px}.stat{padding:10px 4px}.row{align-items:flex-start}.row-actions{justify-content:flex-end}.friend-sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.friend-sticker-grid .sticker{min-height:235px;padding:11px 8px 9px}}
   
     .friend-name-line{display:flex;align-items:center;gap:7px;min-width:0}
     .friend-online-indicator{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#32e47b;box-shadow:0 0 8px rgba(50,228,123,.8)}
@@ -85,16 +85,6 @@
           <p class="status" id="community-status" role="status" aria-live="polite"></p>
           <div class="notice">Wyszukiwarka pokazuje wyłącznie nicki. Adresy e-mail i prywatne zdjęcia nie są udostępniane.</div>
         </section>
-        <section class="panel collection-panel" id="friend-collection-panel" hidden>
-          <h2 id="friend-collection-title">ALBUM ZNAJOMEGO</h2>
-          <button type="button" class="action secondary" id="close-friend-collection">← WRÓĆ DO ZNAJOMYCH</button>
-          <div class="friend-gallery-tools"><label for="friend-country-filter">KRAJ / TYP:<select id="friend-country-filter"><option value="ALL">Wszystkie</option></select></label><label for="friend-stars-filter">GWIAZDKI:<select id="friend-stars-filter"><option value="">Wszystkie</option></select></label></div>
-          <div id="friend-page-info" class="friend-page-info">Ładowanie…</div>
-          <div id="friend-pagination-top" class="friend-gallery-pagination" hidden></div>
-          <div id="friend-collection-list" class="sticker-grid friend-sticker-grid"></div>
-          <div id="friend-pagination-bottom" class="friend-gallery-pagination" hidden></div>
-          <p class="muted">Podgląd zawiera dane kart, ale nigdy prywatne zdjęcia.</p>
-        </section>
         <section class="panel">
           <h2>JAK TO DZIAŁA?</h2>
           <div class="row"><div class="mini">🔎</div><div class="rowtext">Wyszukaj osobę po dokładnym nicku lub jego fragmencie.</div></div>
@@ -108,6 +98,16 @@
         </section>
       </div>
     </div>
+        <section class="panel collection-panel" id="friend-collection-panel" hidden>
+          <h2 id="friend-collection-title">ALBUM ZNAJOMEGO</h2>
+          <button type="button" class="action secondary" id="close-friend-collection">← WRÓĆ DO ZNAJOMYCH</button>
+          <div class="friend-gallery-tools"><label for="friend-country-filter">KRAJ / TYP:<select id="friend-country-filter"><option value="ALL">Wszystkie</option></select></label><label for="friend-stars-filter">GWIAZDKI:<select id="friend-stars-filter"><option value="">Wszystkie</option></select></label></div>
+          <div id="friend-page-info" class="friend-page-info">Ładowanie…</div>
+          <div id="friend-pagination-top" class="friend-gallery-pagination" hidden></div>
+          <div id="friend-collection-list" class="sticker-grid friend-sticker-grid"></div>
+          <div id="friend-pagination-bottom" class="friend-gallery-pagination" hidden></div>
+          <p class="muted">Podgląd zawiera dane kart, ale nigdy prywatne zdjęcia.</p>
+        </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
   <script src="../js/auth.js"></script>
