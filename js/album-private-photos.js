@@ -1,123 +1,112 @@
 /* =========================================================
-   PRYWATNE ZDJĘCIE — TEST KARTY UZBEKISTANU
-   Jedno zdjęcie, jedna karta, jedno konto właściciela.
+   ALBUM TABLIC — PRYWATNE ZDJĘCIA KART
+   Każda karta może mieć własne zdjęcie w prywatnym Storage.
+   Dostęp: wyłącznie właściciel danej karty.
    ========================================================= */
 (function () {
     "use strict";
 
     const BUCKET = "private-plate-photos";
-    const OWNER_ID = "1e24c04f-9068-4d96-bb22-7c6ff1b0efc2";
-    const STICKER_ID = "mwxn3us2-0s52ve0x";
-    const OBJECT_PATH = OWNER_ID + "/UZ/" + STICKER_ID + ".jpg";
     const MAX_FILE_SIZE = 5 * 1024 * 1024;
-    const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+    const FILE_TYPES = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+    };
+    const EXTENSIONS = ["jpg", "png", "webp"];
 
     let fileInput = null;
     let activeButton = null;
-    let checking = false;
-
-    function isTargetCard(sticker) {
-        return Boolean(
-            sticker &&
-            sticker.id === STICKER_ID &&
-            sticker.country === "UZ" &&
-            window.albumAuth &&
-            window.albumAuth.currentUser &&
-            window.albumAuth.currentUser.id === OWNER_ID
-        );
-    }
+    let activeSticker = null;
+    let photoIndexPromise = null;
+    const photoIndex = new Map();
 
     function getClient() {
         return window.albumAuth && window.albumAuth.client;
     }
 
-    async function openPrivatePhoto(button) {
-        const client = getClient();
-        if (!client) return;
-
-        button.disabled = true;
-        try {
-            const { data, error } = await client.storage
-                .from(BUCKET)
-                .createSignedUrl(OBJECT_PATH, 300);
-
-            if (error || !data || !data.signedUrl) {
-                button.classList.remove("is-ready");
-                button.classList.add("is-empty");
-                button.title = "Dodaj prywatne zdjęcie tej tablicy";
-                button.textContent = "📷";
-                button.disabled = false;
-                alert("Nie znaleziono jeszcze zdjęcia. Dotknij ikonę aparatu ponownie, aby wybrać plik.");
-                return;
-            }
-
-            // Nawigacja w tej samej karcie omija blokowanie popupów na telefonach.
-            window.location.assign(data.signedUrl);
-        } catch (error) {
-            alert("Nie udało się otworzyć prywatnego zdjęcia: " + error.message);
-        } finally {
-            button.disabled = false;
-        }
+    function getCurrentUser() {
+        return window.albumAuth && window.albumAuth.currentUser;
     }
 
-    async function uploadSelectedFile(file) {
-        if (!file || !activeButton) return;
+    function getCardDetails(sticker) {
+        const user = getCurrentUser();
+        if (!user || !sticker || !sticker.id || !sticker.country) return null;
 
-        if (!ALLOWED_TYPES.includes(file.type)) {
-            alert("Wybierz zdjęcie JPG, PNG lub WebP.");
-            return;
+        const id = String(sticker.id);
+        const country = String(sticker.country).toUpperCase();
+
+        // Identyfikatory i kody krajów muszą być bezpieczne jako segmenty ścieżki.
+        if (!/^[A-Za-z0-9_-]+$/.test(id) || !/^[A-Z]{2,3}$/.test(country)) {
+            return null;
         }
 
-        if (file.size > MAX_FILE_SIZE) {
-            alert("Zdjęcie jest za duże. Maksymalny rozmiar to 5 MB.");
-            return;
-        }
+        return {
+            userId: user.id,
+            id: id,
+            country: country,
+            folder: user.id + "/" + country
+        };
+    }
+
+    function getObjectPath(details, extension) {
+        return details.folder + "/" + details.id + "." + extension;
+    }
+
+    async function loadPhotoIndex() {
+        if (photoIndexPromise) return photoIndexPromise;
 
         const client = getClient();
-        if (!client) {
-            alert("Nie znaleziono aktywnej sesji Supabase. Zaloguj się ponownie.");
-            return;
-        }
+        const user = getCurrentUser();
+        if (!client || !user) throw new Error("Brak aktywnej sesji.");
 
-        const button = activeButton;
-        button.disabled = true;
-        button.textContent = "…";
+        photoIndexPromise = (async function () {
+            photoIndex.clear();
+
+            // Najpierw pobieramy katalogi krajów, a potem listę zdjęć w każdym z nich.
+            const { data: folders, error: folderError } = await client.storage
+                .from(BUCKET)
+                .list(user.id, { limit: 1000 });
+
+            if (folderError) throw folderError;
+
+            const countryFolders = (folders || []).filter(function (entry) {
+                return entry && !entry.id && /^[A-Z]{2,3}$/.test(entry.name || "");
+            });
+
+            const results = await Promise.all(countryFolders.map(function (folder) {
+                return client.storage
+                    .from(BUCKET)
+                    .list(user.id + "/" + folder.name, { limit: 1000 });
+            }));
+
+            results.forEach(function (result, index) {
+                if (result.error) throw result.error;
+
+                (result.data || []).forEach(function (file) {
+                    if (!file || !file.id || !file.name) return;
+
+                    const match = file.name.match(/^([A-Za-z0-9_-]+)\.(jpg|png|webp)$/i);
+                    if (!match) return;
+
+                    const stickerId = match[1];
+                    const extension = match[2].toLowerCase();
+                    const country = countryFolders[index].name;
+                    photoIndex.set(
+                        stickerId,
+                        user.id + "/" + country + "/" + stickerId + "." + extension
+                    );
+                });
+            });
+
+            return photoIndex;
+        })();
 
         try {
-            // Usunięcie poprzedniej wersji pozwala bezpiecznie zastąpić testowe zdjęcie.
-            const { error: removeError } = await client.storage
-                .from(BUCKET)
-                .remove([OBJECT_PATH]);
-
-            if (removeError) throw removeError;
-
-            const { error: uploadError } = await client.storage
-                .from(BUCKET)
-                .upload(OBJECT_PATH, file, {
-                    contentType: file.type,
-                    upsert: false,
-                    cacheControl: "3600"
-                });
-
-            if (uploadError) throw uploadError;
-
-            button.classList.remove("is-empty");
-            button.classList.add("is-ready");
-            button.textContent = "📷";
-            button.title = "Otwórz prywatne zdjęcie tablicy";
-            button.setAttribute("aria-label", "Otwórz prywatne zdjęcie tablicy Uzbekistan");
-            alert("Prywatne zdjęcie tablicy UZ zostało zapisane na Twoim koncie.");
+            return await photoIndexPromise;
         } catch (error) {
-            console.error("Błąd prywatnego zdjęcia UZ:", error);
-            button.classList.remove("is-ready");
-            button.classList.add("is-empty");
-            button.textContent = "📷";
-            button.title = "Dodaj prywatne zdjęcie tej tablicy";
-            alert("Nie udało się przesłać zdjęcia: " + (error.message || "spróbuj ponownie."));
-        } finally {
-            button.disabled = false;
-            fileInput.value = "";
-            activeButton = null;
+            photoIndexPromise = null;
+            throw error;
         }
     }
 
@@ -135,59 +124,180 @@
         document.body.appendChild(fileInput);
     }
 
-    async function initializeButton(button) {
-        if (checking) return;
-        checking = true;
-        try {
-            const client = getClient();
-            if (!client) return;
+    function showButtonAsEmpty(button, sticker) {
+        button.dataset.photoPath = "";
+        button.classList.remove("is-ready");
+        button.classList.add("is-empty");
+        button.textContent = "📷";
+        button.title = "Dodaj prywatne zdjęcie tej karty";
+        button.setAttribute(
+            "aria-label",
+            "Dodaj prywatne zdjęcie tablicy " + sticker.country + " " + (sticker.plate || "")
+        );
+    }
 
+    function showButtonAsReady(button, sticker, path) {
+        button.dataset.photoPath = path;
+        button.classList.remove("is-empty");
+        button.classList.add("is-ready");
+        button.textContent = "📷";
+        button.title = "Otwórz zdjęcie; przytrzymaj ikonę, aby je zmienić";
+        button.setAttribute(
+            "aria-label",
+            "Otwórz prywatne zdjęcie tablicy " + sticker.country + " " + (sticker.plate || "")
+        );
+    }
+
+    async function openPrivatePhoto(button) {
+        const client = getClient();
+        const path = button.dataset.photoPath;
+        if (!client || !path) return;
+
+        button.disabled = true;
+        try {
             const { data, error } = await client.storage
                 .from(BUCKET)
-                .createSignedUrl(OBJECT_PATH, 300);
+                .createSignedUrl(path, 300);
 
-            if (!error && data && data.signedUrl) {
-                button.classList.remove("is-empty");
-                button.classList.add("is-ready");
-                button.title = "Otwórz prywatne zdjęcie tablicy";
-                button.setAttribute("aria-label", "Otwórz prywatne zdjęcie tablicy Uzbekistan");
-            } else {
-                button.classList.remove("is-ready");
-                button.classList.add("is-empty");
-                button.title = "Dodaj prywatne zdjęcie tej tablicy";
-                button.setAttribute("aria-label", "Dodaj prywatne zdjęcie tablicy Uzbekistan");
+            if (error || !data || !data.signedUrl) {
+                button.dataset.photoPath = "";
+                showButtonAsEmpty(button, activeSticker || { country: "", plate: "" });
+                alert("Nie udało się odnaleźć zdjęcia. Możesz dodać je ponownie.");
+                return;
             }
+
+            // Ta sama karta przeglądarki — działa również na telefonach bez popupów.
+            window.location.assign(data.signedUrl);
+        } catch (error) {
+            alert("Nie udało się otworzyć zdjęcia: " + (error.message || "spróbuj ponownie."));
         } finally {
-            checking = false;
+            button.disabled = false;
+        }
+    }
+
+    function openFilePicker(sticker, button) {
+        activeSticker = sticker;
+        activeButton = button;
+        ensureFileInput();
+
+        // Wywołanie synchronicznie w reakcji na kliknięcie / długie przytrzymanie.
+        fileInput.value = "";
+        fileInput.click();
+    }
+
+    async function uploadSelectedFile(file) {
+        if (!file || !activeButton || !activeSticker) return;
+
+        const extension = FILE_TYPES[file.type];
+        if (!extension) {
+            alert("Wybierz zdjęcie JPG, PNG lub WebP.");
+            return;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+            alert("Zdjęcie jest za duże. Maksymalny rozmiar to 5 MB.");
+            return;
+        }
+
+        const client = getClient();
+        const details = getCardDetails(activeSticker);
+        const button = activeButton;
+        const sticker = activeSticker;
+
+        if (!client || !details) {
+            alert("Nie znaleziono aktywnego konta lub prawidłowej karty. Zaloguj się ponownie.");
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "…";
+
+        try {
+            await loadPhotoIndex();
+
+            const oldPath = photoIndex.get(details.id);
+            if (oldPath) {
+                const { error: removeError } = await client.storage
+                    .from(BUCKET)
+                    .remove([oldPath]);
+
+                if (removeError) throw removeError;
+                photoIndex.delete(details.id);
+            }
+
+            const newPath = getObjectPath(details, extension);
+            const { error: uploadError } = await client.storage
+                .from(BUCKET)
+                .upload(newPath, file, {
+                    contentType: file.type,
+                    upsert: false,
+                    cacheControl: "3600"
+                });
+
+            if (uploadError) throw uploadError;
+
+            photoIndex.set(details.id, newPath);
+            showButtonAsReady(button, sticker, newPath);
+            alert("Prywatne zdjęcie zostało zapisane przy karcie " + sticker.country + " " + sticker.plate + ".");
+        } catch (error) {
+            console.error("Błąd prywatnego zdjęcia:", error);
+            showButtonAsEmpty(button, sticker);
+            alert("Nie udało się zapisać zdjęcia: " + (error.message || "spróbuj ponownie."));
+        } finally {
+            button.disabled = false;
+            fileInput.value = "";
+            activeButton = null;
+            activeSticker = null;
+        }
+    }
+
+    async function initializeButton(sticker, button) {
+        const details = getCardDetails(sticker);
+        if (!details) {
+            button.disabled = true;
+            button.title = "Zdjęcia dostępne po zalogowaniu";
+            return;
+        }
+
+        try {
+            await loadPhotoIndex();
+            const path = photoIndex.get(details.id);
+
+            if (path) {
+                showButtonAsReady(button, sticker, path);
+            } else {
+                showButtonAsEmpty(button, sticker);
+            }
+        } catch (error) {
+            console.warn("Nie udało się sprawdzić zdjęcia karty:", sticker.id, error);
+            showButtonAsEmpty(button, sticker);
         }
     }
 
     window.initializePrivateStickerPhoto = function (sticker, button) {
-        if (!isTargetCard(sticker)) return;
-
         ensureFileInput();
+
         button.type = "button";
         button.classList.add("sticker-photo-indicator");
         button.classList.add("is-empty");
         button.textContent = "📷";
-        button.title = "Sprawdzanie prywatnego zdjęcia…";
-        button.setAttribute("aria-label", "Prywatne zdjęcie tablicy Uzbekistan");
         button.disabled = false;
 
         button.addEventListener("click", function () {
-            activeButton = button;
-
-            // Przy pustej ikonie otwieramy systemowy wybór pliku
-            // synchronicznie w reakcji na dotknięcie (wymóg Androida/iOS).
-            if (!button.classList.contains("is-ready")) {
-                fileInput.value = "";
-                fileInput.click();
-                return;
+            if (button.dataset.photoPath) {
+                void openPrivatePhoto(button);
+            } else {
+                openFilePicker(sticker, button);
             }
-
-            void openPrivatePhoto(button);
         });
 
-        void initializeButton(button);
+        // Prawy klik / długie przytrzymanie pozwala podmienić istniejące zdjęcie.
+        button.addEventListener("contextmenu", function (event) {
+            if (!button.dataset.photoPath) return;
+            event.preventDefault();
+            openFilePicker(sticker, button);
+        });
+
+        void initializeButton(sticker, button);
     };
 })();
