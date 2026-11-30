@@ -56,18 +56,58 @@ function initializeGlobalCountryPickers() {
  ["sticker-country","sticker-location-country"].forEach(selectId=>{
   const select=document.getElementById(selectId);
   const input=document.getElementById(selectId+"-search");
-  if(!select||!input)return;
+  const list=document.getElementById(selectId+"-search-options");
+  if(!select||!input||!list)return;
   select.replaceChildren();
   const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="— WYBIERZ KRAJ —";select.appendChild(placeholder);
   countries.forEach(country=>{const option=document.createElement("option");option.value=country.code;option.textContent=country.label;select.appendChild(option);});
   select.hidden=true;select.required=false;select.tabIndex=-1;select.setAttribute("aria-hidden","true");
-  const sync=()=>{
-   const next=resolveGlobalCountryCode(input.value), previous=select.value;
-   select.value=next;
-   if(previous!==next)select.dispatchEvent(new Event("change",{bubbles:true}));
-   input.setCustomValidity(input.value.trim()&&!next?"Wybierz państwo z podpowiedzi lub wpisz pełną nazwę albo kod kraju.":"");
+  let activeIndex=-1;
+  let visibleCountries=[];
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pl").trim();
+  const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false");activeIndex=-1;};
+  const choose=country=>{
+   input.value=country.label;select.value=country.code;
+   input.setCustomValidity("");
+   select.dispatchEvent(new Event("change",{bubbles:true}));
+   close();
   };
-  input.addEventListener("input",sync);input.addEventListener("change",sync);input.addEventListener("blur",sync);
+  const render=()=>{
+   const query=normalize(input.value);
+   const current=resolveGlobalCountryCode(input.value);
+   if(current){select.value=current;input.setCustomValidity("");}
+   else {select.value="";input.setCustomValidity(input.value.trim()?"Wybierz państwo z listy podpowiedzi.":"");}
+   visibleCountries=query?countries.filter(country=>normalize(country.name).includes(query)||country.code.toLowerCase().includes(query)).slice(0,12):countries.slice(0,12);
+   list.replaceChildren();activeIndex=-1;
+   visibleCountries.forEach((country,index)=>{
+    const option=document.createElement("button");
+    option.type="button";option.className="global-country-suggestion";option.id=selectId+"-option-"+index;
+    option.setAttribute("role","option");option.textContent=country.label;
+    option.addEventListener("mousedown",event=>event.preventDefault());
+    option.addEventListener("click",()=>choose(country));
+    list.appendChild(option);
+   });
+   const show=Boolean(query)&&visibleCountries.length>0;
+   list.hidden=!show;input.setAttribute("aria-expanded",String(show));
+  };
+  input.addEventListener("input",render);
+  input.addEventListener("focus",()=>{if(input.value.trim())render();});
+  input.addEventListener("keydown",event=>{
+   if(list.hidden)return;
+   if(event.key==="ArrowDown"||event.key==="ArrowUp"){
+    event.preventDefault();activeIndex=(activeIndex+(event.key==="ArrowDown"?1:-1)+visibleCountries.length)%visibleCountries.length;
+    Array.from(list.children).forEach((item,index)=>item.classList.toggle("is-active",index===activeIndex));
+    return;
+   }
+   if(event.key==="Enter"&&activeIndex>=0){event.preventDefault();choose(visibleCountries[activeIndex]);}
+   if(event.key==="Escape")close();
+  });
+  input.addEventListener("blur",()=>{setTimeout(()=>{close();renderValidity();},120);});
+  function renderValidity(){
+   const code=resolveGlobalCountryCode(input.value);select.value=code;
+   input.setCustomValidity(input.value.trim()&&!code?"Wybierz państwo z listy podpowiedzi.":"");
+  }
+  input.addEventListener("change",renderValidity);
   if(select.value)input.value=getGlobalCountryLabel(select.value);
  });
 }
