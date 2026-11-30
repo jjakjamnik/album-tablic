@@ -215,7 +215,7 @@
         if (form) form.hidden = true;
         if (recovery) recovery.hidden = true;
         if (loggedIn) loggedIn.hidden = false;
-        if (userLabel) userLabel.textContent = "ZALOGOWANO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
+        if (userLabel) userLabel.textContent = "LOGIN: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
         window.setTimeout(function () {
             if (cachedUser && cachedUser.id === user.id) {
                 updateUsernameLabels(user);
@@ -530,7 +530,7 @@
         const email = document.getElementById("album-auth-email");
         const logout = document.getElementById("album-logout-button");
 
-        if (email) email.textContent = "ZALOGOWANO: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
+        if (email) email.textContent = "LOGIN: " + ((user.user_metadata && user.user_metadata.username) || "konto kolekcjonera");
         updateUsernameLabels(user);
         startOnlinePresence(user);
         controls.hidden = false;
