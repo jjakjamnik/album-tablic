@@ -195,6 +195,7 @@ document.addEventListener(
         const scanParams = new URLSearchParams(window.location.search);
         const scannedPlate = scanParams.get("scanPlate");
         const scannedCountry = scanParams.get("scanCountry");
+        const scannedDepartment = scanParams.get("scanDepartment");
         if (scannedPlate || scannedCountry) {
             const plateInput = document.getElementById("sticker-plate");
             const countryInput = document.getElementById("sticker-country-search");
@@ -206,6 +207,12 @@ document.addEventListener(
                     countryInput.value = getGlobalCountryLabel(scannedCountry);
                 }
                 countrySelect.dispatchEvent(new Event("change", { bubbles: true }));
+                if (scannedDepartment && scannedCountry === "FR") {
+                    if (typeof createFrenchDepartmentSelect === "function") createFrenchDepartmentSelect();
+                    const departmentSelect = document.getElementById("french-department");
+                    const departmentCode = scannedDepartment.toUpperCase().match(/2A|2B|\d{2,3}/);
+                    if (departmentSelect && departmentCode) departmentSelect.value = departmentCode[0];
+                }
             }
             const form = document.getElementById("sticker-form");
             if (form) form.scrollIntoView({ behavior: "smooth", block: "start" });
