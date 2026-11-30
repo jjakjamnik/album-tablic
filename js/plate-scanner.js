@@ -39,6 +39,14 @@ function cropRegion(img,sx,sy,sw,sh){
  ctx.putImageData(image,0,0);return out;
 }
 function rawRegion(img,sx,sy,sw,sh){const out=document.createElement("canvas");out.width=Math.max(1,Math.round(sw*4));out.height=Math.max(1,Math.round(sh*4));const c=out.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(img,sx,sy,sw,sh,0,0,out.width,out.height);return out}
+function hasBlueBand(img,sx,sy,sw,sh){
+ if(sw<=0||sh<=0)return false;
+ const sample=document.createElement("canvas");sample.width=40;sample.height=20;
+ const ctx=sample.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,sx,sy,sw,sh,0,0,40,20);
+ const pixels=ctx.getImageData(0,0,40,20).data;let blue=0,total=40*20;
+ for(let i=0;i<pixels.length;i+=4){const r=pixels[i],g=pixels[i+1],b=pixels[i+2];if(b>75&&b>r*1.25&&b>g*1.08&&b-r>28)blue++}
+ return blue/total>.16;
+}
 function cleanText(text){return String(text||"").toUpperCase().replace(/[^A-Z0-9 -]/g," ").replace(/\s+/g," ").trim()}
 function guessCountry(text){const tokens=cleanText(text).split(/\s+/).filter(Boolean);for(const token of tokens){if(countries[token])return countries[token]}return ""}
 async function recognizeRegions(regions){
