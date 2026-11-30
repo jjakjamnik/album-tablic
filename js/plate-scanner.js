@@ -61,7 +61,7 @@ $("run-ocr").addEventListener("click",async()=>{
  $("run-ocr").disabled=true;
  try{
   const img=await loadImage(sourceImage),sx=selectionBox.x/selection.clientWidth*img.naturalWidth,sy=selectionBox.y/selection.clientHeight*img.naturalHeight,sw=selectionBox.w/selection.clientWidth*img.naturalWidth,sh=selectionBox.h/selection.clientHeight*img.naturalHeight;
-  const leftW=sw*.19,rightW=sw*.19,mainX=sx+leftW,mainW=sw-leftW-rightW;
+  const leftW=sw*.14,rightW=sw*.14,mainX=sx+leftW,mainW=sw-leftW-rightW;
   const regions={left:rawRegion(img,sx,sy,leftW,sh),plate:cropRegion(img,mainX,sy,mainW,sh),right:rawRegion(img,sx+sw-rightW,sy,rightW,sh)};
   const result=await recognizeRegions(regions);
   $("detected-plate").value=result.plate.replace(/\s+/g," ").trim();
