@@ -445,9 +445,9 @@ function formatDistanceStars(
 
    {
        kilometers: 420,
-       stars: 2,
+       stars: 1,
        distanceText: "420 km",
-       starsText: "★★"
+       starsText: "★"
    }
 
    ========================================================= */
