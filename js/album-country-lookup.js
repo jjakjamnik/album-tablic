@@ -555,51 +555,14 @@ function calculateStarsFromKilometers(
     kilometers
 ) {
 
-    let stars =
-        1;
+    /*
+       Zachowujemy starszą nazwę funkcji dla zgodności,
+       ale progi są identyczne z głównym systemem odległości.
+    */
 
-
-    if (
-        kilometers >= 500
-    ) {
-
-        stars =
-            2;
-
-    }
-
-
-    if (
-        kilometers >= 1000
-    ) {
-
-        stars =
-            3;
-
-    }
-
-
-    if (
-        kilometers >= 1500
-    ) {
-
-        stars =
-            4;
-
-    }
-
-
-    if (
-        kilometers >= 2000
-    ) {
-
-        stars =
-            5;
-
-    }
-
-
-    return stars;
+    return getDistanceStars(
+        Number(kilometers)
+    );
 
 }
 
