@@ -21,8 +21,9 @@
             sticker &&
             sticker.id === STICKER_ID &&
             sticker.country === "UZ" &&
-            window.albumCurrentUser &&
-            window.albumCurrentUser.id === OWNER_ID
+            window.albumAuth &&
+            window.albumAuth.currentUser &&
+            window.albumAuth.currentUser.id === OWNER_ID
         );
     }
 
