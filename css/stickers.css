@@ -902,3 +902,43 @@ inset: 2px;
         font-size: 7px;
     }
 }
+
+
+/* =========================================================
+   IKONA ZDJĘCIA — PODGLĄD WIZUALNY (FUNKCJA NIEAKTYWNA)
+   ========================================================= */
+
+.sticker-photo-indicator {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 20px;
+    margin-left: auto;
+    border: 1px solid var(--card-metal);
+    border-radius: 4px;
+    background: rgba(0,0,0,.13);
+    color: var(--card-text);
+    font-size: 12px;
+    line-height: 1;
+    opacity: .58;
+    filter: grayscale(1);
+    user-select: none;
+    pointer-events: none;
+}
+
+.sticker-photo-indicator.is-ready {
+    opacity: 1;
+    filter: none;
+    background: rgba(25,115,65,.24);
+    border-color: #9de0a9;
+}
+
+@media (max-width: 520px) {
+    .sticker-photo-indicator {
+        flex-basis: 19px;
+        width: 19px;
+        height: 18px;
+        font-size: 11px;
+    }
+}
