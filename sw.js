@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.0-community-branding";
+const CACHE_NAME = "album-tablic-v8.0-home-unread-badge";
 
 const APP_SHELL_FILES = [
     "./",
