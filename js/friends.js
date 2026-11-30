@@ -229,16 +229,88 @@
     if ($("friend-search-input").value.trim()) await searchCollectors($("friend-search-input").value.trim());
   }
 
+  function createFriendStickerCard(card, cardNumber) {
+    const article = element("article", "sticker");
+    const starsValue = Math.max(0, Math.min(5, Number(card.stars) || 0));
+
+    if (card.owner === "special") {
+      article.classList.add("sticker-gold");
+    } else if (card.owner === "guest") {
+      article.classList.add("sticker-purple");
+    } else {
+      article.classList.add(
+        starsValue <= 1 ? "sticker-brown" :
+        starsValue === 2 ? "sticker-blue" :
+        starsValue === 3 ? "sticker-green" :
+        starsValue === 4 ? "sticker-red" : "sticker-black"
+      );
+    }
+
+    const header = element("div", "sticker-header");
+    header.append(element("div", "sticker-collection-name", String(cardNumber).padStart(3, "0")));
+    header.append(element("div", "sticker-country-code", String(card.country || "").toUpperCase()));
+    const edition = element("div", "sticker-edition",
+      card.owner === "special" ? "VIP EDITION" :
+      card.owner === "guest" ? (card.gift_from ? "PREZENT OD: " + card.gift_from : "KARTA GOŚCINNA") :
+      "COLLECTOR EDITION");
+
+    const plate = element("div", "plate plate-" + String(card.country || "").toLowerCase());
+    plate.append(element("div", "plate-country", String(card.country || "").toUpperCase()));
+    const plateNumber = element("div", "plate-number", card.plate || "—");
+    plate.append(plateNumber);
+    if (String(card.country || "").toUpperCase() === "FR" && card.department) {
+      plate.append(element("div", "plate-department", card.department));
+    }
+
+    // Długie numery automatycznie zmniejszają krój, zamiast być obcinane.
+    const plateLength = String(card.plate || "").length;
+    if (plateLength > 8) {
+      plateNumber.style.setProperty(
+        "font-size",
+        Math.max(8, 13 - (plateLength - 8) * 0.8) + "px",
+        "important"
+      );
+      plateNumber.style.setProperty("letter-spacing", "0.1px", "important");
+      plateNumber.style.setProperty("padding-left", "2px", "important");
+      plateNumber.style.setProperty("padding-right", "2px", "important");
+    }
+
+    const originSection = element("div", "sticker-origin-section");
+    originSection.append(element("div", "sticker-section-label", "MIEJSCE POCHODZENIA"));
+    originSection.append(element("div", "plate-origin", card.origin || "—"));
+
+    const meta = element("div", "sticker-meta");
+    const found = element("div", "sticker-location");
+    found.append(element("span", "sticker-meta-label", "ZNALEZIONA W"));
+    found.append(element("strong", "sticker-meta-value",
+      [card.location, card.location_country].filter(Boolean).join(", ") || "—"));
+    const distance = element("div", "sticker-distance");
+    distance.append(element("span", "sticker-meta-label", "ODLEGŁOŚĆ"));
+    distance.append(element("strong", "sticker-meta-value",
+      typeof card.kilometers === "number" && Number.isFinite(card.kilometers)
+        ? Number(card.kilometers).toLocaleString("pl-PL") + " km" : "—"));
+    meta.append(found, distance);
+
+    const stars = element("div", "sticker-stars",
+      card.owner === "special" ? "★★★★★" :
+      card.owner === "guest" ? "❤️❤️❤️❤️❤️" :
+      starsValue ? "★".repeat(starsValue) : "—");
+
+    article.append(header, edition, plate, originSection, meta, stars);
+    return article;
+  }
+
   async function viewFriendCollection(friendId) {
     const panel = $("friend-collection-panel");
     const list = $("friend-collection-list");
     $("friend-collection-title").textContent = "ALBUM: " + profileName(friendId);
+    list.className = "sticker-grid friend-sticker-grid";
     list.replaceChildren(element("div", "empty", "Ładowanie kolekcji…"));
     panel.hidden = false;
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
 
     const result = await client.from("stickers")
-      .select("id,country,plate,location,location_country,stars,date,kilometers,owner")
+      .select("id,country,plate,origin,department,location,location_country,stars,date,kilometers,owner,gift_from")
       .eq("user_id", friendId)
       .order("country")
       .limit(300);
@@ -251,15 +323,7 @@
       showEmpty(list, "Ten album nie zawiera jeszcze kart.");
       return;
     }
-    result.data.forEach((card) => {
-      const item = element("div", "plate-card");
-      const title = [card.country, card.plate].filter(Boolean).join(" · ") || "Tablica bez numeru";
-      item.append(element("strong", "", title));
-      const location = [card.location, card.location_country].filter(Boolean).join(", ");
-      const meta = [location, card.stars ? "★".repeat(Math.max(0, Math.min(5, card.stars))) : "", card.kilometers ? Number(card.kilometers).toLocaleString("pl-PL") + " km" : ""].filter(Boolean).join(" · ");
-      if (meta) item.append(element("small", "", meta));
-      list.append(item);
-    });
+    result.data.forEach((card, index) => list.append(createFriendStickerCard(card, index + 1)));
   }
 
   async function initialize() {
