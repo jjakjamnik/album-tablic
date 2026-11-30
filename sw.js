@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v7.0-friends-1";
+const CACHE_NAME = "album-tablic-v7.0-resend-confirmation-1";
 
 const APP_SHELL_FILES = [
     "./",
