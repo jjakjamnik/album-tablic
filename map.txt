@@ -1,5 +1,5 @@
 ALBUM TABLIC — MAPA PROJEKTU
-WERSJA 5.0 — POPRAWKI WYSZUKIWANIA I PODPOWIEDZI
+WERSJA 5.0 — WYSZUKIWARKA MOBILNA I STRONICOWANIE
 Data: 30.11.2026
 
 ============================================================
@@ -219,6 +219,8 @@ ZMIANY:
 - Osobne wyszukiwanie pochodzenia tablicy oraz miasta, w którym ją znaleziono.
 - Wyszukiwanie po numerze tablicy, regionie, departamencie i kraju znalezienia.
 - Wyszukiwanie tekstowe uruchamia się od dwóch wpisanych znaków.
+- Wyniki wyszukiwarki są stronicowane: 30 kart na desktopie i 20 na urządzeniach mobilnych.
+- Pole miasta znalezienia obsługuje także zdarzenia klawiatury i wyszukiwania na urządzeniach mobilnych.
 - Podpowiedzi państw w formularzu rozwijają się automatycznie podczas wpisywania.
 - Filtr kraju znalezienia oraz rzadkości 1–5 gwiazdek.
 - Państwa świata są dostępne w formularzu przez podpowiedzi; europejski spis treści pozostaje bez zmian.
