@@ -129,8 +129,7 @@ async function recalculateLegacyRoadDistanceCards() {
     }
 
     if (updated > 0) {
-        updateCountryCounters();
-        updateCountryCardStates();
+
         refreshAlbumView();
     }
 
