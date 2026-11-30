@@ -229,7 +229,7 @@
     if ($("friend-search-input").value.trim()) await searchCollectors($("friend-search-input").value.trim());
   }
 
-  function createFriendStickerCard(card) {
+  function createFriendStickerCard(card, cardNumber) {
     const article = element("article", "sticker");
     const starsValue = Math.max(0, Math.min(5, Number(card.stars) || 0));
 
@@ -247,7 +247,7 @@
     }
 
     const header = element("div", "sticker-header");
-    header.append(element("div", "sticker-collection-name", " "));
+    header.append(element("div", "sticker-collection-name", String(cardNumber).padStart(3, "0")));
     header.append(element("div", "sticker-country-code", String(card.country || "").toUpperCase()));
     const edition = element("div", "sticker-edition",
       card.owner === "special" ? "VIP EDITION" :
@@ -323,7 +323,7 @@
       showEmpty(list, "Ten album nie zawiera jeszcze kart.");
       return;
     }
-    result.data.forEach((card) => list.append(createFriendStickerCard(card)));
+    result.data.forEach((card, index) => list.append(createFriendStickerCard(card, index + 1)));
   }
 
   async function initialize() {
