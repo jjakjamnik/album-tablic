@@ -538,3 +538,25 @@ PDF — załącznik nr 12 (rysunki i geometria):
 https://api.sejm.gov.pl/eli/acts/DU/2024/1709/text/O/D20241709.pdf#page=53
 PDF — załącznik nr 13 (wyróżniki):
 https://api.sejm.gov.pl/eli/acts/DU/2024/1709/text/O/D20241709.pdf#page=79
+
+
+11.4 Postęp implementacji renderera — 2026-12-01
+- Renderer przeszedł z arbitralnego centrowania grup tekstu na pozycjonowanie
+  znaków w osobnych polach o szerokości 47 mm (litery) i 43 mm (cyfry).
+- Dodano reguły układu dla wszystkich 14 odmian zwyczajnych tablic
+  samochodowych jednorzędowych z tabeli pod rysunkiem 9.
+- Wyróżnik powiatu jest wyszukiwany jako najdłuższy pasujący klucz
+  w istniejącej bazie countries/polska.js (np. ZGL → Goleniów).
+- Pole legalizacyjne jest rysowane jako cienki obrys 18 × 30 mm,
+  symetrycznie w przerwie c, z dolną krawędzią 42 mm od dołu tablicy.
+- Euroband oparto na rysunku 8: niebieskie pole 40 mm, koło gwiazd
+  o średnicy 30 mm, gwiazdy o wymiarze 5 mm, znak PL o wysokości 20 mm
+  i szerokości 27 mm. Zachowano biały margines płyty i wewnętrzne obrzeże.
+- Service Worker otrzymał osobny wpis do cache dla plate-renderer-pl.js
+  oraz nową nazwę cache, aby wymusić pobranie modułu po wdrożeniu.
+- Nadal PARTIAL: kształty znaków rejestracyjnych są renderowane fontem
+  systemowym o dopasowanej szerokości, a nie odrębnymi glifami wektorowymi
+  odtworzonymi z rysunku 7. To jest następny etap i blokuje deklarację
+  zgodności wizualnej 1:1.
+- Nie wykonano jeszcze porównania renderu z fotografią ZGL 85675 ani
+  testu wizualnego w przeglądarce. Nie scalać do main przed tym testem.
