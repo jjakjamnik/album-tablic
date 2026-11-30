@@ -4,7 +4,7 @@
    WERSJA 4.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v5-modular-core-12";
+const CACHE_NAME = "album-tablic-v5-modular-core-13";
 
 const APP_SHELL_FILES = [
     "./",
@@ -12,28 +12,28 @@ const APP_SHELL_FILES = [
     "./album.html",
     "./manifest.json",
 
-    "./style.css",
-    "./index.css",
-    "./paper.css",
-    "./stickers.css",
-    "./plates.css",
-    "./album.css",
+    "./css/style.css",
+    "./css/index.css",
+    "./css/paper.css",
+    "./css/stickers.css",
+    "./css/plates.css",
+    "./css/album.css",
 
-    "./album-country-lookup.js",
-    "./album-storage.js",
-    "./album-rarity.js",
-    "./album-editing.js",
-    "./album-collection.js",
-    "./script.js",
-    "./album-form.js",
-    "./album-form-controller.js",
-    "./album-cards.js",
-    "./album-stats.js",
-    "./album-navigation.js",
-    "./album-renderer.js",
-    "./auth.js",
-    "./paper.js",
-    "./distance.js",
+    "./js/album-country-lookup.js",
+    "./js/album-storage.js",
+    "./js/album-rarity.js",
+    "./js/album-editing.js",
+    "./js/album-collection.js",
+    "./js/script.js",
+    "./js/album-form.js",
+    "./js/album-form-controller.js",
+    "./js/album-cards.js",
+    "./js/album-stats.js",
+    "./js/album-navigation.js",
+    "./js/album-renderer.js",
+    "./js/auth.js",
+    "./js/paper.js",
+    "./js/distance.js",
 
     "./countries/austria.js",
     "./countries/bialorus.js",
