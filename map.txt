@@ -1,0 +1,204 @@
+ALBUM TABLIC — MAPA PROJEKTU
+WERSJA 5.0 — STRUKTURA PO REFAKTORYZACJI
+Data: 30.11.2026
+
+============================================================
+1. PLIK GŁÓWNY — KATALOG GŁÓWNY
+============================================================
+
+album.html
+  Główna aplikacja albumu po zalogowaniu. Zawiera formularz dodawania
+  tablic, spis treści, rozkładówki krajów, kieszonki i miejsca na karty.
+  Ładuje skrypty krajowe, moduły z js/ oraz arkusze z css/.
+
+index.html
+  Okładka aplikacji i ekran konta: logowanie, zakładanie konta,
+  odzyskiwanie hasła, wylogowanie i przejście do albumu.
+
+manifest.json
+  Konfiguracja instalowanej aplikacji PWA: nazwa, ikony, adres startowy,
+  tryb wyświetlania i skrót do albumu.
+
+sw.js
+  Service Worker. Obsługuje cache aplikacji, aktualizacje PWA i tryb offline.
+  Przy zmianie zasobów należy podnieść CACHE_NAME i sprawdzić APP_SHELL_FILES.
+
+
+============================================================
+2. FOLDER css/ — WYGLĄD APLIKACJI
+============================================================
+
+css/style.css
+  Główne style albumu: układ książki, strony, rozkładówki, tła,
+  nagłówki, formularz i ogólna oprawa wizualna.
+
+css/stickers.css
+  Wygląd kart kolekcjonerskich: kolory rzadkości, kieszonki,
+  przyciski i elementy kart.
+
+css/plates.css
+  Wygląd tablic rejestracyjnych poszczególnych państw, ich układy,
+  oznaczenia, flagi oraz deklaracje fontów tablicowych.
+  Fonty są ładowane z ../fonts/.
+
+css/paper.css
+  Faktura papieru, tekstura stron, włókna i efekty papieru albumowego.
+
+css/album.css
+  Dodatkowe style głównego albumu i formularza, wydzielone z album.html.
+
+css/index.css
+  Wygląd okładki i ekranu logowania na stronie index.html.
+
+
+============================================================
+3. FOLDER js/ — LOGIKA APLIKACJI
+============================================================
+
+js/script.js
+  Główny punkt startowy albumu. Przechowuje wspólny stan aplikacji,
+  sprawdza sesję użytkownika, pobiera kolekcję i uruchamia moduły.
+
+js/auth.js
+  Supabase Auth: logowanie, rejestracja, sesja, wylogowanie,
+  odzyskiwanie hasła i kontrola dostępu do albumu.
+
+js/album-storage.js
+  Warstwa danych Supabase: pobieranie kart, dodawanie, aktualizowanie,
+  usuwanie i uzupełnianie brakujących danych starszych kart.
+
+js/album-collection.js
+  Wspólne operacje na kolekcji: pobieranie listy kart, wykrywanie
+  duplikatów, usuwanie kart i generowanie identyfikatorów.
+
+js/album-form.js
+  Pomocnicza obsługa pól formularza, w tym wybór departamentu Francji.
+
+js/album-form-controller.js
+  Obsługa formularza: zdarzenia, walidacja, dodawanie nowych kart,
+  wyliczanie danych karty i zapis zmian.
+
+js/album-editing.js
+  Wypełnianie formularza danymi istniejącej karty i resetowanie
+  trybu edycji.
+
+js/album-cards.js
+  Budowanie wyglądu kart wyświetlanych w głównym albumie,
+  w tym kart zwykłych, GUEST i VIP oraz przycisków akcji.
+
+js/album-renderer.js
+  Renderowanie stron albumu, rozkładówek, krajów i kieszonek.
+  Odpowiada za rozmieszczenie kart na stronach.
+
+js/album-navigation.js
+  Spis treści, przechodzenie między stronami, paginacja
+  i nawigacja formularz/spis treści/album.
+
+js/album-stats.js
+  Renderowanie panelu statystyk kolekcji.
+
+js/album-country-lookup.js
+  Rozpoznawanie miasta lub regionu na podstawie numeru tablicy,
+  obsługa kodów krajowych i regionalnych oraz wyliczanie gwiazdek
+  na podstawie odległości.
+
+js/album-rarity.js
+  Stałe reguły rzadkości państw i wartości awaryjne gwiazdek.
+
+js/distance.js
+  Obliczanie odległości drogowej i obsługa usług geograficznych
+  wykorzystywanych przy ustalaniu pochodzenia tablic.
+
+js/paper.js
+  Animacja przewracania stron albumu.
+
+
+============================================================
+4. FOLDER countries/ — BAZY DANYCH PAŃSTW
+============================================================
+
+W folderze znajdują się skrypty JS z danymi kodów rejestracyjnych,
+miast, regionów i innych informacji potrzebnych do rozpoznawania
+pochodzenia tablic. Są ładowane przez album.html.
+
+austria.js          — Austria
+bialorus.js         — Białoruś
+bulgaria.js         — Bułgaria
+chorwacja.js        — Chorwacja
+czarnogora.js       — Czarnogóra
+czechy.js           — Czechy
+francja.js          — Francja
+grecja.js           — Grecja
+irlandia.js         — Irlandia
+niemcy.js           — Niemcy
+polska.js           — Polska
+rumunia.js          — Rumunia
+serbia.js           — Serbia
+slowacja.js         — Słowacja
+slowenia.js         — Słowenia
+szwajcaria.js       — Szwajcaria
+turcja.js           — Turcja
+ukraina.js          — Ukraina
+uzbekistan.js       — Uzbekistan
+wielkabrytania.js   — Wielka Brytania
+
+Ważne:
+- Folder zawiera wyłącznie skrypty danych krajowych.
+- Wspólna logika rozpoznawania znajduje się w js/album-country-lookup.js.
+- Nie tworzymy osobnych kopii funkcji rozpoznawania w każdym kraju.
+
+
+============================================================
+5. FOLDER fonts/ — KROJE PISMA
+============================================================
+
+CzechLicensePlate.ttf  — font tablic czeskich
+DIN1451.ttf            — font DIN używany na tablicach
+FE-Schrift.TTF         — niemiecki font tablicowy
+KeepCalm.ttf           — font dodatkowy
+Kenteken.ttf           — font tablic holenderskich
+Motor4F.ttf            — font tablicowy
+Tratex.TTF             — font szwedzki
+fontsme.com.url        — zapisany odnośnik źródłowy
+
+
+============================================================
+6. FOLDER icons/ — IKONY PWA
+============================================================
+
+favicon.png
+  Ikona karty przeglądarki.
+
+icon-192.png
+  Ikona aplikacji PWA w rozmiarze 192×192.
+
+icon-512.png
+  Duża ikona aplikacji PWA w rozmiarze 512×512.
+
+
+============================================================
+7. PRZEPŁYW DZIAŁANIA APLIKACJI
+============================================================
+
+1. Użytkownik otwiera index.html i loguje się przez js/auth.js.
+2. Po przejściu do album.html sprawdzana jest aktywna sesja.
+3. js/script.js uruchamia nawigację i pobieranie kolekcji.
+4. js/album-storage.js pobiera karty zalogowanego użytkownika z Supabase.
+5. Moduły js/album-renderer.js i js/album-cards.js budują widok albumu.
+6. Formularz i edycja korzystają z modułów formularza, edycji,
+   rozpoznawania kraju, rzadkości i zapisu danych.
+7. sw.js utrzymuje zasoby aplikacji w cache PWA.
+
+DANE I BEZPIECZEŃSTWO
+- Główna tabela danych w Supabase: stickers.
+- Kolekcje są oddzielone dla zalogowanych użytkowników.
+- Dostęp do danych kontroluje Supabase Auth i RLS.
+- Nie zmieniać tabeli, RLS ani danych użytkowników podczas zwykłego
+  porządkowania plików.
+- Nie umieszczać kluczy prywatnych ani sekretów w repozytorium.
+
+UWAGA O STARYCH PLIKACH
+- Dawne samodzielne strony krajów HTML zostały usunięte.
+- Stary cards.js został usunięty.
+- Aktualny system kart to js/album-cards.js.
+- Główne widoki krajów są renderowane wewnątrz album.html.
