@@ -41,13 +41,18 @@ function createStickerCard(sticker, cardNumber) {
     countryCode.className = "sticker-country-code";
     countryCode.textContent = sticker.country;
 
-    // WIZUALNY PLACEHOLDER APARATU — funkcja zdjęć nie jest jeszcze aktywna.
-    const photoIndicator = document.createElement("span");
+    // Prywatne zdjęcie jest aktywne wyłącznie dla jednej testowej karty UZ.
+    const photoIndicator = document.createElement("button");
+    photoIndicator.type = "button";
     photoIndicator.className = "sticker-photo-indicator is-empty";
     photoIndicator.textContent = "📷";
-    photoIndicator.title = "Brak zdjęcia — funkcja w przygotowaniu";
-    photoIndicator.setAttribute("role", "img");
-    photoIndicator.setAttribute("aria-label", "Brak przypisanego zdjęcia");
+    photoIndicator.title = "Zdjęcia prywatne — test jednej karty UZ";
+    photoIndicator.setAttribute("aria-label", "Prywatne zdjęcie tablicy");
+    if (typeof window.initializePrivateStickerPhoto === "function") {
+        window.initializePrivateStickerPhoto(sticker, photoIndicator);
+    } else {
+        photoIndicator.disabled = true;
+    }
 
     header.appendChild(collectionName);
     header.appendChild(photoIndicator);
