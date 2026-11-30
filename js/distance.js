@@ -316,7 +316,7 @@ async function getRoadDistance(
    201 - 500 km     → ★★
    501 - 1000 km    → ★★★
    1001 - 2000 km   → ★★★★
-   2000+ km         → ★★★★★
+   ponad 2000 km    → ★★★★★
    ========================================================= */
 
 function getDistanceStars(
