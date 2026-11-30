@@ -208,8 +208,10 @@ document.addEventListener(
                 }
                 countrySelect.dispatchEvent(new Event("change", { bubbles: true }));
                 if (scannedDepartment && scannedCountry === "FR") {
+                    if (typeof createFrenchDepartmentSelect === "function") createFrenchDepartmentSelect();
                     const departmentSelect = document.getElementById("french-department");
-                    if (departmentSelect) departmentSelect.value = scannedDepartment;
+                    const departmentCode = scannedDepartment.toUpperCase().match(/2A|2B|\\d{2,3}/);
+                    if (departmentSelect && departmentCode) departmentSelect.value = departmentCode[0];
                 }
             }
             const form = document.getElementById("sticker-form");
