@@ -56,30 +56,35 @@
     }
 
     function getPlateLayout(prefix, suffix) {
-        const chars = suffix.split("");
-        const allDigits = chars.every(function (char) { return /[0-9]/.test(char); });
-        const digitCount = chars.filter(function (char) { return /[0-9]/.test(char); }).length;
+        const patterns = [];
 
-        // Wartości a, b, c i d z tabeli odmian rysunku 9.
-        if (prefix.length === 3 && suffix.length === 5) {
-            if (allDigits) return { a: 55, b: 8, c: 35, d: 10 };
-            if (digitCount === 4) return { a: 55, b: 8, c: 35, d: 9 };
-            if (digitCount === 3) return { a: 55, b: 8, c: 35, d: 8 };
+        if (prefix.length === 2) {
+            patterns.push(
+                { re: /^\\d{5}$/, a: 68, b: 14, c: 42, d: 14 },
+                { re: /^\\d{4}[A-Z]$/, a: 68, b: 14, c: 42, d: 13 },
+                { re: /^\\d{3}[A-Z]{2}$/, a: 68, b: 14, c: 42, d: 12 },
+                { re: /^\\d[A-Z]\\d{3}$/, a: 68, b: 14, c: 42, d: 13 },
+                { re: /^\\d[A-Z]{2}\\d{2}$/, a: 68, b: 14, c: 42, d: 12 }
+            );
         }
 
-        if (prefix.length === 2 && suffix.length === 5) {
-            if (allDigits) return { a: 68, b: 14, c: 42, d: 14 };
-            if (digitCount === 4) return { a: 68, b: 14, c: 42, d: 13 };
-            if (digitCount === 3) return { a: 68, b: 14, c: 42, d: 12 };
+        if (prefix.length === 3) {
+            patterns.push(
+                { re: /^[A-Z]\\d{3}$/, a: 68, b: 12, c: 42, d: 13 },
+                { re: /^\\d[A-Z]\\d{2}$/, a: 68, b: 12, c: 42, d: 13 },
+                { re: /^\\d{2}[A-Z]\\d$/, a: 68, b: 12, c: 42, d: 13 },
+                { re: /^\\d{2}[A-Z]{2}$/, a: 68, b: 12, c: 40, d: 12 },
+                { re: /^\\d[A-Z]{2}\\d$/, a: 68, b: 12, c: 40, d: 12 },
+                { re: /^[A-Z]{2}\\d{2}$/, a: 68, b: 12, c: 40, d: 12 },
+                { re: /^\\d{5}$/, a: 55, b: 8, c: 35, d: 10 },
+                { re: /^\\d{4}[A-Z]$/, a: 55, b: 8, c: 35, d: 9 },
+                { re: /^\\d{3}[A-Z]{2}$/, a: 55, b: 8, c: 35, d: 8 }
+            );
         }
 
-        // Trzy litery wyróżnika województwa/powiatu z krótszym
-        // wyróżnikiem pojazdu: bez wymyślania dodatkowych odstępów.
-        if (prefix.length === 3 && suffix.length === 4) {
-            return { a: 68, b: 12, c: 42, d: 13 };
-        }
-
-        return null;
+        return patterns.find(function (pattern) {
+            return pattern.re.test(suffix);
+        }) || null;
     }
 
     function addRegistrationGlyph(parent, char, x, width) {
