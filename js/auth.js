@@ -205,7 +205,7 @@
             }
 
             cachedUser = result.data.user;
-            window.location.href = "./album.html";
+            window.location.href = "./index.html";
         });
 
         signupButton.addEventListener("click", function () {
@@ -279,7 +279,7 @@
 
             if (result.data.session && result.data.user) {
                 cachedUser = result.data.user;
-                window.location.href = "./album.html";
+                window.location.href = "./index.html";
                 return;
             }
 
