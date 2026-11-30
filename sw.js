@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.4-night-faq-cyan";
+const CACHE_NAME = "album-tablic-v8.5-night-header-cyan";
 
 const APP_SHELL_FILES = [
     "./",
