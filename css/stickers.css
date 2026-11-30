@@ -942,3 +942,18 @@ inset: 2px;
         font-size: 11px;
     }
 }
+
+
+/* WERSJA MOBILNA — GWIAZDKI MIESZCZĄ SIĘ MIĘDZY AKCJAMI */
+@media (max-width: 520px) {
+    .sticker-bottom-row .sticker-stars {
+        font-size: clamp(7px, 2vw, 9px);
+        letter-spacing: .3px;
+        overflow: hidden;
+    }
+
+    .sticker-purple .sticker-bottom-row .sticker-stars {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+}
