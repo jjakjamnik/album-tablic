@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.2-unified-buttons";
+const CACHE_NAME = "album-tablic-v8.3-theme-fix";
 
 const APP_SHELL_FILES = [
     "./",
