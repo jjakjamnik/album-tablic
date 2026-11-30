@@ -148,7 +148,7 @@
         );
     }
 
-    async function openPrivatePhoto(button) {
+    async function openPrivatePhoto(button, sticker) {
         const client = getClient();
         const path = button.dataset.photoPath;
         if (!client || !path) return;
@@ -161,7 +161,7 @@
 
             if (error || !data || !data.signedUrl) {
                 button.dataset.photoPath = "";
-                showButtonAsEmpty(button, activeSticker || { country: "", plate: "" });
+                showButtonAsEmpty(button, sticker || { country: "", plate: "" });
                 alert("Nie udało się odnaleźć zdjęcia. Możesz dodać je ponownie.");
                 return;
             }
@@ -285,7 +285,7 @@
 
         button.addEventListener("click", function () {
             if (button.dataset.photoPath) {
-                void openPrivatePhoto(button);
+                void openPrivatePhoto(button, sticker);
             } else {
                 openFilePicker(sticker, button);
             }
