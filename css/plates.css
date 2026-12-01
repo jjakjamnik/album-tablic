@@ -1754,7 +1754,7 @@
     width: 25px !important;
     min-width: 25px !important;
     max-width: 25px !important;
-    background: linear-gradient(90deg,#0751a4 0%,#06418e 100%) !important;
+    background: #003399 !important;
 }
 .sticker .plate.plate-pl .plate-number {
     font-family: "DIN1451","Arial Narrow",Arial,sans-serif !important;
