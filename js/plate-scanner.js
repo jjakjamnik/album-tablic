@@ -105,8 +105,8 @@ function countryOcrRegions(img,sx,sy,sw,sh){
  // Kod kraju znajduje się POD gwiazdkami UE. Tworzymy kilka ciasnych wycinków
  // dolnej części niebieskiego pola, żeby gwiazdki nie zakłócały OCR.
  const variants=[];
- for(const top of [.48,.56,.63]){
-  const h=Math.max(.2,.985-top),scale=12;
+ for(const top of [.52,.64]){
+  const h=Math.max(.2,.985-top),scale=Math.min(8,1200/Math.max(sw,sh*h));
   const out=document.createElement("canvas");
   out.width=Math.max(1,Math.round(sw*scale));out.height=Math.max(1,Math.round(sh*h*scale));
   const ctx=out.getContext("2d",{willReadFrequently:true});
