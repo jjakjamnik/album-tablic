@@ -2334,3 +2334,52 @@
         transform: translateY(1px) scaleY(1.12) !important;
     }
 }
+
+
+/* =========================================================
+   V6.4 — WIĘKSZE NAPISY, CZYTELNIEJSZY EUROBAND, KOREKTA BY
+   Wysokość tablic pozostaje bez zmian.
+   ========================================================= */
+
+/* Powiększenie znaków rejestracyjnych o 50% na desktopie i telefonie.
+   Zoom skaluje glify, zachowując istniejący krój pisma kraju. */
+.sticker .plate .plate-number {
+    zoom: 1.5 !important;
+}
+
+/* Większa, pełna flaga UE w niebieskim polu. */
+.sticker .plate.plate-pl .plate-country::before,
+.sticker .plate.plate-de .plate-country::before,
+.sticker .plate.plate-fr .plate-country::before,
+.sticker .plate.plate-nl .plate-country::before,
+.sticker .plate.plate-it .plate-country::before,
+.sticker .plate.plate-at .plate-country::before,
+.sticker .plate.plate-cz .plate-country::before,
+.sticker .plate.plate-dk .plate-country::before,
+.sticker .plate.plate-es .plate-country::before,
+.sticker .plate.plate-ie .plate-country::before,
+.sticker .plate.plate-lt .plate-country::before,
+.sticker .plate.plate-lv .plate-country::before,
+.sticker .plate.plate-sk .plate-country::before,
+.sticker .plate.plate-se .plate-country::before,
+.sticker .plate.plate-be .plate-country::before {
+    width: 19px !important;
+    height: 14px !important;
+    flex: 0 0 14px !important;
+    margin: 0 0 1px !important;
+    background-size: contain !important;
+}
+
+/* Białoruś: usunięcie sztucznego zielonego paska z panelu kraju.
+   Pozostaje jasny panel z flagą BY i oznaczeniem kraju. */
+.sticker .plate.plate-by .plate-country {
+    background: #f7f7f4 !important;
+    color: #111 !important;
+    border-right: 1px solid rgba(0,0,0,.18) !important;
+}
+.sticker .plate.plate-by .plate-country::before {
+    background-image: url("https://flagcdn.com/w40/by.png") !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
