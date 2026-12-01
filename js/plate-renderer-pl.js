@@ -56,29 +56,32 @@
     }
 
     function getPlateLayout(prefix, suffix) {
+        const letter = "[ACEFGHJKLMNPRSTUVWXY]";
         const patterns = [];
 
+        // Powiat z wyróżnikiem jednoliterowym: 5 dopuszczonych układów.
         if (prefix.length === 2) {
             patterns.push(
-                { re: /^\d{5}$/, a: 68, b: 14, c: 42, d: 14 },
-                { re: /^\d{4}[A-NPR-Z]$/, a: 68, b: 14, c: 42, d: 13 },
-                { re: /^\d{3}[A-NPR-Z]{2}$/, a: 68, b: 14, c: 42, d: 12 },
-                { re: /^\d[A-NPR-Z]\d{3}$/, a: 68, b: 14, c: 42, d: 13 },
-                { re: /^\d[A-NPR-Z]{2}\d{2}$/, a: 68, b: 14, c: 42, d: 12 }
+                { re: /^[1-9]\\d{4}$/, a: 68, b: 14, c: 42, d: 14 },
+                { re: new RegExp("^[1-9]\\\\d{3}" + letter + "$"), a: 68, b: 14, c: 42, d: 13 },
+                { re: new RegExp("^[1-9]\\\\d{2}" + letter + "{2}$"), a: 68, b: 14, c: 42, d: 12 },
+                { re: new RegExp("^[1-9]" + letter + "\\\\d{2}[1-9]$"), a: 68, b: 14, c: 42, d: 13 },
+                { re: new RegExp("^[1-9]" + letter + "{2}\\\\d[1-9]$"), a: 68, b: 14, c: 42, d: 12 }
             );
         }
 
+        // Powiat z wyróżnikiem dwuliterowym: 9 dopuszczonych układów.
         if (prefix.length === 3) {
             patterns.push(
-                { re: /^[A-NPR-Z]\d{3}$/, a: 68, b: 12, c: 42, d: 13 },
-                { re: /^\d[A-NPR-Z]\d{2}$/, a: 68, b: 12, c: 42, d: 13 },
-                { re: /^\d{2}[A-NPR-Z]\d$/, a: 68, b: 12, c: 42, d: 13 },
-                { re: /^\d{2}[A-NPR-Z]{2}$/, a: 68, b: 12, c: 40, d: 12 },
-                { re: /^\d[A-NPR-Z]{2}\d$/, a: 68, b: 12, c: 40, d: 12 },
-                { re: /^[A-NPR-Z]{2}\d{2}$/, a: 68, b: 12, c: 40, d: 12 },
-                { re: /^\d{5}$/, a: 55, b: 8, c: 35, d: 10 },
-                { re: /^\d{4}[A-NPR-Z]$/, a: 55, b: 8, c: 35, d: 9 },
-                { re: /^\d{3}[A-NPR-Z]{2}$/, a: 55, b: 8, c: 35, d: 8 }
+                { re: new RegExp("^" + letter + "\\\\d{2}[1-9]$"), a: 68, b: 12, c: 42, d: 13 },
+                { re: new RegExp("^[1-9]\\\\d" + letter + "{2}$"), a: 68, b: 12, c: 42, d: 13 },
+                { re: new RegExp("^[1-9]" + letter + "\\\\d[1-9]$"), a: 68, b: 12, c: 42, d: 13 },
+                { re: new RegExp("^[1-9]\\\\d" + letter + "[1-9]$"), a: 68, b: 12, c: 40, d: 12 },
+                { re: new RegExp("^[1-9]" + letter + "{2}[1-9]$"), a: 68, b: 12, c: 40, d: 12 },
+                { re: new RegExp("^" + letter + "{2}\\\\d[1-9]$"), a: 68, b: 12, c: 40, d: 12 },
+                { re: /^[1-9]\\d{4}$/, a: 55, b: 8, c: 35, d: 10 },
+                { re: new RegExp("^[1-9]\\\\d{3}" + letter + "$"), a: 55, b: 8, c: 35, d: 9 },
+                { re: new RegExp("^[1-9]\\\\d{2}" + letter + "{2}$"), a: 55, b: 8, c: 35, d: 8 }
             );
         }
 
