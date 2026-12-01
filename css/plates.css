@@ -2247,3 +2247,75 @@
 .sticker .plate.plate-ch .plate-country {
     background: #d71920 !important;
 }
+
+
+/* =========================================================
+   V6.2 — PROPORCJE ZNAKÓW, PRAWDZIWY EUROBAND UE I RAMKI
+   Wysokość tablic pozostaje bez zmian: 34px / 29px mobile.
+   ========================================================= */
+
+/* Litery i cyfry były optycznie zbyt wysokie względem wzorów.
+   Ściskamy je pionowo, nie zmieniając wysokości samej tablicy. */
+.sticker .plate .plate-number {
+    transform: scaleY(.82) !important;
+    transform-origin: center center !important;
+}
+
+/* Czechy miały wcześniejsze przesunięcie optyczne — zachowujemy je. */
+.sticker .plate.plate-cz .plate-number {
+    transform: translateY(1px) scaleY(.82) !important;
+}
+
+/* Belgia — wyraźniejsza, grubsza czerwona ramka na białej tablicy. */
+.sticker .plate.plate-be {
+    border: 2px solid #b51e32 !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(181,30,50,.14),
+        0 2px 4px rgba(15,20,17,.22) !important;
+}
+
+/* Dania — charakterystyczna szersza czerwona obwódka. */
+.sticker .plate.plate-dk {
+    border: 2px solid #c51f2b !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(197,31,43,.16),
+        0 2px 4px rgba(15,20,17,.22) !important;
+}
+
+/* Euroband: mała, kompletna flaga UE zamiast samych gwiazdek. */
+.sticker .plate.plate-pl .plate-country::before,
+.sticker .plate.plate-de .plate-country::before,
+.sticker .plate.plate-fr .plate-country::before,
+.sticker .plate.plate-nl .plate-country::before,
+.sticker .plate.plate-it .plate-country::before,
+.sticker .plate.plate-at .plate-country::before,
+.sticker .plate.plate-cz .plate-country::before,
+.sticker .plate.plate-dk .plate-country::before,
+.sticker .plate.plate-es .plate-country::before,
+.sticker .plate.plate-ie .plate-country::before,
+.sticker .plate.plate-lt .plate-country::before,
+.sticker .plate.plate-lv .plate-country::before,
+.sticker .plate.plate-sk .plate-country::before,
+.sticker .plate.plate-se .plate-country::before,
+.sticker .plate.plate-be .plate-country::before {
+    content: "" !important;
+    display: block !important;
+    width: 14px !important;
+    height: 10px !important;
+    flex: 0 0 10px !important;
+    margin: 0 0 2px !important;
+    background-image: url("../plates/eu-stars.svg") !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+}
+
+/* Na telefonie proporcje znaków są takie same; wysokość tablicy bez zmian. */
+@media (max-width: 520px) {
+    .sticker .plate .plate-number {
+        transform: scaleY(.82) !important;
+    }
+    .sticker .plate.plate-cz .plate-number {
+        transform: translateY(1px) scaleY(.82) !important;
+    }
+}
