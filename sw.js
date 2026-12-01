@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v9.4-country-plates";
+const CACHE_NAME = "album-tablic-v9.5-plate-proportions";
 
 const APP_SHELL_FILES = [
     "./",
