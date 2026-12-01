@@ -571,3 +571,20 @@ Dla formatu 3L+5C przy układzie 520 × 114 mm:
   krawędzi płyty (spełnia minimum 15 mm z rysunku 9).
 - znak PL jest już rysowany ścieżkami SVG według wymiarów 27 × 20 mm
   i kreski 4 mm z rysunku 8.
+
+
+11.6 Nowa zasada prezentacji tablic na kartach — 2026-12-01
+- Wysokość tablicy w obrębie danego widoku albumu jest stała dla
+  wszystkich krajów; szerokość wynika z rzeczywistych proporcji wzoru.
+- Nie rozciągać tablicy do pełnej szerokości karty, jeśli zniekształca
+  to jej proporcje.
+- Polska: proporcja 520:114 (ok. 4,5614:1).
+- W obecnym układzie karty: wysokość 34 px na desktopie i 29 px
+  na telefonie, zgodnie z dotychczasową skalą elementu tablicy;
+  szerokość PL jest wyliczana z proporcji 520:114 (ok. 155,1 px
+  na desktopie i 132,3 px na telefonie), z ograniczeniem do szerokości
+  dostępnej wewnątrz karty.
+- Pozostałe kraje otrzymają własne proporcje, kiedy ich renderery
+  zostaną przygotowane. Nie zmieniamy ich jeszcze w tym etapie.
+- Weryfikacja: tablica ma pozostać wyśrodkowana, nie może być obcięta,
+  a wysokość i proporcje muszą pozostać czytelne na desktopie i mobile.
