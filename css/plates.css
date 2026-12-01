@@ -2445,3 +2445,11 @@
         letter-spacing: 0.45px !important;
     }
 }
+
+
+/* W eurobandzie PL pokazujemy wyłącznie symbole SVG:
+   ukrywamy tekst "PL" dodawany automatycznie przez renderer. */
+.sticker .plate.plate-pl .plate-country {
+    font-size: 0 !important;
+    color: transparent !important;
+}
