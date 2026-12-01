@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v9.8-polish-plate";
+const CACHE_NAME = "album-tablic-v9.9-polish-mark-font";
 
 const APP_SHELL_FILES = [
     "./",
@@ -22,6 +22,7 @@ const APP_SHELL_FILES = [
     "./css/stickers.css",
     "./css/plates.css",
     "./plates/eu-stars.svg",
+    "./plates/pl-mark.svg",
     "./css/album.css",
     "./css/account-settings.css",
     "./css/theme-global.css",

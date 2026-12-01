@@ -1594,14 +1594,24 @@
     background-image: url("https://flagcdn.com/w20/nl.png") !important;
 }
 
-/* POLSKA — prostszy, węższy krój bez geometrycznego wyglądu DIN1451. */
+/* POLSKA — dedykowany krój Motor4F zamiast przypadkowego Arial Narrow. */
 .sticker .plate.plate-pl .plate-number {
-    font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif !important;
+    font-family: "Motor4F", "DIN1451", Arial, sans-serif !important;
     font-size: 15px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.65px !important;
+    font-weight: normal !important;
+    letter-spacing: 0.3px !important;
     color: #101010 !important;
     text-shadow: none !important;
+}
+
+/* Oznaczenie PL odtworzone geometrycznie według rysunku 8 rozporządzenia. */
+.sticker .plate.plate-pl .plate-country::after {
+    content: "" !important;
+    display: block !important;
+    width: 8.1px !important;
+    height: 6px !important;
+    margin: 1px 0 0 !important;
+    background: url("../plates/pl-mark.svg") center / contain no-repeat !important;
 }
 
 /* FRANCJA — spokojniejszy, bardziej zwarty zapis SIV. */
