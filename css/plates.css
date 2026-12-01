@@ -1711,3 +1711,41 @@
         min-height: 29px !important;
     }
 }
+
+
+/* =========================================================
+   PLAN X — POLSKA: STAŁA WYSOKOŚĆ, NATURALNA PROPORCJA 520:114
+   ========================================================= */
+.sticker .plate.plate-pl-svg {
+    box-sizing: border-box !important;
+    display: block !important;
+    flex: 0 1 auto !important;
+    flex-basis: auto !important;
+    width: min(100%, 155.1px) !important;
+    max-width: 155.1px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 520 / 114;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+.sticker .plate.plate-pl-svg::after {
+    display: none !important;
+}
+.sticker .plate.plate-pl-svg .plate-pl-svg-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 520 / 114;
+    overflow: visible;
+}
+@media (max-width: 520px) {
+    .sticker .plate.plate-pl-svg {
+        width: min(100%, 132.3px) !important;
+        max-width: 132.3px !important;
+    }
+}
