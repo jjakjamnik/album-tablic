@@ -86,16 +86,20 @@ function createStickerCard(sticker, cardNumber) {
         "plate plate-" +
         sticker.country.toLowerCase();
 
-    // Polska korzysta z osobnego renderera SVG Plan X.
-    // Pozostałe kraje zachowują dotychczasowy sposób renderowania.
+    // Polska korzysta z osobnego renderera SVG Plan X tylko wtedy,
+    // gdy numer pasuje do obsługiwanego zwyczajnego formatu.
+    // Pozostałe i nierozpoznane formaty zachowują dotychczasowy wygląd.
+    let polishPlateSvg = null;
     if (
         sticker.country === "PL" &&
         typeof window.renderPolishStandardPlate === "function"
     ) {
+        polishPlateSvg = window.renderPolishStandardPlate(sticker.plate);
+    }
+
+    if (polishPlateSvg) {
         plate.classList.add("plate-pl-svg");
-        plate.appendChild(
-            window.renderPolishStandardPlate(sticker.plate)
-        );
+        plate.appendChild(polishPlateSvg);
     } else {
         const country = document.createElement("div");
         country.className = "plate-country";
