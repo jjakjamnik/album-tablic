@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v9.6-fonts-sweden";
+const CACHE_NAME = "album-tablic-v9.7-plate-size-eu-by";
 
 const APP_SHELL_FILES = [
     "./",
