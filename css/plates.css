@@ -2407,3 +2407,41 @@
     background-position: center !important;
     background-repeat: no-repeat !important;
 }
+
+
+/* =========================================================
+   POLSKA — OSTATECZNE NADPISANIE PO REGUŁACH WSPÓLNYCH
+   Krój DIN 1451 pozostaje przybliżeniem; Motor 4F jest
+   inspirowany tablicami rosyjskimi, więc nie używamy go dla PL.
+   Euroband: gwiazdy UE u góry, proporcjonalny znak PL poniżej.
+   ========================================================= */
+
+.sticker .plate.plate-pl .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: normal !important;
+    letter-spacing: 0.75px !important;
+    line-height: 1 !important;
+    color: #101010 !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+}
+
+.sticker .plate.plate-pl .plate-country::after {
+    content: "" !important;
+    display: block !important;
+    width: 13.5px !important;
+    height: 10px !important;
+    flex: 0 0 10px !important;
+    margin: 1px 0 0 !important;
+    background: url("../plates/pl-mark.svg") center / contain no-repeat !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-pl .plate-number {
+        font-size: 13px !important;
+        letter-spacing: 0.45px !important;
+    }
+}
