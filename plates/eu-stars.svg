@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<g fill="#ffdf00">
-<circle cx="12" cy="2.8" r="1.05"/><circle cx="16.6" cy="4.25" r="1.05"/>
-<circle cx="19.45" cy="8.1" r="1.05"/><circle cx="19.45" cy="15.9" r="1.05"/>
-<circle cx="16.6" cy="19.75" r="1.05"/><circle cx="12" cy="21.2" r="1.05"/>
-<circle cx="7.4" cy="19.75" r="1.05"/><circle cx="4.55" cy="15.9" r="1.05"/>
-<circle cx="4.55" cy="8.1" r="1.05"/><circle cx="7.4" cy="4.25" r="1.05"/>
-<circle cx="12" cy="7.3" r="1.05"/><circle cx="12" cy="16.7" r="1.05"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" role="img" aria-label="Flaga Unii Europejskiej">
+  <rect width="36" height="24" fill="#003399"/>
+  <g fill="#FFCC00">
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(18 5.2)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(21.4 6.1) rotate(30)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(23.9 8.6) rotate(60)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(24.8 12) rotate(90)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(23.9 15.4) rotate(120)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(21.4 17.9) rotate(150)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(18 18.8) rotate(180)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(14.6 17.9) rotate(210)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(12.1 15.4) rotate(240)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(11.2 12) rotate(270)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(12.1 8.6) rotate(300)"/>
+    <path d="M0-1.7 0.4-.55 1.65-.55 0.65.2 1 1.55 0 .78 -1 1.55 -.65.2 -1.65-.55 -.4-.55Z" transform="translate(14.6 6.1) rotate(330)"/>
+  </g>
+</svg>
