@@ -511,35 +511,31 @@
   }
 
 
+  function refreshFriendPresence() {
+    const getKeys = window.albumAuth && window.albumAuth.getOnlinePresenceKeys;
+    const onlineKeys = new Set(typeof getKeys === "function" ? getKeys() : []);
+    state.onlineIds = new Set([...onlineKeys].map(key => state.friendPresenceKeys.get(key)).filter(Boolean));
+    document.querySelectorAll(".friend-online-indicator").forEach(dot => {
+      const userId = dot.closest(".row")?.dataset.friendId;
+      const isOnline = Boolean(userId && state.onlineIds.has(userId));
+      dot.classList.toggle("offline", !isOnline);
+      dot.title = isOnline ? "Online" : "Offline";
+      dot.setAttribute("aria-label", dot.title);
+    });
+  }
+
   async function startFriendPresence() {
     try {
-      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(state.user.id));
-      const ownKey = Array.from(new Uint8Array(digest)).map(value => value.toString(16).padStart(2, "0")).join("");
       const friendIds = [...new Set(state.friends.map(otherUserId))];
       state.friendPresenceKeys.clear();
       await Promise.all(friendIds.map(async id => {
         const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(id));
         state.friendPresenceKeys.set(Array.from(new Uint8Array(hash)).map(value => value.toString(16).padStart(2, "0")).join(""), id);
       }));
-      if (state.presenceChannel) await client.removeChannel(state.presenceChannel);
-      const channel = client.channel("album-tablic-community-online", { config: { presence: { key: ownKey } } });
-      state.presenceChannel = channel;
-      const refresh = () => {
-        const onlineKeys = new Set();
-        Object.values(channel.presenceState()).flat().forEach(entry => {
-          if (entry && entry.userKey) onlineKeys.add(entry.userKey);
-        });
-        state.onlineIds = new Set([...onlineKeys].map(key => state.friendPresenceKeys.get(key)).filter(Boolean));
-        document.querySelectorAll(".friend-online-indicator").forEach(dot => {
-          const userId = dot.closest(".row")?.dataset.friendId;
-          const isOnline = Boolean(userId && state.onlineIds.has(userId));
-          dot.classList.toggle("offline", !isOnline);
-          dot.title = isOnline ? "Online" : "Offline";
-          dot.setAttribute("aria-label", dot.title);
-        });
-      };
-      channel.on("presence", { event: "sync" }, refresh);
-      channel.subscribe(status => { if (status === "SUBSCRIBED") refresh(); });
+      // Korzystamy z jednego kanału obecności uruchamianego przez auth.js.
+      // Drugi kanał na ten sam temat powodował niespójny stan listy znajomych.
+      refreshFriendPresence();
+      window.addEventListener("album-presence-sync", refreshFriendPresence);
     } catch (error) {
       console.warn("Nie udało się pobrać statusów znajomych:", error);
     }
