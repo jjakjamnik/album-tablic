@@ -1961,3 +1961,231 @@
     content: "" !important;
     border-color: #f5d34c !important;
 }
+
+
+/* =========================================================
+   V6.1 — POZOSTAŁE KRAJE Z ZESTAWU REFERENCYJNEGO
+   Style celowo mieszczą się w istniejącym formacie karty.
+   ========================================================= */
+
+/* WŁOCHY — charakterystyczne dwa niebieskie pasy; bez wymyślania
+   numeru prowincji, którego nie ma w danych karty. */
+.sticker .plate.plate-it {
+    background:
+      linear-gradient(90deg, transparent 0, transparent calc(100% - 19px),
+      #0751a4 calc(100% - 19px), #06418e 100%),
+      linear-gradient(180deg,#fff 0%,#fbfbfa 54%,#e9e9e7 100%) !important;
+}
+.sticker .plate.plate-it .plate-number {
+    padding-right: 22px !important;
+}
+.sticker .plate.plate-it .plate-number::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* AUSTRIA — czarne znaki na bieli, wąski czerwono-biało-czerwony pas. */
+.sticker .plate.plate-at {
+    background: linear-gradient(180deg,#fff 0%,#f8f8f6 100%) !important;
+    border: 1px solid #999 !important;
+}
+.sticker .plate.plate-at .plate-country {
+    background: linear-gradient(90deg,#c8102e 0 33%,#fff 33% 66%,#c8102e 66%) !important;
+    color: #111 !important;
+}
+.sticker .plate.plate-at .plate-number {
+    font-family: "FE-Schrift",Arial,sans-serif !important;
+    letter-spacing: .45px !important;
+}
+
+/* BELGIA — białe znaki na rubinowej czerwieni i złotawe obramowanie. */
+.sticker .plate.plate-be {
+    background: linear-gradient(180deg,#9e1730 0%,#781026 100%) !important;
+    border: 1px solid #d5bd79 !important;
+    box-shadow: inset 0 1px 0 rgba(255,235,180,.55),0 2px 4px rgba(0,0,0,.24) !important;
+}
+.sticker .plate.plate-be .plate-country {
+    background: #f3e7c7 !important;
+    color: #a31932 !important;
+}
+.sticker .plate.plate-be .plate-number {
+    color: #fff !important;
+    font-family: "FE-Schrift",Arial,sans-serif !important;
+    letter-spacing: .55px !important;
+}
+
+/* BIAŁORUŚ — krajowa tablica z pionowym ornamentem, a nie euroband UE. */
+.sticker .plate.plate-by {
+    background: linear-gradient(180deg,#fff 0%,#fafaf8 100%) !important;
+}
+.sticker .plate.plate-by .plate-country {
+    background: linear-gradient(90deg,#f8f8f5 0 76%,#c8102e 76% 84%,#16864a 84% 100%) !important;
+    color: #111 !important;
+    border-right: 1px solid #bbb !important;
+}
+.sticker .plate.plate-by .plate-country::before {
+    background-image: url("https://flagcdn.com/w40/by.png") !important;
+}
+
+/* SZWAJCARIA — czarne pole po lewej z białym CH, czerwona tarcza krzyża. */
+.sticker .plate.plate-ch {
+    background: linear-gradient(180deg,#fff 0%,#f5f5f3 100%) !important;
+    border: 1px solid #888 !important;
+}
+.sticker .plate.plate-ch .plate-country {
+    background: #d71920 !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+}
+.sticker .plate.plate-ch .plate-country::before {
+    content: "✚" !important;
+    display: block !important;
+    width: 13px !important;
+    height: 9px !important;
+    margin: 0 0 2px !important;
+    color: #fff !important;
+    font: 8px/9px Arial,sans-serif !important;
+    background: none !important;
+}
+
+/* CZECHY / SŁOWACJA — białe tablice, europejski niebieski pas,
+   proporcje i krój DIN; bez przesadnego cieniowania. */
+.sticker .plate.plate-cz,
+.sticker .plate.plate-sk {
+    background: linear-gradient(180deg,#fff 0%,#fafaf8 55%,#e9e9e7 100%) !important;
+    border: 1px solid #929292 !important;
+}
+.sticker .plate.plate-cz .plate-number,
+.sticker .plate.plate-sk .plate-number {
+    font-family: "CzechLicensePlate","DIN1451",Arial,sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .55px !important;
+}
+
+/* DANIA / NORWEGIA — jasna tablica i wyraźny typograficzny zapis. */
+.sticker .plate.plate-dk,
+.sticker .plate.plate-no {
+    background: linear-gradient(180deg,#fff 0%,#f7f7f5 100%) !important;
+    border: 1px solid #999 !important;
+}
+.sticker .plate.plate-dk .plate-number,
+.sticker .plate.plate-no .plate-number {
+    font-family: "DIN1451",Arial,sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: .7px !important;
+}
+
+/* HISZPANIA — euroband po lewej i szerszy, równy obszar numeru. */
+.sticker .plate.plate-es {
+    background: linear-gradient(180deg,#fff 0%,#fafaf8 55%,#e9e9e7 100%) !important;
+    border: 1px solid #999 !important;
+}
+.sticker .plate.plate-es .plate-number {
+    font-family: "DIN1451",Arial,sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: .8px !important;
+}
+
+/* WIELKA BRYTANIA — żółta tylna tablica, czarny krój Charles Wright. */
+.sticker .plate.plate-gb {
+    background: linear-gradient(180deg,#ffef73 0%,#f4d94c 55%,#e8c62e 100%) !important;
+    border: 1px solid #9d8629 !important;
+}
+.sticker .plate.plate-gb .plate-country {
+    background: #0751a4 !important;
+}
+.sticker .plate.plate-gb .plate-number {
+    font-family: "Motor4F","Arial Narrow",Arial,sans-serif !important;
+    font-size: 15px !important;
+    font-weight: normal !important;
+    letter-spacing: .8px !important;
+}
+
+/* IRLANDIA — biała tablica, niebieski pas UE, wąski krój. */
+.sticker .plate.plate-ie {
+    background: linear-gradient(180deg,#fff 0%,#fafaf8 55%,#e9e9e7 100%) !important;
+    border: 1px solid #999 !important;
+}
+.sticker .plate.plate-ie .plate-number {
+    font-family: "DIN1451",Arial,sans-serif !important;
+    letter-spacing: .65px !important;
+}
+
+/* BAŁTYK — wspólna metaliczna baza, ale odrębne narodowe oznaczenia. */
+.sticker .plate.plate-lt,
+.sticker .plate.plate-lv {
+    background: linear-gradient(180deg,#fff 0%,#fafaf8 55%,#e9e9e7 100%) !important;
+    border: 1px solid #999 !important;
+}
+.sticker .plate.plate-lt .plate-number,
+.sticker .plate.plate-lv .plate-number {
+    font-family: "DIN1451",Arial,sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: .65px !important;
+}
+
+/* LUKSEMBURG — żółte pole zgodnie z dostarczonym wzorem, osobny LU. */
+.sticker .plate.plate-lu {
+    background: linear-gradient(180deg,#f7d33c 0%,#edbd1a 55%,#dfa80f 100%) !important;
+    border: 1px solid #9a741b !important;
+}
+
+/* MOŁDAWIA — biała tablica z niebieskim oznaczeniem MD. */
+.sticker .plate.plate-md {
+    background: linear-gradient(180deg,#fff 0%,#fafaf8 55%,#e9e9e7 100%) !important;
+    border: 1px solid #999 !important;
+}
+.sticker .plate.plate-md .plate-country {
+    background: linear-gradient(180deg,#17469b 0%,#103477 100%) !important;
+}
+
+/* SZWECJA — żółta tablica, ciemne znaki i charakterystyczny kontrast. */
+.sticker .plate.plate-se {
+    background: linear-gradient(180deg,#ffe66a 0%,#f5d33c 55%,#e6bd25 100%) !important;
+    border: 1px solid #a68c2c !important;
+}
+.sticker .plate.plate-se .plate-number {
+    font-family: "Tratex","DIN1451",Arial,sans-serif !important;
+    letter-spacing: .65px !important;
+}
+
+/* TURCJA — biały numer, czerwony pionowy pas z półksiężycem i gwiazdą. */
+.sticker .plate.plate-tr {
+    background: linear-gradient(180deg,#fff 0%,#fafaf8 55%,#e9e9e7 100%) !important;
+    border: 1px solid #999 !important;
+}
+.sticker .plate.plate-tr .plate-country {
+    background: #e30a17 !important;
+    color: #fff !important;
+}
+.sticker .plate.plate-tr .plate-country::before {
+    content: "☾" !important;
+    display: block !important;
+    width: 13px !important;
+    height: 9px !important;
+    margin: 0 0 2px !important;
+    color: #fff !important;
+    font: 10px/9px Arial,sans-serif !important;
+    background: none !important;
+}
+
+/* Karty z krótszymi krajowymi kodami zachowują czytelność na telefonie. */
+@media (max-width:520px) {
+    .sticker .plate.plate-at .plate-number,
+    .sticker .plate.plate-be .plate-number,
+    .sticker .plate.plate-ch .plate-number,
+    .sticker .plate.plate-cz .plate-number,
+    .sticker .plate.plate-sk .plate-number,
+    .sticker .plate.plate-dk .plate-number,
+    .sticker .plate.plate-no .plate-number,
+    .sticker .plate.plate-es .plate-number,
+    .sticker .plate.plate-ie .plate-number,
+    .sticker .plate.plate-lt .plate-number,
+    .sticker .plate.plate-lv .plate-number,
+    .sticker .plate.plate-md .plate-number,
+    .sticker .plate.plate-se .plate-number,
+    .sticker .plate.plate-tr .plate-number {
+        font-size: 12px !important;
+        letter-spacing: .35px !important;
+    }
+}
