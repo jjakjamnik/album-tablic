@@ -86,38 +86,48 @@ function createStickerCard(sticker, cardNumber) {
         "plate plate-" +
         sticker.country.toLowerCase();
 
-    const country = document.createElement("div");
-    country.className = "plate-country";
-    country.textContent = sticker.country;
-
-    const number = document.createElement("div");
-    number.className = "plate-number";
-    number.textContent = sticker.plate;
-
-    // Długie numery (np. z dodatkowym prefiksem) dopasuj do szerokości
-    // tablicy, zamiast pozwolić, by ostatnie znaki zostały obcięte.
-    const plateLength = String(sticker.plate || "").length;
-    if (plateLength > 8) {
-        number.style.setProperty(
-            "font-size",
-            Math.max(8, 13 - (plateLength - 8) * 0.8) + "px",
-            "important"
+    // Polska korzysta z osobnego renderera SVG Plan X.
+    // Pozostałe kraje zachowują dotychczasowy sposób renderowania.
+    if (
+        sticker.country === "PL" &&
+        typeof window.renderPolishStandardPlate === "function"
+    ) {
+        plate.classList.add("plate-pl-svg");
+        plate.appendChild(
+            window.renderPolishStandardPlate(sticker.plate)
         );
-        number.style.setProperty("letter-spacing", "0.1px", "important");
-        number.style.setProperty("padding-left", "2px", "important");
-        number.style.setProperty("padding-right", "2px", "important");
-    }
+    } else {
+        const country = document.createElement("div");
+        country.className = "plate-country";
+        country.textContent = sticker.country;
 
-    plate.appendChild(country);
-    plate.appendChild(number);
+        const number = document.createElement("div");
+        number.className = "plate-number";
+        number.textContent = sticker.plate;
 
-    if (sticker.country === "FR" && sticker.department) {
+        // Długie numery (np. z dodatkowym prefiksem) dopasuj do szerokości
+        // tablicy, zamiast pozwolić, by ostatnie znaki zostały obcięte.
+        const plateLength = String(sticker.plate || "").length;
+        if (plateLength > 8) {
+            number.style.setProperty(
+                "font-size",
+                Math.max(8, 13 - (plateLength - 8) * 0.8) + "px",
+                "important"
+            );
+            number.style.setProperty("letter-spacing", "0.1px", "important");
+            number.style.setProperty("padding-left", "2px", "important");
+            number.style.setProperty("padding-right", "2px", "important");
+        }
 
-        const department = document.createElement("div");
-        department.className = "plate-department";
-        department.textContent = sticker.department;
+        plate.appendChild(country);
+        plate.appendChild(number);
 
-        plate.appendChild(department);
+        if (sticker.country === "FR" && sticker.department) {
+            const department = document.createElement("div");
+            department.className = "plate-department";
+            department.textContent = sticker.department;
+            plate.appendChild(department);
+        }
     }
 
     /* MIEJSCE POCHODZENIA */
