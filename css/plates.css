@@ -1743,3 +1743,10 @@
     aspect-ratio: 520 / 114;
     overflow: visible;
 }
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-pl-svg {
+        width: min(100%, 132.3px) !important;
+        max-width: 132.3px !important;
+    }
+}
