@@ -74,7 +74,7 @@ $("run-ocr").addEventListener("click",async()=>{
   const leftW=leftBlue?sideW:0,rightW=rightBlue?sideW:0,mainX=sx+leftW,mainW=sw-leftW-rightW;
   const regions={plate:cropRegion(img,mainX,sy,mainW,sh)};
   if(leftBlue)regions.left=rawRegion(img,sx,sy,leftW,sh);
-  if(rightBlue)regions.right=rawRegion(img,sx+sw-rightW,sy,rightW,sh);
+
   const result=await recognizeRegions(regions);
   $("detected-plate").value=result.plate.replace(/\s+/g," ").trim();
   $("detected-country-code").value=result.left||"";
@@ -83,7 +83,7 @@ $("run-ocr").addEventListener("click",async()=>{
   $("detected-country").value=country;
   $("country-confidence").textContent=country?"Kraj zasugerowany na podstawie niebieskiego paska. Sprawdź wynik.":"Nie odczytałem kodu kraju z lewego paska — wybierz kraj ręcznie.";
   $("scan-result").style.display="block";
-  setStatus($("detected-plate").value?"Odczyt zakończony. Sprawdź osobno numer, kod kraju i departament.":"Nie udało się odczytać numeru. Popraw zaznaczenie lub wpisz go ręcznie.");
+  setStatus($("detected-plate").value?"Odczyt zakończony. Numer i kraj odczytano automatycznie; prawe pole uzupełnij ręcznie.":"Nie udało się odczytać numeru. Popraw zaznaczenie lub wpisz go ręcznie.");
  }catch(e){console.error(e);setStatus("Odczyt nie powiódł się. Spróbuj ponownie lub wpisz numer ręcznie.")}
  finally{$("run-ocr").disabled=false}
 });
