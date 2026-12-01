@@ -1711,3 +1711,230 @@
         min-height: 29px !important;
     }
 }
+
+
+/* =========================================================
+   V6.0 — KRAJOWE WZORY REFERENCYJNE
+   Pierwszy zestaw: PL / DE / FR / NL / IT / BY
+   Wymiary kart i tablic pozostają bez zmian.
+   ========================================================= */
+
+/* Wspólna baza: metalowa, tłoczona tablica zamiast płaskiego prostokąta. */
+.sticker .plate.plate-pl,
+.sticker .plate.plate-de,
+.sticker .plate.plate-fr,
+.sticker .plate.plate-nl,
+.sticker .plate.plate-it,
+.sticker .plate.plate-by {
+    min-width: 0 !important;
+    border-radius: 3px !important;
+    box-shadow:
+        0 2px 4px rgba(15,20,17,.22),
+        inset 0 1px 0 rgba(255,255,255,.96),
+        inset 0 -1px 1px rgba(0,0,0,.08) !important;
+}
+
+/* POLSKA — biała tablica, niebieski euroband PL, spokojny krój znaków. */
+.sticker .plate.plate-pl {
+    background: linear-gradient(180deg,#fff 0%,#fcfcfb 52%,#e9e9e7 100%) !important;
+    border: 1px solid #8a8d90 !important;
+}
+.sticker .plate.plate-pl .plate-country {
+    flex-basis: 25px !important;
+    width: 25px !important;
+    min-width: 25px !important;
+    max-width: 25px !important;
+    background: linear-gradient(90deg,#0751a4 0%,#06418e 100%) !important;
+}
+.sticker .plate.plate-pl .plate-number {
+    font-family: "DIN1451","Arial Narrow",Arial,sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    letter-spacing: .75px !important;
+    color: #101010 !important;
+    text-shadow: none !important;
+}
+
+/* NIEMCY — FE-Schrift i białe aluminium; zostawiamy oryginalny znak D. */
+.sticker .plate.plate-de {
+    background: linear-gradient(180deg,#fff 0%,#fbfbfa 54%,#e8e8e6 100%) !important;
+    border: 1px solid #85898c !important;
+}
+.sticker .plate.plate-de .plate-country {
+    background: linear-gradient(90deg,#0751a4 0%,#06418e 100%) !important;
+}
+.sticker .plate.plate-de .plate-number {
+    font-family: "FE-Schrift",Arial,sans-serif !important;
+    font-size: 15px !important;
+    font-weight: normal !important;
+    letter-spacing: .45px !important;
+    color: #101010 !important;
+    text-shadow: none !important;
+}
+
+/* FRANCJA — standard SIV: euroband F po lewej i departament po prawej. */
+.sticker .plate.plate-fr {
+    background: linear-gradient(180deg,#fff 0%,#fbfbfa 54%,#e9e9e7 100%) !important;
+    border: 1px solid #85898c !important;
+}
+.sticker .plate.plate-fr .plate-country {
+    background: linear-gradient(90deg,#0751a4 0%,#06418e 100%) !important;
+}
+.sticker .plate.plate-fr .plate-number {
+    font-family: Arial,"Helvetica Neue",sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: .65px !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+}
+.sticker .plate.plate-fr .plate-department {
+    flex: 0 0 25px !important;
+    width: 25px !important;
+    min-width: 25px !important;
+    max-width: 25px !important;
+    background: linear-gradient(180deg,#14509a 0%,#073675 100%) !important;
+    border-left: 1px solid rgba(0,0,0,.28) !important;
+    color: #fff !important;
+    font-family: Arial,sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1px !important;
+}
+
+/* HOLANDIA — intensywny żółto-pomarańczowy lakier i czarny Kenteken. */
+.sticker .plate.plate-nl {
+    background: linear-gradient(180deg,#f8d33b 0%,#f0bd18 54%,#e5a90d 100%) !important;
+    border: 1px solid #99731b !important;
+}
+.sticker .plate.plate-nl .plate-country {
+    background: linear-gradient(90deg,#0751a4 0%,#06418e 100%) !important;
+}
+.sticker .plate.plate-nl .plate-number {
+    font-family: "Kenteken",Arial,sans-serif !important;
+    font-size: 15px !important;
+    font-weight: normal !important;
+    letter-spacing: .7px !important;
+    color: #101010 !important;
+}
+
+/* WŁOCHY — euroband po lewej, klasyczne wąskie znaki i niebieski panel
+   prowincji po prawej. Wartość prowincji pozostaje częścią numeru,
+   jeśli została wpisana przez użytkownika. */
+.sticker .plate.plate-it {
+    background:
+        linear-gradient(90deg,transparent 0,transparent calc(100% - 22px),
+        #0751a4 calc(100% - 22px),#06418e 100%),
+        linear-gradient(180deg,#fff 0%,#fbfbfa 54%,#e9e9e7 100%) !important;
+    border: 1px solid #8a8d90 !important;
+}
+.sticker .plate.plate-it .plate-country {
+    background: linear-gradient(90deg,#0751a4 0%,#06418e 100%) !important;
+    font-size: 8px !important;
+}
+.sticker .plate.plate-it .plate-country::before {
+    content: "✦" !important;
+    display: block !important;
+    width: 13px !important;
+    height: 8px !important;
+    margin: 0 0 3px !important;
+    color: #ffdf00 !important;
+    background: none !important;
+    font-size: 8px !important;
+    line-height: 8px !important;
+    text-shadow: 0 -3px 0 #ffdf00,2px -2px 0 #ffdf00,3px 0 0 #ffdf00,
+        2px 2px 0 #ffdf00,0 3px 0 #ffdf00,-2px 2px 0 #ffdf00,
+        -3px 0 0 #ffdf00,-2px -2px 0 #ffdf00;
+}
+.sticker .plate.plate-it .plate-number {
+    font-family: "Arial Narrow","Roboto Condensed",Arial,sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: .65px !important;
+    padding: 0 24px 0 5px !important;
+    transform: none !important;
+}
+.sticker .plate.plate-it .plate-number::after {
+    content: "10" !important;
+    position: absolute !important;
+    right: -21px !important;
+    top: 50% !important;
+    width: 12px !important;
+    height: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: translateY(-50%) !important;
+    border: 1px solid #f5d34c !important;
+    border-radius: 50% !important;
+    color: #ffe36b !important;
+    background: #0751a4 !important;
+    font: 700 6px/1 Arial,sans-serif !important;
+    z-index: 12 !important;
+}
+
+/* BIAŁORUŚ — krajowy znak BY i flaga na białym polu, bez unijnego eurobandu. */
+.sticker .plate.plate-by {
+    background: linear-gradient(180deg,#fff 0%,#fbfbfa 54%,#e9e9e7 100%) !important;
+    border: 1px solid #85898c !important;
+}
+.sticker .plate.plate-by .plate-country {
+    flex: 0 0 31px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    max-width: 31px !important;
+    padding: 3px 2px 2px !important;
+    background: #f7f7f4 !important;
+    color: #111 !important;
+    border-right: 1px solid rgba(0,0,0,.12) !important;
+    font-family: Arial,sans-serif !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1px !important;
+}
+.sticker .plate.plate-by .plate-country::before {
+    width: 18px !important;
+    height: 9px !important;
+    margin: 0 0 2px !important;
+    background-image: url("https://flagcdn.com/w40/by.png") !important;
+    background-size: cover !important;
+}
+.sticker .plate.plate-by .plate-number {
+    font-family: "DIN1451","Arial Narrow",Arial,sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    letter-spacing: .6px !important;
+    padding: 0 4px !important;
+}
+
+/* Telefon — dopasowanie znaków bez zmiany wysokości tablicy. */
+@media (max-width:520px) {
+    .sticker .plate.plate-pl .plate-number,
+    .sticker .plate.plate-de .plate-number,
+    .sticker .plate.plate-nl .plate-number,
+    .sticker .plate.plate-it .plate-number,
+    .sticker .plate.plate-by .plate-number {
+        font-size: 13px !important;
+        letter-spacing: .45px !important;
+    }
+    .sticker .plate.plate-fr .plate-number {
+        font-size: 10px !important;
+        letter-spacing: .25px !important;
+    }
+    .sticker .plate.plate-fr .plate-department {
+        flex-basis: 22px !important;
+        width: 22px !important;
+        min-width: 22px !important;
+        max-width: 22px !important;
+        font-size: 10px !important;
+    }
+    .sticker .plate.plate-it .plate-number {
+        padding-right: 22px !important;
+    }
+    .sticker .plate.plate-by .plate-country {
+        flex-basis: 27px !important;
+        width: 27px !important;
+        min-width: 27px !important;
+        max-width: 27px !important;
+    }
+}
