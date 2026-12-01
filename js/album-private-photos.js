@@ -251,6 +251,99 @@
         }
     }
 
+    function readPendingScannerPhoto() {
+        return new Promise(function (resolve, reject) {
+            const request = indexedDB.open("album-tablic-scanner", 1);
+            request.onupgradeneeded = function () {
+                if (!request.result.objectStoreNames.contains("photos")) {
+                    request.result.createObjectStore("photos");
+                }
+            };
+            request.onerror = function () {
+                reject(request.error || new Error("Nie udało się odczytać zdjęcia ze skanera."));
+            };
+            request.onsuccess = function () {
+                const db = request.result;
+                const tx = db.transaction("photos", "readonly");
+                const getRequest = tx.objectStore("photos").get("pending");
+                getRequest.onsuccess = function () {
+                    resolve(getRequest.result || null);
+                    db.close();
+                };
+                getRequest.onerror = function () {
+                    db.close();
+                    reject(getRequest.error || new Error("Nie udało się odczytać zdjęcia."));
+                };
+            };
+        });
+    }
+
+    function deletePendingScannerPhoto() {
+        return new Promise(function (resolve, reject) {
+            const request = indexedDB.open("album-tablic-scanner", 1);
+            request.onupgradeneeded = function () {
+                if (!request.result.objectStoreNames.contains("photos")) {
+                    request.result.createObjectStore("photos");
+                }
+            };
+            request.onerror = function () {
+                reject(request.error || new Error("Nie udało się wyczyścić zdjęcia tymczasowego."));
+            };
+            request.onsuccess = function () {
+                const db = request.result;
+                const tx = db.transaction("photos", "readwrite");
+                tx.objectStore("photos").delete("pending");
+                tx.oncomplete = function () {
+                    db.close();
+                    resolve();
+                };
+                tx.onerror = function () {
+                    db.close();
+                    reject(tx.error || new Error("Nie udało się wyczyścić zdjęcia tymczasowego."));
+                };
+            };
+        });
+    }
+
+    async function uploadPhotoForSticker(sticker, file) {
+        const client = getClient();
+        const details = getCardDetails(sticker);
+        const extension = file && FILE_TYPES[file.type];
+        if (!client || !details) throw new Error("Brak aktywnej sesji lub prawidłowej karty.");
+        if (!extension) throw new Error("Zdjęcie musi być w formacie JPG, PNG lub WebP.");
+        if (file.size > MAX_FILE_SIZE) throw new Error("Zdjęcie przekracza limit 5 MB.");
+
+        await loadPhotoIndex();
+        const oldPath = photoIndex.get(details.id);
+        if (oldPath) {
+            const { error } = await client.storage.from(BUCKET).remove([oldPath]);
+            if (error) throw error;
+            photoIndex.delete(details.id);
+        }
+
+        const newPath = getObjectPath(details, extension);
+        const { error } = await client.storage.from(BUCKET).upload(newPath, file, {
+            contentType: file.type,
+            upsert: false,
+            cacheControl: "3600"
+        });
+        if (error) throw error;
+        photoIndex.set(details.id, newPath);
+        return newPath;
+    }
+
+    window.attachPendingScannerPhoto = async function (sticker) {
+        const blob = await readPendingScannerPhoto();
+        if (!blob) return false;
+        const file = new File([blob], "scanner-capture.jpg", {
+            type: blob.type || "image/jpeg",
+            lastModified: Date.now()
+        });
+        await uploadPhotoForSticker(sticker, file);
+        await deletePendingScannerPhoto();
+        return true;
+    };
+
     async function initializeButton(sticker, button) {
         const details = getCardDetails(sticker);
         if (!details) {

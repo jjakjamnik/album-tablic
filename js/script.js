@@ -196,6 +196,12 @@ document.addEventListener(
         const scannedPlate = scanParams.get("scanPlate");
         const scannedCountry = scanParams.get("scanCountry");
         const scannedDepartment = scanParams.get("scanDepartment");
+        window.albumScannerPhotoPending = scanParams.get("scanPhoto") === "1";
+        try {
+            window.albumScannerPhotoPending =
+                window.albumScannerPhotoPending ||
+                sessionStorage.getItem("albumScannerPhotoPending") === "1";
+        } catch (storageError) {}
         if (scannedPlate || scannedCountry) {
             const plateInput = document.getElementById("sticker-plate");
             const countryInput = document.getElementById("sticker-country-search");

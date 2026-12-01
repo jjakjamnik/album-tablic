@@ -41,22 +41,90 @@ function cropRegion(img,sx,sy,sw,sh){
 function rawRegion(img,sx,sy,sw,sh){const out=document.createElement("canvas");out.width=Math.max(1,Math.round(sw*4));out.height=Math.max(1,Math.round(sh*4));const c=out.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(img,sx,sy,sw,sh,0,0,out.width,out.height);return out}
 function hasBlueBand(img,sx,sy,sw,sh){
  if(sw<=0||sh<=0)return false;
- const sample=document.createElement("canvas");sample.width=40;sample.height=20;
- const ctx=sample.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,sx,sy,sw,sh,0,0,40,20);
- const pixels=ctx.getImageData(0,0,40,20).data;let blue=0,total=40*20;
- for(let i=0;i<pixels.length;i+=4){const r=pixels[i],g=pixels[i+1],b=pixels[i+2];if(b>75&&b>r*1.25&&b>g*1.08&&b-r>28)blue++}
- return blue/total>.16;
+ const sample=document.createElement("canvas");sample.width=60;sample.height=30;
+ const ctx=sample.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,sx,sy,sw,sh,0,0,60,30);
+ const pixels=ctx.getImageData(0,0,60,30).data;let blue=0,total=60*30;
+ for(let i=0;i<pixels.length;i+=4){const r=pixels[i],g=pixels[i+1],b=pixels[i+2];if(b>65&&b>r*1.16&&b>g*1.04&&b-r>18)blue++}
+ return blue/total>.10;
+}
+function findLeftBlueBand(img,sx,sy,sw,sh){
+ const searchW=sw*.25;
+ const sample=document.createElement("canvas");sample.width=120;sample.height=40;
+ const ctx=sample.getContext("2d",{willReadFrequently:true});
+ ctx.drawImage(img,sx,sy,searchW,sh,0,0,120,40);
+ const pixels=ctx.getImageData(0,0,120,40).data;
+ const active=[];
+ for(let x=0;x<120;x++){
+  let blue=0;
+  for(let y=0;y<40;y++){
+   const i=(y*120+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+   if(b>65&&b>r*1.16&&b>g*1.04&&b-r>18)blue++;
+  }
+  active[x]=blue/40>.12;
+ }
+ let best=null,start=-1;
+ for(let x=0;x<=120;x++){
+  if(x<120&&active[x]){if(start<0)start=x;continue;}
+  if(start>=0){
+   const end=x-1,width=end-start+1;
+   if(width>=3&&(!best||width>best.width))best={start,end,width};
+   start=-1;
+  }
+ }
+ if(!best)return null;
+ const bandWidth=best.width/120*searchW;
+ if(bandWidth<sw*.018||bandWidth>sw*.22)return null;
+ const pad=Math.max(2,best.width*.12)/120*searchW;
+ return {x:Math.max(sx,sx+(best.start/120*searchW)-pad),width:Math.min(sw*.25,(best.width/120*searchW)+2*pad)};
+}
+function countryOcrRegion(img,sx,sy,sw,sh){
+ const out=document.createElement("canvas"),scale=8;
+ out.width=Math.max(1,Math.round(sw*scale));out.height=Math.max(1,Math.round(sh*.72*scale));
+ const ctx=out.getContext("2d",{willReadFrequently:true});
+ ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(img,sx,sy+sh*.28,sw,sh*.72,0,0,out.width,out.height);
+ const image=ctx.getImageData(0,0,out.width,out.height),d=image.data;
+ for(let i=0;i<d.length;i+=4){
+  const lum=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+  const v=lum>150?0:255;
+  d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+ }
+ ctx.putImageData(image,0,0);
+ return out;
 }
 function cleanText(text){return String(text||"").toUpperCase().replace(/[^A-Z0-9 -]/g," ").replace(/\s+/g," ").trim()}
-function guessCountry(text){const tokens=cleanText(text).split(/\s+/).filter(Boolean);for(const token of tokens){if(countries[token])return countries[token]}return ""}
+function guessCountry(text){
+ const cleaned=cleanText(text);
+ const tokens=cleaned.split(/\s+/).filter(Boolean);
+ for(const token of tokens){if(countries[token])return countries[token]}
+ const compact=cleaned.replace(/[^A-Z]/g,"");
+ if(countries[compact])return countries[compact];
+ if(compact==="P1"||compact==="PI")return "PL";
+ if(compact==="D3")return "DE";
+ return "";
+}
 async function recognizeRegions(regions){
  const worker=await Tesseract.createWorker("eng");
  try{
-  await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- ",tessedit_pageseg_mode:"7"});
   const results={};
   for(const [name,image] of Object.entries(regions)){
    setStatus("Odczytuję "+({left:"niebieskiego paska",plate:"numeru tablicy",right:"prawego pola / departamentu"}[name])+"…");
-   const result=await worker.recognize(image);results[name]=cleanText(result.data.text);
+   if(name==="left"){
+    await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",tessedit_pageseg_mode:"7"});
+    let best="";
+    for(const mode of ["7","8","11"]){
+     await worker.setParameters({tessedit_pageseg_mode:mode});
+     const result=await worker.recognize(image);
+     const candidate=cleanText(result.data.text);
+     if(candidate.length>best.length)best=candidate;
+     if(guessCountry(candidate))break;
+    }
+    results[name]=best;
+   }else{
+    await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- ",tessedit_pageseg_mode:"7"});
+    const result=await worker.recognize(image);
+    results[name]=cleanText(result.data.text);
+   }
   }
   return results;
  }finally{await worker.terminate()}
@@ -70,10 +138,13 @@ $("run-ocr").addEventListener("click",async()=>{
  try{
   const img=await loadImage(sourceImage),sx=selectionBox.x/selection.clientWidth*img.naturalWidth,sy=selectionBox.y/selection.clientHeight*img.naturalHeight,sw=selectionBox.w/selection.clientWidth*img.naturalWidth,sh=selectionBox.h/selection.clientHeight*img.naturalHeight;
   const sideW=sw*.17;
-  const leftBlue=hasBlueBand(img,sx,sy,sideW,sh),rightBlue=hasBlueBand(img,sx+sw-sideW,sy,sideW,sh);
-  const leftW=leftBlue?sideW:0,rightW=rightBlue?sideW:0,mainX=sx+leftW,mainW=sw-leftW-rightW;
+  const leftBand=findLeftBlueBand(img,sx,sy,sw,sh);
+  const rightBlue=hasBlueBand(img,sx+sw-sideW,sy,sideW,sh);
+  const leftX=leftBand?leftBand.x:sx,leftW=leftBand?leftBand.width:0;
+  const rightW=rightBlue?sideW:0;
+  const mainX=leftBand?leftX+leftW:sx,mainW=Math.max(1,sx+sw-rightW-mainX);
   const regions={plate:cropRegion(img,mainX,sy,mainW,sh)};
-  if(leftBlue)regions.left=rawRegion(img,sx,sy,leftW,sh);
+  if(leftBand)regions.left=countryOcrRegion(img,leftX,sy,leftW,sh);
 
   const result=await recognizeRegions(regions);
   $("detected-plate").value=result.plate.replace(/\s+/g," ").trim();
@@ -87,11 +158,44 @@ $("run-ocr").addEventListener("click",async()=>{
  }catch(e){console.error(e);setStatus("Odczyt nie powiódł się. Spróbuj ponownie lub wpisz numer ręcznie.")}
  finally{$("run-ocr").disabled=false}
 });
-$("continue-to-form").addEventListener("click",()=>{
+function openScannerPhotoDb(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open("album-tablic-scanner",1);
+  request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains("photos"))request.result.createObjectStore("photos")};
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error("Nie udało się otworzyć pamięci zdjęć."));
+ });
+}
+async function prepareScannerPhoto(file){
+ const img=await loadImage(file),maxSide=1920,scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+ const out=document.createElement("canvas");
+ out.width=Math.max(1,Math.round(img.naturalWidth*scale));out.height=Math.max(1,Math.round(img.naturalHeight*scale));
+ out.getContext("2d").drawImage(img,0,0,out.width,out.height);
+ const toBlob=quality=>new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(new Error("Nie udało się przygotować zdjęcia.")),"image/jpeg",quality));
+ let blob=await toBlob(.88);
+ if(blob.size>4.7*1024*1024)blob=await toBlob(.72);
+ if(blob.size>5*1024*1024)throw new Error("Zdjęcie przekracza limit 5 MB.");
+ const db=await openScannerPhotoDb();
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction("photos","readwrite");
+  tx.objectStore("photos").put(blob,"pending");
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error("Nie udało się zachować zdjęcia."));
+ });
+ db.close();
+}
+$("continue-to-form").addEventListener("click",async()=>{
  const plate=$("detected-plate").value.trim(),country=$("detected-country").value,department=$("detected-department").value.trim();
  if(!plate||!country){setStatus("Uzupełnij numer i wybierz kraj.");return}
- const params=new URLSearchParams({scanPlate:plate,scanCountry:country});if(department)params.set("scanDepartment",department);
- window.location.href="./album.html?"+params.toString();
+ $("continue-to-form").disabled=true;
+ try{
+  if(sourceImage)await prepareScannerPhoto(sourceImage);
+  const params=new URLSearchParams({scanPlate:plate,scanCountry:country,scanPhoto:"1"});if(department)params.set("scanDepartment",department);
+  window.location.href="./album.html?"+params.toString();
+ }catch(error){
+  console.error("Nie udało się zachować zdjęcia ze skanera:",error);
+  setStatus("Nie udało się przygotować zdjęcia do karty. Spróbuj ponownie.");
+  $("continue-to-form").disabled=false;
+ }
 });
 window.addEventListener("resize",()=>{if(preview.style.display!=="none")requestAnimationFrame(resetSelection)},{passive:true});
 window.addEventListener("pagehide",stopCamera);
