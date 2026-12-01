@@ -189,7 +189,7 @@ $("continue-to-form").addEventListener("click",async()=>{
  $("continue-to-form").disabled=true;
  try{
   if(sourceImage)await prepareScannerPhoto(sourceImage);
-  const params=new URLSearchParams({scanPlate:plate,scanCountry:country});if(department)params.set("scanDepartment",department);
+  const params=new URLSearchParams({scanPlate:plate,scanCountry:country,scanPhoto:"1"});if(department)params.set("scanDepartment",department);
   window.location.href="./album.html?"+params.toString();
  }catch(error){
   console.error("Nie udało się zachować zdjęcia ze skanera:",error);
