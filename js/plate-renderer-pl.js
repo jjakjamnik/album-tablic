@@ -94,8 +94,6 @@
         const baseline = 96;
         const fontSize = 110;
 
-        // Każdy znak ma własne pole o normatywnej szerokości.
-        // textLength nie zmienia odstępów pomiędzy osobnymi znakami.
         const text = svgElement("text", {
             x: x,
             y: baseline,
@@ -110,23 +108,16 @@
             "aria-hidden": "true"
         }, parent);
         text.textContent = char;
-
-        // Zachowujemy jawne metadane wymiarowe do dalszego zastąpienia
-        // fontu glifami wektorowymi z rysunku 7.
         text.setAttribute("data-glyph-width-mm", String(width));
         text.setAttribute("data-glyph-kind", isDigit ? "digit" : "letter");
     }
 
     function addEuroband(svg) {
-        // Niebieskie pole ma 40 mm szerokości i dochodzi do
-        // wewnętrznego obrzeża; zewnętrzny margines płyty pozostaje biały.
         svgElement("path", {
             d: "M10 7 H47 V107 H10 A3 3 0 0 1 7 104 V10 A3 3 0 0 1 10 7 Z",
             fill: "#063A78"
         }, svg);
 
-        // Rozmieszczenie symbolu UE w niebieskim polu 40 mm; gwiazdy tworzą
-        // okrągły układ, a napis PL pozostaje pod symbolem.
         const stars = svgElement("g", {}, svg);
         const cx = 27.5;
         const cy = 35;
@@ -142,9 +133,6 @@
             );
         }
 
-        // Znak PL jako geometria wektorowa z rysunku 8:
-        // wysokość 20 mm, szerokość całkowita 27 mm,
-        // kreska 4 mm; bez zależności od fontu systemowego.
         const countryMark = svgElement("g", {
             fill: "#FFFFFF",
             "fill-rule": "evenodd",
@@ -161,6 +149,14 @@
     function renderPolishStandardPlate(value) {
         const raw = String(value || "").trim();
         const clean = cleanPlateNumber(raw);
+        const prefix = getPolishRegistrationPrefix(clean);
+        const suffix = prefix ? clean.slice(prefix.length) : "";
+        const layout = prefix && suffix ? getPlateLayout(prefix, suffix) : null;
+
+        // Renderer obsługuje wyłącznie rozpoznany zwyczajny format
+        // samochodowy. Nieznane, historyczne i specjalne numery
+        // pozostawiamy dotychczasowemu rendererowi zamiast zgadywać.
+        if (!layout) return null;
 
         const svg = svgElement("svg", {
             viewBox: "0 0 " + VIEW_W + " " + VIEW_H,
@@ -171,7 +167,6 @@
             "data-plate-format": "PL_STANDARD_SINGLE_ROW"
         });
 
-        // Płyta 520 × 114 mm, narożniki R10.
         svgElement("rect", {
             x: 0.5, y: 0.5, width: 519, height: 113,
             rx: 10, ry: 10,
@@ -182,7 +177,6 @@
 
         addEuroband(svg);
 
-        // Odtworzenie zewnętrznej krawędzi nad niebieskim polem.
         svgElement("rect", {
             x: 0.5, y: 0.5, width: 519, height: 113,
             rx: 10, ry: 10,
@@ -191,9 +185,6 @@
             "stroke-width": 1
         }, svg);
 
-        // Obrzeże wewnętrzne w odległości 7 mm od krawędzi.
-        // Po lewej stronie przykrywa je niebieskie pole UE, zgodnie
-        // z wymogiem zachodzenia niebieskiego tła na obrzeże.
         svgElement("rect", {
             x: 7, y: 7, width: 506, height: 100,
             rx: 3, ry: 3,
@@ -202,67 +193,43 @@
             "stroke-width": 1
         }, svg);
 
-        const prefix = getPolishRegistrationPrefix(clean);
-        const suffix = prefix ? clean.slice(prefix.length) : "";
-        const layout = prefix && suffix ? getPlateLayout(prefix, suffix) : null;
+        let x = layout.a;
 
-        if (layout) {
-            let x = layout.a;
+        prefix.split("").forEach(function (char, index) {
+            addRegistrationGlyph(svg, char, x, LETTER_W);
+            x += LETTER_W;
+            if (index < prefix.length - 1) x += layout.b;
+        });
 
-            prefix.split("").forEach(function (char, index) {
-                addRegistrationGlyph(svg, char, x, LETTER_W);
-                x += LETTER_W;
-                if (index < prefix.length - 1) x += layout.b;
-            });
+        const prefixEnd = x;
+        const legalX = prefixEnd + (layout.c - 18) / 2;
 
-            const prefixEnd = x;
-            const legalX = prefixEnd + (layout.c - 18) / 2;
+        svgElement("rect", {
+            x: legalX,
+            y: 42,
+            width: 18,
+            height: 30,
+            rx: 3,
+            ry: 3,
+            fill: "none",
+            stroke: "#555555",
+            "stroke-width": 0.25
+        }, svg);
 
-            // Miejsce pod znak legalizacyjny: 18 × 30 mm,
-            // dolna krawędź 42 mm od dolnej krawędzi tablicy.
-            svgElement("rect", {
-                x: legalX,
-                y: 42,
-                width: 18,
-                height: 30,
-                rx: 3,
-                ry: 3,
-                fill: "none",
-                stroke: "#555555",
-                "stroke-width": 0.25
-            }, svg);
+        x = prefixEnd + layout.c;
+        suffix.split("").forEach(function (char, index) {
+            const width = /[0-9]/.test(char) ? DIGIT_W : LETTER_W;
+            addRegistrationGlyph(svg, char, x, width);
+            x += width;
+            if (index < suffix.length - 1) x += layout.d;
+        });
 
-            x = prefixEnd + layout.c;
-            suffix.split("").forEach(function (char, index) {
-                const width = /[0-9]/.test(char) ? DIGIT_W : LETTER_W;
-                addRegistrationGlyph(svg, char, x, width);
-                x += width;
-                if (index < suffix.length - 1) x += layout.d;
-            });
-
-            svg.setAttribute("data-prefix", prefix);
-            svg.setAttribute("data-suffix", suffix);
-            svg.setAttribute("data-layout-a", layout.a);
-            svg.setAttribute("data-layout-b", layout.b);
-            svg.setAttribute("data-layout-c", layout.c);
-            svg.setAttribute("data-layout-d", layout.d);
-        } else {
-            // Bez pewnego wyróżnika lub znanego układu nie udajemy
-            // precyzyjnego rozmieszczenia. Zachowujemy czytelny zapis.
-            const fallback = svgElement("text", {
-                x: 285,
-                y: 78,
-                fill: "#111111",
-                "font-family": "'Arial Narrow', Arial, sans-serif",
-                "font-size": 58,
-                "font-weight": 700,
-                "text-anchor": "middle",
-                "textLength": Math.min(390, Math.max(100, clean.length * 38)),
-                "lengthAdjust": "spacingAndGlyphs"
-            }, svg);
-            fallback.textContent = clean || raw;
-            svg.setAttribute("data-plate-format", "PL_STANDARD_UNRESOLVED");
-        }
+        svg.setAttribute("data-prefix", prefix);
+        svg.setAttribute("data-suffix", suffix);
+        svg.setAttribute("data-layout-a", layout.a);
+        svg.setAttribute("data-layout-b", layout.b);
+        svg.setAttribute("data-layout-c", layout.c);
+        svg.setAttribute("data-layout-d", layout.d);
 
         return svg;
     }
