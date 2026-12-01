@@ -2344,7 +2344,21 @@
 /* Powiększenie znaków rejestracyjnych o 50% na desktopie i telefonie.
    Zoom skaluje glify, zachowując istniejący krój pisma kraju. */
 .sticker .plate .plate-number {
-    zoom: 1.5 !important;
+    zoom: 1.35 !important;
+}
+
+/* POLSKA: prawidłowe oznaczenie PL pod symbolem UE w eurobandzie. */
+.sticker .plate.plate-pl .plate-country::after {
+    content: "PL" !important;
+    display: block !important;
+    margin: 1px 0 0 !important;
+    color: #ffffff !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px !important;
+    line-height: 1 !important;
+    text-align: center !important;
 }
 
 /* Większa, pełna flaga UE w niebieskim polu. */
