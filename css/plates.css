@@ -2189,3 +2189,61 @@
         letter-spacing: .35px !important;
     }
 }
+
+
+/* KOREKTA EUROBANDÓW — kraje UE używają niebieskiego pola z gwiazdami,
+   a nie miniatury flagi narodowej. Wyjątki mają osobny wzór powyżej. */
+.sticker .plate.plate-at .plate-country,
+.sticker .plate.plate-cz .plate-country,
+.sticker .plate.plate-dk .plate-country,
+.sticker .plate.plate-es .plate-country,
+.sticker .plate.plate-ie .plate-country,
+.sticker .plate.plate-it .plate-country,
+.sticker .plate.plate-lt .plate-country,
+.sticker .plate.plate-lv .plate-country,
+.sticker .plate.plate-sk .plate-country,
+.sticker .plate.plate-se .plate-country {
+    background: linear-gradient(180deg,#0751a4 0%,#06418e 100%) !important;
+    color: #fff !important;
+}
+.sticker .plate.plate-at .plate-country::before,
+.sticker .plate.plate-cz .plate-country::before,
+.sticker .plate.plate-dk .plate-country::before,
+.sticker .plate.plate-es .plate-country::before,
+.sticker .plate.plate-ie .plate-country::before,
+.sticker .plate.plate-it .plate-country::before,
+.sticker .plate.plate-lt .plate-country::before,
+.sticker .plate.plate-lv .plate-country::before,
+.sticker .plate.plate-sk .plate-country::before,
+.sticker .plate.plate-se .plate-country::before {
+    content: "" !important;
+    width: 14px !important;
+    height: 11px !important;
+    flex: 0 0 11px !important;
+    margin: 0 0 2px !important;
+    background: url("../plates/eu-stars.svg") center / contain no-repeat !important;
+}
+
+/* Belgia: współczesna tablica jest biała z czerwonymi znakami,
+   nie czerwoną powierzchnią. */
+.sticker .plate.plate-be {
+    background: linear-gradient(180deg,#fff 0%,#fafaf8 55%,#e9e9e7 100%) !important;
+    border: 1px solid #999 !important;
+}
+.sticker .plate.plate-be .plate-country {
+    background: linear-gradient(180deg,#0751a4 0%,#06418e 100%) !important;
+    color: #fff !important;
+}
+.sticker .plate.plate-be .plate-country::before {
+    content: "" !important;
+    background: url("../plates/eu-stars.svg") center / contain no-repeat !important;
+}
+.sticker .plate.plate-be .plate-number {
+    color: #b51e32 !important;
+    font-family: "FE-Schrift",Arial,sans-serif !important;
+}
+
+/* Szwajcarskie tablice są białe; czerwony krzyż na polu narodowym. */
+.sticker .plate.plate-ch .plate-country {
+    background: #d71920 !important;
+}
