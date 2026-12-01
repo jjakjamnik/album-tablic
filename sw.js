@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v8.9-scanner-photo-ocr";
+const CACHE_NAME = "album-tablic-v9.0-scanner-boundary-ocr";
 
 const APP_SHELL_FILES = [
     "./",
