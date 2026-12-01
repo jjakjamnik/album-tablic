@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v9.9-polish-mark-font";
+const CACHE_NAME = "album-tablic-v10.0-polish-euroband-fix";
 
 const APP_SHELL_FILES = [
     "./",
