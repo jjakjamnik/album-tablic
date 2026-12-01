@@ -62,7 +62,7 @@
             document.getElementById("community-online"),
             document.getElementById("home-online-count")
         ].filter(Boolean);
-        if (!targets.length || !presenceChannel) return;
+        if (!presenceChannel) return;
         const uniqueUsers = new Set();
         Object.values(presenceChannel.presenceState()).flat().forEach(function (entry) {
             if (entry && entry.userKey) uniqueUsers.add(entry.userKey);
