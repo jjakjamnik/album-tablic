@@ -116,7 +116,7 @@ function guessCountry(text){
  for(const token of tokens){if(countries[token])return countries[token]}
  const compact=cleaned.replace(/[^A-Z]/g,"");
  if(countries[compact])return countries[compact];
- if(compact==="P1"||compact==="PI")return "PL";
+ if(compact==="P1"||compact==="PI"||compact==="FL")return "PL";
  if(compact==="D3")return "DE";
  return "";
 }
