@@ -179,9 +179,11 @@ Dane lokalizacji muszą pochodzić z kontrolowanej tabeli kodów.
   lista popularnych miast.
 
 3.2 Zestaw znaków i formaty
-- Przepisy wskazują zestaw 25 liter: A–Z z wyłączeniem O i Q
-  (lista ustawowa: A, B, C, D, E, F, G, H, I, J, K, L, M, N,
-  P, R, S, T, U, V, W, X, Y, Z) oraz cyfry 0–9.
+- Przepisy wskazują zestaw 25 liter: A–Z z wyłączeniem Q
+  (lista ustawowa obejmuje także O) oraz cyfry 0–9.
+- Dla wyróżnika pojazdu § 31 ust. 1 wyłącza litery B, D, I, O i Z.
+  Wzory parsera muszą stosować ograniczenie do liter faktycznie
+  dopuszczonych w części pojazdu, a nie do całego alfabetu numeru.
 - Wyróżnik pojazdu ma kilka dopuszczonych układów, zależnych m.in.
   od jedno- lub dwuliterowego wyróżnika powiatu.
 - Nie ograniczać parsera do jednego wzoru typu ABC 1234.
@@ -588,3 +590,16 @@ Dla formatu 3L+5C przy układzie 520 × 114 mm:
   zostaną przygotowane. Nie zmieniamy ich jeszcze w tym etapie.
 - Weryfikacja: tablica ma pozostać wyśrodkowana, nie może być obcięta,
   a wysokość i proporcje muszą pozostać czytelne na desktopie i mobile.
+
+
+11.7 Walidacja zestawu znaków i zakresów — 2026-12-01
+- Korekta po ponownym odczytaniu § 30 i § 31 rozporządzenia:
+  numer rejestracyjny może korzystać z 25 liter A–Z z wyłączeniem Q.
+- Wyróżnik pojazdu ma dodatkowe ograniczenie: nie używa liter B, D, I,
+  O i Z. Zatem litery w końcowej części zwyczajnego numeru to:
+  A, C, E, F, G, H, J, K, L, M, N, P, R, S, T, U, V, W, X, Y.
+- Parser odrzuca niedozwolone litery w końcowym wyróżniku oraz
+  niedozwolone zera wiodące w polach, których zakres zaczyna się
+  od 1, 01 albo 001.
+- Reguły układów pozostają rozdzielone: 5 wariantów dla powiatu
+  z wyróżnikiem jednoliterowym i 9 wariantów dla dwuliterowego.
