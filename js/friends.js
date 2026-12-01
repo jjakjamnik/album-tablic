@@ -60,6 +60,7 @@
     }
     state.profileMap = new Map(profiles.map((profile) => [profile.user_id, profile]));
     renderConnections();
+    await startFriendPresence();
   }
 
   function otherUserId(row) {
@@ -555,7 +556,6 @@
 
     try {
       await Promise.all([refreshOwnStats(), loadConnections()]);
-      await startFriendPresence();
     } catch (error) {
       setStatus("Nie udało się wczytać społeczności: " + (error.message || "błąd połączenia."), "error");
     }
