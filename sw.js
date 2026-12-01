@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v10.1-eu-stars-proportions";
+const CACHE_NAME = "album-tablic-v10.2-polish-blue-stars";
 
 const APP_SHELL_FILES = [
     "./",
