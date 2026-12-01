@@ -71,6 +71,7 @@
         const markup = '<span class="online-dot" aria-hidden="true"></span><strong>' +
             count + '</strong> ' + (count === 1 ? 'osoba online' : 'osób online');
         targets.forEach(function (target) { target.innerHTML = markup; });
+        window.dispatchEvent(new CustomEvent("album-presence-sync"));
     }
 
     async function startOnlinePresence(user) {
@@ -187,6 +188,14 @@
 
     window.albumAuth = {
         client: client,
+        getOnlinePresenceKeys: function () {
+            if (!presenceChannel) return [];
+            const keys = new Set();
+            Object.values(presenceChannel.presenceState()).flat().forEach(function (entry) {
+                if (entry && entry.userKey) keys.add(entry.userKey);
+            });
+            return Array.from(keys);
+        },
         requireSession: requireSession,
         get currentUser() {
             return cachedUser;
