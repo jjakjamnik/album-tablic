@@ -2,37 +2,21 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const video=$("camera-preview"),canvas=$("scan-canvas"),preview=$("scan-image-preview"),selection=$("scan-selection");
-let stream=null,sourceImage=null,selectionBox=null,dragStart=null,previewUrl=null;
+let stream=null,sourceImage=null,selectionBox=null,dragStart=null;
 const countries={PL:"PL",D:"DE",DE:"DE",F:"FR",FR:"FR",NL:"NL",B:"BE",BE:"BE",L:"LU",LU:"LU",I:"IT",IT:"IT",E:"ES",ES:"ES",P:"PT",PT:"PT",A:"AT",AT:"AT",CH:"CH",CZ:"CZ",SK:"SK",DK:"DK",S:"SE",SE:"SE",N:"NO",NO:"NO",FIN:"FI",FI:"FI",GB:"GB",UK:"GB",IRL:"IE",RO:"RO",BG:"BG",GR:"GR",H:"HU",HU:"HU",HR:"HR",SLO:"SI",SI:"SI",EST:"EE",EE:"EE",LV:"LV",LT:"LT",UA:"UA",TR:"TR",AL:"AL",SRB:"RS",MNE:"ME",IS:"IS"};
 function setStatus(s){$("scan-status").textContent=s}
 function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}video.srcObject=null}
 function resetSelection(){selectionBox=null;selection.width=Math.max(1,selection.clientWidth);selection.height=Math.max(1,selection.clientHeight);selection.getContext("2d").clearRect(0,0,selection.width,selection.height)}
 function showPhoto(file){
- if(!file||!file.type||!file.type.startsWith("image/")){setStatus("Wybierz prawidłowy plik graficzny.");return}
- scanGeneration++;
- sourceImage=file;selectionBox=null;dragStart=null;
- stopCamera();video.style.display="none";$("take-photo").hidden=true;
- $("scan-result").style.display="none";
- $("detected-plate").value="";$("detected-country-code").value="";
- $("detected-department").value="";$("detected-country").value="";
- $("run-ocr").disabled=false;$("run-ocr").hidden=false;
- $("scan-stage").hidden=true;preview.style.display="none";
- if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}
- preview.onload=()=>{
-  preview.style.display="block";$("scan-stage").hidden=false;
-  requestAnimationFrame(()=>{resetSelection();setStatus("Zdjęcie gotowe. Zaznacz całą tablicę — razem z niebieskim polem po lewej.")});
- };
- preview.onerror=()=>{sourceImage=null;$("scan-stage").hidden=true;setStatus("Nie udało się wyświetlić zdjęcia. Wybierz je ponownie.")};
- preview.removeAttribute("src");
- previewUrl=URL.createObjectURL(file);preview.src=previewUrl;
- setStatus("Wczytuję zdjęcie…");
+ sourceImage=file;preview.onload=()=>{preview.style.display="block";video.style.display="none";$("scan-stage").hidden=false;requestAnimationFrame(resetSelection)};
+ preview.src=URL.createObjectURL(file);stopCamera();$("run-ocr").hidden=false;$("scan-result").style.display="none";setStatus("Zaznacz palcem cały obszar tablicy — razem z niebieskimi polami po bokach.");
 }
 $("start-camera").addEventListener("click",async()=>{
  try{stopCamera();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});video.srcObject=stream;video.style.display="block";$("scan-stage").hidden=true;$("take-photo").hidden=false;setStatus("Aparat gotowy. Ustaw tablicę w kadrze i zrób zdjęcie.")}
  catch(e){setStatus("Nie udało się uruchomić aparatu. Sprawdź uprawnienia lub wybierz zdjęcie z telefonu.")}
 });
 $("take-photo").addEventListener("click",()=>{if(!stream)return;canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{if(blob)showPhoto(blob)},"image/jpeg",.94)});
-$("image-file").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];e.target.value="";if(file)showPhoto(file)});
+$("image-file").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(file)showPhoto(file)});
 function pointFromEvent(e){const r=selection.getBoundingClientRect();return{x:Math.max(0,Math.min(selection.width,e.clientX-r.left)),y:Math.max(0,Math.min(selection.height,e.clientY-r.top))}}
 function drawSelection(){
  const ctx=selection.getContext("2d");ctx.clearRect(0,0,selection.width,selection.height);
