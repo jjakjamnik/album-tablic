@@ -146,12 +146,11 @@ $("run-ocr").addEventListener("click",async()=>{
  $("run-ocr").disabled=true;
  try{
   const img=await loadImage(sourceImage),sx=selectionBox.x/selection.clientWidth*img.naturalWidth,sy=selectionBox.y/selection.clientHeight*img.naturalHeight,sw=selectionBox.w/selection.clientWidth*img.naturalWidth,sh=selectionBox.h/selection.clientHeight*img.naturalHeight;
-  const sideW=sw*.17;
-  const leftBand=findLeftBlueBand(img,sx,sy,sw,sh);
-  const rightBlue=hasBlueBand(img,sx+sw-sideW,sy,sideW,sh);
+  const leftBand=findVerticalBlueBand(img,sx,sy,sw,sh,"left");
+  const rightBand=findVerticalBlueBand(img,sx,sy,sw,sh,"right");
   const leftX=leftBand?leftBand.x:sx,leftW=leftBand?leftBand.width:0;
-  const rightW=rightBlue?sideW:0;
-  const mainX=leftBand?leftX+leftW:sx,mainW=Math.max(1,sx+sw-rightW-mainX);
+  const rightEdge=rightBand?rightBand.x:sx+sw;
+  const mainX=leftBand?leftX+leftW:sx,mainW=Math.max(1,rightEdge-mainX);
   const regions={plate:cropRegion(img,mainX,sy,mainW,sh)};
   if(leftBand)regions.left=countryOcrRegion(img,leftX,sy,leftW,sh);
 
