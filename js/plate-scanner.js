@@ -153,7 +153,6 @@ async function recognizeRegions(regions){
     for(const variant of variants){
      for(const mode of ["8","10"]){
       setStatus("Odczytuję "+({left:"niebieskiego paska",plate:"numeru tablicy",right:"prawego pola / departamentu"}[name])+"… ("+(++completed)+"/"+total+")");
-      setStatus("Odczytuję "+({left:"niebieskiego paska",plate:"numeru tablicy",right:"prawego pola / departamentu"}[name])+"… ("+(++completed)+"/"+total+")");
       await worker.setParameters({tessedit_pageseg_mode:mode});
       const result=await worker.recognize(variant);
       const candidate=cleanText(result.data.text);
@@ -173,6 +172,7 @@ async function recognizeRegions(regions){
     // kilka przygotowań obrazu oraz trybów Tesseract zamiast ufać jednemu.
     for(const variant of variants){
      for(const mode of modes){
+      setStatus("Odczytuję numer tablicy… ("+(++completed)+"/"+total+")");
       await worker.setParameters({tessedit_pageseg_mode:mode});
       const result=await worker.recognize(variant);
       const candidate=cleanText(result.data.text);
