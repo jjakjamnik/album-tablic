@@ -86,20 +86,28 @@ function findVerticalBlueBand(img,sx,sy,sw,sh,side){
  const pad=sw*.004;
  return {x:Math.max(sx,bandX-pad),width:Math.min(sw*.19,bandWidth+pad*2)};
 }
-function countryOcrRegion(img,sx,sy,sw,sh){
- const out=document.createElement("canvas"),scale=8;
- out.width=Math.max(1,Math.round(sw*scale));out.height=Math.max(1,Math.round(sh*.72*scale));
- const ctx=out.getContext("2d",{willReadFrequently:true});
- ctx.imageSmoothingEnabled=false;
- ctx.drawImage(img,sx,sy+sh*.28,sw,sh*.72,0,0,out.width,out.height);
- const image=ctx.getImageData(0,0,out.width,out.height),d=image.data;
- for(let i=0;i<d.length;i+=4){
-  const lum=.299*d[i]+.587*d[i+1]+.114*d[i+2];
-  const v=lum>150?0:255;
-  d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+function countryOcrRegions(img,sx,sy,sw,sh){
+ // Kod kraju znajduje się POD gwiazdkami UE. Tworzymy kilka ciasnych wycinków
+ // dolnej części niebieskiego pola, żeby gwiazdki nie zakłócały OCR.
+ const variants=[];
+ for(const top of [.48,.56,.63]){
+  const h=Math.max(.2,.985-top),scale=12;
+  const out=document.createElement("canvas");
+  out.width=Math.max(1,Math.round(sw*scale));out.height=Math.max(1,Math.round(sh*h*scale));
+  const ctx=out.getContext("2d",{willReadFrequently:true});
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(img,sx,sy+sh*top,sw,sh*h,0,0,out.width,out.height);
+  const image=ctx.getImageData(0,0,out.width,out.height),d=image.data;
+  // Białe litery kodu zamieniamy na czarne, niebieskie tło na białe.
+  for(let i=0;i<d.length;i+=4){
+   const lum=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+   const v=lum>145?0:255;
+   d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+  }
+  ctx.putImageData(image,0,0);
+  variants.push(out);
  }
- ctx.putImageData(image,0,0);
- return out;
+ return variants;
 }
 function cleanText(text){return String(text||"").toUpperCase().replace(/[^A-Z0-9 -]/g," ").replace(/\s+/g," ").trim()}
 function guessCountry(text){
@@ -119,16 +127,24 @@ async function recognizeRegions(regions){
   for(const [name,image] of Object.entries(regions)){
    setStatus("Odczytuję "+({left:"niebieskiego paska",plate:"numeru tablicy",right:"prawego pola / departamentu"}[name])+"…");
    if(name==="left"){
-    await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",tessedit_pageseg_mode:"7"});
-    let best="";
-    for(const mode of ["7","8","11"]){
-     await worker.setParameters({tessedit_pageseg_mode:mode});
-     const result=await worker.recognize(image);
-     const candidate=cleanText(result.data.text);
-     if(candidate.length>best.length)best=candidate;
-     if(guessCountry(candidate))break;
+    await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",preserve_interword_spaces:"0"});
+    const variants=Array.isArray(image)?image:[image];
+    let best="",bestValid="",bestValidScore=-1,bestScore=-1;
+    // Kody UE mają zwykle 1–3 litery; sprawdzamy kilka dolnych wycinków
+    // oraz tryb pojedynczego słowa/wiersza/znaku.
+    for(const variant of variants){
+     for(const mode of ["8","7","10","11"]){
+      await worker.setParameters({tessedit_pageseg_mode:mode});
+      const result=await worker.recognize(variant);
+      const candidate=cleanText(result.data.text);
+      const confidence=Number(result.data.confidence)||0;
+      if(candidate&&confidence>bestScore){best=candidate;bestScore=confidence}
+      if(guessCountry(candidate)&&confidence>bestValidScore){
+       bestValid=candidate;bestValidScore=confidence;
+      }
+     }
     }
-    results[name]=best;
+    results[name]=bestValid||best;
    }else{
     await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- ",tessedit_pageseg_mode:"7"});
     const result=await worker.recognize(image);
@@ -152,7 +168,7 @@ $("run-ocr").addEventListener("click",async()=>{
   const rightEdge=rightBand?rightBand.x:sx+sw;
   const mainX=leftBand?leftX+leftW:sx,mainW=Math.max(1,rightEdge-mainX);
   const regions={plate:cropRegion(img,mainX,sy,mainW,sh)};
-  if(leftBand)regions.left=countryOcrRegion(img,leftX,sy,leftW,sh);
+  if(leftBand)regions.left=countryOcrRegions(img,leftX,sy,leftW,sh);
 
   const result=await recognizeRegions(regions);
   $("detected-plate").value=result.plate.replace(/\s+/g," ").trim();
