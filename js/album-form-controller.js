@@ -960,7 +960,7 @@ function initializeAlbumFormController() {
 
                         let scannerPhotoSaved = false;
                         let scannerPhotoError = null;
-                        if (typeof window.attachPendingScannerPhoto === "function") {
+                        if (window.albumScannerPhotoPending && typeof window.attachPendingScannerPhoto === "function") {
                             try {
                                 scannerPhotoSaved = await window.attachPendingScannerPhoto(sticker);
                             } catch (photoError) {
@@ -1044,6 +1044,10 @@ function initializeAlbumFormController() {
                         }
 
 
+                        if (window.albumScannerPhotoPending) {
+                            window.albumScannerPhotoPending = false;
+                            try { sessionStorage.removeItem("albumScannerPhotoPending"); } catch (storageError) {}
+                        }
                         if (scannerPhotoSaved) {
                             message += "\nZdjęcie z aparatu zapisano przy karcie.";
                         } else if (scannerPhotoError) {
