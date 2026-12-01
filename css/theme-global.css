@@ -630,3 +630,21 @@ html[data-album-theme] body.help-page :is(.help-hero>p,.help-section p,.help-sec
 html[data-album-theme] body.scanner-page :is(p,.muted,.crop-hint) {
   color:var(--type-b) !important;
 }
+
+
+/* Ustawienia konta — czytelna typografia w jasnym motywie */
+body[data-album-theme="light"] .account-settings-dialog .account-settings-header h2,
+body[data-album-theme="light"] .account-settings-dialog .account-settings-avatar-actions label,
+body[data-album-theme="light"] .account-settings-dialog .account-settings-field > span,
+body[data-album-theme="light"] .account-settings-dialog .account-settings-notifications h3,
+body[data-album-theme="light"] .account-settings-dialog .account-settings-notifications label {
+    color: #382b1e !important;
+}
+body[data-album-theme="light"] .account-settings-dialog .account-settings-close {
+    color: #382b1e !important;
+    background: #efe5d3 !important;
+    border-color: #cdbb9c !important;
+}
+body[data-album-theme="light"] .account-settings-dialog .account-settings-status:not([data-state="error"]):not([data-state="success"]) {
+    color: #75634d !important;
+}
