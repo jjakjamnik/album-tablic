@@ -958,6 +958,17 @@ function initializeAlbumFormController() {
                         }
 
 
+                        let scannerPhotoSaved = false;
+                        let scannerPhotoError = null;
+                        if (typeof window.attachPendingScannerPhoto === "function") {
+                            try {
+                                scannerPhotoSaved = await window.attachPendingScannerPhoto(sticker);
+                            } catch (photoError) {
+                                scannerPhotoError = photoError;
+                                console.error("Karta została zapisana, ale zdjęcie ze skanera nie:", photoError);
+                            }
+                        }
+
                         /* -----------------------------------------
                            KOMUNIKAT
                            ----------------------------------------- */
@@ -1032,6 +1043,13 @@ function initializeAlbumFormController() {
 
                         }
 
+
+                        if (scannerPhotoSaved) {
+                            message += "\nZdjęcie z aparatu zapisano przy karcie.";
+                        } else if (scannerPhotoError) {
+                            message += "\nKarta została dodana, ale zdjęcie nie zostało zapisane: " +
+                                (scannerPhotoError.message || "spróbuj ponownie.");
+                        }
 
                         alert(
                             message
