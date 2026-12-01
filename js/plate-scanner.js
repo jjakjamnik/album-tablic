@@ -39,43 +39,52 @@ function cropRegion(img,sx,sy,sw,sh){
  ctx.putImageData(image,0,0);return out;
 }
 function rawRegion(img,sx,sy,sw,sh){const out=document.createElement("canvas");out.width=Math.max(1,Math.round(sw*4));out.height=Math.max(1,Math.round(sh*4));const c=out.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(img,sx,sy,sw,sh,0,0,out.width,out.height);return out}
-function hasBlueBand(img,sx,sy,sw,sh){
- if(sw<=0||sh<=0)return false;
- const sample=document.createElement("canvas");sample.width=60;sample.height=30;
- const ctx=sample.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,sx,sy,sw,sh,0,0,60,30);
- const pixels=ctx.getImageData(0,0,60,30).data;let blue=0,total=60*30;
- for(let i=0;i<pixels.length;i+=4){const r=pixels[i],g=pixels[i+1],b=pixels[i+2];if(b>65&&b>r*1.16&&b>g*1.04&&b-r>18)blue++}
- return blue/total>.10;
-}
-function findLeftBlueBand(img,sx,sy,sw,sh){
- const searchW=sw*.25;
- const sample=document.createElement("canvas");sample.width=120;sample.height=40;
+function findVerticalBlueBand(img,sx,sy,sw,sh,side){
+ // Szukamy pasa wewnątrz ręcznie zaznaczonej TABLICY, a nie dowolnego niebieskiego elementu kadru.
+ // Prawdziwy pas kraju jest pionowym, szerokim obszarem koloru, widocznym przez większość wysokości.
+ if(sw<=0||sh<=0)return null;
+ const zoneW=sw*.24,zoneX=side==="left"?sx:sx+sw-zoneW;
+ const sample=document.createElement("canvas");sample.width=160;sample.height=80;
  const ctx=sample.getContext("2d",{willReadFrequently:true});
- ctx.drawImage(img,sx,sy,searchW,sh,0,0,120,40);
- const pixels=ctx.getImageData(0,0,120,40).data;
- const active=[];
- for(let x=0;x<120;x++){
-  let blue=0;
-  for(let y=0;y<40;y++){
-   const i=(y*120+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
-   if(b>65&&b>r*1.16&&b>g*1.04&&b-r>18)blue++;
+ ctx.drawImage(img,zoneX,sy,zoneW,sh,0,0,160,80);
+ const pixels=ctx.getImageData(0,0,160,80).data;
+ const y0=10,y1=70,active=[];
+ for(let x=0;x<160;x++){
+  let blue=0,seen=0;
+  for(let y=y0;y<y1;y++){
+   const i=(y*160+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+   // Odcień niebieski musi wyraźnie dominować nad czerwienią i zielenią.
+   if(b>75&&b-r>35&&b>g*1.18&&b>r*1.35)blue++;
+   seen++;
   }
-  active[x]=blue/40>.12;
+  active[x]=blue/seen>=.55;
  }
- let best=null,start=-1;
- for(let x=0;x<=120;x++){
-  if(x<120&&active[x]){if(start<0)start=x;continue;}
-  if(start>=0){
-   const end=x-1,width=end-start+1;
-   if(width>=3&&(!best||width>best.width))best={start,end,width};
-   start=-1;
+ let best=null,run=-1;
+ for(let x=0;x<=160;x++){
+  if(x<160&&active[x]){if(run<0)run=x;continue;}
+  if(run>=0){
+   const width=x-run;
+   const relative=width/160*(zoneW/sw);
+   // Odrzucamy cienkie niebieskie listwy/napisy i zbyt szerokie kolorowe fragmenty.
+   if(relative>=.045&&relative<=.17&&(!best||width>best.width))best={start:run,end:x-1,width};
+   run=-1;
   }
  }
  if(!best)return null;
- const bandWidth=best.width/120*searchW;
- if(bandWidth<sw*.018||bandWidth>sw*.22)return null;
- const pad=Math.max(2,best.width*.12)/120*searchW;
- return {x:Math.max(sx,sx+(best.start/120*searchW)-pad),width:Math.min(sw*.25,(best.width/120*searchW)+2*pad)};
+ const relStart=best.start/160*(zoneW/sw),relWidth=best.width/160*(zoneW/sw);
+ const bandX=side==="left"?sx+relStart*sw:sx+sw-(zoneW/sw-relStart)*sw;
+ const bandWidth=relWidth*sw;
+ // Potwierdzenie: obok pasa musi znajdować się jasne pole właściwej tablicy.
+ const checkX=side==="left"?Math.min(sx+sw-bandWidth-1,bandX+bandWidth+Math.max(1,sw*.015)):Math.max(sx,bandX-Math.max(1,sw*.06));
+ const checkW=Math.max(1,Math.min(sw*.06,side==="left"?sx+sw-checkX:bandX-checkX));
+ const verify=document.createElement("canvas");verify.width=24;verify.height=40;
+ const vctx=verify.getContext("2d",{willReadFrequently:true});
+ vctx.drawImage(img,checkX,sy+sh*.15,checkW,sh*.7,0,0,24,40);
+ const vd=vctx.getImageData(0,0,24,40).data;let light=0,total=0;
+ for(let i=0;i<vd.length;i+=4){const lum=.299*vd[i]+.587*vd[i+1]+.114*vd[i+2];if(lum>155)light++;total++}
+ if(light/total<.32)return null;
+ const pad=sw*.004;
+ return {x:Math.max(sx,bandX-pad),width:Math.min(sw*.19,bandWidth+pad*2)};
 }
 function countryOcrRegion(img,sx,sy,sw,sh){
  const out=document.createElement("canvas"),scale=8;
