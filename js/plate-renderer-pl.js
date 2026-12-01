@@ -225,8 +225,8 @@
                 y: 42,
                 width: 18,
                 height: 30,
-                rx: 2,
-                ry: 2,
+                rx: 3,
+                ry: 3,
                 fill: "none",
                 stroke: "#555555",
                 "stroke-width": 0.25
