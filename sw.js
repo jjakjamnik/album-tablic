@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v10.3-polish-euroband-text-fix";
+const CACHE_NAME = "album-tablic-v10.4-polish-characters-plus10";
 
 const APP_SHELL_FILES = [
     "./",
