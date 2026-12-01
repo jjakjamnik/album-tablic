@@ -1,7 +1,7 @@
 ALBUM TABLIC — PLAN X
 SPECYFIKACJA TECHNICZNA GENERATORA TABLIC
 Plik roboczy: plates.txt
-Stan: 0.1 — dokumentacja startowa dla Polski, Niemiec, Holandii i Francji
+Stan: 0.2 — specyfikacja i pierwszy prototyp PL; kod pozostaje na gałęzi roboczej
 Kolejność wdrażania: PL → DE → NL → FR
 
 ======================================================================
@@ -73,8 +73,10 @@ powstają w tym etapie):
     confidence.js             — poziom pewności i obsługa niejednoznaczności
     schema.json              — kontrakt danych wejściowych i wyjściowych
 
-Pierwszy etap: dokumentacja w tym pliku. Kod generatora będzie tworzony
-dopiero po zatwierdzeniu i sprawdzeniu danych oraz wzorów graficznych.
+Pierwszy etap obejmuje dokumentację oraz roboczy renderer zwyczajnej,
+jednorzędowej tablicy samochodowej PL. Kod pozostaje w osobnym PR
+i nie trafia do wersji produkcyjnej przed porównaniem z fotografią
+testową ZGL 85675 oraz akceptacją wizualną.
 
 Wewnętrzny format wyniku rozpoznania (propozycja):
 {
@@ -525,14 +527,17 @@ Renderer ma odtworzyć pozycje pól z rysunku 9 i tabeli odmian.
 - układ znaków i odstępy muszą odpowiadać konkretnej odmianie
   kombinacji liter/cyfr, nie ogólnemu letter-spacing.
 
-11.3 Ważna korekta dotychczasowego prototypu
-Prototyp js/plate-renderer-pl.js jest jedynie szkicem integracyjnym.
-Nie jest zgodny 1:1 z rysunkiem urzędowym: stosuje tekstowy font
-zamiast glifów o wymiarach normatywnych, ma umowną geometrię eurobandu
-i umowne pole legalizacyjne. Nie wolno uznawać go za ukończony renderer.
-Następna implementacja musi bazować na rysunkach 1, 7, 8 i 9
-załącznika nr 12, tabeli odmian oraz oficjalnym wykazie kodów
-z załącznika nr 13.
+11.3 Status obecnego prototypu
+Obecny js/plate-renderer-pl.js ma już geometrię tablicy, układ 14 odmian,
+pozycje znaków, euroband i pole legalizacyjne oparte na wymiarach
+z rysunków 8 i 9 oraz wymaganiach pkt 2.5 i 2.6 załącznika nr 12.
+Walidacja formatu uwzględnia § 30 i § 31, w tym zakresy cyfr oraz
+wyłączenia liter B, D, I, O i Z w wyróżniku pojazdu.
+Nadal PARTIAL: znaki rejestracyjne są rysowane fontem systemowym
+dopasowanym do pól, a nie odrębnymi glifami wektorowymi. Ich kształt,
+grubość i proporcje nie są jeszcze potwierdzone jako zgodne 1:1.
+Nie wykonano porównania z fotografią ZGL 85675 ani testu wizualnego
+na telefonie i komputerze. Renderer nie jest jeszcze produkcyjny.
 
 Źródło główne:
 https://eli.gov.pl/api/acts/DU/2024/1709/text.html
@@ -603,3 +608,20 @@ Dla formatu 3L+5C przy układzie 520 × 114 mm:
   od 1, 01 albo 001.
 - Reguły układów pozostają rozdzielone: 5 wariantów dla powiatu
   z wyróżnikiem jednoliterowym i 9 wariantów dla dwuliterowego.
+
+
+11.8 Źródła techniczne i zakres weryfikacji
+- Rysunek 7 (Dz.U. 2024 poz. 1709, zał. 12, str. 58–59):
+  wysokość znaków samochodowych 80 mm, szerokość liter 47 mm,
+  cyfr 43 mm; barwne pokrycie znaku odpowiednio 9 i 10 mm.
+- Rysunek 8 (str. 60): koło gwiazd 30 mm, niebieskie pole 40 mm,
+  PL 27 × 20 mm, kreska 4 mm; położenie wynika z wymiarów d/e/f/g.
+- Rysunek 9 (str. 61): 14 odmian zwyczajnych tablic jednorzędowych
+  i wartości a/b/c/d dla każdej kombinacji.
+- Załącznik nr 12 pkt 2.5: niebieskie tło ma zachodzić na obrzeże,
+  tak aby nie pozostał biały ani żółty pasek między polem a ramką.
+- Załącznik nr 12 pkt 2.6 lit. a: pole pod znak legalizacyjny
+  18 × 30 mm, narożniki R3, linia 0,25 mm; położenie w poziomie
+  symetryczne w przerwie po prefiksie, dolna krawędź 42 mm od dołu.
+- § 30 ust. 2 pkt 1 oraz § 31 ust. 1: formaty numeru i zakresy
+  cyfr/liter wyróżnika pojazdu.
