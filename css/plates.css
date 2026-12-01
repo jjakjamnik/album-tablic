@@ -2453,3 +2453,67 @@
     font-size: 0 !important;
     color: transparent !important;
 }
+
+
+/* =========================================================
+   V7.2 — UKRAINA I UZBEKISTAN: PIERWSZY WSPÓLNY WZÓR
+   Białe pole tablicy, ciemne znaki i osobny niebieski panel
+   z flagą kraju. Wysokość tablicy pozostaje bez zmian.
+   ========================================================= */
+
+/* UKRAINA — rezygnujemy z Motor4F (krój inspirowany tablicami
+   rosyjskimi); na pierwszą wersję stosujemy czytelny DIN 1451. */
+.sticker .plate.plate-ua {
+    background: linear-gradient(180deg,#fff 0%,#fbfbfa 54%,#e9e9e7 100%) !important;
+    border: 1px solid #85898c !important;
+}
+.sticker .plate.plate-ua .plate-country {
+    background: linear-gradient(180deg,#0751a4 0%,#06418e 100%) !important;
+    color: #fff !important;
+}
+.sticker .plate.plate-ua .plate-country::before {
+    background-image: url("https://flagcdn.com/w40/ua.png") !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+.sticker .plate.plate-ua .plate-number {
+    font-family: "DIN1451",Arial,sans-serif !important;
+    font-size: 15px !important;
+    font-weight: normal !important;
+    letter-spacing: .45px !important;
+    color: #101010 !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+}
+
+/* UZBEKISTAN — biały standardowy podkład, czarne znaki
+   i niebieski panel z flagą Uzbekistanu oraz kodem UZ. */
+.sticker .plate.plate-uz {
+    background: linear-gradient(180deg,#fff 0%,#fbfbfa 54%,#e9e9e7 100%) !important;
+    border: 1px solid #85898c !important;
+}
+.sticker .plate.plate-uz .plate-country {
+    background: linear-gradient(180deg,#0751a4 0%,#06418e 100%) !important;
+    color: #fff !important;
+}
+.sticker .plate.plate-uz .plate-country::before {
+    background-image: url("https://flagcdn.com/w40/uz.png") !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+.sticker .plate.plate-uz .plate-number {
+    font-family: "DIN1451",Arial,sans-serif !important;
+    font-size: 14.5px !important;
+    font-weight: normal !important;
+    letter-spacing: .4px !important;
+    color: #101010 !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-ua .plate-number { font-size: 13px !important; letter-spacing: .3px !important; }
+    .sticker .plate.plate-uz .plate-number { font-size: 12.5px !important; letter-spacing: .3px !important; }
+}
