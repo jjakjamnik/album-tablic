@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v9.1-scanner-stable";
+const CACHE_NAME = "album-tablic-v9.2-scanner-rollback";
 
 const APP_SHELL_FILES = [
     "./",
