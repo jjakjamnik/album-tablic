@@ -30,39 +30,28 @@ selection.addEventListener("pointermove",e=>{if(!dragStart)return;const p=pointF
 function finishSelection(){if(!dragStart)return;dragStart=null;if(!selectionBox||selectionBox.w<35||selectionBox.h<12){selectionBox=null;drawSelection();setStatus("Zaznaczenie jest za małe. Zaznacz całą tablicę.");return}setStatus("Obszar tablicy zaznaczony. Możesz uruchomić odczyt.");}
 selection.addEventListener("pointerup",finishSelection);selection.addEventListener("pointercancel",finishSelection);
 function plateOcrRegions(img,sx,sy,sw,sh){
- // Nie opieramy OCR na jednym agresywnym progowaniu. Tworzymy kilka wersji
- // tego samego pola: naturalną w skali szarości, z podbitym kontrastem i Otsu.
- const scale=6,w=Math.max(1,Math.round(sw*scale)),h=Math.max(1,Math.round(sh*scale));
+ // Ograniczamy rozmiar roboczy. Zdjęcia z telefonów potrafią mieć 4–8 tys. pikseli,
+ // a bez limitu mnożenie cropu x6 mogło zawiesić pamięć telefonu.
+ const scale=Math.min(4,2200/Math.max(sw,sh)),w=Math.max(1,Math.round(sw*scale)),h=Math.max(1,Math.round(sh*scale));
  const base=document.createElement("canvas");base.width=w;base.height=h;
  const bctx=base.getContext("2d",{willReadFrequently:true});
  bctx.imageSmoothingEnabled=true;bctx.imageSmoothingQuality="high";
  bctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
- const source=bctx.getImageData(0,0,w,h),pixels=source.data,hist=new Array(256).fill(0),gray=new Uint8Array(w*h);
+ const source=bctx.getImageData(0,0,w,h),pixels=source.data,gray=new Uint8Array(w*h);
  for(let p=0,j=0;p<gray.length;p++,j+=4){
-  const value=Math.max(0,Math.min(255,Math.round(.299*pixels[j]+.587*pixels[j+1]+.114*pixels[j+2])));
-  gray[p]=value;hist[value]++;
- }
- let total=gray.length,sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];
- let sumB=0,wB=0,best=-1,threshold=128;
- for(let t=0;t<256;t++){
-  wB+=hist[t];if(!wB)continue;const wF=total-wB;if(!wF)break;
-  sumB+=t*hist[t];const mB=sumB/wB,mF=(sum-sumB)/wF;
-  const between=wB*wF*(mB-mF)*(mB-mF);if(between>best){best=between;threshold=t}
+  gray[p]=Math.max(0,Math.min(255,Math.round(.299*pixels[j]+.587*pixels[j+1]+.114*pixels[j+2])));
  }
  const natural=document.createElement("canvas");natural.width=w;natural.height=h;
  const nctx=natural.getContext("2d");const nimg=nctx.createImageData(w,h);
  const contrast=document.createElement("canvas");contrast.width=w;contrast.height=h;
  const cctx=contrast.getContext("2d");const cimg=cctx.createImageData(w,h);
- const binary=document.createElement("canvas");binary.width=w;binary.height=h;
- const xctx=binary.getContext("2d");const ximg=xctx.createImageData(w,h);
  for(let p=0,j=0;p<gray.length;p++,j+=4){
   const v=gray[p],enhanced=Math.max(0,Math.min(255,Math.round((v-128)*1.45+128)));
   nimg.data[j]=nimg.data[j+1]=nimg.data[j+2]=v;nimg.data[j+3]=255;
   cimg.data[j]=cimg.data[j+1]=cimg.data[j+2]=enhanced;cimg.data[j+3]=255;
-  const bit=v<threshold?0:255;ximg.data[j]=ximg.data[j+1]=ximg.data[j+2]=bit;ximg.data[j+3]=255;
  }
- nctx.putImageData(nimg,0,0);cctx.putImageData(cimg,0,0);xctx.putImageData(ximg,0,0);
- return [natural,contrast,binary];
+ nctx.putImageData(nimg,0,0);cctx.putImageData(cimg,0,0);
+ return [natural,contrast];
 }
 function rawRegion(img,sx,sy,sw,sh){const out=document.createElement("canvas");out.width=Math.max(1,Math.round(sw*4));out.height=Math.max(1,Math.round(sh*4));const c=out.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(img,sx,sy,sw,sh,0,0,out.width,out.height);return out}
 function findVerticalBlueBand(img,sx,sy,sw,sh,side){
@@ -147,9 +136,12 @@ function guessCountry(text){
  return "";
 }
 async function recognizeRegions(regions){
+ setStatus("Uruchamiam silnik OCR…");
  const worker=await Tesseract.createWorker("eng");
  try{
   const results={};
+  const total=Object.values(regions).reduce((sum,image)=>sum+(Array.isArray(image)?image.length:1)*2,0);
+  let completed=0;
   for(const [name,image] of Object.entries(regions)){
    setStatus("Odczytuję "+({left:"niebieskiego paska",plate:"numeru tablicy",right:"prawego pola / departamentu"}[name])+"…");
    if(name==="left"){
@@ -159,7 +151,9 @@ async function recognizeRegions(regions){
     // Kody UE mają zwykle 1–3 litery; sprawdzamy kilka dolnych wycinków
     // oraz tryb pojedynczego słowa/wiersza/znaku.
     for(const variant of variants){
-     for(const mode of ["8","7","10","11"]){
+     for(const mode of ["8","10"]){
+      setStatus("Odczytuję "+({left:"niebieskiego paska",plate:"numeru tablicy",right:"prawego pola / departamentu"}[name])+"… ("+(++completed)+"/"+total+")");
+      setStatus("Odczytuję "+({left:"niebieskiego paska",plate:"numeru tablicy",right:"prawego pola / departamentu"}[name])+"… ("+(++completed)+"/"+total+")");
       await worker.setParameters({tessedit_pageseg_mode:mode});
       const result=await worker.recognize(variant);
       const candidate=cleanText(result.data.text);
@@ -173,7 +167,7 @@ async function recognizeRegions(regions){
     results[name]=bestValid||best;
    }else{
     await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- ",preserve_interword_spaces:"1"});
-    const variants=Array.isArray(image)?image:[image],modes=["7","6","11"];
+    const variants=Array.isArray(image)?image:[image],modes=["7","6"];
     let bestText="",bestConfidence=-1;
     // Różne tablice mają różny krój, kontrast i odstępy. Porównujemy
     // kilka przygotowań obrazu oraz trybów Tesseract zamiast ufać jednemu.
@@ -197,7 +191,9 @@ $("run-ocr").addEventListener("click",async()=>{
  if(!sourceImage)return;
  if(!selectionBox){setStatus("Najpierw zaznacz palcem cały prostokąt tablicy.");return}
  if(!window.Tesseract){setStatus("Moduł OCR się nie załadował. Sprawdź internet i odśwież stronę.");return}
- $("run-ocr").disabled=true;
+ const runButton=$("run-ocr"),oldButtonText=runButton.textContent;
+ runButton.disabled=true;runButton.textContent="ODCZYTUJĘ…";
+ setStatus("Przygotowuję zdjęcie do analizy…");
  try{
   const img=await loadImage(sourceImage),sx=selectionBox.x/selection.clientWidth*img.naturalWidth,sy=selectionBox.y/selection.clientHeight*img.naturalHeight,sw=selectionBox.w/selection.clientWidth*img.naturalWidth,sh=selectionBox.h/selection.clientHeight*img.naturalHeight;
   const leftBand=findVerticalBlueBand(img,sx,sy,sw,sh,"left");
@@ -218,7 +214,7 @@ $("run-ocr").addEventListener("click",async()=>{
   $("scan-result").style.display="block";
   setStatus($("detected-plate").value?"Odczyt zakończony. Numer i kraj odczytano automatycznie; prawe pole uzupełnij ręcznie.":"Nie udało się odczytać numeru. Popraw zaznaczenie lub wpisz go ręcznie.");
  }catch(e){console.error(e);setStatus("Odczyt nie powiódł się. Spróbuj ponownie lub wpisz numer ręcznie.")}
- finally{$("run-ocr").disabled=false}
+ finally{runButton.disabled=false;runButton.textContent=oldButtonText;}
 });
 function openScannerPhotoDb(){
  return new Promise((resolve,reject)=>{
