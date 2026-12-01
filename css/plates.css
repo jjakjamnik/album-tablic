@@ -2430,9 +2430,9 @@
 .sticker .plate.plate-pl .plate-country::after {
     content: "" !important;
     display: block !important;
-    width: 13.5px !important;
-    height: 10px !important;
-    flex: 0 0 10px !important;
+    width: 8.1px !important;
+    height: 6px !important;
+    flex: 0 0 6px !important;
     margin: 1px 0 0 !important;
     background: url("../plates/pl-mark.svg") center / contain no-repeat !important;
     font-size: 0 !important;
