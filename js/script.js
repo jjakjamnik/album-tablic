@@ -196,6 +196,9 @@ document.addEventListener(
         const scannedPlate = scanParams.get("scanPlate");
         const scannedCountry = scanParams.get("scanCountry");
         const scannedDepartment = scanParams.get("scanDepartment");
+        window.albumScannerPhotoPending =
+            scanParams.get("scanPhoto") === "1" ||
+            sessionStorage.getItem("albumScannerPhotoPending") === "1";
         if (scannedPlate || scannedCountry) {
             const plateInput = document.getElementById("sticker-plate");
             const countryInput = document.getElementById("sticker-country-search");
