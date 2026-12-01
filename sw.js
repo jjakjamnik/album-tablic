@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v9.3-presence-ocr-fix";
+const CACHE_NAME = "album-tablic-v9.4-country-plates";
 
 const APP_SHELL_FILES = [
     "./",
@@ -21,6 +21,7 @@ const APP_SHELL_FILES = [
     "./css/paper.css",
     "./css/stickers.css",
     "./css/plates.css",
+    "./plates/eu-stars.svg",
     "./css/album.css",
     "./css/account-settings.css",
     "./css/theme-global.css",
