@@ -37,9 +37,12 @@ function findCity(
         return findUzbekistanCity(cleanPlate);
     }
 
-    // Norweska seria KH pochodzi ze stacji rejestracji w Drammen.
+    // Norweskie serie wskazują stację rejestracji; BT = Asker og Bærum.
     if (country === "NO" && cleanPlate.startsWith("KH")) {
         return "Drammen";
+    }
+    if (country === "NO" && cleanPlate.startsWith("BT")) {
+        return "Sandvika";
     }
 
 

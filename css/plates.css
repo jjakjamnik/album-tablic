@@ -1819,3 +1819,16 @@
     margin: 0 auto 1px !important;
     background-size: 18px 18px !important;
 }
+
+
+/* POLSKA — delikatnie mniejszy symbol UE i biały kod PL. */
+.sticker .plate.plate-pl .plate-country {
+    color: #ffffff !important;
+}
+
+.sticker .plate.plate-pl .plate-country::before {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+    background-size: 16px 16px !important;
+}
