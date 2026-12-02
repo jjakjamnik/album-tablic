@@ -98,11 +98,7 @@ function createStickerCard(sticker, cardNumber) {
     // tablicy, zamiast pozwolić, by ostatnie znaki zostały obcięte.
     const plateLength = String(sticker.plate || "").length;
     if (plateLength > 8) {
-        number.style.setProperty(
-            "font-size",
-            Math.max(8, 13 - (plateLength - 8) * 0.8) + "px",
-            "important"
-        );
+        // Nie zmniejszamy już wielkości cyfr — rozmiar jest wspólny dla kraju.
         number.style.setProperty("letter-spacing", "0.1px", "important");
         number.style.setProperty("padding-left", "2px", "important");
         number.style.setProperty("padding-right", "2px", "important");
