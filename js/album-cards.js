@@ -97,7 +97,7 @@ function createStickerCard(sticker, cardNumber) {
     // Długie numery (np. z dodatkowym prefiksem) dopasuj do szerokości
     // tablicy, zamiast pozwolić, by ostatnie znaki zostały obcięte.
     const plateLength = String(sticker.plate || "").length;
-    if (plateLength > 8) {
+    if (sticker.country !== "PL" && plateLength > 8) {
         number.style.setProperty(
             "font-size",
             Math.max(8, 13 - (plateLength - 8) * 0.8) + "px",
