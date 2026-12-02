@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v12.8-eu-gold-width-95";
+const CACHE_NAME = "album-tablic-v12.9-norway-bt-pl-eu";
 
 const APP_SHELL_FILES = [
     "./",
