@@ -1741,3 +1741,27 @@
     color: #000000 !important;
     border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
 }
+
+
+/* =========================================================
+   ROZMIARY NUMERÓW — WYMUSZENIE DLA KRAJÓW Z OSOBNYMI REGUŁAMI
+   PL i DE: 20px. NL i LU: 18px. Dotyczy też telefonów.
+   ========================================================= */
+.sticker .plate.plate-pl .plate-number,
+.sticker .plate.plate-de .plate-number {
+    font-size: 20px !important;
+}
+
+.sticker .plate.plate-nl .plate-number,
+.sticker .plate.plate-lu .plate-number {
+    font-size: 18px !important;
+}
+
+/* BIAŁORUŚ — niebieski panel identyczny jak w tablicy ukraińskiej,
+   czarny kod BY; flaga i białe pole numeru pozostają bez zmian. */
+.sticker .plate.plate-by .plate-country {
+    background: linear-gradient(180deg, #0878bd 0%, #0065a8 50%, #00528f 100%) !important;
+    background-color: #0065a8 !important;
+    color: #000000 !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
+}

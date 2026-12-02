@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v12.4-belarus-black-code";
+const CACHE_NAME = "album-tablic-v12.5-plate-font-fixes";
 
 const APP_SHELL_FILES = [
     "./",
