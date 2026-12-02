@@ -1799,10 +1799,23 @@
     order: 1 !important;
 }
 
-/* Wszystkie tablice na kartach — o 10% węższe, wyśrodkowane. */
+/* Wszystkie tablice na kartach — o 5% węższe, wyśrodkowane. */
 .sticker .plate {
-    width: 90% !important;
-    max-width: 90% !important;
+    width: 95% !important;
+    max-width: 95% !important;
     margin-left: auto !important;
     margin-right: auto !important;
+}
+
+/* Polska — większy, złoty wieniec gwiazd UE i złoty kod PL. */
+.sticker .plate.plate-pl .plate-country {
+    color: #d6b24c !important;
+}
+
+.sticker .plate.plate-pl .plate-country::before {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    margin: 0 auto 1px !important;
+    background-size: 18px 18px !important;
 }
