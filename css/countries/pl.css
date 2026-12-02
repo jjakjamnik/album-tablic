@@ -2,7 +2,7 @@
    Ten plik zawiera wyłącznie reguły PL. Nie zmienia wyglądu innych krajów. */
 
  .sticker .plate.plate-pl {
-    width: 92% !important;
+    width: 88% !important;
     height: 36px !important;
     flex: 0 0 36px !important;
     min-height: 36px !important;
@@ -17,10 +17,10 @@
 .sticker .plate.plate-pl .plate-country-pl {
     position: relative !important;
     display: flex !important;
-    flex: 0 0 9% !important;
-    width: 9% !important;
+    flex: 0 0 11% !important;
+    width: 11% !important;
     min-width: 17px !important;
-    max-width: 23px !important;
+    max-width: 26px !important;
     height: 100% !important;
     margin: 0 !important;
     padding: 2px 1px !important;
@@ -74,7 +74,7 @@
     color: #111111 !important;
     font-family: "DIN1451", Arial, sans-serif !important;
     font-size: 27px !important;
-    font-weight: normal !important;
+    font-weight: 600 !important;
     letter-spacing: -0.5px !important;
     line-height: 1 !important;
     transform: scaleX(0.84) !important;
@@ -92,9 +92,9 @@
     }
 
     .sticker .plate.plate-pl .plate-country-pl {
-        flex-basis: 9% !important;
+        flex-basis: 11% !important;
         min-width: 15px !important;
-        max-width: 20px !important;
+        max-width: 22px !important;
         padding: 2px 1px !important;
     }
 
