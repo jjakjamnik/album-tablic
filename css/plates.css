@@ -1738,6 +1738,6 @@
    ========================================================= */
 .sticker .plate.plate-by .plate-country {
     background: linear-gradient(180deg, #0878bd 0%, #0065a8 50%, #00528f 100%) !important;
-    color: #ffffff !important;
+    color: #000000 !important;
     border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
 }
