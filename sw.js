@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v12.0-plates-rollback";
+const CACHE_NAME = "album-tablic-v12.1-plate-font-size";
 
 const APP_SHELL_FILES = [
     "./",
