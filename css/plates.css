@@ -789,6 +789,7 @@
 }
 
 
+
 /* =========================================================
    🇨🇿 CZECHY
    CZECH LICENSE PLATE
@@ -1351,6 +1352,7 @@
    V5.0 — REALISTYCZNE TABLICE: POLSKA / NIEMCY / FRANCJA / HOLANDIA
    Zachowujemy dotychczasowe wymiary tablic: 34px / 29px mobile.
    ========================================================= */
+
 .sticker .plate.plate-de .plate-country,
 .sticker .plate.plate-fr .plate-country,
 .sticker .plate.plate-nl .plate-country {
@@ -1361,6 +1363,7 @@
     padding: 2px 0 !important;
     overflow: visible !important;
 }
+
 .sticker .plate.plate-de .plate-country::before,
 .sticker .plate.plate-fr .plate-country::before,
 .sticker .plate.plate-nl .plate-country::before {
@@ -1388,6 +1391,7 @@
         -3.8px -1.2px 0 #ffdf00,
         -2px -3.4px 0 #ffdf00;
 }
+
 .sticker .plate.plate-de .plate-country::after,
 .sticker .plate.plate-fr .plate-country::after,
 .sticker .plate.plate-nl .plate-country::after {
@@ -1401,6 +1405,7 @@
     line-height: 1;
     text-align: center;
 }
+
 .sticker .plate.plate-de .plate-country::after { content: "D"; }
 .sticker .plate.plate-fr .plate-country::after { content: "F"; }
 .sticker .plate.plate-nl .plate-country::after { content: "NL"; }
@@ -1506,6 +1511,7 @@
     line-height: 1 !important;
     padding: 2px 0 1px !important;
 }
+
 .sticker .plate.plate-de .plate-country::before,
 .sticker .plate.plate-fr .plate-country::before,
 .sticker .plate.plate-nl .plate-country::before {
@@ -1520,6 +1526,7 @@
     background-size: contain !important;
     text-shadow: none !important;
 }
+
 .sticker .plate.plate-de .plate-country::after,
 .sticker .plate.plate-fr .plate-country::after,
 .sticker .plate.plate-nl .plate-country::after {
@@ -1558,7 +1565,7 @@
 }
 
 @media (max-width: 520px) {
-.sticker .plate.plate-fr .plate-number {
+    .sticker .plate.plate-fr .plate-number {
         font-size: 10px !important;
         letter-spacing: 0.2px !important;
     }
@@ -1721,4 +1728,3 @@
         flex-basis: 8px !important;
     }
 }
-
