@@ -87,8 +87,30 @@ function createStickerCard(sticker, cardNumber) {
         sticker.country.toLowerCase();
 
     const country = document.createElement("div");
-    country.className = "plate-country";
-    country.textContent = sticker.country;
+    country.className = sticker.country === "PL"
+        ? "plate-country plate-country-pl"
+        : "plate-country";
+
+    if (sticker.country === "PL") {
+        // Polski pas UE ma jeden, jawny zestaw elementów:
+        // godło UE oraz oznaczenie PL — bez nakładających się pseudo-flag.
+        const euEmblem = document.createElement("img");
+        euEmblem.className = "plate-country-eu";
+        euEmblem.src = "./plates/eu-stars.svg";
+        euEmblem.alt = "12 gwiazd Unii Europejskiej";
+        euEmblem.draggable = false;
+
+        const countryMark = document.createElement("img");
+        countryMark.className = "plate-country-code";
+        countryMark.src = "./plates/pl-mark.svg";
+        countryMark.alt = "PL";
+        countryMark.draggable = false;
+
+        country.appendChild(euEmblem);
+        country.appendChild(countryMark);
+    } else {
+        country.textContent = sticker.country;
+    }
 
     const number = document.createElement("div");
     number.className = "plate-number";
