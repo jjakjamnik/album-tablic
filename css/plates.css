@@ -1757,11 +1757,11 @@
     font-size: 18px !important;
 }
 
-/* BIAŁORUŚ — niebieski panel identyczny jak w tablicy ukraińskiej,
-   czarny kod BY; flaga i białe pole numeru pozostają bez zmian. */
+/* BIAŁORUŚ — biały panel kodu kraju i czarny napis BY.
+   Niebieski panel pozostaje wyłącznie na tablicy Ukrainy. */
 .sticker .plate.plate-by .plate-country {
-    background: linear-gradient(180deg, #0878bd 0%, #0065a8 50%, #00528f 100%) !important;
-    background-color: #0065a8 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fafaf8 45%, #eeeeeb 100%) !important;
+    background-color: #ffffff !important;
     color: #000000 !important;
-    border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
+    border-right: 1px solid rgba(25, 25, 25, 0.32) !important;
 }
