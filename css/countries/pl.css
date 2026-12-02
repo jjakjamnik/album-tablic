@@ -28,6 +28,8 @@
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
+    align-content: center !important;
+    text-align: center !important;
     gap: 1px !important;
     overflow: hidden !important;
     background: #003399 !important;
@@ -53,6 +55,9 @@
     max-width: 100% !important;
     flex: 0 0 13px !important;
     object-fit: contain !important;
+    object-position: center center !important;
+    align-self: center !important;
+    margin: 0 auto !important;
 }
 
 .sticker .plate.plate-pl .plate-country-code {
@@ -62,6 +67,9 @@
     max-width: 100% !important;
     flex: 0 0 9px !important;
     object-fit: contain !important;
+    object-position: center center !important;
+    align-self: center !important;
+    margin: 0 auto !important;
 }
 
 .sticker .plate.plate-pl .plate-number {
@@ -74,7 +82,7 @@
     color: #111111 !important;
     font-family: "DIN1451", Arial, sans-serif !important;
     font-size: 27px !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
     letter-spacing: -0.5px !important;
     line-height: 1 !important;
     transform: scaleX(0.84) !important;
