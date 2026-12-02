@@ -72,10 +72,12 @@
     padding: 0 5px !important;
     color: #111111 !important;
     font-family: "DIN1451", Arial, sans-serif !important;
-    font-size: 17px !important;
+    font-size: 21px !important;
     font-weight: normal !important;
-    letter-spacing: 0.1px !important;
+    letter-spacing: 0 !important;
     line-height: 1 !important;
+    transform: scaleX(0.80) !important;
+    transform-origin: center center !important;
     font-variant-numeric: tabular-nums !important;
     text-shadow: none !important;
     white-space: nowrap !important;
@@ -108,8 +110,10 @@
     }
 
     .sticker .plate.plate-pl .plate-number {
-        font-size: 14px !important;
-        letter-spacing: 0.05px !important;
+        font-size: 18px !important;
+        letter-spacing: 0 !important;
+        transform: scaleX(0.80) !important;
+        transform-origin: center center !important;
         padding: 0 3px !important;
     }
 }
