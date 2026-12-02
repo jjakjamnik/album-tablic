@@ -42,7 +42,7 @@
         const visible = characters.filter(char => char !== " ");
         if (!visible.length || visible.some(char => !glyphs[char])) return false;
 
-        const naturalWidths = visible.map(char => /[0-9]/.test(char) ? 43 : 47);
+        const naturalWidths = visible.map(char => char === "1" ? 25 : /[0-9]/.test(char) ? 43 : 47);
         const gap = area.gap === undefined ? 7 : area.gap;
         const total = naturalWidths.reduce((sum, item) => sum + item, 0) +
             gap * Math.max(0, visible.length - 1);
