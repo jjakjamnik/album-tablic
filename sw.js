@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v11.1-polish-font-v9";
+const CACHE_NAME = "album-tablic-v12.0-plates-rollback";
 
 const APP_SHELL_FILES = [
     "./",
@@ -21,7 +21,6 @@ const APP_SHELL_FILES = [
     "./css/paper.css",
     "./css/stickers.css",
     "./css/plates.css",
-    "./css/countries/pl.css",
     "./plates/eu-stars.svg",
     "./plates/pl-mark.svg",
     "./css/album.css",
