@@ -1832,3 +1832,10 @@
     flex: 0 0 16px !important;
     background-size: 16px 16px !important;
 }
+
+
+/* POLSKA — delikatne opuszczenie napisu rejestracyjnego. */
+.sticker .plate.plate-pl .plate-number {
+    position: relative !important;
+    top: 1.5px !important;
+}
