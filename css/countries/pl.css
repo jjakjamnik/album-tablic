@@ -1,7 +1,7 @@
 /* POLSKA — MODUŁ WYGLĄDU STANDARDOWEJ TABLICY SAMOCHODOWEJ
    Ten plik zawiera wyłącznie reguły PL. Nie zmienia wyglądu innych krajów. */
 
- .sticker .plate.plate-pl {
+.sticker .plate.plate-pl {
     width: 88% !important;
     height: 36px !important;
     flex: 0 0 36px !important;
@@ -80,9 +80,10 @@
     justify-content: center !important;
     padding: 0 5px !important;
     color: #111111 !important;
-    font-family: "DIN1451", Arial, sans-serif !important;
-    font-size: 27px !important;
-    font-weight: 500 !important;
+    /* Krój tablicowy zbliżony rysunkiem znaków do polskiego wzoru. */
+    font-family: "CzechLicensePlate", Arial, sans-serif !important;
+    font-size: 29px !important;
+    font-weight: normal !important;
     letter-spacing: -0.5px !important;
     line-height: 1 !important;
     transform: scaleX(0.84) !important;
@@ -119,7 +120,7 @@
     }
 
     .sticker .plate.plate-pl .plate-number {
-        font-size: 24px !important;
+        font-size: 26px !important;
         letter-spacing: 0 !important;
         transform: scaleX(0.84) !important;
         transform-origin: center center !important;
