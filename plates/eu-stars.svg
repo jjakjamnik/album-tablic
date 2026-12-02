@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 2 20 20" role="img" aria-label="Flaga Unii Europejskiej">
   <rect width="36" height="24" fill="#003399"/>
-  <g fill="#FFCC00">
+  <g fill="#D6B24C">
     <path d="M0-1.19 0.28-.385 1.155-.385 0.455.14 0.7 1.085 0 .546 -.7 1.085 -.455.14 -1.155-.385 -.28-.385Z" transform="translate(18 5.2)"/>
     <path d="M0-1.19 0.28-.385 1.155-.385 0.455.14 0.7 1.085 0 .546 -.7 1.085 -.455.14 -1.155-.385 -.28-.385Z" transform="translate(21.4 6.1) rotate(30)"/>
     <path d="M0-1.19 0.28-.385 1.155-.385 0.455.14 0.7 1.085 0 .546 -.7 1.085 -.455.14 -1.155-.385 -.28-.385Z" transform="translate(23.9 8.6) rotate(60)"/>
