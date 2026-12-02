@@ -1,7 +1,8 @@
 /* POLSKA — MODUŁ WYGLĄDU STANDARDOWEJ TABLICY SAMOCHODOWEJ
    Ten plik zawiera wyłącznie reguły PL. Nie zmienia wyglądu innych krajów. */
 
-.sticker .plate.plate-pl {
+ .sticker .plate.plate-pl {
+    width: 94% !important;
     height: 36px !important;
     flex: 0 0 36px !important;
     min-height: 36px !important;
@@ -72,11 +73,11 @@
     padding: 0 5px !important;
     color: #111111 !important;
     font-family: "DIN1451", Arial, sans-serif !important;
-    font-size: 21px !important;
+    font-size: 23px !important;
     font-weight: normal !important;
     letter-spacing: 0 !important;
     line-height: 1 !important;
-    transform: scaleX(0.80) !important;
+    transform: scaleX(0.84) !important;
     transform-origin: center center !important;
     font-variant-numeric: tabular-nums !important;
     text-shadow: none !important;
@@ -110,9 +111,9 @@
     }
 
     .sticker .plate.plate-pl .plate-number {
-        font-size: 18px !important;
+        font-size: 20px !important;
         letter-spacing: 0 !important;
-        transform: scaleX(0.80) !important;
+        transform: scaleX(0.84) !important;
         transform-origin: center center !important;
         padding: 0 3px !important;
     }
