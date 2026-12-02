@@ -1765,3 +1765,44 @@
     color: #000000 !important;
     border-right: 1px solid rgba(25, 25, 25, 0.32) !important;
 }
+
+
+/* =========================================================
+   FINALNE DOPRACOWANIE TABLIC — POLSKA / NIEMCY / UZBEKISTAN
+   ========================================================= */
+
+/* Niemcy — numer 18px, również na telefonach. */
+.sticker .plate.plate-de .plate-number {
+    font-size: 18px !important;
+}
+
+/* Polska — symbol gwiazd UE zamiast flagi narodowej. */
+.sticker .plate.plate-pl .plate-country::before {
+    background-image: url("../plates/eu-stars.svg") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+}
+
+/* Uzbekistan — biały panel z prawej strony, czarny kod i flaga.
+   Numer przesuwamy na lewo, panel kraju na prawo. */
+.sticker .plate.plate-uz .plate-country {
+    order: 2 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fafaf8 45%, #eeeeeb 100%) !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-right: none !important;
+    border-left: 1px solid rgba(25, 25, 25, 0.32) !important;
+}
+
+.sticker .plate.plate-uz .plate-number {
+    order: 1 !important;
+}
+
+/* Wszystkie tablice na kartach — o 10% węższe, wyśrodkowane. */
+.sticker .plate {
+    width: 90% !important;
+    max-width: 90% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
