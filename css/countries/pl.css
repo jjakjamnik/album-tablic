@@ -1,0 +1,115 @@
+/* POLSKA — MODUŁ WYGLĄDU STANDARDOWEJ TABLICY SAMOCHODOWEJ
+   Ten plik zawiera wyłącznie reguły PL. Nie zmienia wyglądu innych krajów. */
+
+.sticker .plate.plate-pl {
+    height: 36px !important;
+    flex: 0 0 36px !important;
+    min-height: 36px !important;
+    background: #fdfdfc !important;
+    border: 1px solid #777b80 !important;
+    border-radius: 2px !important;
+    box-shadow:
+        0 2px 4px rgba(15, 20, 17, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+}
+
+.sticker .plate.plate-pl .plate-country-pl {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 9% !important;
+    width: 9% !important;
+    min-width: 17px !important;
+    max-width: 23px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 2px 1px !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    overflow: hidden !important;
+    background: #003399 !important;
+    border: 0 !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.28) !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    z-index: 10 !important;
+}
+
+/* Wyłączamy wspólne pseudo-elementy: pas PL ma prawdziwe elementy IMG. */
+.sticker .plate.plate-pl .plate-country-pl::before,
+.sticker .plate.plate-pl .plate-country-pl::after {
+    content: none !important;
+    display: none !important;
+}
+
+.sticker .plate.plate-pl .plate-country-eu {
+    display: block !important;
+    width: 13px !important;
+    height: 13px !important;
+    max-width: 100% !important;
+    flex: 0 0 13px !important;
+    object-fit: contain !important;
+}
+
+.sticker .plate.plate-pl .plate-country-code {
+    display: block !important;
+    width: 12px !important;
+    height: 9px !important;
+    max-width: 100% !important;
+    flex: 0 0 9px !important;
+    object-fit: contain !important;
+}
+
+.sticker .plate.plate-pl .plate-number {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 5px !important;
+    color: #111111 !important;
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-size: 17px !important;
+    font-weight: normal !important;
+    letter-spacing: 0.1px !important;
+    line-height: 1 !important;
+    font-variant-numeric: tabular-nums !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-pl {
+        height: 31px !important;
+        flex-basis: 31px !important;
+        min-height: 31px !important;
+    }
+
+    .sticker .plate.plate-pl .plate-country-pl {
+        flex-basis: 9% !important;
+        min-width: 15px !important;
+        max-width: 20px !important;
+        padding: 2px 1px !important;
+    }
+
+    .sticker .plate.plate-pl .plate-country-eu {
+        width: 11px !important;
+        height: 11px !important;
+        flex-basis: 11px !important;
+    }
+
+    .sticker .plate.plate-pl .plate-country-code {
+        width: 10px !important;
+        height: 8px !important;
+        flex-basis: 8px !important;
+    }
+
+    .sticker .plate.plate-pl .plate-number {
+        font-size: 14px !important;
+        letter-spacing: 0.05px !important;
+        padding: 0 3px !important;
+    }
+}
