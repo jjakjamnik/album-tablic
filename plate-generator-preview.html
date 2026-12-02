@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generator tablic — test PL</title>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:28px;background:#eeeae1;color:#242424;font:16px/1.5 system-ui,sans-serif}
@@ -12,29 +11,23 @@ input{font:inherit;padding:10px 12px;min-width:220px;border:1px solid #bbb;borde
 button{font:inherit;padding:10px 16px;border:0;border-radius:6px;background:#173d70;color:#fff;cursor:pointer}
 #preview{padding:24px;background:#f4f4f4;border:1px solid #ddd;border-radius:8px}
 #preview svg{display:block;width:100%;height:auto;max-height:180px}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.sample{padding:12px;background:#f7f7f7;border:1px solid #ddd;border-radius:7px}.sample svg{width:100%;height:auto}
 small{display:block;margin-top:18px;color:#777}
-</style>
-</head>
-<body>
-<main>
+</style></head>
+<body><main>
 <h1>Generator tablic — pierwszy test polskiego szablonu</h1>
-<p>To osobny podgląd techniczny. Nie zmienia jeszcze wyglądu kart w albumie.</p>
-<div class="controls">
-<input id="plate" value="ZS 12345" maxlength="12" aria-label="Numer rejestracyjny">
-<button id="render" type="button">Generuj tablicę</button>
-</div>
+<p>Wpisz numer albo wybierz jeden z przykładowych układów. To osobny podgląd techniczny — nie zmienia jeszcze kart w albumie.</p>
+<div class="controls"><input id="plate" value="ZS 12345" maxlength="12" aria-label="Numer rejestracyjny"><button id="render" type="button">Generuj tablicę</button></div>
 <div id="preview" aria-live="polite"></div>
-<small>Silnik SVG v0.1 · Szablon PL · Krój znaków jest tymczasowy i wymaga dopracowania na podstawie oficjalnego wzoru.</small>
+<div class="samples" id="samples"></div>
+<small>Silnik SVG v0.2 · Własne wektorowe znaki · Proporcje i wymiary oparte na załączniku nr 12 do rozporządzenia z 8 listopada 2024 r. Kształty wektorowe są interpretacją rysunków technicznych i będą jeszcze dopracowane.</small>
 </main>
-<script src="./js/plate-generator/engine.js"></script>
-<script src="./js/plate-generator/countries/pl.js"></script>
+<script src="./js/plate-generator/engine.js"></script><script src="./js/plate-generator/glyphs-pl.js"></script><script src="./js/plate-generator/countries/pl.js"></script>
 <script>
-const input=document.getElementById("plate");
-const preview=document.getElementById("preview");
+const input=document.getElementById("plate"),preview=document.getElementById("preview");
 function render(){const svg=PlateGenerator.render({country:"PL",plate:input.value});preview.replaceChildren(svg);}
-document.getElementById("render").addEventListener("click",render);
-input.addEventListener("input",render);
+document.getElementById("render").addEventListener("click",render);input.addEventListener("input",render);
 render();
-</script>
-</body>
-</html>
+["ZS 12345","WA 1A234","KR 8G765","DWR 1234"].forEach(value=>{const box=document.createElement("div");box.className="sample";box.appendChild(PlateGenerator.render({country:"PL",plate:value}));document.getElementById("samples").appendChild(box);});
+</script></body></html>
