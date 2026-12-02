@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v10.8-polish-module";
+const CACHE_NAME = "album-tablic-v10.9-polish-band-v7";
 
 const APP_SHELL_FILES = [
     "./",
@@ -21,6 +21,7 @@ const APP_SHELL_FILES = [
     "./css/paper.css",
     "./css/stickers.css",
     "./css/plates.css",
+    "./css/countries/pl.css",
     "./plates/eu-stars.svg",
     "./plates/pl-mark.svg",
     "./css/album.css",
