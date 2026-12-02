@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v12.6-belarus-white-panel";
+const CACHE_NAME = "album-tablic-v12.7-plate-final-adjustments";
 
 const APP_SHELL_FILES = [
     "./",
