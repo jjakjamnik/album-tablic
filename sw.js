@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v10.9-polish-band-v7";
+const CACHE_NAME = "album-tablic-v11.0-polish-band-centered-v8";
 
 const APP_SHELL_FILES = [
     "./",
