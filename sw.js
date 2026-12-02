@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v10.5-ua-uz-first-pass";
+const CACHE_NAME = "album-tablic-v10.6-common-plate-base";
 
 const APP_SHELL_FILES = [
     "./",
