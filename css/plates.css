@@ -1711,3 +1711,23 @@
         min-height: 29px !important;
     }
 }
+
+
+/* =========================================================
+   ROZMIAR NUMERÓW — WSPÓLNY STANDARD
+   Wszystkie kraje: 20px; Francja: 18px.
+   Reguły obowiązują również na telefonach.
+   ========================================================= */
+.sticker .plate .plate-number {
+    font-size: 20px !important;
+}
+.sticker .plate.plate-fr .plate-number {
+    font-size: 18px !important;
+}
+
+/* Luksemburg: czysty krój DIN zamiast Kenteken — bez efektu
+   drobnych artefaktów widocznych przy znakach. */
+.sticker .plate.plate-lu .plate-number {
+    font-family: "DIN1451", "Arial Narrow", Arial, sans-serif !important;
+    text-shadow: none !important;
+}
