@@ -1,10 +1,9 @@
-/* Plate Generator — SVG renderer v0.1
- * Country appearance is supplied by isolated country templates.
+/* Plate Generator — SVG renderer v0.2
+ * Country appearance and character outlines are supplied by isolated modules.
  * This module does not read or write collection data.
  */
 (function (global) {
     "use strict";
-
     const SVG_NS = "http://www.w3.org/2000/svg";
     const templates = new Map();
 
@@ -33,6 +32,46 @@
             throw new Error("Nieprawidłowy szablon tablicy.");
         }
         templates.set(String(countryCode).toUpperCase(), Object.freeze(template));
+    }
+
+    function drawCharacters(svg, value, area, template) {
+        const glyphs = template.glyphs || global.PlateGlyphs;
+        if (!glyphs) return false;
+
+        const characters = Array.from(String(value || "").toUpperCase());
+        const visible = characters.filter(char => char !== " ");
+        if (!visible.length || visible.some(char => !glyphs[char])) return false;
+
+        const naturalWidths = visible.map(char => /[0-9]/.test(char) ? 43 : 47);
+        const gap = area.gap === undefined ? 7 : area.gap;
+        const total = naturalWidths.reduce((sum, item) => sum + item, 0) +
+            gap * Math.max(0, visible.length - 1);
+        const scale = Math.min(area.height / 80, area.width / total);
+        const scaledWidths = naturalWidths.map(item => item * scale);
+        const scaledGap = gap * scale;
+        const actualWidth = scaledWidths.reduce((sum, item) => sum + item, 0) +
+            scaledGap * Math.max(0, visible.length - 1);
+        let x = area.x + (area.width - actualWidth) / 2;
+        const y = area.y + (area.height - 80 * scale) / 2;
+
+        visible.forEach((char, index) => {
+            const width = naturalWidths[index] * scale;
+            const path = node("path", {
+                d: glyphs[char],
+                transform: "translate(" + x.toFixed(3) + " " + y.toFixed(3) +
+                    ") scale(" + scale.toFixed(5) + " " + scale.toFixed(5) + ")",
+                fill: "none",
+                stroke: area.color || "#111",
+                "stroke-width": char.match(/[0-9]/) ? 10 : 9,
+                "stroke-linecap": "square",
+                "stroke-linejoin": "round",
+                "vector-effect": "non-scaling-stroke",
+                "data-glyph": char
+            }, svg);
+            path.setAttribute("vector-effect", "none");
+            x += width + scaledGap;
+        });
+        return true;
     }
 
     function render(sticker) {
@@ -66,7 +105,6 @@
                 x: 1, y: 1, width: band.width, height: height - 2,
                 fill: band.background
             }, svg);
-
             (band.stars || []).forEach(star => {
                 node("polygon", {
                     points: polygonPoints(star.x, star.y, star.outerRadius, star.innerRadius,
@@ -74,13 +112,10 @@
                     fill: star.color || "#ffdf00"
                 }, svg);
             });
-
             if (band.label) {
                 const label = node("text", {
-                    x: band.width / 2,
-                    y: band.label.y,
-                    "text-anchor": "middle",
-                    "dominant-baseline": "middle",
+                    x: band.width / 2, y: band.label.y,
+                    "text-anchor": "middle", "dominant-baseline": "middle",
                     fill: band.label.color || "#fff",
                     "font-family": band.label.fontFamily || "Arial, sans-serif",
                     "font-size": band.label.fontSize || 22,
@@ -90,40 +125,37 @@
             }
         }
 
-        const text = String(sticker.plate || "").trim();
         const area = template.number;
-        const number = node("text", {
-            x: area.x + area.width / 2,
-            y: area.y + area.height / 2,
-            "text-anchor": "middle",
-            "dominant-baseline": "central",
-            fill: area.color || "#111",
-            "font-family": area.fontFamily || "Arial, sans-serif",
-            "font-size": area.fontSize || 64,
-            "font-weight": area.fontWeight || 500,
-            "letter-spacing": area.letterSpacing || 0,
-            textLength: area.fitText === false ? undefined : area.width,
-            lengthAdjust: area.fitText === false ? undefined : "spacingAndGlyphs"
-        }, svg);
-        number.textContent = text;
+        const text = String(sticker.plate || "").trim();
+        const customGlyphsUsed = drawCharacters(svg, text, area, template);
+        if (!customGlyphsUsed) {
+            const fallback = node("text", {
+                x: area.x + area.width / 2,
+                y: area.y + area.height / 2,
+                "text-anchor": "middle", "dominant-baseline": "central",
+                fill: area.color || "#111",
+                "font-family": area.fontFamily || "Arial, sans-serif",
+                "font-size": area.fontSize || 64,
+                "font-weight": area.fontWeight || 500
+            }, svg);
+            fallback.textContent = text;
+        }
 
         if (template.department && sticker.department) {
             const dep = template.department;
             const department = node("text", {
-                x: dep.x, y: dep.y,
-                "text-anchor": dep.anchor || "middle",
+                x: dep.x, y: dep.y, "text-anchor": dep.anchor || "middle",
                 fill: dep.color || "#111",
                 "font-family": dep.fontFamily || "Arial, sans-serif",
                 "font-size": dep.fontSize || 18
             }, svg);
             department.textContent = String(sticker.department);
         }
-
         return svg;
     }
 
     global.PlateGenerator = Object.freeze({
-        version: "0.1.0",
+        version: "0.2.0",
         register,
         render,
         hasTemplate: code => templates.has(String(code || "").toUpperCase()),
