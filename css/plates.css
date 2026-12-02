@@ -1725,9 +1725,3 @@
     font-size: 18px !important;
 }
 
-/* Luksemburg: czysty krój DIN zamiast Kenteken — bez efektu
-   drobnych artefaktów widocznych przy znakach. */
-.sticker .plate.plate-lu .plate-number {
-    font-family: "DIN1451", "Arial Narrow", Arial, sans-serif !important;
-    text-shadow: none !important;
-}
