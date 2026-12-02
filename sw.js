@@ -35,13 +35,14 @@ const APP_SHELL_FILES = [
     "./js/album-rarity.js",
     "./js/album-editing.js",
     "./js/album-collection.js",
-    "./js/album-renderer.js",
+    "./js/script.js",
     "./js/album-form.js",
     "./js/album-form-controller.js",
     "./js/album-private-photos.js",
     "./js/album-cards.js",
     "./js/album-stats.js",
     "./js/album-navigation.js",
+    "./js/album-renderer.js",
     "./js/auth.js",
     "./js/account-settings.js",
     "./js/theme.js",
@@ -81,6 +82,69 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
     event.waitUntil(caches.keys().then(cacheNames => Promise.all(
         cacheNames.filter(name => name.startsWith("album-tablic-") && name !== CACHE_NAME).map(name => caches.delete(name))
-    )));
-    self.clients.claim();
+    )).then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", event => {
+    const request = event.request;
+    if (request.method !== "GET") return;
+    const requestUrl = new URL(request.url);
+    if (requestUrl.origin !== self.location.origin) return;
+    event.respondWith((async () => {
+        try {
+            const networkResponse = await fetch(request);
+            if (networkResponse && networkResponse.ok) {
+                const cache = await caches.open(CACHE_NAME);
+                await cache.put(request, networkResponse.clone());
+            }
+            return networkResponse;
+        } catch (error) {
+            const cachedResponse = await caches.match(request);
+            if (cachedResponse) return cachedResponse;
+            if (request.mode === "navigate") {
+                const startPage = await caches.match("./index.html");
+                if (startPage) return startPage;
+            }
+            return new Response("Brak połączenia z internetem. Otwórz album ponownie, gdy sieć będzie dostępna.", {
+                status: 503, statusText: "Offline", headers: { "Content-Type": "text/plain; charset=utf-8" }
+            });
+        }
+    })());
+});
+
+self.addEventListener("push", event => {
+    let payload = {};
+    try {
+        payload = event.data ? event.data.json() : {};
+    } catch (error) {
+        payload = { title: "Album Tablic", body: event.data ? event.data.text() : "Masz nowe powiadomienie." };
+    }
+    const scope = self.registration.scope;
+    const options = {
+        body: payload.body || "Masz nowe powiadomienie z Albumu Tablic.",
+        icon: new URL(payload.icon || "./icons/app-icon.jpg", scope).href,
+        badge: new URL(payload.badge || "./icons/notification-book.png", scope).href,
+        tag: payload.tag || "album-tablic-notification",
+        renotify: false,
+        data: { url: payload.url || "./friends/index.html" }
+    };
+    event.waitUntil(self.registration.showNotification(payload.title || "Album Tablic", options));
+});
+
+self.addEventListener("notificationclick", event => {
+    event.notification.close();
+    const targetUrl = new URL(
+        event.notification.data && event.notification.data.url ? event.notification.data.url : "./friends/index.html",
+        self.registration.scope
+    ).href;
+    event.waitUntil((async () => {
+        const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        for (const client of windows) {
+            if ("focus" in client && new URL(client.url).origin === self.location.origin) {
+                await client.navigate(targetUrl);
+                return client.focus();
+            }
+        }
+        return self.clients.openWindow(targetUrl);
+    })());
 });
