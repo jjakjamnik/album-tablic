@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v12.1-plate-font-size";
+const CACHE_NAME = "album-tablic-v12.2-ukraine-blue-band";
 
 const APP_SHELL_FILES = [
     "./",
