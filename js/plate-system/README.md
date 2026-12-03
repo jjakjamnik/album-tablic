@@ -32,4 +32,11 @@ Konfiguracje oznaczone `status: "approved"` są przeniesione z dotychczasowych u
 - UZ — Uzbekistan
 - NO — Norwegia
 
+## Konfiguracje przejściowe
+
+- FR — Francja: zachowany dotychczasowy prawy panel departamentu; wygląd będzie dopracowywany.
+- IT — Włochy: zachowany dotychczasowy prawy panel prowincji/roku; wygląd będzie dopracowywany.
+
+Te dwie konfiguracje nie są oznaczone jako zaakceptowane. Przenoszą jedynie istniejący układ do pliku kraju, aby renderer nie musiał znać wyjątków po kodzie państwa.
+
 Katalog `/countries` w głównym katalogu projektu zawiera dane do rozpoznawania kodów rejestracyjnych i nie jest częścią systemu wyglądu tablic.
