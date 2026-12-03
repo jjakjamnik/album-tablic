@@ -55,9 +55,19 @@
         const available = number.clientWidth;
         if (available < 1) return;
 
-        if (!number.dataset.plateBaseFontSize) {
+        const mobileViewport = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+        const configuredFontSize = config && config.number
+            ? (mobileViewport && config.number.mobileFontSize
+                ? config.number.mobileFontSize : config.number.fontSize)
+            : null;
+
+        if (configuredFontSize) {
+            number.dataset.plateBaseFontSize = String(configuredFontSize);
+        } else if (!number.dataset.plateBaseFontSize) {
             number.dataset.plateBaseFontSize =
                 String(parseFloat(global.getComputedStyle(number).fontSize) || 13);
+        }
+        if (!number.dataset.plateBaseTransform) {
             number.dataset.plateBaseTransform =
                 global.getComputedStyle(number).transform || "none";
         }
@@ -147,7 +157,9 @@
 
         if (numberStyle) {
             setImportant(number, "font-family", numberStyle.fontFamily);
-            setImportant(number, "font-size", (numberStyle.fontSize || 20) + "px");
+            const mobileFontSize = global.matchMedia && global.matchMedia("(max-width: 520px)").matches
+                ? numberStyle.mobileFontSize : null;
+            setImportant(number, "font-size", (mobileFontSize || numberStyle.fontSize || 20) + "px");
             setImportant(number, "font-weight", numberStyle.fontWeight || 400);
             setImportant(number, "letter-spacing", numberStyle.letterSpacing || "0");
             setImportant(number, "color", numberStyle.color || "#101010");
