@@ -1,0 +1,18 @@
+/* Plate System — shared presentation for configured country panels. */
+.plate.plate-config-managed .plate-country::before {
+    content: none !important;
+    display: none !important;
+}
+
+.plate .plate-country-mark {
+    display: block;
+    flex: 0 0 auto;
+    margin: 0 auto 2px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+}
+.plate .plate-country-mark--eu {
+    background-image: url("../plates/eu-stars.svg");
+}
