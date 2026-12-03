@@ -235,6 +235,12 @@
             setImportant(panel, "max-width", width + "px");
             const code = (plate.className.match(/\bplate-([a-z]{2})\b/) || [])[1] || "";
             const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
+            const mark = panel.querySelector(".plate-country-mark");
+            if (mark && config && config.panel && config.panel.mark) {
+                const markConfig = config.panel.mark;
+                setImportant(mark, "width", (mobile && markConfig.mobileWidth ? markConfig.mobileWidth : (markConfig.width || 13)) + "px");
+                setImportant(mark, "height", (mobile && markConfig.mobileHeight ? markConfig.mobileHeight : (markConfig.height || 9)) + "px");
+            }
             scheduleNumberFit(plate, number, config);
         });
     }
