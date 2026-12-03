@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.13-approved-country-typography";
+const CACHE_NAME = "album-tablic-v16.14-beta-footer-badge";
 
 const APP_SHELL_FILES = [
     "./",
