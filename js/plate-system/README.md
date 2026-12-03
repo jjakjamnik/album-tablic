@@ -14,15 +14,15 @@ Każda tablica ma trzy logiczne strefy:
 2. białe pole numeru (elastyczna szerokość),
 3. prawy panel / dodatek (opcjonalny, np. departament albo prowincja).
 
-Numer jest dopasowywany do rzeczywistej szerokości białego pola po wyrenderowaniu. Najpierw zmniejszany jest rozmiar fontu do minimum z konfiguracji, a jeśli nadal brakuje miejsca, stosowane jest proporcjonalne zwężenie poziome. Dopasowanie ponawia się po zmianie szerokości tablicy i po załadowaniu fontów.
+Numer jest dopasowywany do rzeczywistej szerokości białego pola po wyrenderowaniu. Najpierw zmniejszany jest rozmiar fontu do minimum z konfiguracji, a jeśli nadal brakuje miejsca, stosowane jest proporcjonalne zwężenie poziome. Opcjonalne `number.transform` ustawia bazową transformację (np. `scaleX(.90)`), którą silnik zachowuje podczas automatycznego dopasowania. Dopasowanie ponawia się po zmianie szerokości tablicy i po załadowaniu fontów.
 
 ## Dodawanie lub poprawianie kraju
 
-Dodaj plik `countries/<kod ISO>/plate.js` i zarejestruj konfigurację przez `window.PlateSystem.register("XX", {...})`. Wpisz tam lewy lub prawy panel, znacznik (flaga lub gwiazdy UE), krój pisma, rozmiar, odstępy, kolor, ramkę i ewentualny `layout.rightPanel` dla dodatków. Dla tablic z prefiksem regionu użyj `layout.kind: "region-prefix"`. Nie dopisuj wyjątków kraju na końcu wspólnego CSS.
+Dodaj plik `countries/<kod ISO>/plate.js` i zarejestruj konfigurację przez `window.PlateSystem.register("XX", {...})`. Wpisz tam lewy lub prawy panel, znacznik (flaga lub gwiazdy UE), krój pisma, rozmiar, odstępy, kolor, opcjonalne `number.transform`, ramkę i ewentualny `layout.rightPanel` dla dodatków. Dla tablic z prefiksem regionu użyj `layout.kind: "region-prefix"`. Nie dopisuj wyjątków kraju na końcu wspólnego CSS.
 
-Status `approved` oznacza zatwierdzony wygląd konfiguracji kraju, ale nie zawsze pełną migrację wszystkich reguł typograficznych. PL, UA, HU, MT, MD, UZ i NO mają przeniesione ustawienia panelu oraz zaakceptowane reguły do konfiguracji. GB, CH i TR mają już zatwierdzone panele, lecz część ustawień czcionki numeru nadal pochodzi z `plates.css` lub `plates-redesign-v2.css`; tych reguł nie wolno usuwać, dopóki nie zostaną przeniesione i porównane wizualnie. Pozostałe kraje nadal korzystają z dotychczasowych reguł CSS.
+Status `approved` oznacza zatwierdzony wygląd panelu i typografii zapisany w konfiguracji kraju. PL, UA, HU, MT, MD, UZ, NO, GB, CH i TR mają przeniesione ustawienia panelu oraz numeru do plików `countries/<kod>/plate.js`. Reguły typografii GB, CH i TR zostały usunięte ze starszego arkusza CSS po przeniesieniu tych samych wartości do konfiguracji. FR i IT pozostają konfiguracjami przejściowymi z zachowanymi wyjątkami układu.
 
-## Konfiguracje przeniesione w pierwszym etapie
+## Konfiguracje w pełni przeniesione i zatwierdzone
 
 - PL — Polska
 - UA — Ukraina
@@ -31,12 +31,9 @@ Status `approved` oznacza zatwierdzony wygląd konfiguracji kraju, ale nie zawsz
 - MD — Mołdawia
 - UZ — Uzbekistan
 - NO — Norwegia
-
-## Zatwierdzone panele z pozostałą typografią w CSS
-
-- GB — Wielka Brytania: krój, grubość, tracking i część rozmiaru numeru pozostają w `plates-redesign-v2.css`.
-- CH — Szwajcaria: reguła kroju i grubości numeru pozostaje w `plates-redesign-v2.css`.
-- TR — Turcja: krój, tracking i poziome zwężenie numeru pozostają w `plates-redesign-v2.css`.
+- GB — Wielka Brytania
+- CH — Szwajcaria
+- TR — Turcja
 
 ## Konfiguracje przejściowe
 
