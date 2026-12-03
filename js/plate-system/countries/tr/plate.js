@@ -13,4 +13,12 @@ window.PlateSystem.register("TR", {
         color: "#fff",
         border: "1px solid rgba(0,0,0,.32)"
     }
+    },
+    number: {
+        fontFamily: "\"DIN1451\", Arial, sans-serif",
+        fontSize: 20,
+        fontWeight: 400,
+        letterSpacing: ".3px",
+        transform: "scaleX(.90)"
+    }
 });
