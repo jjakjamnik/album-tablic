@@ -51,6 +51,26 @@ test("acceptedConnectionsQuery preserves the accepted-connection query and order
   ]);
 });
 
+test("acceptedConnectionsQuery defaults to the message-list columns without adding sort", () => {
+  const calls = [];
+  const query = {
+    select(value) { calls.push(["select", value]); return this; },
+    or(value) { calls.push(["or", value]); return this; },
+    eq(...args) { calls.push(["eq", ...args]); return this; },
+    order() { throw new Error("Default message query must not add ordering"); }
+  };
+  const client = { from(table) { calls.push(["from", table]); return query; } };
+
+  communityData.acceptedConnectionsQuery(client, "user-2");
+
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
+    ["from", "friend_connections"],
+    ["select", "requester_id,recipient_id"],
+    ["or", "requester_id.eq.user-2,recipient_id.eq.user-2"],
+    ["eq", "status", "accepted"]
+  ]);
+});
+
 test("loadProfiles deduplicates IDs and returns profile rows", async () => {
   const expected = [{ user_id: "friend-a", username: "A" }];
   const calls = [];
