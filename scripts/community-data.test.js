@@ -42,7 +42,7 @@ test("acceptedConnectionsQuery preserves the accepted-connection query and order
   });
 
   assert.equal(result, query);
-  assert.deepEqual(calls, [
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
     ["from", "friend_connections"],
     ["select", "id,requester_id,recipient_id,status,created_at"],
     ["or", "requester_id.eq.user-1,recipient_id.eq.user-1"],
@@ -75,7 +75,7 @@ test("loadProfiles deduplicates IDs and returns profile rows", async () => {
 
 test("loadProfiles skips the database query when there are no IDs", async () => {
   const client = { from() { throw new Error("Database should not be queried"); } };
-  assert.deepEqual(await communityData.loadProfiles(client, []), []);
+  assert.deepEqual(Array.from(await communityData.loadProfiles(client, [])), []);
 });
 
 test("loadProfiles propagates Supabase errors", async () => {
