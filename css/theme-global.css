@@ -1,3 +1,32 @@
+/* Wspólne tokeny bazowe dla widoków społeczności, wiadomości i skanera. */
+:root {
+  --community-bg-deep: #07172a;
+  --community-bg-mid: #102d4b;
+  --community-bg-end: #0b1f3a;
+  --community-text: #f4f7fb;
+  --community-panel: #122b49;
+  --community-border: #294562;
+  --community-border-strong: #34516e;
+  --community-muted: #a9bbcd;
+  --community-gold: #e4bd68;
+  --community-input-bg: #091d32;
+  --community-input-border: #3a5875;
+  --community-control-bg: #173958;
+  --community-control-text: #17283a;
+  --community-action: #d7b66c;
+  --community-tab-bg: #102741;
+  --community-tab-border: #45627e;
+  --community-tab-text: #e9f4ff;
+  --community-active: #286092;
+  --community-active-border: #8bbbe5;
+  --community-friend-active: #245078;
+  --community-subtle-text: #b9c9d8;
+  --community-bubble: #233f5c;
+  --community-bubble-mine: #245b86;
+  --community-bubble-time: #c0d0df;
+  --community-unread: #e53935;
+}
+
 /* Wspolna paleta motywow dla spolecznosci, wiadomosci i elementow aplikacji */
 :root[data-album-theme="light"] { color-scheme: light; }
 :root[data-album-theme="dark"], :root[data-album-theme="night"] { color-scheme: dark; }
