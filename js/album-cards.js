@@ -11,6 +11,16 @@
    ========================================================= */
 
 /* =========================================================
+   OZNACZENIA PASÓW TABLIC
+   ========================================================= */
+
+const euPlateCountries = new Set([
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI",
+    "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
+    "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
+]);
+
+/* =========================================================
    TWORZENIE KARTY
    ========================================================= */
 
@@ -104,13 +114,6 @@ function createStickerCard(sticker, cardNumber) {
         IT: "I", UZ: "UZ"
     };
     const plateCountrySign = plateCountrySigns[sticker.country] || sticker.country;
-    // Pas UE z gwiazdami stosujemy dla wszystkich państw członkowskich UE.
-    // Pozostałe kraje zachowują własną flagę w panelu oznaczenia.
-    const euPlateCountries = new Set([
-        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI",
-        "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
-        "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
-    ]);
     if (euPlateCountries.has(sticker.country)) {
         country.classList.add("plate-eu-strip");
     }
