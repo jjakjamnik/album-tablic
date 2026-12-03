@@ -19,10 +19,11 @@ Wykonane bezpieczne porządki:
 - podłączono wcześniej nieużywany `js/community-data.js` do widoku społeczności i wiadomości, eliminując lokalne powtórzenia zapytań zaakceptowanych relacji, mapowania identyfikatorów i pobierania profili;
 - dodano testy Node.js dla wspólnych helperów społeczności i uruchamianie ich w GitHub Actions (w tym osobny test domyślnego zapytania używanego przez wiadomości);
 - wprowadzono 52 wspólne tokeny palety dla społeczności i prywatnych wiadomości; wszystkie 52 są używane, nie ma brakujących ani osieroconych tokenów, a `friends.css` i `messages.css` nie zawierają już bezpośrednich literałów kolorów (hex, RGB ani nazwanych);
-- podniesiono cache PWA do `album-tablic-v16.13-approved-country-typography` po centralizacji kolorów;
+- odświeżono cache PWA po kolejnych zmianach zasobów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
 - usunięto potwierdzone powtórzenia reguł przycisków motywów, nadpisane mobilne reguły typografii tablic i przestarzały układ mobilnego nagłówka;
-- po kolejnych zmianach aktualna wersja cache PWA to `album-tablic-v16.13-approved-country-typography`;
+- dodano klikalną etykietę `BETA 1.0` w stopce albumu, z datą wydania 04.12.2026;
+- aktualna wersja cache PWA to `album-tablic-v16.14-beta-footer-badge`;
 - odświeżono mapę projektu oraz dokumentację społeczności, generatora i zasobów referencyjnych.
 
 ## 2. Inwentaryzacja głównych obszarów
@@ -108,7 +109,7 @@ Funkcje Supabase i migracje zostały potraktowane jako obszar tylko do odczytu.
 2. Wizualne porównanie tablic w albumie i społeczności na telefonie oraz komputerze.
 3. Dalsza standaryzacja tokenów kolorów, typografii, formularzy i przycisków w pozostałych widokach; społeczność i wiadomości mają już wspólną paletę 52 tokenów.
 4. Dalszy przegląd funkcji danych pod kątem uproszczeń — wspólne pobieranie relacji i profili społeczności/wiadomości jest już scalone i pokryte testami.
-5. Publikacja GitHub Pages — zakończona sukcesem 04.12.2026 po wdrożeniu wersji z cache v16.13.
+5. Publikacja GitHub Pages — zakończona sukcesem 04.12.2026 po wdrożeniu wersji z cache v16.14.
 
 ## 7. Decyzja o usuwaniu kodu
 
@@ -119,6 +120,7 @@ Nie usuwano modułów JavaScript, danych krajowych, fontów ani materiałów ref
 
 - Repozytorium po integracji zawiera 168 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 64 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic (10 w pełni zatwierdzonych, 2 przejściowe).
 - Wszystkie 7 stron HTML nie zawiera już atrybutów `style` ani bloków `<style>`; nawigacja powrotna skanera korzysta z `css/scan.css`.
+- Stopka albumu zawiera małą, klikalną etykietę `BETA 1.0`, która rozwija datę wydania i dziedziczy kolor z motywu.
 - Audyt GitHub Actions sprawdza składnię zewnętrznych plików JS i skryptów inline w HTML. Nie zastępuje testów przeglądarkowych ani end-to-end.
 - Wszystkie 15 arkuszy CSS oraz 62 pliki JavaScript aplikacji mają potwierdzone odwołanie z widoku, Service Workera lub rejestracji workera; trzy skrypty `scripts/` są narzędziami deweloperskimi.
 - Reguły typografii GB, CH i TR zostały przeniesione do konfiguracji krajów, a ich selektory numeru usunięte ze starszego CSS. FR i IT pozostają przejściowe ze względu na odmienne układy prawych paneli.
