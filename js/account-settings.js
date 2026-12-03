@@ -10,29 +10,14 @@
     let pushSubscription = null;
     let activeUser = null, currentProfile = null, selectedAvatarBlob = null, modal = null, form = null;
     const THEME_KEY = "albumTablicTheme";
-    function applyAlbumTheme(theme) {
-        const selected = ["light", "dark", "night", "pink", "auto"].includes(theme) ? theme : "light";
-        const effective = selected === "auto" ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : selected;
-        document.documentElement.dataset.albumTheme = effective;
-        if (document.body) document.body.dataset.albumTheme = effective;
-        try { localStorage.setItem(THEME_KEY, selected); } catch (error) {}
-        const color = document.querySelector('meta[name="theme-color"]');
-        if (color) color.setAttribute("content", effective === "light" ? "#eee6d6" : effective === "night" ? "#14243a" : effective === "pink" ? "#f8dce9" : "#252a30");
+    // Jeden wspólny silnik motywów dla całej aplikacji (js/theme.js).
+    const applyAlbumTheme = window.applyAlbumTheme;
+    if (typeof applyAlbumTheme !== "function") {
+        console.error("Brak wspólnego silnika motywów. Sprawdź kolejność ładowania js/theme.js.");
+        return;
     }
-    window.applyAlbumTheme = applyAlbumTheme;
-    try { applyAlbumTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (error) { applyAlbumTheme("light"); }
-    if (window.matchMedia) {
-        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
-        colorScheme.addEventListener ? colorScheme.addEventListener("change", () => {
-            let selected = "light";
-            try { selected = localStorage.getItem(THEME_KEY) || "light"; } catch (error) {}
-            if (selected === "auto") applyAlbumTheme("auto");
-        }) : colorScheme.addListener(() => {
-            let selected = "light";
-            try { selected = localStorage.getItem(THEME_KEY) || "light"; } catch (error) {}
-            if (selected === "auto") applyAlbumTheme("auto");
-        });
-    }
+    try { applyAlbumTheme(localStorage.getItem(THEME_KEY) || "light"); }
+    catch (error) { applyAlbumTheme("light"); }
 
     function create(tag, className, text) {
         const node = document.createElement(tag);
