@@ -39,7 +39,7 @@
     const [incoming, outgoing, accepted] = await Promise.all([
       client.from("friend_connections").select("id,requester_id,recipient_id,status,created_at").eq("recipient_id", uid).eq("status", "pending").order("created_at", { ascending: false }),
       client.from("friend_connections").select("id,requester_id,recipient_id,status,created_at").eq("requester_id", uid).eq("status", "pending").order("created_at", { ascending: false }),
-      window.AlbumCommunityData.loadAcceptedConnections(client, uid, {
+      window.AlbumCommunityData.acceptedConnectionsQuery(client, uid, {
         select: "id,requester_id,recipient_id,status,created_at",
         orderByCreatedAt: true
       })
