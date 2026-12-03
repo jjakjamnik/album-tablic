@@ -20,11 +20,11 @@ window.PlateSystem.register("IT", {
             "border": "1px solid rgba(0,0,0,.32)"
     },
     number: {
-            "fontFamily": "\"DIN1451\", Arial, sans-serif",
+            "fontFamily": "\"Arial Narrow\", \"Roboto Condensed\", \"Liberation Sans Narrow\", Arial, sans-serif",
             "fontSize": 20,
             "minFontSize": 8,
-            "fontWeight": 400,
-            "letterSpacing": "0.4px",
+            "fontWeight": 500,
+            "letterSpacing": "-0.25px",
             "color": "#101010"
     },
     layout: {
