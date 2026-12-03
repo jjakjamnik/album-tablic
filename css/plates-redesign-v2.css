@@ -180,6 +180,18 @@
     font-weight: normal !important;
 }
 
+/* Mołdawia: szerszy panel flagi narodowej zgodnie z opisem JSON. */
+.sticker .plate.plate-md .plate-country {
+    flex-basis: 31px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    max-width: 31px !important;
+}
+.sticker .plate.plate-md .plate-country::before {
+    width: 18px !important;
+    height: 11px !important;
+}
+
 /* Wyróżniki kolorystyczne i konstrukcyjne z rozpiski. */
 .sticker .plate.plate-nl,
 .sticker .plate.plate-lu {
