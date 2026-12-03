@@ -1,6 +1,7 @@
 /* =========================================================
    ALBUM TABLIC — WSPÓLNY RENDERER TABLIC REJESTRACYJNYCH
-   Jedno miejsce dla oznaczeń krajów i struktury tablic.
+   Struktura: panel lewy | białe pole numeru | panel prawy.
+   Wygląd zatwierdzonych krajów pochodzi z PlateSystem/countries.
    ========================================================= */
 
 (function (global) {
@@ -32,10 +33,147 @@
         FR: "department-right"
     });
 
+    function setImportant(element, property, value) {
+        if (value !== undefined && value !== null && value !== "") {
+            element.style.setProperty(property, String(value), "important");
+        }
+    }
+
+    function getTransformScale(transform) {
+        if (!transform || transform === "none") return 1;
+        const matrix = transform.match(/^matrix\(([^)]+)\)$/);
+        if (matrix) {
+            const values = matrix[1].split(",").map(Number);
+            return Number.isFinite(values[0]) ? Math.abs(values[0]) : 1;
+        }
+        return 1;
+    }
+
+    function fitNumberToWhiteArea(plate, number, config) {
+        if (!number || !number.isConnected) return;
+
+        const available = number.clientWidth;
+        if (available < 1) return;
+
+        if (!number.dataset.plateBaseFontSize) {
+            number.dataset.plateBaseFontSize =
+                String(parseFloat(global.getComputedStyle(number).fontSize) || 13);
+            number.dataset.plateBaseTransform =
+                global.getComputedStyle(number).transform || "none";
+        }
+
+        const baseFontSize = Number(number.dataset.plateBaseFontSize);
+        const baseScale = getTransformScale(number.dataset.plateBaseTransform);
+        const minFontSize = Number(
+            (config && config.number && config.number.minFontSize) ||
+            (global.PlateSystem && global.PlateSystem.defaults.number.minFontSize) || 8
+        );
+
+        setImportant(number, "font-size", baseFontSize + "px");
+        setImportant(number, "transform", number.dataset.plateBaseTransform);
+        setImportant(number, "transform-origin", "center center");
+        setImportant(number, "white-space", "nowrap");
+        setImportant(number, "overflow", "visible");
+        setImportant(number, "min-width", "0");
+        setImportant(number, "padding-left", "2px");
+        setImportant(number, "padding-right", "2px");
+
+        let contentWidth = number.scrollWidth;
+        if (!contentWidth) return;
+
+        /* Najpierw zmniejszamy font, ale nie schodzimy poniżej minimum. */
+        if (!number.children.length && contentWidth * baseScale > available) {
+            const ratio = available / (contentWidth * baseScale);
+            const nextSize = Math.max(minFontSize, baseFontSize * ratio * 0.97);
+            setImportant(number, "font-size", nextSize.toFixed(2) + "px");
+            contentWidth = number.scrollWidth;
+        }
+
+        /* Jeżeli sam font nie wystarczy, ściskamy poziomo wyłącznie zawartość.
+           Transform obejmuje również warianty z mniejszym prefiksem regionu. */
+        const visualWidth = contentWidth * baseScale;
+        if (visualWidth > available) {
+            const finalScale = baseScale * (available / visualWidth) * 0.985;
+            setImportant(number, "transform", "scaleX(" + finalScale.toFixed(4) + ")");
+        }
+    }
+
+    function scheduleNumberFit(plate, number, config) {
+        const run = function () {
+            fitNumberToWhiteArea(plate, number, config);
+        };
+
+        global.requestAnimationFrame(run);
+        if (global.document.fonts && global.document.fonts.ready) {
+            global.document.fonts.ready.then(run).catch(function () {});
+        }
+        if ("ResizeObserver" in global && !plate._plateFitObserver) {
+            plate._plateFitObserver = new ResizeObserver(run);
+            plate._plateFitObserver.observe(plate);
+        }
+    }
+
+    function applyCountryConfig(plate, country, number, code, config) {
+        const panel = config && config.panel;
+        const numberStyle = config && config.number;
+        if (!config) return;
+
+        if (panel) {
+            const isRight = panel.side === "right";
+            const width = panel.width || 25;
+            const mobileWidth = panel.mobileWidth || width;
+
+            country.classList.toggle("plate-panel-right", isRight);
+            if (panel.variant === "eu") country.classList.add("plate-eu-strip");
+
+            setImportant(country, "order", isRight ? "2" : "0");
+            setImportant(country, "flex", "0 0 " + width + "px");
+            setImportant(country, "width", width + "px");
+            setImportant(country, "min-width", width + "px");
+            setImportant(country, "max-width", width + "px");
+            setImportant(country, "background", panel.background);
+            setImportant(country, "color", panel.color || "#fff");
+            setImportant(country, "border-right", isRight ? "0" : (panel.border || "1px solid rgba(0,0,0,.32)"));
+            setImportant(country, "border-left", isRight ? (panel.border || "1px solid rgba(0,0,0,.32)") : "0");
+
+            if (numberStyle) setImportant(number, "order", isRight ? "1" : "1");
+
+            plate.dataset.platePanelSide = panel.side || "left";
+            plate.dataset.platePanelWidth = String(width);
+            plate.dataset.platePanelMobileWidth = String(mobileWidth);
+        }
+
+        if (numberStyle) {
+            setImportant(number, "font-family", numberStyle.fontFamily);
+            setImportant(number, "font-size", (numberStyle.fontSize || 20) + "px");
+            setImportant(number, "font-weight", numberStyle.fontWeight || 400);
+            setImportant(number, "letter-spacing", numberStyle.letterSpacing || "0");
+            setImportant(number, "color", numberStyle.color || "#101010");
+            setImportant(number, "text-shadow", "none");
+
+            if (numberStyle.regionPrefixFontSize) {
+                const prefix = number.querySelector(".plate-region-prefix");
+                if (prefix) {
+                    setImportant(prefix, "font-size", numberStyle.regionPrefixFontSize + "px");
+                    setImportant(prefix, "font-family", numberStyle.fontFamily);
+                }
+            }
+        }
+
+        if (config.frame) {
+            setImportant(plate, "border", config.frame.border);
+            setImportant(plate, "border-radius", config.frame.radius || "3px");
+        }
+
+        scheduleNumberFit(plate, number, config);
+    }
+
     function createRegistrationPlate(sticker, options) {
         const settings = options || {};
         const countryCode = String(sticker.country || "").toUpperCase();
         const plateText = String(sticker.plate || "");
+        const config = global.PlateSystem ? global.PlateSystem.get(countryCode) : null;
+
         const plate = document.createElement("div");
         plate.className = "plate plate-" + countryCode.toLowerCase();
 
@@ -51,9 +189,7 @@
         }
 
         country.textContent = sign;
-        if (sign.length >= 3) {
-            country.classList.add("plate-country-sign-long");
-        }
+        if (sign.length >= 3) country.classList.add("plate-country-sign-long");
 
         const number = document.createElement("div");
         number.className = "plate-number";
@@ -96,21 +232,13 @@
         }
 
         if (plateText.length > 8) {
-            if (settings.longNumberMode === "compact") {
-                number.style.setProperty(
-                    "font-size",
-                    Math.max(8, 13 - (plateText.length - 8) * 0.8) + "px",
-                    "important"
-                );
-                number.style.setProperty("letter-spacing", "0.1px", "important");
-                number.style.setProperty("padding-left", "2px", "important");
-                number.style.setProperty("padding-right", "2px", "important");
-            } else {
-                number.style.setProperty("letter-spacing", "0.1px", "important");
-                number.style.setProperty("padding-left", "2px", "important");
-                number.style.setProperty("padding-right", "2px", "important");
-            }
+            setImportant(number, "letter-spacing", "0.1px");
+            setImportant(number, "padding-left", "2px");
+            setImportant(number, "padding-right", "2px");
         }
+
+        applyCountryConfig(plate, country, number, countryCode, config);
+        if (!config) scheduleNumberFit(plate, number, null);
 
         return plate;
     }
