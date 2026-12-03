@@ -19,21 +19,22 @@ album.html
 
 friends/index.html
   Aktywny widok społeczności: profile, znajomi i podgląd
-  kolekcji. Korzysta ze wspólnego renderera tablic.
+  kolekcji. Korzysta ze wspólnego renderera tablic i css/friends.css.
 
 messages/index.html
-  Widok prywatnych wiadomości; logika w messages/messages.js.
+  Widok prywatnych wiadomości; logika w messages/messages.js, style w css/messages.css.
 
 help.html
   Pomoc i instrukcja aplikacji.
 
 scan.html
-  Widok skanera tablic. Korzysta z js/plate-scanner.js
-  oraz biblioteki Tesseract.js ładowanej z CDN.
+  Widok skanera tablic. Korzysta z js/plate-scanner.js,
+  css/scan.css oraz biblioteki Tesseract.js ładowanej z CDN.
 
 plate-generator-preview.html
   Samodzielny podgląd generatora tablic. Ładuje
   js/plate-generator/engine.js, glyphs-pl.js i countries/pl.js.
+  Style podglądu są w css/plate-generator-preview.css.
   To narzędzie podglądowe, odrębne od renderera kart albumu.
 
 ============================================================
@@ -77,6 +78,18 @@ css/theme-global.css
 
 css/help.css
   Style strony pomocy.
+
+css/friends.css
+  Wydzielone style strony społeczności (wcześniej inline w friends/index.html).
+
+css/messages.css
+  Wydzielone style strony wiadomości (wcześniej inline w messages/index.html).
+
+css/scan.css
+  Wydzielone style strony skanera (wcześniej inline w scan.html).
+
+css/plate-generator-preview.css
+  Style samodzielnego podglądu generatora (wcześniej inline w HTML).
 
 Uwaga:
   Kolejność linków CSS w HTML ma znaczenie. Nie scalać ani nie
