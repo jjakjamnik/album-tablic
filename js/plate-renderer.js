@@ -238,6 +238,11 @@
             setImportant(panel, "max-width", width + "px");
             const code = (plate.className.match(/\bplate-([a-z]{2})\b/) || [])[1] || "";
             const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
+            if (!config && number.style && number.style.removeProperty) {
+                number.style.removeProperty("font-size");
+                const stylesheetFontSize = parseFloat(global.getComputedStyle(number).fontSize);
+                if (stylesheetFontSize) number.dataset.plateBaseFontSize = String(stylesheetFontSize);
+            }
             const mark = panel.querySelector(".plate-country-mark");
             if (mark && config && config.panel && config.panel.mark) {
                 const markConfig = config.panel.mark;
