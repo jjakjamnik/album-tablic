@@ -1,6 +1,6 @@
 # Audyt architektury — Beta 1.0
 
-Data przeglądu: 03.12.2026
+Data przeglądu: 04.12.2026
 Zakres: repozytorium GitHub Pages, statyczne zależności HTML/CSS/JS/PWA oraz dokumentacja.
 Ograniczenie: bez zmian w rekordach, schemacie, politykach RLS ani konfiguracji Supabase.
 
@@ -14,6 +14,8 @@ Wykonane bezpieczne porządki:
 - dodano arkusze aktywnych widoków do cache PWA i podniesiono wersję cache;
 - przeniesiono wspólny renderer do `js/plate-system/renderer.js`, obok rejestru i konfiguracji krajów;
 - ujednolicono warstwy CSS tablic w albumie i widoku kolekcji znajomego;
+- przeniesiono ostatnie dwa atrybuty stylów nawigacji skanera z `scan.html` do `css/scan.css`;
+- rozszerzono automatyczny audyt o składnię skryptów inline i wykrywanie stylów osadzonych w HTML;
 - wprowadzono wspólne tokeny palety dla społeczności i prywatnych wiadomości, bez zmiany użytych wartości kolorów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
 - odświeżono mapę projektu oraz dokumentację społeczności, generatora i zasobów referencyjnych.
@@ -35,7 +37,7 @@ W katalogu `css/` znajdują się osobne warstwy dla albumu, okładki, kart, papi
 - `plates-redesign-v2.css` — warstwa redesignu używana przez album i społeczność;
 - `plate-system.css` — reguły wspierające konfiguracje nowego renderera.
 
-Te warstwy mają nakładające się selektory. Nie są automatycznie martwymi duplikatami: kolejność ładowania ma znaczenie, a część reguł pełni rolę nadpisań dla krajów jeszcze nieprzeniesionych do konfiguracji. Nie usuwano ich bez testów wizualnych.
+Te warstwy mają nakładające się selektory. Nie są automatycznie martwymi duplikatami: kolejność ładowania ma znaczenie, a część reguł pełni rolę nadpisań dla krajów jeszcze nieprzeniesionych do konfiguracji. Nie usuwano ich bez testów wizualnych. Dodatkowo wykryto wyjątek: konfiguracje GB, CH i TR mają status `approved` dla panelu, ale nadal korzystają z indywidualnych reguł typografii w `plates-redesign-v2.css`. Status ten nie powinien być interpretowany jako pełna migracja kraju.
 
 ### JavaScript
 - `auth.js`, `theme.js`, `account-settings.js` — konto, sesja i motywy.
@@ -103,3 +105,12 @@ Funkcje Supabase i migracje zostały potraktowane jako obszar tylko do odczytu.
 ## 7. Decyzja o usuwaniu kodu
 
 Nie usuwano modułów, danych krajowych, fontów ani materiałów referencyjnych, których nieużywanie nie zostało jednoznacznie wykazane. Bezpieczne usunięcie ograniczyło się do odpięcia niepotrzebnych arkuszy z ekranu logowania oraz usunięcia potwierdzonego powtórzenia deklaracji CSS w systemie tablic. Priorytetem było zachowanie funkcjonalności, nie zmniejszenie liczby plików za wszelką cenę.
+
+
+## 8. Uzupełnienie inwentaryzacji — 04.12.2026
+
+- Repozytorium zawiera 166 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 62 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic.
+- Wszystkie 7 stron HTML nie zawiera już atrybutów `style` ani bloków `<style>`; nawigacja powrotna skanera korzysta z `css/scan.css`.
+- Audyt GitHub Actions sprawdza składnię zewnętrznych plików JS i skryptów inline w HTML. Nie zastępuje testów przeglądarkowych ani end-to-end.
+- Inwentaryzacja selektorów wykazała pozostałe reguły typografii dla GB, CH i TR w starszych arkuszach. Zostały udokumentowane jako prace migracyjne, a nie usunięte bez porównania renderingu.
+- Nie usuwano plików krajowych, fontów, obrazów referencyjnych, prototypu generatora ani katalogów rezerwowych: ich rola lub przyszłe użycie nie zostały jednoznacznie wykluczone.

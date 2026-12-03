@@ -3,7 +3,7 @@
 ## Podział odpowiedzialności
 
 - `registry.js` — wspólne ustawienia stref i rejestr konfiguracji.
-- `countries/<kod>/plate.js` — jedyne miejsce na wygląd konkretnego państwa.
+- `countries/<kod>/plate.js` — centralne miejsce konfiguracji kraju; zawiera przeniesione ustawienia panelu, oznaczeń i — tam, gdzie migracja jest kompletna — typografii numeru. Starsze arkusze CSS nadal zawierają część reguł przejściowych.
 - `renderer.js` — wspólny silnik DOM, układ paneli i dopasowanie numeru.
 
 ## Geometria
@@ -20,7 +20,7 @@ Numer jest dopasowywany do rzeczywistej szerokości białego pola po wyrenderowa
 
 Dodaj plik `countries/<kod ISO>/plate.js` i zarejestruj konfigurację przez `window.PlateSystem.register("XX", {...})`. Wpisz tam lewy lub prawy panel, znacznik (flaga lub gwiazdy UE), krój pisma, rozmiar, odstępy, kolor, ramkę i ewentualny `layout.rightPanel` dla dodatków. Dla tablic z prefiksem regionu użyj `layout.kind: "region-prefix"`. Nie dopisuj wyjątków kraju na końcu wspólnego CSS.
 
-Konfiguracje oznaczone `status: "approved"` są przeniesione z dotychczasowych ustawień zaakceptowanych wzorów. Zatwierdzone kraje nie mają już indywidualnych reguł w `plates.css` ani `plates-redesign-v2.css`. Pozostałe kraje nadal korzystają z dotychczasowych reguł i będą migrowane osobno po zatwierdzaniu.
+Status `approved` oznacza zatwierdzony wygląd konfiguracji kraju, ale nie zawsze pełną migrację wszystkich reguł typograficznych. PL, UA, HU, MT, MD, UZ i NO mają przeniesione ustawienia panelu oraz zaakceptowane reguły do konfiguracji. GB, CH i TR mają już zatwierdzone panele, lecz część ustawień czcionki numeru nadal pochodzi z `plates.css` lub `plates-redesign-v2.css`; tych reguł nie wolno usuwać, dopóki nie zostaną przeniesione i porównane wizualnie. Pozostałe kraje nadal korzystają z dotychczasowych reguł CSS.
 
 ## Konfiguracje przeniesione w pierwszym etapie
 
@@ -31,6 +31,12 @@ Konfiguracje oznaczone `status: "approved"` są przeniesione z dotychczasowych u
 - MD — Mołdawia
 - UZ — Uzbekistan
 - NO — Norwegia
+
+## Zatwierdzone panele z pozostałą typografią w CSS
+
+- GB — Wielka Brytania: krój, grubość, tracking i część rozmiaru numeru pozostają w `plates-redesign-v2.css`.
+- CH — Szwajcaria: reguła kroju i grubości numeru pozostaje w `plates-redesign-v2.css`.
+- TR — Turcja: krój, tracking i poziome zwężenie numeru pozostają w `plates-redesign-v2.css`.
 
 ## Konfiguracje przejściowe
 
