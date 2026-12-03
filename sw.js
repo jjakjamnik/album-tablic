@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v14.0-central-plate-renderer";
+const CACHE_NAME = "album-tablic-v14.1-narrow-plate-text";
 
 const APP_SHELL_FILES = [
     "./",
