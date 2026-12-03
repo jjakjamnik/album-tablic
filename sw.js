@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v13.8-italy-right-strip";
+const CACHE_NAME = "album-tablic-v13.9-norway-font";
 
 const APP_SHELL_FILES = [
     "./",
