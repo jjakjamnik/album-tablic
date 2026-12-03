@@ -1,0 +1,35 @@
+# System wyglądu tablic
+
+## Podział odpowiedzialności
+
+- `registry.js` — wspólne ustawienia stref i rejestr konfiguracji.
+- `countries/<kod>/plate.js` — jedyne miejsce na wygląd konkretnego państwa.
+- `../plate-renderer.js` — wspólny silnik DOM, układ paneli i dopasowanie numeru.
+
+## Geometria
+
+Każda tablica ma trzy logiczne strefy:
+
+1. lewy panel (zwykle niebieski),
+2. białe pole numeru (elastyczna szerokość),
+3. prawy panel / dodatek (opcjonalny, np. departament albo prowincja).
+
+Numer jest dopasowywany do rzeczywistej szerokości białego pola po wyrenderowaniu. Najpierw zmniejszany jest rozmiar fontu do minimum z konfiguracji, a jeśli nadal brakuje miejsca, stosowane jest proporcjonalne zwężenie poziome. Dopasowanie ponawia się po zmianie szerokości tablicy i po załadowaniu fontów.
+
+## Dodawanie lub poprawianie kraju
+
+Dodaj plik `countries/<kod ISO>/plate.js` i zarejestruj konfigurację przez `window.PlateSystem.register("XX", {...})`. Wpisz tam panel, krój pisma, rozmiar, odstępy, kolor oraz ramkę. Nie dopisuj wyjątków kraju na końcu wspólnego CSS.
+
+Konfiguracje oznaczone `status: "approved"` są przeniesione z dotychczasowych ustawień zaakceptowanych wzorów. Pozostałe kraje nadal korzystają z obecnych reguł i będą migrowane osobno po zatwierdzaniu.
+
+## Konfiguracje przeniesione w pierwszym etapie
+
+- PL — Polska
+- UA — Ukraina
+- HU — Węgry
+- MT — Malta
+- MD — Mołdawia
+- UZ — Uzbekistan
+- NO — Norwegia
+
+Katalog `/countries` w głównym katalogu projektu zawiera dane do rozpoznawania kodów rejestracyjnych i nie jest częścią systemu wyglądu tablic.
