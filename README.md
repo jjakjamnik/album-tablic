@@ -83,6 +83,7 @@ jego wpływ i wycofać go bez naruszania danych kolekcjonerów.
 - Podłączono `js/community-data.js` jako wspólną warstwę zapytań i mapowania znajomych w społeczności oraz wiadomościach; testy helperów uruchamia GitHub Actions.
 - Dodano bezpłatny audyt statyczny GitHub Actions: kontroluje lokalne odwołania HTML/CSS, składnię plików JavaScript i skryptów inline w HTML, wykrywa style osadzone w HTML, kontroluje zasoby PWA oraz tokeny palety społeczności.
 - Usunięto potwierdzone powtórzenia reguł motywów i przestarzałe mobilne nadpisania CSS.
+- Typografia Wielkiej Brytanii, Szwajcarii i Turcji została przeniesiona do konfiguracji krajów; stare selektory numerów usunięto z CSS.
 - Wspólny resolver motywów odtwarza teraz również zapisany motyw różowy z metadanych konta.
 
 
