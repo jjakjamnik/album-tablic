@@ -56,7 +56,7 @@ const APP_SHELL_FILES = [
     "./js/plate-system/countries/tr/plate.js",
     "./js/plate-system/countries/fr/plate.js",
     "./js/plate-system/countries/it/plate.js",
-    "./js/plate-renderer.js",
+    "./js/plate-system/renderer.js",
     "./js/album-cards.js",
     "./js/album-stats.js",
     "./js/album-navigation.js",
