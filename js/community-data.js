@@ -11,7 +11,7 @@
       .filter(Boolean))];
   }
 
-  async function loadAcceptedConnections(client, userId, options) {
+  function acceptedConnectionsQuery(client, userId, options) {
     const settings = options || {};
     const select = settings.select || "requester_id,recipient_id";
     let query = client.from("friend_connections")
@@ -23,9 +23,7 @@
       query = query.order("created_at", { ascending: false });
     }
 
-    const result = await query;
-    if (result.error) throw result.error;
-    return result.data || [];
+    return query;
   }
 
   async function loadProfiles(client, userIds, select) {
@@ -42,7 +40,7 @@
 
   global.AlbumCommunityData = Object.freeze({
     otherUserIds,
-    loadAcceptedConnections,
+    acceptedConnectionsQuery,
     loadProfiles
   });
 })(window);
