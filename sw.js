@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v13.2-international-signs";
+const CACHE_NAME = "album-tablic-v13.3-uzbekistan-font-test";
 
 const APP_SHELL_FILES = [
     "./",
