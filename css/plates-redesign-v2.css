@@ -380,3 +380,31 @@
     .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
     .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
 }
+
+
+/* KOREKTA KOLEJNOŚCI: reguły poniżej celowo kończą arkusz,
+   aby wygrać z wcześniejszymi grupowymi fallbackami. */
+.sticker .plate.plate-dk .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+}
+.sticker .plate.plate-no .plate-number {
+    font-family: "Tratex", "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .2px !important;
+}
+.sticker .plate.plate-cz .plate-number,
+.sticker .plate.plate-ie .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+}
+.sticker .plate.plate-gb .plate-number {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+}
+.sticker .plate.plate-it .plate-number {
+    font-size: 21px !important;
+}
+@media (max-width: 520px) {
+    .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
+    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
+}
