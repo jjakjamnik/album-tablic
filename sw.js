@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.7-beta-shared-theme-tokens";
+const CACHE_NAME = "album-tablic-v16.8-beta-community-data";
 
 const APP_SHELL_FILES = [
     "./",
@@ -65,6 +65,7 @@ const APP_SHELL_FILES = [
     "./js/account-settings.js",
     "./js/theme.js",
     "./js/plate-scanner.js",
+    "./js/community-data.js",
     "./js/friends.js",
     "./js/paper.js",
     "./js/distance.js",
