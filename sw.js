@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.10-css-duplicate-cleanup";
+const CACHE_NAME = "album-tablic-v16.11-shared-messages-data";
 
 const APP_SHELL_FILES = [
     "./",
