@@ -1902,3 +1902,28 @@
     letter-spacing: -0.25px !important;
     white-space: nowrap !important;
 }
+
+
+/* WŁOCHY — prawy panel prowincji/roku.
+   Wspólna definicja działa również w podglądzie kolekcji znajomych. */
+.sticker .plate.plate-it .plate-it-province-year {
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(180deg, #06408f 0%, #003477 52%, #00285f 100%) !important;
+    border-left: 1px solid rgba(0,0,0,.28) !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-it .plate-it-province-year {
+        flex-basis: 18px !important;
+        width: 18px !important;
+        min-width: 18px !important;
+        max-width: 18px !important;
+    }
+}
