@@ -1,13 +1,17 @@
 # Referencyjne wzory tablic
 
-Ten katalog służy wyłącznie do przechowywania zdjęć referencyjnych, na podstawie których odtworzymy wygląd tablic w albumie.
+Ten katalog przechowuje materiały źródłowe do odwzorowywania tablic.
 
-## Jak dodawać zdjęcia
-- Wybierz folder kraju według kodu, np. `PL`, `DE`, `FR`, `NL`.
-- Dodawaj oryginalne zdjęcia tablic, najlepiej ostre i wykonane na wprost.
-- Dla każdego kraju warto mieć: typową współczesną tablicę, przykłady z innym układem oraz warianty specjalne, jeśli występują.
-- Nie zmieniaj nazw folderów. Nazwy plików mogą opisywać wariant, np. `standard.jpg`, `motocykl.jpg`, `tymczasowa.jpg`.
+## Aktualny układ
 
-Zdjęcia są wzorami do analizy proporcji, kolorów, oznaczeń, flag, pasków i rozmieszczenia znaków. Same karty w albumie będą nadal rysowane kodem HTML/CSS.
+- Oryginalne, już dostarczone obrazy znajdują się bezpośrednio w katalogu głównym. Ich nazwy i zawartość pozostają bez zmian.
+- `INDEX.md` zawiera mapowanie państw do zachowanych plików źródłowych.
+- Podkatalogi z kodami państw są przygotowane na kolejne fotografie i warianty; część z nich zawiera obecnie wyłącznie `.gitkeep`.
 
-Jeśli zdjęcie ma trafić do publicznego repozytorium, zasłoń pełny numer rzeczywistego pojazdu lub użyj zdjęcia, do którego masz prawo.
+## Dodawanie zdjęć
+
+Nowe materiały można umieszczać w odpowiednim podkatalogu kraju, np. `PL/`, `DE/` lub `FR/`. Nazwy plików mogą opisywać wariant, np. `standard.jpg`, `motocykl.jpg` lub `tymczasowa.jpg`.
+
+Zdjęcia służą do analizy proporcji, kolorów, oznaczeń, flag, pasków i rozmieszczenia znaków. Same karty w albumie są rysowane kodem HTML/CSS.
+
+Jeśli zdjęcie ma trafić do publicznego repozytorium, zasłoń pełny numer rzeczywistego pojazdu albo użyj materiału, do którego masz prawo.
