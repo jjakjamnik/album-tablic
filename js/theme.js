@@ -2,13 +2,13 @@
   "use strict";
   var key = "albumTablicTheme";
   function resolve(value) {
-    var selected = ["light", "dark", "night", "auto"].indexOf(value) >= 0 ? value : "light";
+    var selected = ["light", "dark", "night", "pink", "auto"].indexOf(value) >= 0 ? value : "light";
     var effective = selected;
     if (selected === "auto") effective = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     document.documentElement.dataset.albumTheme = effective;
     if (document.body) document.body.dataset.albumTheme = effective;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", effective === "light" ? "#eee6d6" : effective === "night" ? "#14243a" : "#252a30");
+    if (meta) meta.setAttribute("content", effective === "light" ? "#eee6d6" : effective === "night" ? "#14243a" : effective === "pink" ? "#f8dce9" : "#252a30");
     return selected;
   }
   var selected = "light";
