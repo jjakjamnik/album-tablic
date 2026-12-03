@@ -79,8 +79,15 @@
         setImportant(number, "white-space", "nowrap");
         setImportant(number, "overflow", "visible");
         setImportant(number, "min-width", "0");
-        setImportant(number, "padding-left", "2px");
-        setImportant(number, "padding-right", "2px");
+        const horizontalPadding = config && config.number
+            ? config.number.horizontalPadding
+            : (global.PlateSystem && global.PlateSystem.defaults.number.horizontalPadding);
+        const paddingLeft = config && config.number && config.number.paddingLeft !== undefined
+            ? config.number.paddingLeft : (horizontalPadding === undefined ? 2 : horizontalPadding);
+        const paddingRight = config && config.number && config.number.paddingRight !== undefined
+            ? config.number.paddingRight : (horizontalPadding === undefined ? 2 : horizontalPadding);
+        setImportant(number, "padding-left", paddingLeft + "px");
+        setImportant(number, "padding-right", paddingRight + "px");
 
         let contentWidth = number.scrollWidth;
         if (!contentWidth) return;
@@ -177,6 +184,8 @@
             setImportant(number, "letter-spacing", numberStyle.letterSpacing || "0");
             setImportant(number, "color", numberStyle.color || "#101010");
             setImportant(number, "text-shadow", "none");
+            if (numberStyle.paddingLeft !== undefined) setImportant(number, "padding-left", numberStyle.paddingLeft + "px");
+            if (numberStyle.paddingRight !== undefined) setImportant(number, "padding-right", numberStyle.paddingRight + "px");
 
             const registrationMain = number.querySelector(".plate-registration-main");
             if (registrationMain) {
@@ -234,6 +243,19 @@
                 const markConfig = config.panel.mark;
                 setImportant(mark, "width", (mobile && markConfig.mobileWidth ? markConfig.mobileWidth : (markConfig.width || 13)) + "px");
                 setImportant(mark, "height", (mobile && markConfig.mobileHeight ? markConfig.mobileHeight : (markConfig.height || 9)) + "px");
+            }
+            if (config && config.layout && config.layout.rightPanel) {
+                const rightConfig = config.layout.rightPanel;
+                const rightPanel = plate.querySelector("." + rightConfig.className);
+                if (rightPanel) {
+                    const rightWidth = mobile && rightConfig.mobileWidth ? rightConfig.mobileWidth : rightConfig.width;
+                    if (rightWidth) {
+                        setImportant(rightPanel, "flex", "0 0 " + rightWidth + "px");
+                        setImportant(rightPanel, "width", rightWidth + "px");
+                        setImportant(rightPanel, "min-width", rightWidth + "px");
+                        setImportant(rightPanel, "max-width", rightWidth + "px");
+                    }
+                }
             }
             scheduleNumberFit(plate, number, config);
         });
