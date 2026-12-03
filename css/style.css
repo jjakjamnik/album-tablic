@@ -3653,3 +3653,95 @@ border: 1px solid rgba(255,255,255,.35);
     font-size: .85em;
     text-shadow: 0 0 7px rgba(50, 228, 123, .6);
 }
+
+
+/* =========================================================
+   BETA 1.0 — mała, klikalna etykieta wersji w stopce
+   ========================================================= */
+.album-beta-version {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 12px;
+}
+
+.album-beta-version-badge {
+    display: inline-flex;
+    align-items: center;
+    list-style: none;
+    padding: 4px 8px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-size: 7px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    opacity: .76;
+    cursor: pointer;
+    transition: opacity .15s ease, transform .15s ease;
+}
+
+.album-beta-version-badge::-webkit-details-marker {
+    display: none;
+}
+
+.album-beta-version-badge::marker {
+    content: "";
+}
+
+.album-beta-version-badge:hover,
+.album-beta-version[open] .album-beta-version-badge {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.album-beta-version-badge:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.album-beta-version-info {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 40;
+    display: grid;
+    gap: 4px;
+    min-width: 132px;
+    padding: 8px 10px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    color: #fff;
+    background: rgba(15, 15, 15, .95);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .22);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    line-height: 1.35;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.album-beta-version-info strong {
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.album-beta-version-info span {
+    margin: 0;
+    color: inherit;
+}
+
+@media (max-width: 520px) {
+    .album-beta-version {
+        margin-left: 6px;
+    }
+
+    .album-beta-version-badge {
+        padding: 3px 6px;
+        font-size: 6px;
+    }
+}
