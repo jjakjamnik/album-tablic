@@ -39,7 +39,10 @@
     const [incoming, outgoing, accepted] = await Promise.all([
       client.from("friend_connections").select("id,requester_id,recipient_id,status,created_at").eq("recipient_id", uid).eq("status", "pending").order("created_at", { ascending: false }),
       client.from("friend_connections").select("id,requester_id,recipient_id,status,created_at").eq("requester_id", uid).eq("status", "pending").order("created_at", { ascending: false }),
-      client.from("friend_connections").select("id,requester_id,recipient_id,status,created_at").or("requester_id.eq." + uid + ",recipient_id.eq." + uid).eq("status", "accepted").order("created_at", { ascending: false })
+      window.AlbumCommunityData.loadAcceptedConnections(client, uid, {
+        select: "id,requester_id,recipient_id,status,created_at",
+        orderByCreatedAt: true
+      })
     ]);
     const failure = incoming.error || outgoing.error || accepted.error;
     if (failure) throw failure;
@@ -49,15 +52,8 @@
     state.friends = accepted.data || [];
     state.relations = [...state.incoming, ...state.outgoing, ...state.friends];
 
-    const ids = [...new Set(state.relations.map((row) =>
-      row.requester_id === uid ? row.recipient_id : row.requester_id
-    ))];
-    let profiles = [];
-    if (ids.length) {
-      const result = await client.from("account_profiles").select("user_id,username,avatar_path").in("user_id", ids);
-      if (result.error) throw result.error;
-      profiles = result.data || [];
-    }
+    const ids = window.AlbumCommunityData.otherUserIds(state.relations, uid);
+    const profiles = await window.AlbumCommunityData.loadProfiles(client, ids, "user_id,username,avatar_path");
     state.profileMap = new Map(profiles.map((profile) => [profile.user_id, profile]));
     renderConnections();
     await startFriendPresence();
