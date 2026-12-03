@@ -282,8 +282,10 @@
         setImportant(number, "padding-left", "2px");
         setImportant(number, "padding-right", "2px");
 
-        if (COUNTRY_LAYOUTS[countryCode] === "uzbekistan") {
-            const match = plateText.match(/^(\d{2})(\s*)(.+)$/);
+        const layout = config && config.layout;
+        if (layout && layout.kind === "region-prefix") {
+            const digits = Number(layout.prefixDigits) || 2;
+            const match = plateText.match(new RegExp("^(\\d{" + digits + "})(\\s*)(.+)$"));
             if (match) {
                 const region = document.createElement("span");
                 region.className = "plate-region-prefix";
