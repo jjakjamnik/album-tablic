@@ -1,6 +1,7 @@
 (function(){
 "use strict";
 const client=window.albumAuth&&window.albumAuth.client;
+const communityData=window.AlbumCommunityData;
 const $=id=>document.getElementById(id);
 let user=null, friends=[], activeFriend=null, type="chat", channel=null;
 const esc=s=>String(s||"");
@@ -13,12 +14,11 @@ async function counts(){
  badge("chat-unread",chat);badge("mail-unread",mail);badge("total-unread",rows.length);
 }
 async function loadFriends(){
- const r=await client.from("friend_connections").select("requester_id,recipient_id").or("requester_id.eq."+user.id+",recipient_id.eq."+user.id).eq("status","accepted");
+ const r=await communityData.acceptedConnectionsQuery(client,user.id);
  if(r.error)throw r.error;
- const ids=[...new Set((r.data||[]).map(x=>x.requester_id===user.id?x.recipient_id:x.requester_id))];
- if(!ids.length){friends=[];renderFriends();return}
- const p=await client.from("account_profiles").select("user_id,username").in("user_id",ids);
- if(p.error)throw p.error;friends=p.data||[];renderFriends();
+ const ids=communityData.otherUserIds(r.data||[],user.id);
+ friends=await communityData.loadProfiles(client,ids,"user_id,username");
+ renderFriends();
 }
 async function renderFriends(){
  const host=$("friend-list");host.replaceChildren();

@@ -80,7 +80,7 @@ jego wpływ i wycofać go bez naruszania danych kolekcjonerów.
 - Paleta społeczności i wiadomości korzysta ze wspólnych tokenów w `theme-global.css`.
 - Nowe arkusze aktywnych widoków zostały dodane do cache PWA.
 - Mapa projektu została odświeżona, aby odzwierciedlała aktywne moduły społeczności i generatora.
-- Podłączono `js/community-data.js` jako wspólną warstwę zapytań i mapowania znajomych; testy helperów uruchamia GitHub Actions.
+- Podłączono `js/community-data.js` jako wspólną warstwę zapytań i mapowania znajomych w społeczności oraz wiadomościach; testy helperów uruchamia GitHub Actions.
 - Dodano bezpłatny audyt statyczny GitHub Actions: kontroluje lokalne odwołania HTML/CSS, składnię plików JavaScript i skryptów inline w HTML, wykrywa style osadzone w HTML, kontroluje zasoby PWA oraz tokeny palety społeczności.
 - Usunięto potwierdzone powtórzenia reguł motywów i przestarzałe mobilne nadpisania CSS.
 - Wspólny resolver motywów odtwarza teraz również zapisany motyw różowy z metadanych konta.
