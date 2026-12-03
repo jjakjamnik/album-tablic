@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v15.3-country-layout-configs";
+const CACHE_NAME = "album-tablic-v15.4-country-style-files";
 
 const APP_SHELL_FILES = [
     "./",
