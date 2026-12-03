@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.4-beta-pink-theme";
+const CACHE_NAME = "album-tablic-v16.5-beta-extracted-page-css";
 
 const APP_SHELL_FILES = [
     "./",
@@ -29,6 +29,8 @@ const APP_SHELL_FILES = [
     "./css/account-settings.css",
     "./css/theme-global.css",
     "./css/help.css",
+    "./css/friends.css",
+    "./css/messages.css",
     "./js/album-country-lookup.js",
     "./js/global-countries.js",
     "./js/album-search.js",
