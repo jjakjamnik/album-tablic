@@ -164,7 +164,7 @@ js/script.js
 
 js/community-data.js
   Wspólne zapytania zaakceptowanych relacji i pobieranie profili znajomych.
-  Ładowany przed js/friends.js i uwzględniony w cache PWA.
+  Ładowany przed js/friends.js i messages/messages.js; uwzględniony w cache PWA.
 
 js/friends.js
   Logika widoku społeczności i podglądu kolekcji.
