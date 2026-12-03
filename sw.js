@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v13.9-norway-font";
+const CACHE_NAME = "album-tablic-v14.0-central-plate-renderer";
 
 const APP_SHELL_FILES = [
     "./",
@@ -39,6 +39,7 @@ const APP_SHELL_FILES = [
     "./js/album-form.js",
     "./js/album-form-controller.js",
     "./js/album-private-photos.js",
+    "./js/plate-renderer.js",
     "./js/album-cards.js",
     "./js/album-stats.js",
     "./js/album-navigation.js",
