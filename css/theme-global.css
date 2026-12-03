@@ -723,3 +723,27 @@ html[data-album-theme="pink"] body .account-settings-dialog :is(input,select) {
   background:#fffafd !important;
   border-color:#e6b0c7 !important;
 }
+
+
+/* Różowy wariant okładki logowania i paneli startowych. */
+html[data-album-theme="pink"] body.album-index .index-cover {
+  color:#63364e !important;
+  background:linear-gradient(145deg,#fffafd,#f9e1ec 58%,#f2d4e3) !important;
+  border-color:#e4a9c2 !important;
+  box-shadow:0 18px 48px rgba(151,65,108,.2) !important;
+}
+html[data-album-theme="pink"] body.album-index .index-cover :is(.cover-edition,.cover-subtitle,.cover-description,.cover-auth-title,.cover-auth-note,.index-footer) {
+  color:#86566f !important;
+}
+html[data-album-theme="pink"] body.album-index .cover-auth {
+  background:rgba(255,249,252,.9) !important;
+  border-color:#e7b4ca !important;
+}
+html[data-album-theme="pink"] body.album-index .cover-auth :is(label,.cover-auth-status) {
+  color:#78445f !important;
+}
+html[data-album-theme="pink"] body.album-index .cover-auth :is(input,select) {
+  color:#552b43 !important;
+  background:#fff !important;
+  border-color:#e6b0c7 !important;
+}
