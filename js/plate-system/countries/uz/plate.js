@@ -4,7 +4,7 @@ window.PlateSystem.register("UZ", {
     panel: {
         side: "right",
         width: 25,
-        mobileWidth: 22,
+        mobileWidth: 25,
         mark: { kind: "flag", src: "https://flagcdn.com/w20/uz.png", width: 13, height: 8 },
         variant: "national-light",
         background: "linear-gradient(180deg,#ffffff 0%,#fafaf8 45%,#eeeeeb 100%)",
