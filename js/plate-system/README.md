@@ -18,7 +18,7 @@ Numer jest dopasowywany do rzeczywistej szerokości białego pola po wyrenderowa
 
 ## Dodawanie lub poprawianie kraju
 
-Dodaj plik `countries/<kod ISO>/plate.js` i zarejestruj konfigurację przez `window.PlateSystem.register("XX", {...})`. Wpisz tam panel, krój pisma, rozmiar, odstępy, kolor oraz ramkę. Nie dopisuj wyjątków kraju na końcu wspólnego CSS.
+Dodaj plik `countries/<kod ISO>/plate.js` i zarejestruj konfigurację przez `window.PlateSystem.register("XX", {...})`. Wpisz tam panel, położenie panelu, znacznik (flaga lub gwiazdy UE), krój pisma, rozmiar, odstępy, kolor oraz ramkę. Nie dopisuj wyjątków kraju na końcu wspólnego CSS.
 
 Konfiguracje oznaczone `status: "approved"` są przeniesione z dotychczasowych ustawień zaakceptowanych wzorów. Pozostałe kraje nadal korzystają z obecnych reguł i będą migrowane osobno po zatwierdzaniu.
 
