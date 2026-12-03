@@ -49,6 +49,9 @@
   --community-status-error: #ffb7bd;
   --community-status-success: #9be0c4;
   --community-friend-active-border: #9dc8ee;
+  --community-panel-bg: rgba(18,43,73,.92);
+  --community-message-panel-bg: rgba(18,43,73,.94);
+  --community-row-border: rgba(80,112,143,.35);
 }
 
 /* Wspolna paleta motywow dla spolecznosci, wiadomosci i elementow aplikacji */
