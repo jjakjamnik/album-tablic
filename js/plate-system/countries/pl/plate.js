@@ -8,10 +8,10 @@ window.PlateSystem.register("PL", {
             "marks": [
                     {
                             "kind": "eu",
-                            "width": 13,
-                            "height": 13,
-                            "mobileWidth": 10,
-                            "mobileHeight": 10
+                            "width": 16,
+                            "height": 16,
+                            "mobileWidth": 15,
+                            "mobileHeight": 15
                     }
             ],
             "variant": "eu",
