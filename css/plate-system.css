@@ -1,5 +1,6 @@
 /* Plate System — shared presentation for configured country panels. */
-.plate.plate-config-managed .plate-country::before {
+.plate.plate-config-managed .plate-country::before,
+.plate.plate-config-managed .plate-country::after {
     content: none !important;
     display: none !important;
 }
