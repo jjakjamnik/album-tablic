@@ -175,9 +175,6 @@ messages/messages.js
 4. SYSTEM TABLIC — DWA ODRĘBNE ZASTOSOWANIA
 ============================================================
 
-js/plate-system/renderer.js
-  Wspólny renderer tablic używany w albumie i widoku znajomych.
-
 js/plate-system/registry.js
   Rejestr konfiguracji tablic i wartości domyślne.
 
