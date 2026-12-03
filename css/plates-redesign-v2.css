@@ -378,14 +378,7 @@
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
 }
-.sticker .plate.plate-no .plate-number {
-    /* Współczesna Norwegia: krój zbliżony do Myriad Semibold Condensed.
-       Tratex to szwedzki krój drogowy, więc nie używamy go dla Norwegii. */
-    font-family: "Myriad Pro", "Myriad", "Arial Narrow", Arial, sans-serif !important;
-    font-stretch: condensed !important;
-    font-weight: 600 !important;
-    letter-spacing: .15px !important;
-}
+
 .sticker .plate.plate-cz .plate-number,
 .sticker .plate.plate-ie .plate-number {
     font-family: "DIN1451", Arial, sans-serif !important;
