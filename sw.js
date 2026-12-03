@@ -31,6 +31,7 @@ const APP_SHELL_FILES = [
     "./css/help.css",
     "./css/friends.css",
     "./css/messages.css",
+    "./css/scan.css",
     "./js/album-country-lookup.js",
     "./js/global-countries.js",
     "./js/album-search.js",
