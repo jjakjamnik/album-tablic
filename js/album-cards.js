@@ -96,7 +96,7 @@ function createStickerCard(sticker, cardNumber) {
 
     if (sticker.country === "UZ") {
         // Kod regionu (np. 01) jest mniejszy, jak na wzorze Uzbekistanu.
-        const uzMatch = String(sticker.plate || "").match(/^(\\d{2})(\\s*)(.+)$/);
+        const uzMatch = String(sticker.plate || "").match(/^(\d{2})(\s*)(.+)$/);
         if (uzMatch) {
             const region = document.createElement("span");
             region.className = "plate-region-prefix";
