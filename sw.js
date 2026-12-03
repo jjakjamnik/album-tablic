@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.7-beta-shared-theme-tokens";
+const CACHE_NAME = "album-tablic-v16.8-beta-inline-cleanup";
 
 const APP_SHELL_FILES = [
     "./",
