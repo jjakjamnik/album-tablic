@@ -6,8 +6,7 @@
 
 /* Wspólna metalowa baza — zachowujemy skalę albumu 34/29 px. */
 .sticker .plate {
-    width: 95% !important;
-    max-width: 95% !important;
+    /* Wymiary poziome pozostają z bazowego plates.css. */
     height: 34px !important;
     min-height: 34px !important;
     flex: 0 0 34px !important;
@@ -82,7 +81,6 @@
 }
 
 /* DIN 1451 — grupa klasyczna lub bliska oryginałowi. */
-.sticker .plate.plate-cz .plate-number,
 .sticker .plate.plate-me .plate-number,
 .sticker .plate.plate-xk .plate-number,
 .sticker .plate.plate-sk .plate-number,
@@ -100,7 +98,8 @@
 .sticker .plate.plate-si .plate-number {
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
-    letter-spacing: .45px !important;
+    letter-spacing: .35px !important;
+    font-variant-numeric: tabular-nums !important;
     color: #101010 !important;
     text-shadow: none !important;
 }
@@ -152,15 +151,25 @@
 }
 
 /* Wielka Brytania i Irlandia: Charles Wright nie jest jeszcze
-   dołączony jako plik, więc tymczasowo używamy zwartego sans-serif. */
+   dołączony jako plik, więc tymczasowo używamy dostępnego DIN jako fallback. */
 .sticker .plate.plate-gb .plate-number,
 .sticker .plate.plate-ie .plate-number {
     font-family: "Arial Narrow", "DIN1451", Arial, sans-serif !important;
-    font-weight: 600 !important;
+    font-weight: normal !important;
     letter-spacing: .5px !important;
 }
 
 /* Lokalne fonty, które już są w repozytorium. */
+.sticker .plate.plate-cz .plate-number {
+    font-family: "CzechLicensePlate", "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .3px !important;
+}
+.sticker .plate.plate-se .plate-number {
+    font-family: "Tratex", "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .3px !important;
+}
 .sticker .plate.plate-nl .plate-number,
 .sticker .plate.plate-lu .plate-number {
     font-family: "Kenteken", Arial, sans-serif !important;
@@ -179,10 +188,6 @@
 }
 .sticker .plate.plate-be .plate-number {
     color: #c8102e !important;
-}
-.sticker .plate.plate-dk {
-    border: 2px solid #c8102e !important;
-    border-radius: 3px !important;
 }
 .sticker .plate.plate-mc .plate-number,
 .sticker .plate.plate-sm .plate-number {
@@ -218,6 +223,15 @@
     line-height: 1 !important;
     vertical-align: baseline;
     margin-right: 1px;
+}
+
+/* Norwegia i Dania mają własne kroje; bez legalnych, oryginalnych
+   fontów używamy czytelnego fallbacku, nie podszywając go pod oryginał. */
+.sticker .plate.plate-no .plate-number,
+.sticker .plate.plate-dk .plate-number {
+    font-family: "Arial", "Helvetica Neue", sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: .25px !important;
 }
 
 /* Rozmiary zatwierdzone wcześniej. */
