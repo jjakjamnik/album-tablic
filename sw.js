@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v13.6-narrower-fonts";
+const CACHE_NAME = "album-tablic-v13.7-italy-norway";
 
 const APP_SHELL_FILES = [
     "./",
