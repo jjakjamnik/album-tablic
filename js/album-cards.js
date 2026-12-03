@@ -88,8 +88,26 @@ function createStickerCard(sticker, cardNumber) {
 
     const country = document.createElement("div");
     country.className = "plate-country";
-    // Norwegia używa na tablicy jednoliterowego oznaczenia N.
-    country.textContent = sticker.country === "NO" ? "N" : sticker.country;
+    // Międzynarodowe oznaczenia państw używane na tablicach.
+    // Klucze pozostają kodami ISO aplikacji — zmienia się wyłącznie napis.
+    const plateCountrySigns = {
+        AL: "AL", AD: "AND", AM: "AM", AT: "A", AZ: "AZ",
+        BE: "B", BY: "BY", BA: "BIH", BG: "BG", HR: "HR",
+        ME: "MNE", CY: "CY", CZ: "CZ", DK: "DK", EE: "EST",
+        FI: "FIN", FR: "F", GR: "GR", GE: "GE", ES: "E",
+        NL: "NL", IE: "IRL", IS: "IS", KZ: "KZ", XK: "RKS",
+        LI: "FL", LT: "LT", LU: "L", LV: "LV", MK: "MK",
+        MT: "M", MD: "MD", MC: "MC", DE: "D", NO: "N",
+        PL: "PL", PT: "P", RU: "RUS", RO: "RO", SM: "RSM",
+        RS: "SRB", SK: "SK", SI: "SLO", CH: "CH", SE: "S",
+        TR: "TR", UA: "UA", VA: "V", HU: "H", GB: "UK",
+        IT: "I", UZ: "UZ"
+    };
+    const plateCountrySign = plateCountrySigns[sticker.country] || sticker.country;
+    country.textContent = plateCountrySign;
+    if (plateCountrySign.length >= 3) {
+        country.classList.add("plate-country-sign-long");
+    }
 
     const number = document.createElement("div");
     number.className = "plate-number";

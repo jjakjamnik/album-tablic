@@ -1893,3 +1893,11 @@
     font-weight: 800 !important;
     letter-spacing: 0.1px !important;
 }
+
+
+/* Dłuższe międzynarodowe oznaczenia na niebieskim polu tablicy. */
+.sticker .plate .plate-country.plate-country-sign-long {
+    font-size: 7px !important;
+    letter-spacing: -0.25px !important;
+    white-space: nowrap !important;
+}
