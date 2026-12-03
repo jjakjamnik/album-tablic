@@ -8,7 +8,8 @@ window.PlateSystem.register("UA", {
         mark: { kind: "flag", src: "https://flagcdn.com/w20/ua.png", width: 13, height: 8 },
         variant: "national",
         background: "linear-gradient(180deg,#0878bd 0%,#0065a8 50%,#00528f 100%)",
-        color: "#fff"
+        color: "#fff",
+        border: "1px solid rgba(0,0,0,.32)"
     },
     number: {
         fontFamily: '"Motor4F", "DIN1451", Arial, sans-serif',
