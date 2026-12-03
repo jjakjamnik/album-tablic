@@ -9,13 +9,13 @@
         zones: Object.freeze({
             leftPanelWidth: 25,
             rightPanelWidth: 0,
-            mobileLeftPanelWidth: 22,
-            mobileRightPanelWidth: 0
+            mobileLeftPanelWidth: 25,
+            mobileRightPanelWidth: 25
         }),
         panel: Object.freeze({
             background: "linear-gradient(180deg,#193b70 0%,#12305c 48%,#0d2549 100%)",
             color: "#fff",
-            borderRight: "1px solid rgba(0,0,0,.32)"
+            borderRight: "1px solid rgba(0,0,0,.30)"
         }),
         number: Object.freeze({
             minFontSize: 8,
