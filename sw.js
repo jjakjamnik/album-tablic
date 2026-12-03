@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v15.9-country-panel-gap";
+const CACHE_NAME = "album-tablic-v16.0-moldova-panel-width";
 
 const APP_SHELL_FILES = [
     "./",

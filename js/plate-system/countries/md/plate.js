@@ -3,8 +3,8 @@ window.PlateSystem.register("MD", {
     status: "approved",
     panel: {
         side: "left",
-        width: 31,
-        mobileWidth: 31,
+        width: 25,
+        mobileWidth: 25,
         mark: { kind: "flag", src: "https://flagcdn.com/w20/md.png", width: 18, height: 11 },
         variant: "national",
         color: "#fff"
