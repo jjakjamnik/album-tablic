@@ -72,3 +72,11 @@ konkretny etap bez naruszania danych kolekcjonerów.
 - Przenoszenie plików wymaga równoczesnej aktualizacji odwołań HTML, CSS, JS i Service Workera.
 - Pliki uznane za nieużywane muszą być sprawdzone pod kątem odwołań dynamicznych, PWA i widoków społeczności.
 - Każdy etap powinien przejść kontrolę składni, odwołań do zasobów i testy funkcjonalne przed scaleniem.
+
+
+### Porządkowanie widoków — etap audytu
+- Style społeczności, wiadomości i skanera zostały wydzielone z HTML do osobnych arkuszy CSS.
+- Style podglądu generatora również mają osobny arkusz.
+- Nowe arkusze aktywnych widoków zostały dodane do cache PWA.
+- Mapa projektu została odświeżona, aby odzwierciedlała aktywne moduły społeczności i generatora.
+- Wspólny resolver motywów odtwarza teraz również zapisany motyw różowy z metadanych konta.
