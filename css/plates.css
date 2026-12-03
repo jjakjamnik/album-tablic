@@ -1839,3 +1839,39 @@
     position: relative !important;
     top: 1.5px !important;
 }
+
+
+/* UZBEKISTAN — kod regionu mniejszy, główny numer krojem zbliżonym do wzoru. */
+.sticker .plate.plate-uz .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-size: 20px !important;
+    font-weight: normal !important;
+    letter-spacing: 0.65px !important;
+    color: #101010 !important;
+    text-shadow: none !important;
+    white-space: pre !important;
+}
+
+.sticker .plate.plate-uz .plate-region-prefix {
+    display: inline-block;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    vertical-align: baseline;
+    margin-right: 1px;
+}
+
+.sticker .plate.plate-uz .plate-registration-main {
+    display: inline-block;
+    font-size: 20px !important;
+    line-height: 1 !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-uz .plate-number,
+    .sticker .plate.plate-uz .plate-registration-main {
+        font-size: 20px !important;
+    }
+    .sticker .plate.plate-uz .plate-region-prefix {
+        font-size: 11px !important;
+    }
+}
