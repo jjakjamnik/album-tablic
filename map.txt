@@ -162,6 +162,10 @@ js/paper.js
 js/script.js
   Główny koordynator widoku albumu i inicjalizacji modułów.
 
+js/community-data.js
+  Wspólne zapytania zaakceptowanych relacji i pobieranie profili znajomych.
+  Ładowany przed js/friends.js i uwzględniony w cache PWA.
+
 js/friends.js
   Logika widoku społeczności i podglądu kolekcji.
 
@@ -274,7 +278,9 @@ Zakres refaktoryzacji:
   Uruchamia kontrolę dla pull requestów do main i pushy na main.
 
 scripts/audit-project.mjs
-  Skrypt bez dodatkowych zależności. Sprawdza lokalne odwołania src/href
+  Skrypt bez dodatkowych zależności.
+scripts/community-data.test.js
+  Testy wbudowanym runnerem Node.js dla wspólnych helperów społeczności. Sprawdza lokalne odwołania src/href
   w HTML, składnię skryptów inline w HTML, wykrywa atrybuty i bloki stylów
   osadzone w HTML, url() w CSS oraz składnię plików JS,
   bilans bloków CSS, zasoby wymienione
