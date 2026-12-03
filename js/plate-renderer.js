@@ -207,9 +207,14 @@
             }
         }
 
+        if (config.plateBackground) {
+            setImportant(plate, "background", config.plateBackground);
+        }
+
         if (config.frame) {
             setImportant(plate, "border", config.frame.border);
             setImportant(plate, "border-radius", config.frame.radius || "3px");
+            setImportant(plate, "box-shadow", config.frame.boxShadow);
         }
 
         scheduleNumberFit(plate, number, config);
