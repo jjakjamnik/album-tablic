@@ -335,6 +335,7 @@
             if (rightConfig.always || (rightContent !== undefined && rightContent !== null && String(rightContent) !== "")) {
                 const rightPanel = document.createElement("div");
                 rightPanel.className = rightConfig.className || "plate-right-panel";
+                setImportant(rightPanel, "order", "2");
                 if (rightContent !== undefined && rightContent !== null) {
                     rightPanel.textContent = String(rightContent);
                 }
