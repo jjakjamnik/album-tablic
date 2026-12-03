@@ -1,0 +1,452 @@
+================================================================================
+SZCZEGÓŁOWY OPIS TABLIC REJESTRACYJNYCH DLA PROGRAMU
+Stan na 2025/2026 – skupiony na precyzyjnym odwzorowaniu wizualnym
+================================================================================
+
+LEGENDA PÓL:
+- Kod: kod kraju na pasku / owalu
+- Font: nazwa / baza + charakterystyka
+- Kolory: tło + kolor znaków
+- Układ: opis układu + elementy dodatkowe
+- Modyfikacje fontu: na czym polegają różnice względem bazy
+- Uwagi: ważne detale do renderu
+
+================================================================================
+ALBANIA
+Kod: AL
+Font: Własny unikalny krój (nie FE, nie DIN)
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z lewej z orłem dwugłowym + AL | format AB 123 CD | prawy niebieski pasek (często pusty lub z rokiem)
+Modyfikacje fontu: Unikalny styl – bardziej zaokrąglony i charakterystyczny, nie występujący w innych krajach.
+Uwagi: Orzeł dwugłowy biały na niebieskim pasku.
+
+ANDORA
+Kod: AND
+Font: Własny / zbliżony do europejskich
+Kolory: białe tło, czarne znaki
+Układ: Herb Andory + numer (np. A 1234)
+Modyfikacje fontu: Stosunkowo prosty sans-serif.
+Uwagi: Mały format, często z herbem.
+
+ARMENIA
+Kod: AM
+Font: FE-Schrift (od 2014)
+Kolory: białe tło, czarne znaki
+Układ: Flaga Armenii + AM z lewej | format NN LL NNN lub NNN LL NN
+Modyfikacje fontu: Standardowa FE-Schrift (jak niemiecka).
+Uwagi: Od 2014 przeszli na FE-Schrift i równe wielkości liter/cyfr.
+
+AUSTRIA
+Kod: A
+Font: DIN 1451 z zaokrąglonymi końcówkami
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE | kod okręgu + herb landu + numer | czerwono-biało-czerwone paski na górze i dole
+Modyfikacje fontu: Zaokrąglone zakończenia wszystkich kresek. Litera W ma pełny kształt (nie ścięty środek). Nie w pełni monospaced.
+Uwagi: Bardzo charakterystyczne czerwono-biało-czerwone obramowanie.
+
+AZERBEJDŻAN
+Kod: AZ
+Font: Zbliżony do postsowieckiego / GOST-podobny
+Kolory: białe tło, czarne znaki
+Układ: Flaga Azerbejdżanu + AZ z lewej | format 00-AA-000
+Modyfikacje fontu: Geometryczny, z cechami postsowieckimi.
+Uwagi: Regionalny kod na początku.
+
+BIAŁORUŚ
+Kod: BY
+Font: Postsowiecki (GOST-podobny)
+Kolory: białe tło, czarne znaki
+Układ: Flaga + BY | format 1234 AB-9 (9 = kod regionu)
+Modyfikacje fontu: Klasyczny postsowiecki krój (podobny do rosyjskiego).
+Uwagi: Litery tylko wspólne dla cyrylicy i łacinki.
+
+BELGIA
+Kod: B
+Font: DIN 1451 mocno zmodyfikowany
+Kolory: białe tło, CZERWONE znaki
+Układ: Niebieski pasek UE z lewej | format 1-ABC-123
+Modyfikacje fontu: Silnie zmienione znaki: 1, 3, B, D, K, M, Q, S, W. Bardziej prostokątne boczne ścianki.
+Uwagi: Czerwone litery to najważniejsza cecha rozpoznawcza.
+
+BOŚNIA I HERCEGOWINA
+Kod: BIH
+Font: FE-Schrift
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z BIH | format A12-B-345
+Modyfikacje fontu: Prawie czysta FE-Schrift.
+Uwagi: Tylko litery wspólne dla łacinki i cyrylicy (A, E, J, K, M, O, T).
+
+BUŁGARIA
+Kod: BG
+Font: DIN-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE + bułgarska flaga | format X 1234 XX
+Modyfikacje fontu: Lekkie uproszczenia względem klasycznego DIN.
+Uwagi: Flaga na niebieskim pasku.
+
+CHORWACJA
+Kod: HR
+Font: DIN-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE | format ZG 1234-AB (kod miasta)
+Modyfikacje fontu: Standardowe dostosowanie DIN.
+Uwagi: Kod miasta na początku.
+
+CYPR
+Kod: CY
+Font: FE-Schrift
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Prawie czysta FE-Schrift.
+Uwagi: Od 2013.
+
+CZARNOGÓRA
+Kod: MNE
+Font: DIN / FE-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z MNE | kod gminy + herb Czarnogóry + numer
+Modyfikacje fontu: Zbliżony do bałkańskich DIN-owych.
+Uwagi: Herb po kodzie gminy.
+
+CZECHY
+Kod: CZ
+Font: DIN 1451
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Bardzo bliski klasycznemu DIN. Czasami lżejsza kreska.
+Uwagi: Klasyczny wygląd eurotablicy.
+
+DANIA
+Kod: DK
+Font: Własny humanistyczny
+Kolory: białe tło, czarne znaki, czerwona ramka
+Układ: Niebieski pasek UE (opcjonalny)
+Modyfikacje fontu: Nie bazuje na DIN – bardziej otwarte, humanistyczne kształty.
+Uwagi: Czerwona ramka jest bardzo charakterystyczna.
+
+ESTONIA
+Kod: EST
+Font: DIN 1451
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Minimalne różnice względem DIN.
+Uwagi: Standardowa eurotablica.
+
+FINLANDIA
+Kod: FIN
+Font: DIN 1451 (lokalny wariant)
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Lekko zmienione proporcje i zakończenia niektórych znaków.
+Uwagi: Charakterystyczne cyfry.
+
+FRANCJA
+Kod: F
+Font: Własny francuski (zbliżony do Eurostile / kwadratowy)
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej + niebieski pasek z prawej (logo regionu + numer departamentu)
+Modyfikacje fontu: Bardziej kwadratowe, proste poziome/pionowe kreski z zaokrąglonymi połączeniami.
+Uwagi: Format AB-123-CD. Prawy pasek jest kluczowy.
+
+GRECJA
+Kod: GR
+Font: DIN-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Standardowe uproszczenia DIN.
+Uwagi: Klasyczny wygląd.
+
+GRUZJA
+Kod: GE
+Font: FE-Schrift / bardzo bliski
+Kolory: białe tło, czarne znaki
+Układ: Flaga Gruzji + GE z lewej | format AA-123-AA
+Modyfikacje fontu: Od 2014 bardzo bliski FE-Schrift.
+Uwagi: Nowoczesny eurostyl.
+
+HISZPANIA
+Kod: E
+Font: DIN 1451
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE tylko z lewej | format 1234 ABC (bez samogłosek)
+Modyfikacje fontu: Klasyczny DIN, dość wąskie litery.
+Uwagi: Brak prawego paska.
+
+HOLANDIA
+Kod: NL
+Font: Własny oparty na Gill Sans (Kenteken)
+Kolory: ŻÓŁTE tło, czarne znaki
+Układ: Niebieski pasek UE z lewej | formaty z myślnikami (np. X-999-XX)
+Modyfikacje fontu: Silnie zgeometryzowany i uproszczony Gill Sans.
+Uwagi: Żółte tło to najważniejsza cecha.
+
+IRLANDIA
+Kod: IRL
+Font: Bliski Charles Wright
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Bardzo zbliżony do brytyjskiego Charles Wright 2001.
+Uwagi: Format z rokiem na początku (np. 241-D-12345).
+
+ISLANDIA
+Kod: IS
+Font: Własny / zbliżony do skandynawskich
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z flagą Islandii + IS
+Modyfikacje fontu: Geometryczny sans-serif.
+Uwagi: Często z niebieskim paskiem.
+
+KAZACHSTAN
+Kod: KZ
+Font: Postsowiecki (GOST)
+Kolory: białe tło, czarne znaki
+Układ: Flaga + KZ | format regionalny
+Modyfikacje fontu: Klasyczny postsowiecki krój (podobny do rosyjskiego/białoruskiego).
+Uwagi: Duże podobieństwo do rosyjskich tablic.
+
+KOSOWO
+Kod: RKS
+Font: DIN / FE-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z RKS
+Modyfikacje fontu: Zbliżony do bałkańskich.
+Uwagi: Nowoczesny eurostyl.
+
+LIECHTENSTEIN
+Kod: FL
+Font: Zbliżony do szwajcarskiego / austriackiego
+Kolory: białe tło, czarne znaki
+Układ: Herb + numer
+Modyfikacje fontu: Geometryczny, z cechami alpejskimi.
+Uwagi: Mały kraj – tablice podobne do szwajcarskich.
+
+LITWA
+Kod: LT
+Font: DIN 1451
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Minimalne różnice.
+Uwagi: Standardowa eurotablica.
+
+LUKSEMBURG
+Kod: L
+Font: Własny / DIN-podobny
+Kolory: ŻÓŁTE tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Połączenie cech DIN i zaokrągleń.
+Uwagi: Żółte tło (jak Holandia).
+
+ŁOTWA
+Kod: LV
+Font: DIN 1451
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Minimalne.
+Uwagi: Standardowa eurotablica.
+
+MACEDONIA PÓŁNOCNA
+Kod: NMK
+Font: DIN-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z NMK | kod regionu + czerwono-żółta naklejka z cyrylicą + numer
+Modyfikacje fontu: Standardowy bałkański DIN.
+Uwagi: Charakterystyczna naklejka z cyrylicą.
+
+MALTA
+Kod: M
+Font: FE-Schrift
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Prawie czysta FE-Schrift.
+Uwagi: Od dawna euroformat.
+
+MOŁDAWIA
+Kod: MD
+Font: FE-Schrift (od 2015)
+Kolory: białe tło, czarne znaki
+Układ: Szerszy niebieski pasek z flagą Mołdawii + MD
+Modyfikacje fontu: FE-Schrift.
+Uwagi: Pasek niebieski szerszy niż standardowy UE.
+
+MONAKO
+Kod: MC
+Font: Własny
+Kolory: białe tło, niebieskie lub czerwone znaki (w zależności od typu)
+Układ: Herb Monako + numer
+Modyfikacje fontu: Specyficzny, elegancki sans-serif.
+Uwagi: Małe tablice, często z herbem.
+
+NIEMCY
+Kod: D
+Font: FE-Schrift (Mittelschrift / Engschrift)
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej + naklejki kontrolne
+Modyfikacje fontu: Antyfałszerski – celowo nieproporcjonalne elementy znaków.
+Uwagi: Wzorcowa FE-Schrift.
+
+NORWEGIA
+Kod: N
+Font: Własny squarish / techno
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z flagą Norwegii + N
+Modyfikacje fontu: Bardzo geometryczny, kwadratowy charakter (daleki od DIN i FE).
+Uwagi: Od 2002 nowy krój.
+
+POLSKA
+Kod: PL
+Font: DIN 1451 (lekko zmodyfikowany)
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej | format XX 12345 / XX 1234X
+Modyfikacje fontu: Nowocześniejsze (ukośne) zakończenia 6 i 9. Lekko zmienione M, W, R.
+Uwagi: Klasyczny polski wygląd.
+
+PORTUGALIA
+Kod: P
+Font: DIN-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej + żółty pasek z prawej (rok pierwszej rejestracji)
+Modyfikacje fontu: Lekkie uproszczenia.
+Uwagi: Żółty pasek z rokiem jest charakterystyczny.
+
+ROSJA
+Kod: RUS
+Font: GOST (postsowiecki)
+Kolory: białe tło, czarne znaki
+Układ: Flaga + RUS z prawej lub lewej (w zależności od serii)
+Modyfikacje fontu: Klasyczny rosyjski krój GOST.
+Uwagi: Litery tylko wspólne dla cyrylicy i łacinki.
+
+RUMUNIA
+Kod: RO
+Font: DIN 1451
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Bardzo bliski klasycznemu DIN.
+Uwagi: Standardowa eurotablica.
+
+SAN MARINO
+Kod: RSM
+Font: Własny
+Kolory: białe tło, niebieskie znaki
+Układ: Herb San Marino + numer
+Modyfikacje fontu: Elegancki, charakterystyczny.
+Uwagi: Małe tablice.
+
+SERBIA
+Kod: SRB
+Font: DIN-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z SRB | kod miasta + numer
+Modyfikacje fontu: Bałkański DIN.
+Uwagi: Kod miasta na początku (np. BG).
+
+SŁOWACJA
+Kod: SK
+Font: DIN 1451
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE + herb Słowacji
+Modyfikacje fontu: Minimalne różnice.
+Uwagi: Herb na tablicy.
+
+SŁOWENIA
+Kod: SLO
+Font: DIN-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Po okresie FE wrócili do bardziej klasycznego charakteru.
+Uwagi: Standardowa eurotablica.
+
+SZWAJCARIA
+Kod: CH
+Font: Własny szwajcarski
+Kolory: białe tło, czarne znaki
+Układ: Herb kantonu + herb Szwajcarii (brak niebieskiego paska UE)
+Modyfikacje fontu: Unikalny – połączenie geometrycznych liter z bardziej humanistycznymi cyframi. Wersje ostre i zaokrąglone.
+Uwagi: Brak euro-paska.
+
+SZWECJA
+Kod: S
+Font: DIN 1451
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE z lewej
+Modyfikacje fontu: Głównie klasyczny DIN.
+Uwagi: Format ABC 123 (lub nowszy z literą na końcu).
+
+TURCJA
+Kod: TR
+Font: Własny / zbliżony do europejskich
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z TR + flaga | format 34 ABC 123
+Modyfikacje fontu: Geometryczny sans-serif.
+Uwagi: Kod prowincji na początku.
+
+UKRAINA
+Kod: UA
+Font: Własny / DIN-podobny
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek z flagą Ukrainy + UA
+Modyfikacje fontu: Mieszanka cech DIN z lokalnymi uproszczeniami.
+Uwagi: Flaga na pasku.
+
+UZBEKISTAN
+Kod: UZ
+Font: FE-Schrift
+Kolory: białe tło, czarne znaki
+Układ: Flaga + UZ z prawej lub lewej (w zależności od serii)
+Modyfikacje fontu: FE-Schrift (ten sam co Niemcy).
+Uwagi: Od 2008/2009.
+
+WATYKAN
+Kod: V / SCV
+Font: Własny
+Kolory: białe tło, czarne lub kolorowe znaki
+Układ: Herb Watykanu / SCV + numer
+Modyfikacje fontu: Specyficzny, oficjalny.
+Uwagi: Bardzo rzadkie, małe nakłady.
+
+WĘGRY
+Kod: H
+Font: Wariant FE-Schrift (od lipca 2022)
+Kolory: białe tło, czarne znaki
+Układ: Niebieski pasek UE | AA + herb Węgier + BB-123
+Modyfikacje fontu: Bazuje na FE-Schrift, ale ma własne glify (szczególnie widoczne różnice względem niemieckiej wersji).
+Uwagi: Herb po dwóch pierwszych literach.
+
+WIELKA BRYTANIA
+Kod: UK
+Font: Charles Wright 2001
+Kolory: Przód biały / Tył żółty, czarne znaki
+Układ: Opcjonalny niebieski pasek z UK
+Modyfikacje fontu: Ścisłe proporcje (79 mm wysokości, 50 mm szerokości, 14 mm kreski). Charakterystyczne spiczaste M i W.
+Uwagi: Najważniejsze są dokładne wymiary znaków.
+
+WŁOCHY
+Kod: I
+Font: DIN 1451 (lżejsza wersja)
+Kolory: białe tło, czarne znaki
+Układ: Niebieskie paski z OBU stron (lewy: I + gwiazdki, prawy: prowincja + rok)
+Modyfikacje fontu: Lżejsza grubość kreski. Zmodyfikowane 3, 4, 5, 6, 9, G. Litera Q wycofana.
+Uwagi: Prawy niebieski pasek jest kluczowy.
+
+================================================================================
+REKOMENDACJE DO IMPLEMENTACJI W PROGRAMIE
+================================================================================
+
+1. Priorytetowe fonty do posiadania:
+   - FE-Schrift (GL-Nummernschild lub Euro Plate) → Niemcy, Cypr, Malta, Bośnia, Węgry, Armenia, Gruzja, Mołdawia, Uzbekistan
+   - DIN 1451 → Polska, Austria, Hiszpania, Czechy, Słowacja, Rumunia, Belgia, Szwecja, kraje bałtyckie, Włochy itd.
+   - Charles Wright 2001 → Wielka Brytania + Irlandia
+   - Kenteken (holenderski) → Holandia
+   - Francuski własny → Francja
+
+2. Elementy, które trzeba renderować osobno:
+   - Niebieski pasek UE (gwiazdki + kod)
+   - Herby (Austria, Węgry, Czarnogóra, Słowacja, San Marino, Monako, Watykan)
+   - Flagi na pasku (Ukraina, Gruzja, Armenia, Bułgaria, Mołdawia, Norwegia, Islandia)
+   - Kolorowe paski (Austria – czerwono-biało-czerwone, Portugalia – żółty)
+   - Naklejki (Macedonia Północna)
+
+3. Efekt tłoczenia:
+   Warto dodać delikatny bevel + wewnętrzny cień na znakach, żeby wyglądało realistycznie.
+
+================================================================================

@@ -1,0 +1,1097 @@
+{
+  "meta": {
+    "description": "Szczegółowe dane tablic rejestracyjnych do precyzyjnego renderowania w aplikacji",
+    "version": "2.0",
+    "date": "2026-12-03",
+    "notes": "Skupione na foncie, kolorach, układzie i charakterystycznych modyfikacjach glifów"
+  },
+  "countries": {
+    "AL": {
+      "name": "Albania",
+      "code": "AL",
+      "font": {
+        "base": "Custom Albanian",
+        "type": "unique",
+        "modifications": "Unikalny krój, nie FE i nie DIN. Bardziej zaokrąglone formy, charakterystyczny styl nie występujący w innych krajach.",
+        "glyph_notes": "Własne kształty większości liter i cyfr. Trudny do precyzyjnego odtworzenia bez referencji zdjęciowej."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "blue with white double-headed eagle + AL",
+        "right_strip": "blue (often empty or year)",
+        "format_examples": ["AB 123 CD"]
+      },
+      "special_elements": ["double-headed eagle"]
+    },
+    "AND": {
+      "name": "Andora",
+      "code": "AND",
+      "font": {
+        "base": "Custom / European sans",
+        "type": "custom",
+        "modifications": "Prosty sans-serif, zbliżony do europejskich standardów.",
+        "glyph_notes": "Brak silnych charakterystycznych deformacji."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [340, 120],
+        "format_examples": ["A 1234"],
+        "special": "coat of arms"
+      },
+      "special_elements": ["coat of arms"]
+    },
+    "AM": {
+      "name": "Armenia",
+      "code": "AM",
+      "font": {
+        "base": "FE-Schrift",
+        "type": "FE",
+        "modifications": "Od 2014 standardowa FE-Schrift. Litery i cyfry tej samej wielkości.",
+        "glyph_notes": "Typowe cechy FE: asymetryczne 6/9, charakterystyczne B, R, G, otwarta 4."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "Armenian flag + AM",
+        "format_examples": ["77 LU 555", "NN LL NNN"]
+      },
+      "special_elements": ["Armenian flag"]
+    },
+    "A": {
+      "name": "Austria",
+      "code": "A",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN-rounded",
+        "modifications": "Zaokrąglone zakończenia wszystkich kresek. Litera W ma pełny, normalny kształt (nie ścięty środek). Font nie jest w pełni monospaced.",
+        "glyph_notes": "Główna różnica vs klasyczny DIN: round terminals. W zachowuje pełną szerokość środkowego wierzchołka."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399",
+        "border_stripes": ["#C8102E", "#FFFFFF", "#C8102E"]
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + A",
+        "format_examples": ["W 123 AB", "BN 123 AB"],
+        "extra": "red-white-red top and bottom stripes + state coat of arms"
+      },
+      "special_elements": ["red-white-red stripes", "state coat of arms"]
+    },
+    "AZ": {
+      "name": "Azerbejdżan",
+      "code": "AZ",
+      "font": {
+        "base": "Post-Soviet / GOST-like",
+        "type": "GOST",
+        "modifications": "Geometryczny krój postsowiecki.",
+        "glyph_notes": "Podobny do rosyjskiego/kazachskiego."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "Azerbaijani flag + AZ",
+        "format_examples": ["10-AA-166"]
+      },
+      "special_elements": ["Azerbaijani flag"]
+    },
+    "BY": {
+      "name": "Białoruś",
+      "code": "BY",
+      "font": {
+        "base": "GOST / Post-Soviet",
+        "type": "GOST",
+        "modifications": "Klasyczny postsowiecki krój.",
+        "glyph_notes": "Litery tylko wspólne dla cyrylicy i łacinki (A, B, C, E, H, I, K, M, O, P, T, X)."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "format_examples": ["1234 AB-7"],
+        "extra": "region digit at the end"
+      },
+      "special_elements": ["Belarusian flag"]
+    },
+    "B": {
+      "name": "Belgia",
+      "code": "B",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN-modified",
+        "modifications": "Silnie zmienione znaki: 1, 3, B, D, K, M, Q, S, W. Bardziej prostokątne boczne ścianki.",
+        "glyph_notes": "Czerwone znaki. Wyraźne różnice w 1, 3, B, D, K, M, Q, S, W względem klasycznego DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#C8102E",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + B",
+        "format_examples": ["1-ABC-123"]
+      },
+      "special_elements": []
+    },
+    "BIH": {
+      "name": "Bośnia i Hercegowina",
+      "code": "BIH",
+      "font": {
+        "base": "FE-Schrift",
+        "type": "FE",
+        "modifications": "Prawie czysta FE-Schrift.",
+        "glyph_notes": "Typowe cechy FE. Używane tylko litery wspólne dla łacinki i cyrylicy: A, E, J, K, M, O, T."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "blue + BIH",
+        "format_examples": ["A12-B-345"]
+      },
+      "special_elements": []
+    },
+    "BG": {
+      "name": "Bułgaria",
+      "code": "BG",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Lekkie uproszczenia względem klasycznego DIN.",
+        "glyph_notes": "Standardowy bałkański DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + Bulgarian flag + BG",
+        "format_examples": ["CA 1234 AB"]
+      },
+      "special_elements": ["Bulgarian flag"]
+    },
+    "HR": {
+      "name": "Chorwacja",
+      "code": "HR",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Standardowe dostosowanie DIN.",
+        "glyph_notes": "Klasyczny DIN z bałkańskimi proporcjami."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + HR",
+        "format_examples": ["ZG 1234-AB"]
+      },
+      "special_elements": []
+    },
+    "CY": {
+      "name": "Cypr",
+      "code": "CY",
+      "font": {
+        "base": "FE-Schrift",
+        "type": "FE",
+        "modifications": "Prawie czysta FE-Schrift.",
+        "glyph_notes": "Typowe cechy FE-Schrift."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + CY"
+      },
+      "special_elements": []
+    },
+    "MNE": {
+      "name": "Czarnogóra",
+      "code": "MNE",
+      "font": {
+        "base": "DIN / FE-like",
+        "type": "DIN",
+        "modifications": "Zbliżony do bałkańskich DIN-owych.",
+        "glyph_notes": "Standardowy bałkański charakter."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "blue + MNE",
+        "extra": "municipality code + Montenegrin coat of arms"
+      },
+      "special_elements": ["Montenegrin coat of arms"]
+    },
+    "CZ": {
+      "name": "Czechy",
+      "code": "CZ",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Bardzo bliski klasycznemu DIN. Czasami nieco lżejsza grubość kreski.",
+        "glyph_notes": "Minimalne różnice."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + CZ"
+      },
+      "special_elements": []
+    },
+    "DK": {
+      "name": "Dania",
+      "code": "DK",
+      "font": {
+        "base": "Custom Danish",
+        "type": "humanist",
+        "modifications": "Nie bazuje na DIN. Bardziej otwarte i humanistyczne kształty liter.",
+        "glyph_notes": "Wyraźnie inny charakter niż DIN/FE – bardziej 'miękki'."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "border": "#C8102E"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue (optional) + DK",
+        "extra": "red border"
+      },
+      "special_elements": ["red border"]
+    },
+    "EST": {
+      "name": "Estonia",
+      "code": "EST",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Minimalne różnice względem klasycznego DIN.",
+        "glyph_notes": "Prawie czysty DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + EST"
+      },
+      "special_elements": []
+    },
+    "FIN": {
+      "name": "Finlandia",
+      "code": "FIN",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN-local",
+        "modifications": "Lekko zmienione proporcje i zakończenia niektórych znaków. Charakterystyczne cyfry.",
+        "glyph_notes": "Lokalne dostosowania DIN, szczególnie w cyfrach."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + FIN"
+      },
+      "special_elements": []
+    },
+    "F": {
+      "name": "Francja",
+      "code": "F",
+      "font": {
+        "base": "French custom (Eurostile-like)",
+        "type": "custom-square",
+        "modifications": "Bardziej kwadratowe, proste poziome i pionowe kreski z zaokrąglonymi połączeniami. Mniej 'DIN-owy'.",
+        "glyph_notes": "Squarish aesthetic. Różni się wyraźnie od klasycznego DIN i FE."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + F",
+        "right_strip": "blue with region logo + department number",
+        "format_examples": ["AB-123-CD"]
+      },
+      "special_elements": ["right blue strip with region"]
+    },
+    "GR": {
+      "name": "Grecja",
+      "code": "GR",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Standardowe uproszczenia.",
+        "glyph_notes": "Klasyczny bałkański DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + GR"
+      },
+      "special_elements": []
+    },
+    "GE": {
+      "name": "Gruzja",
+      "code": "GE",
+      "font": {
+        "base": "FE-Schrift",
+        "type": "FE",
+        "modifications": "Od 2014 bardzo bliski FE-Schrift.",
+        "glyph_notes": "Typowe cechy FE."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "Georgian flag + GE",
+        "format_examples": ["AA-123-AA"]
+      },
+      "special_elements": ["Georgian flag"]
+    },
+    "E": {
+      "name": "Hiszpania",
+      "code": "E",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Klasyczny DIN, dość wąskie litery.",
+        "glyph_notes": "Bliski oryginałowi DIN. Format bez samogłosek w grupie liter."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + E (only left)",
+        "format_examples": ["1234 ABC"]
+      },
+      "special_elements": []
+    },
+    "NL": {
+      "name": "Holandia",
+      "code": "NL",
+      "font": {
+        "base": "Kenteken (based on Gill Sans)",
+        "type": "custom-gill",
+        "modifications": "Silnie zgeometryzowany i uproszczony Gill Sans. Dostosowany do tłoczenia.",
+        "glyph_notes": "Wyraźnie inny charakter niż DIN/FE. Bardziej otwarte formy."
+      },
+      "colors": {
+        "background": "#FFD100",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + NL",
+        "format_examples": ["X-999-XX", "XX-999-X", "99-XXX-9"]
+      },
+      "special_elements": []
+    },
+    "IRL": {
+      "name": "Irlandia",
+      "code": "IRL",
+      "font": {
+        "base": "Charles Wright-like",
+        "type": "CharlesWright",
+        "modifications": "Bardzo zbliżony do brytyjskiego Charles Wright 2001.",
+        "glyph_notes": "Podobne proporcje i kształty jak UK."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + IRL",
+        "format_examples": ["241-D-12345"]
+      },
+      "special_elements": []
+    },
+    "IS": {
+      "name": "Islandia",
+      "code": "IS",
+      "font": {
+        "base": "Custom Scandinavian",
+        "type": "custom",
+        "modifications": "Geometryczny sans-serif zbliżony do skandynawskich.",
+        "glyph_notes": "Czysty, nowoczesny charakter."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "Icelandic flag + IS"
+      },
+      "special_elements": ["Icelandic flag"]
+    },
+    "KZ": {
+      "name": "Kazachstan",
+      "code": "KZ",
+      "font": {
+        "base": "GOST / Post-Soviet",
+        "type": "GOST",
+        "modifications": "Klasyczny postsowiecki krój (podobny do rosyjskiego).",
+        "glyph_notes": "Wspólne litery cyrylicy/łacinki."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "Kazakh flag + KZ"
+      },
+      "special_elements": ["Kazakh flag"]
+    },
+    "RKS": {
+      "name": "Kosowo",
+      "code": "RKS",
+      "font": {
+        "base": "DIN / FE-like",
+        "type": "DIN",
+        "modifications": "Zbliżony do bałkańskich.",
+        "glyph_notes": "Nowoczesny eurostyl."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "blue + RKS"
+      },
+      "special_elements": []
+    },
+    "FL": {
+      "name": "Liechtenstein",
+      "code": "FL",
+      "font": {
+        "base": "Swiss / Austrian-like",
+        "type": "custom",
+        "modifications": "Geometryczny, z cechami alpejskimi.",
+        "glyph_notes": "Podobny do szwajcarskiego."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "special": "coat of arms"
+      },
+      "special_elements": ["coat of arms"]
+    },
+    "LT": {
+      "name": "Litwa",
+      "code": "LT",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Minimalne różnice.",
+        "glyph_notes": "Prawie czysty DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + LT"
+      },
+      "special_elements": []
+    },
+    "L": {
+      "name": "Luksemburg",
+      "code": "L",
+      "font": {
+        "base": "DIN-like / custom",
+        "type": "DIN",
+        "modifications": "Połączenie cech DIN i nieco bardziej zaokrąglonych form.",
+        "glyph_notes": "Zbliżony do DIN z lokalnymi korektami."
+      },
+      "colors": {
+        "background": "#FFD100",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + L"
+      },
+      "special_elements": []
+    },
+    "LV": {
+      "name": "Łotwa",
+      "code": "LV",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Minimalne.",
+        "glyph_notes": "Prawie czysty DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + LV"
+      },
+      "special_elements": []
+    },
+    "NMK": {
+      "name": "Macedonia Północna",
+      "code": "NMK",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Standardowy bałkański DIN.",
+        "glyph_notes": "Klasyczny charakter."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "blue + NMK",
+        "extra": "red-yellow sticker with Cyrillic equivalent between region code and numbers"
+      },
+      "special_elements": ["Cyrillic sticker"]
+    },
+    "M": {
+      "name": "Malta",
+      "code": "M",
+      "font": {
+        "base": "FE-Schrift",
+        "type": "FE",
+        "modifications": "Prawie czysta FE-Schrift.",
+        "glyph_notes": "Typowe cechy FE."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + M"
+      },
+      "special_elements": []
+    },
+    "MD": {
+      "name": "Mołdawia",
+      "code": "MD",
+      "font": {
+        "base": "FE-Schrift",
+        "type": "FE",
+        "modifications": "FE-Schrift od 2015.",
+        "glyph_notes": "Typowe cechy FE."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "wider blue strip with Moldovan flag + MD"
+      },
+      "special_elements": ["Moldovan flag", "wider blue strip"]
+    },
+    "MC": {
+      "name": "Monako",
+      "code": "MC",
+      "font": {
+        "base": "Custom Monegasque",
+        "type": "custom",
+        "modifications": "Elegancki, specyficzny sans-serif.",
+        "glyph_notes": "Własny charakter, często z niebieskimi lub czerwonymi znakami w zależności od typu."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#0000AA"
+      },
+      "layout": {
+        "size_mm": [300, 110],
+        "special": "coat of arms of Monaco"
+      },
+      "special_elements": ["Monaco coat of arms"]
+    },
+    "D": {
+      "name": "Niemcy",
+      "code": "D",
+      "font": {
+        "base": "FE-Schrift",
+        "type": "FE",
+        "modifications": "Wzorcowa FE-Schrift (Mittelschrift / Engschrift). Celowo nieproporcjonalne elementy znaków utrudniające fałszerstwo.",
+        "glyph_notes": "Kluczowe cechy: B (dolna miska większa), R (niska otwarta nogawka), 4 (otwarta), 6/9 (asymetryczne), G (ząb), S (kwadratowa)."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + D",
+        "extra": "control stickers"
+      },
+      "special_elements": ["control stickers"]
+    },
+    "N": {
+      "name": "Norwegia",
+      "code": "N",
+      "font": {
+        "base": "Custom Norwegian (squarish/techno)",
+        "type": "custom-square",
+        "modifications": "Bardzo geometryczny, kwadratowy charakter – daleki zarówno od DIN jak i FE.",
+        "glyph_notes": "Silnie squarish. Wyraźnie inny od większości europejskich."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "Norwegian flag + N"
+      },
+      "special_elements": ["Norwegian flag"]
+    },
+    "PL": {
+      "name": "Polska",
+      "code": "PL",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN-modified",
+        "modifications": "Nowocześniejsze (ukośne) zakończenia cyfr 6 i 9. Lekko zmienione proporcje M, W, R.",
+        "glyph_notes": "Główne różnice vs klasyczny DIN: nowocześniejsze 6/9 oraz delikatne korekty M/W/R."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + PL",
+        "format_examples": ["WX 12345", "KR 1234A"]
+      },
+      "special_elements": []
+    },
+    "P": {
+      "name": "Portugalia",
+      "code": "P",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Lekkie uproszczenia.",
+        "glyph_notes": "Zbliżony do klasycznego DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399",
+        "right_strip": "#FFD100"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + P",
+        "right_strip": "yellow with first registration year",
+        "format_examples": ["AA-00-AA"]
+      },
+      "special_elements": ["yellow right strip with year"]
+    },
+    "RUS": {
+      "name": "Rosja",
+      "code": "RUS",
+      "font": {
+        "base": "GOST",
+        "type": "GOST",
+        "modifications": "Klasyczny rosyjski krój GOST.",
+        "glyph_notes": "Litery tylko wspólne dla cyrylicy i łacinki."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "extra": "Russian flag + RUS"
+      },
+      "special_elements": ["Russian flag"]
+    },
+    "RO": {
+      "name": "Rumunia",
+      "code": "RO",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Bardzo bliski klasycznemu DIN.",
+        "glyph_notes": "Minimalne różnice."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + RO"
+      },
+      "special_elements": []
+    },
+    "RSM": {
+      "name": "San Marino",
+      "code": "RSM",
+      "font": {
+        "base": "Custom",
+        "type": "custom",
+        "modifications": "Elegancki, charakterystyczny.",
+        "glyph_notes": "Własny styl."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#0000AA"
+      },
+      "layout": {
+        "size_mm": [300, 110],
+        "special": "coat of arms of San Marino"
+      },
+      "special_elements": ["San Marino coat of arms"]
+    },
+    "SRB": {
+      "name": "Serbia",
+      "code": "SRB",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Bałkański DIN.",
+        "glyph_notes": "Standardowy charakter."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "blue + SRB",
+        "format_examples": ["BG 123-AB", "BG 1234-AB"]
+      },
+      "special_elements": []
+    },
+    "SK": {
+      "name": "Słowacja",
+      "code": "SK",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Minimalne różnice.",
+        "glyph_notes": "Prawie czysty DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + SK",
+        "extra": "Slovak coat of arms"
+      },
+      "special_elements": ["Slovak coat of arms"]
+    },
+    "SLO": {
+      "name": "Słowenia",
+      "code": "SLO",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Po okresie FE wrócili do bardziej klasycznego charakteru.",
+        "glyph_notes": "Obecnie bliższy DIN."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + SLO"
+      },
+      "special_elements": []
+    },
+    "CH": {
+      "name": "Szwajcaria",
+      "code": "CH",
+      "font": {
+        "base": "Custom Swiss",
+        "type": "custom",
+        "modifications": "Unikalny krój – połączenie cech geometrycznych z bardziej humanistycznymi cyframi. Istnieje wersja z ostrymi i zaokrąglonymi rogami.",
+        "glyph_notes": "Wyraźnie własny charakter. Cyfry bardziej humanistyczne niż litery."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [500, 110],
+        "extra": "canton coat of arms + Swiss coat of arms (no EU blue strip)"
+      },
+      "special_elements": ["canton coat of arms", "Swiss coat of arms"]
+    },
+    "S": {
+      "name": "Szwecja",
+      "code": "S",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN",
+        "modifications": "Głównie klasyczny DIN.",
+        "glyph_notes": "Minimalne różnice."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + S",
+        "format_examples": ["ABC 123", "ABC 12A"]
+      },
+      "special_elements": []
+    },
+    "TR": {
+      "name": "Turcja",
+      "code": "TR",
+      "font": {
+        "base": "Custom Turkish",
+        "type": "custom",
+        "modifications": "Geometryczny sans-serif.",
+        "glyph_notes": "Nowoczesny, czytelny charakter."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "blue + Turkish flag + TR",
+        "format_examples": ["34 ABC 123"]
+      },
+      "special_elements": ["Turkish flag"]
+    },
+    "UA": {
+      "name": "Ukraina",
+      "code": "UA",
+      "font": {
+        "base": "Custom / DIN-like",
+        "type": "DIN-like",
+        "modifications": "Mieszanka cech DIN z lokalnymi uproszczeniami.",
+        "glyph_notes": "Zbliżony do DIN, ale z własnymi korektami."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "Ukrainian flag + UA"
+      },
+      "special_elements": ["Ukrainian flag"]
+    },
+    "UZ": {
+      "name": "Uzbekistan",
+      "code": "UZ",
+      "font": {
+        "base": "FE-Schrift",
+        "type": "FE",
+        "modifications": "FE-Schrift (ten sam co Niemcy) od reformy 2008/2009.",
+        "glyph_notes": "Typowe cechy FE-Schrift. To jest font z Twojego oryginalnego zdjęcia."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "extra": "Uzbek flag + UZ"
+      },
+      "special_elements": ["Uzbek flag"]
+    },
+    "V": {
+      "name": "Watykan",
+      "code": "V",
+      "font": {
+        "base": "Custom Vatican",
+        "type": "custom",
+        "modifications": "Specyficzny, oficjalny krój.",
+        "glyph_notes": "Bardzo rzadkie tablice."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [300, 110],
+        "special": "Vatican coat of arms / SCV"
+      },
+      "special_elements": ["Vatican coat of arms"]
+    },
+    "H": {
+      "name": "Węgry",
+      "code": "H",
+      "font": {
+        "base": "FE-Schrift variant",
+        "type": "FE-variant",
+        "modifications": "Od lipca 2022 wariant FE-Schrift. Ma własne glify – widoczne różnice względem niemieckiej wersji.",
+        "glyph_notes": "Bazuje na FE, ale nie jest identyczny. Herb Węgier po dwóch pierwszych literach."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + H",
+        "format_examples": ["AA BB-123"],
+        "extra": "Hungarian coat of arms after first two letters"
+      },
+      "special_elements": ["Hungarian coat of arms"]
+    },
+    "UK": {
+      "name": "Wielka Brytania",
+      "code": "UK",
+      "font": {
+        "base": "Charles Wright 2001",
+        "type": "CharlesWright",
+        "modifications": "Ścisłe proporcje: wysokość znaku 79 mm, szerokość 50 mm, grubość kreski 14 mm. Charakterystyczne spiczaste M i W.",
+        "glyph_notes": "Bardzo precyzyjne wymiary. Istnieje też wersja 'Mandatory'."
+      },
+      "colors": {
+        "background_front": "#FFFFFF",
+        "background_rear": "#FFD100",
+        "text": "#000000"
+      },
+      "layout": {
+        "size_mm": [520, 111],
+        "left_strip": "optional blue + UK",
+        "format_examples": ["AB12 CDE"]
+      },
+      "special_elements": []
+    },
+    "I": {
+      "name": "Włochy",
+      "code": "I",
+      "font": {
+        "base": "DIN 1451",
+        "type": "DIN-light",
+        "modifications": "Lżejsza grubość kreski niż klasyczny DIN. Zmodyfikowane: 3, 4, 5, 6, 9, G. Litera Q wycofana.",
+        "glyph_notes": "Lżejszy stroke. Specyficzne kształty 3/4/5/6/9/G."
+      },
+      "colors": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "blue_strip": "#003399"
+      },
+      "layout": {
+        "size_mm": [520, 110],
+        "left_strip": "EU blue + I",
+        "right_strip": "blue with province code + year",
+        "format_examples": ["AB 123 CD"]
+      },
+      "special_elements": ["right blue strip with province + year"]
+    }
+  },
+  "font_groups": {
+    "FE-Schrift": ["D", "CY", "M", "BIH", "H", "AM", "GE", "MD", "UZ"],
+    "DIN 1451 (classic or close)": ["PL", "CZ", "SK", "RO", "E", "S", "LT", "LV", "EST", "BG", "HR", "GR", "SRB", "NMK", "SLO"],
+    "DIN modified": ["A", "B", "I", "FIN", "P"],
+    "Charles Wright": ["UK", "IRL"],
+    "Custom / Other": ["NL", "F", "N", "CH", "DK", "AL", "MC", "RSM", "V", "AND", "FL"]
+  },
+  "implementation_tips": {
+    "priority_fonts": [
+      "FE-Schrift (najważniejszy – wiele krajów)",
+      "DIN 1451 Mittelschrift",
+      "Charles Wright 2001",
+      "Dutch Kenteken",
+      "French custom"
+    ],
+    "rendering_notes": [
+      "Większość tablic jest near-monospaced – unikaj automatycznego kerningu",
+      "Dodaj delikatny efekt tłoczenia (bevel + inner shadow) dla realizmu",
+      "Niebieski pasek UE: ~40-45 mm szerokości, 12 żółtych gwiazdek",
+      "Standardowy rozmiar euro: 520 × 110 mm"
+    ]
+  }
+}
