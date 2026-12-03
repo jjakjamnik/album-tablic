@@ -83,6 +83,8 @@
 
 /* DIN 1451 — grupa klasyczna lub bliska oryginałowi. */
 .sticker .plate.plate-cz .plate-number,
+.sticker .plate.plate-me .plate-number,
+.sticker .plate.plate-xk .plate-number,
 .sticker .plate.plate-sk .plate-number,
 .sticker .plate.plate-ro .plate-number,
 .sticker .plate.plate-es .plate-number,
