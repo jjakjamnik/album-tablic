@@ -15,7 +15,6 @@ Wykonane bezpieczne porządki:
 - przeniesiono wspólny renderer do `js/plate-system/renderer.js`, obok rejestru i konfiguracji krajów;
 - ujednolicono warstwy CSS tablic w albumie i widoku kolekcji znajomego;
 - przeniesiono ostatnie dwa atrybuty stylów nawigacji skanera z `scan.html` do `css/scan.css`;
-- podniesiono cache PWA do `album-tablic-v16.8-beta-inline-cleanup`, aby nowy HTML i arkusz skanera zostały pobrane przez zainstalowane aplikacje;
 - rozszerzono automatyczny audyt o składnię skryptów inline i wykrywanie stylów osadzonych w HTML;
 - podłączono wcześniej nieużywany `js/community-data.js` do widoku społeczności i wiadomości, eliminując lokalne powtórzenia zapytań zaakceptowanych relacji, mapowania identyfikatorów i pobierania profili;
 - dodano testy Node.js dla wspólnych helperów społeczności i uruchamianie ich w GitHub Actions (w tym osobny test domyślnego zapytania używanego przez wiadomości);
@@ -23,7 +22,7 @@ Wykonane bezpieczne porządki:
 - podniesiono cache PWA do `album-tablic-v16.12-community-palette-tokens` po centralizacji kolorów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
 - usunięto potwierdzone powtórzenia reguł przycisków motywów, nadpisane mobilne reguły typografii tablic i przestarzały układ mobilnego nagłówka;
-- podniesiono cache PWA do `album-tablic-v16.10-css-duplicate-cleanup` po zmianach arkuszy CSS;
+- po kolejnych zmianach aktualna wersja cache PWA to `album-tablic-v16.12-community-palette-tokens`;
 - odświeżono mapę projektu oraz dokumentację społeczności, generatora i zasobów referencyjnych.
 
 ## 2. Inwentaryzacja głównych obszarów
@@ -80,13 +79,16 @@ Projekt korzysta z bibliotek ładowanych z CDN (m.in. Supabase JS i Tesseract.js
 
 ## 4. Kontrole wykonane w audycie
 
-- Sprawdzono lokalne odwołania CSS/JS/HTML w głównych widokach i wpisy Service Workera; sprawdzane zasoby istnieją.
+- Automatyczny audyt sprawdza lokalne odwołania HTML/CSS/JS, wpisy Service Workera i ikony manifestu; wszystkie wymagane zasoby istnieją.
 - Sprawdzono składnię modułów JavaScript używanych przez widoki, konfiguracji krajów i generatora.
 - Wydzielone bloki CSS porównano z oryginalną zawartością HTML — reguły zostały zachowane dokładnie.
 - Sprawdzono bilans nawiasów klamrowych w nowych arkuszach CSS.
 - Sprawdzono kolejność arkuszy tablic w albumie i społeczności.
-- Sprawdzono, że po ekstrakcji nie pozostały bloki `<style>` w głównych stronach.
-- Sprawdzono, że nowy renderer jest ładowany przez album, społeczność i Service Workera.
+- Wszystkie 7 stron HTML nie zawiera atrybutów `style` ani bloków `<style>`; 13 skryptów inline jest sprawdzanych składniowo.
+- Sprawdzono, że nowy renderer jest ładowany przez album i społeczność oraz uwzględniony w cache Service Workera.
+- 7 testów Node.js sprawdza wspólne helpery danych społeczności/wiadomości; wszystkie przechodzą w GitHub Actions.
+- 52 tokeny `--community-*` mają definicje i użycia; nie ma tokenów brakujących ani nieużywanych.
+- Dodatkowy przegląd wszystkich 15 arkuszy nie wykazał identycznych bloków CSS w tym samym zakresie media/theme.
 - Nie wykonano testów wizualnych w prawdziwej przeglądarce ani testów end-to-end na zalogowanych kontach. Nie deklarujemy więc pełnej walidacji zachowania UI na urządzeniach.
 
 ## 5. Granice bezpieczeństwa
@@ -104,13 +106,13 @@ Funkcje Supabase i migracje zostały potraktowane jako obszar tylko do odczytu.
 
 1. Stopniowa migracja reguł krajowych z dwóch starszych arkuszy do konfiguracji `plate-system/countries/<kod>/plate.js`.
 2. Wizualne porównanie tablic w albumie i społeczności na telefonie oraz komputerze.
-3. Dalsza standaryzacja tokenów kolorów, typografii, formularzy i przycisków w głównych arkuszach (pozostałe widoki).
-4. Przegląd poszczególnych funkcji danych pod kątem możliwych uproszczeń — wyłącznie tam, gdzie można wykazać równoważność zachowania.
-5. Potwierdzenie publikacji GitHub Pages po stronie środowiska wdrożeniowego.
+3. Dalsza standaryzacja tokenów kolorów, typografii, formularzy i przycisków w pozostałych widokach; społeczność i wiadomości mają już wspólną paletę 52 tokenów.
+4. Dalszy przegląd funkcji danych pod kątem uproszczeń — wspólne pobieranie relacji i profili społeczności/wiadomości jest już scalone i pokryte testami.
+5. Publikacja GitHub Pages — zakończona sukcesem 04.12.2026 po wdrożeniu wersji z cache v16.12.
 
 ## 7. Decyzja o usuwaniu kodu
 
-Nie usuwano modułów, danych krajowych, fontów ani materiałów referencyjnych, których nieużywanie nie zostało jednoznacznie wykazane. Bezpieczne usunięcie ograniczyło się do odpięcia niepotrzebnych arkuszy z ekranu logowania oraz usunięcia potwierdzonego powtórzenia deklaracji CSS w systemie tablic. Priorytetem było zachowanie funkcjonalności, nie zmniejszenie liczby plików za wszelką cenę.
+Nie usuwano modułów JavaScript, danych krajowych, fontów ani materiałów referencyjnych, których nieużywanie nie zostało jednoznacznie wykazane. Usunięcia ograniczono do niepotrzebnych arkuszy na ekranie logowania oraz potwierdzonych, zastąpionych lub identycznych reguł CSS. Wszystkie arkusze CSS i moduły runtime mają potwierdzoną ścieżkę użycia. Priorytetem było zachowanie funkcjonalności, nie zmniejszenie liczby plików za wszelką cenę.
 
 
 ## 8. Uzupełnienie inwentaryzacji — 04.12.2026
@@ -118,5 +120,6 @@ Nie usuwano modułów, danych krajowych, fontów ani materiałów referencyjnych
 - Repozytorium po integracji zawiera 167 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 63 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic.
 - Wszystkie 7 stron HTML nie zawiera już atrybutów `style` ani bloków `<style>`; nawigacja powrotna skanera korzysta z `css/scan.css`.
 - Audyt GitHub Actions sprawdza składnię zewnętrznych plików JS i skryptów inline w HTML. Nie zastępuje testów przeglądarkowych ani end-to-end.
+- Wszystkie 15 arkuszy CSS oraz 62 pliki JavaScript aplikacji mają potwierdzone odwołanie z widoku, Service Workera lub rejestracji workera; dwa skrypty `scripts/` są narzędziami deweloperskimi.
 - Inwentaryzacja selektorów wykazała pozostałe reguły typografii dla GB, CH i TR w starszych arkuszach. Zostały udokumentowane jako prace migracyjne, a nie usunięte bez porównania renderingu.
 - Nie usuwano plików krajowych, fontów, obrazów referencyjnych, prototypu generatora ani katalogów rezerwowych: ich rola lub przyszłe użycie nie zostały jednoznacznie wykluczone.
