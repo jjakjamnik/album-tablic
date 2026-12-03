@@ -41,6 +41,7 @@ Te warstwy mają nakładające się selektory. Nie są automatycznie martwymi du
 - `auth.js`, `theme.js`, `account-settings.js` — konto, sesja i motywy.
 - `album-*.js`, `script.js`, `paper.js` — kolekcja, formularz, edycja, wyszukiwarka, nawigacja, renderowanie i animacja albumu.
 - `distance.js`, `global-countries.js`, `countries/` — dane krajowe, podpowiedzi i odległości.
+- `community-data.js` — współdzielone odczyty zaakceptowanych relacji i profili znajomych.
 - `friends.js`, `messages/messages.js` — społeczność i wiadomości.
 - `plate-scanner.js` — skaner.
 - `plate-system/` — rejestr, renderer i konfiguracje wizualne 12 krajów.
@@ -74,6 +75,7 @@ Projekt korzysta z bibliotek ładowanych z CDN (m.in. Supabase JS i Tesseract.js
 
 - Sprawdzono lokalne odwołania CSS/JS/HTML w głównych widokach i wpisy Service Workera; sprawdzane zasoby istnieją.
 - Sprawdzono składnię modułów JavaScript używanych przez widoki, konfiguracji krajów i generatora.
+- Dodano automatyczny audyt statyczny w GitHub Actions: lokalne odwołania, składnia JS, bloki CSS, cache PWA i tokeny wspólnej palety.
 - Wydzielone bloki CSS porównano z oryginalną zawartością HTML — reguły zostały zachowane dokładnie.
 - Sprawdzono bilans nawiasów klamrowych w nowych arkuszach CSS.
 - Sprawdzono kolejność arkuszy tablic w albumie i społeczności.
@@ -98,7 +100,7 @@ Funkcje Supabase i migracje zostały potraktowane jako obszar tylko do odczytu.
 2. Wizualne porównanie tablic w albumie i społeczności na telefonie oraz komputerze.
 3. Dalsza standaryzacja tokenów kolorów, typografii, formularzy i przycisków w głównych arkuszach (pozostałe widoki).
 4. Przegląd poszczególnych funkcji danych pod kątem możliwych uproszczeń — wyłącznie tam, gdzie można wykazać równoważność zachowania.
-5. Potwierdzenie publikacji GitHub Pages po stronie środowiska wdrożeniowego.
+5. Potwierdzanie publikacji GitHub Pages po każdym scaleniu; statyczna kontrola jest już automatyczna.
 
 ## 7. Decyzja o usuwaniu kodu
 
