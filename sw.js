@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v15.2-country-css-extracted";
+const CACHE_NAME = "album-tablic-v15.3-country-layout-configs";
 
 const APP_SHELL_FILES = [
     "./",
@@ -48,6 +48,8 @@ const APP_SHELL_FILES = [
     "./js/plate-system/countries/md/plate.js",
     "./js/plate-system/countries/uz/plate.js",
     "./js/plate-system/countries/no/plate.js",
+    "./js/plate-system/countries/fr/plate.js",
+    "./js/plate-system/countries/it/plate.js",
     "./js/plate-renderer.js",
     "./js/album-cards.js",
     "./js/album-stats.js",
