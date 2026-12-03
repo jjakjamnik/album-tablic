@@ -12,14 +12,6 @@ window.PlateSystem.register("IT", {
                             "height": 13,
                             "mobileWidth": 10,
                             "mobileHeight": 10
-                    },
-                    {
-                            "kind": "flag",
-                            "src": "https://flagcdn.com/w20/it.png",
-                            "width": 13,
-                            "height": 8,
-                            "mobileWidth": 11,
-                            "mobileHeight": 6
                     }
             ],
             "variant": "eu",
