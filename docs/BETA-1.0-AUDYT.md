@@ -15,6 +15,7 @@ Wykonane bezpieczne porządki:
 - przeniesiono wspólny renderer do `js/plate-system/renderer.js`, obok rejestru i konfiguracji krajów;
 - ujednolicono warstwy CSS tablic w albumie i widoku kolekcji znajomego;
 - przeniesiono ostatnie dwa atrybuty stylów nawigacji skanera z `scan.html` do `css/scan.css`;
+- podniesiono cache PWA do `album-tablic-v16.8-beta-inline-cleanup`, aby nowy HTML i arkusz skanera zostały pobrane przez zainstalowane aplikacje;
 - rozszerzono automatyczny audyt o składnię skryptów inline i wykrywanie stylów osadzonych w HTML;
 - wprowadzono wspólne tokeny palety dla społeczności i prywatnych wiadomości, bez zmiany użytych wartości kolorów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
