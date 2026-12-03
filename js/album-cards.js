@@ -14,12 +14,6 @@
    OZNACZENIA PASÓW TABLIC
    ========================================================= */
 
-const euPlateCountries = new Set([
-    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI",
-    "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
-    "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
-]);
-
 /* =========================================================
    TWORZENIE KARTY
    ========================================================= */
@@ -88,93 +82,11 @@ function createStickerCard(sticker, cardNumber) {
         edition.textContent = "COLLECTOR EDITION";
     }
 
-    /* TABLICA REJESTRACYJNA */
-
-    const plate = document.createElement("div");
-
-    plate.className =
-        "plate plate-" +
-        sticker.country.toLowerCase();
-
-    const country = document.createElement("div");
-    country.className = "plate-country";
-    // Międzynarodowe oznaczenia państw używane na tablicach.
-    // Klucze pozostają kodami ISO aplikacji — zmienia się wyłącznie napis.
-    const plateCountrySigns = {
-        AL: "AL", AD: "AND", AM: "AM", AT: "A", AZ: "AZ",
-        BE: "B", BY: "BY", BA: "BIH", BG: "BG", HR: "HR",
-        ME: "MNE", CY: "CY", CZ: "CZ", DK: "DK", EE: "EST",
-        FI: "FIN", FR: "F", GR: "GR", GE: "GE", ES: "E",
-        NL: "NL", IE: "IRL", IS: "IS", KZ: "KZ", XK: "RKS",
-        LI: "FL", LT: "LT", LU: "L", LV: "LV", MK: "MK",
-        MT: "M", MD: "MD", MC: "MC", DE: "D", NO: "N",
-        PL: "PL", PT: "P", RU: "RUS", RO: "RO", SM: "RSM",
-        RS: "SRB", SK: "SK", SI: "SLO", CH: "CH", SE: "S",
-        TR: "TR", UA: "UA", VA: "V", HU: "H", GB: "UK",
-        IT: "I", UZ: "UZ"
-    };
-    const plateCountrySign = plateCountrySigns[sticker.country] || sticker.country;
-    if (euPlateCountries.has(sticker.country)) {
-        country.classList.add("plate-eu-strip");
-    }
-    country.textContent = plateCountrySign;
-    if (plateCountrySign.length >= 3) {
-        country.classList.add("plate-country-sign-long");
-    }
-
-    const number = document.createElement("div");
-    number.className = "plate-number";
-
-    if (sticker.country === "UZ") {
-        // Kod regionu (np. 01) jest mniejszy, jak na wzorze Uzbekistanu.
-        const uzMatch = String(sticker.plate || "").match(/^(\d{2})(\s*)(.+)$/);
-        if (uzMatch) {
-            const region = document.createElement("span");
-            region.className = "plate-region-prefix";
-            region.textContent = uzMatch[1];
-            number.appendChild(region);
-            number.appendChild(document.createTextNode(uzMatch[2]));
-
-            const registration = document.createElement("span");
-            registration.className = "plate-registration-main";
-            registration.textContent = uzMatch[3];
-            number.appendChild(registration);
-        } else {
-            number.textContent = sticker.plate;
-        }
-    } else {
-        number.textContent = sticker.plate;
-    }
-
-    // Długie numery (np. z dodatkowym prefiksem) dopasuj do szerokości
-    // tablicy, zamiast pozwolić, by ostatnie znaki zostały obcięte.
-    const plateLength = String(sticker.plate || "").length;
-    if (plateLength > 8) {
-        // Nie zmniejszamy już wielkości cyfr — rozmiar jest wspólny dla kraju.
-        number.style.setProperty("letter-spacing", "0.1px", "important");
-        number.style.setProperty("padding-left", "2px", "important");
-        number.style.setProperty("padding-right", "2px", "important");
-    }
-
-    plate.appendChild(country);
-    plate.appendChild(number);
-
-    // Włochy: prawy niebieski panel prowincji i roku (bez zgadywania danych).
-    if (sticker.country === "IT") {
-        const provinceYear = document.createElement("div");
-        provinceYear.className = "plate-it-province-year";
-        provinceYear.setAttribute("aria-hidden", "true");
-        plate.appendChild(provinceYear);
-    }
-
-    if (sticker.country === "FR" && sticker.department) {
-
-        const department = document.createElement("div");
-        department.className = "plate-department";
-        department.textContent = sticker.department;
-
-        plate.appendChild(department);
-    }
+    /* TABLICA REJESTRACYJNA — wspólny renderer */
+    const plate = createRegistrationPlate(sticker, {
+        signMode: "international",
+        longNumberMode: "spacing"
+    });
 
     /* MIEJSCE POCHODZENIA */
 
