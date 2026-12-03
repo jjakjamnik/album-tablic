@@ -57,9 +57,9 @@ https://jjakjamnik.github.io/album-tablic/
 
 ## Beta 1.0 — porządkowanie architektury
 
-Prace porządkowe są prowadzone na osobnej gałęzi `refactor/beta-1.0-cleanup`.
-Zmiany są dzielone na małe zakresy, aby można było prześledzić ich wpływ i wycofać
-konkretny etap bez naruszania danych kolekcjonerów.
+Prace porządkowe są prowadzone etapami na osobnych gałęziach i scalane do `main`
+po kontroli zmian. Każdy etap ma ograniczony zakres, aby można było prześledzić
+jego wpływ i wycofać go bez naruszania danych kolekcjonerów.
 
 ### Motywy aplikacji
 - Jasny, ciemny, nocny i automatyczny pozostają dostępne.
@@ -80,6 +80,7 @@ konkretny etap bez naruszania danych kolekcjonerów.
 - Paleta społeczności i wiadomości korzysta ze wspólnych tokenów w `theme-global.css`.
 - Nowe arkusze aktywnych widoków zostały dodane do cache PWA.
 - Mapa projektu została odświeżona, aby odzwierciedlała aktywne moduły społeczności i generatora.
+- Dodano bezpłatny audyt statyczny GitHub Actions: kontroluje lokalne odwołania HTML/CSS, składnię JavaScript, zasoby PWA i tokeny palety społeczności.
 - Wspólny resolver motywów odtwarza teraz również zapisany motyw różowy z metadanych konta.
 
 

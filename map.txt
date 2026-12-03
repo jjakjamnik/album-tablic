@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.0 — INWENTARYZACJA ARCHITEKTURY
-Aktualizacja: 03.12.2026
+Aktualizacja: 04.12.2026
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -264,3 +264,23 @@ Zakres refaktoryzacji:
    kolejność ładowania, cache PWA i izolację danych kont.
 5. Każdy etap prowadzić w osobnej gałęzi/PR, z możliwością
    wycofania bez naruszania danych kolekcjonerów.
+
+
+============================================================
+9. AUTOMATYCZNA KONTROLA STATYCZNA
+============================================================
+
+.github/workflows/project-audit.yml
+  Uruchamia kontrolę dla pull requestów do main i pushy na main.
+
+scripts/audit-project.mjs
+  Skrypt bez dodatkowych zależności. Sprawdza lokalne odwołania src/href
+  w HTML, url() w CSS, składnię JS, bilans bloków CSS, zasoby wymienione
+  w APP_SHELL_FILES Service Workera, ikony manifestu oraz tokeny
+  --community-*.
+
+Uruchomienie lokalne (Node.js 20+):
+  node scripts/audit-project.mjs
+
+Kontrola jest zabezpieczeniem statycznym, nie zastępuje testów wizualnych,
+end-to-end ani testów działania na rzeczywistym koncie.
