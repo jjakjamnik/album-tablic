@@ -162,6 +162,10 @@ js/paper.js
 js/script.js
   Główny koordynator widoku albumu i inicjalizacji modułów.
 
+js/community-data.js
+  Wspólne zapytania zaakceptowanych relacji i pobieranie profili znajomych.
+  Ładowany przed js/friends.js i uwzględniony w cache PWA.
+
 js/friends.js
   Logika widoku społeczności i podglądu kolekcji.
 
@@ -280,6 +284,9 @@ scripts/audit-project.mjs
   bilans bloków CSS, zasoby wymienione
   w APP_SHELL_FILES Service Workera, ikony manifestu oraz tokeny
   --community-*.
+
+scripts/community-data.test.js
+  Testy wbudowanym runnerem Node.js dla wspólnych helperów społeczności.
 
 Uruchomienie lokalne (Node.js 20+):
   node scripts/audit-project.mjs

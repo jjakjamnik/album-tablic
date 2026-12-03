@@ -17,6 +17,8 @@ Wykonane bezpieczne porządki:
 - przeniesiono ostatnie dwa atrybuty stylów nawigacji skanera z `scan.html` do `css/scan.css`;
 - podniesiono cache PWA do `album-tablic-v16.8-beta-inline-cleanup`, aby nowy HTML i arkusz skanera zostały pobrane przez zainstalowane aplikacje;
 - rozszerzono automatyczny audyt o składnię skryptów inline i wykrywanie stylów osadzonych w HTML;
+- podłączono wcześniej nieużywany `js/community-data.js` do widoku społeczności, eliminując lokalne powtórzenie zapytań i mapowania identyfikatorów;
+- dodano testy Node.js dla wspólnych helperów społeczności i uruchamianie ich w GitHub Actions;
 - wprowadzono wspólne tokeny palety dla społeczności i prywatnych wiadomości, bez zmiany użytych wartości kolorów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
 - odświeżono mapę projektu oraz dokumentację społeczności, generatora i zasobów referencyjnych.
@@ -44,7 +46,7 @@ Te warstwy mają nakładające się selektory. Nie są automatycznie martwymi du
 - `auth.js`, `theme.js`, `account-settings.js` — konto, sesja i motywy.
 - `album-*.js`, `script.js`, `paper.js` — kolekcja, formularz, edycja, wyszukiwarka, nawigacja, renderowanie i animacja albumu.
 - `distance.js`, `global-countries.js`, `countries/` — dane krajowe, podpowiedzi i odległości.
-- `friends.js`, `messages/messages.js` — społeczność i wiadomości.
+- `community-data.js`, `friends.js`, `messages/messages.js` — wspólne zapytania relacji/profili, społeczność i wiadomości.
 - `plate-scanner.js` — skaner.
 - `plate-system/` — rejestr, renderer i konfiguracje wizualne 12 krajów.
 - `plate-generator/` — osobny prototyp generatora z podglądem; nie jest tym samym co renderer kart.
@@ -110,7 +112,7 @@ Nie usuwano modułów, danych krajowych, fontów ani materiałów referencyjnych
 
 ## 8. Uzupełnienie inwentaryzacji — 04.12.2026
 
-- Repozytorium zawiera 166 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 62 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic.
+- Repozytorium po integracji zawiera 167 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 63 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic.
 - Wszystkie 7 stron HTML nie zawiera już atrybutów `style` ani bloków `<style>`; nawigacja powrotna skanera korzysta z `css/scan.css`.
 - Audyt GitHub Actions sprawdza składnię zewnętrznych plików JS i skryptów inline w HTML. Nie zastępuje testów przeglądarkowych ani end-to-end.
 - Inwentaryzacja selektorów wykazała pozostałe reguły typografii dla GB, CH i TR w starszych arkuszach. Zostały udokumentowane jako prace migracyjne, a nie usunięte bez porównania renderingu.
