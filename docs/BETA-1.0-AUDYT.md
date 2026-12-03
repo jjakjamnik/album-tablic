@@ -19,10 +19,10 @@ Wykonane bezpieczne porządki:
 - podłączono wcześniej nieużywany `js/community-data.js` do widoku społeczności i wiadomości, eliminując lokalne powtórzenia zapytań zaakceptowanych relacji, mapowania identyfikatorów i pobierania profili;
 - dodano testy Node.js dla wspólnych helperów społeczności i uruchamianie ich w GitHub Actions (w tym osobny test domyślnego zapytania używanego przez wiadomości);
 - wprowadzono 52 wspólne tokeny palety dla społeczności i prywatnych wiadomości; wszystkie 52 są używane, nie ma brakujących ani osieroconych tokenów, a `friends.css` i `messages.css` nie zawierają już bezpośrednich literałów kolorów (hex, RGB ani nazwanych);
-- podniesiono cache PWA do `album-tablic-v16.12-community-palette-tokens` po centralizacji kolorów;
+- podniesiono cache PWA do `album-tablic-v16.13-approved-country-typography` po centralizacji kolorów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
 - usunięto potwierdzone powtórzenia reguł przycisków motywów, nadpisane mobilne reguły typografii tablic i przestarzały układ mobilnego nagłówka;
-- po kolejnych zmianach aktualna wersja cache PWA to `album-tablic-v16.12-community-palette-tokens`;
+- po kolejnych zmianach aktualna wersja cache PWA to `album-tablic-v16.13-approved-country-typography`;
 - odświeżono mapę projektu oraz dokumentację społeczności, generatora i zasobów referencyjnych.
 
 ## 2. Inwentaryzacja głównych obszarów
@@ -86,7 +86,7 @@ Projekt korzysta z bibliotek ładowanych z CDN (m.in. Supabase JS i Tesseract.js
 - Sprawdzono kolejność arkuszy tablic w albumie i społeczności.
 - Wszystkie 7 stron HTML nie zawiera atrybutów `style` ani bloków `<style>`; 13 skryptów inline jest sprawdzanych składniowo.
 - Sprawdzono, że nowy renderer jest ładowany przez album i społeczność oraz uwzględniony w cache Service Workera.
-- 7 testów Node.js sprawdza wspólne helpery danych społeczności/wiadomości; wszystkie przechodzą w GitHub Actions.
+- 11 testów Node.js sprawdza wspólne helpery danych społeczności/wiadomości; wszystkie przechodzą w GitHub Actions.
 - 52 tokeny `--community-*` mają definicje i użycia; nie ma tokenów brakujących ani nieużywanych.
 - Dodatkowy przegląd wszystkich 15 arkuszy nie wykazał identycznych bloków CSS w tym samym zakresie media/theme.
 - Nie wykonano testów wizualnych w prawdziwej przeglądarce ani testów end-to-end na zalogowanych kontach. Nie deklarujemy więc pełnej walidacji zachowania UI na urządzeniach.
@@ -104,7 +104,7 @@ Funkcje Supabase i migracje zostały potraktowane jako obszar tylko do odczytu.
 
 ## 6. Co pozostaje do następnej fazy
 
-1. Stopniowa migracja reguł krajowych z dwóch starszych arkuszy do konfiguracji `plate-system/countries/<kod>/plate.js`.
+1. Migracja typografii GB, CH i TR do konfiguracji jest zakończona; w starszych arkuszach pozostają jeszcze przejściowe wyjątki układu FR i IT.
 2. Wizualne porównanie tablic w albumie i społeczności na telefonie oraz komputerze.
 3. Dalsza standaryzacja tokenów kolorów, typografii, formularzy i przycisków w pozostałych widokach; społeczność i wiadomości mają już wspólną paletę 52 tokenów.
 4. Dalszy przegląd funkcji danych pod kątem uproszczeń — wspólne pobieranie relacji i profili społeczności/wiadomości jest już scalone i pokryte testami.
@@ -117,9 +117,9 @@ Nie usuwano modułów JavaScript, danych krajowych, fontów ani materiałów ref
 
 ## 8. Uzupełnienie inwentaryzacji — 04.12.2026
 
-- Repozytorium po integracji zawiera 167 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 63 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic.
+- Repozytorium po integracji zawiera 168 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 64 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic (10 w pełni zatwierdzonych, 2 przejściowe).
 - Wszystkie 7 stron HTML nie zawiera już atrybutów `style` ani bloków `<style>`; nawigacja powrotna skanera korzysta z `css/scan.css`.
 - Audyt GitHub Actions sprawdza składnię zewnętrznych plików JS i skryptów inline w HTML. Nie zastępuje testów przeglądarkowych ani end-to-end.
 - Wszystkie 15 arkuszy CSS oraz 62 pliki JavaScript aplikacji mają potwierdzone odwołanie z widoku, Service Workera lub rejestracji workera; dwa skrypty `scripts/` są narzędziami deweloperskimi.
-- Inwentaryzacja selektorów wykazała pozostałe reguły typografii dla GB, CH i TR w starszych arkuszach. Zostały udokumentowane jako prace migracyjne, a nie usunięte bez porównania renderingu.
+- Reguły typografii GB, CH i TR zostały przeniesione do konfiguracji krajów, a ich selektory numeru usunięte ze starszego CSS. FR i IT pozostają przejściowe ze względu na odmienne układy prawych paneli.
 - Nie usuwano plików krajowych, fontów, obrazów referencyjnych, prototypu generatora ani katalogów rezerwowych: ich rola lub przyszłe użycie nie zostały jednoznacznie wykluczone.
