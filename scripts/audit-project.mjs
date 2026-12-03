@@ -94,16 +94,16 @@ let inlineScriptCount = 0;
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, "utf8");
   const base = path.dirname(file);
-  for (const match of source.matchAll(/\\b(?:src|href)\\s*=\\s*(["'])(.*?)\\1/gi)) {
+  for (const match of source.matchAll(/\b(?:src|href)\s*=\s*(["'])(.*?)\1/gi)) {
     checkLocalReference(match[2], base, relative(file));
   }
 
   let inlineIndex = 0;
-  for (const match of source.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)) {
+  for (const match of source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     const attributes = match[1] || "";
-    if (/\\bsrc\\s*=/i.test(attributes)) continue;
+    if (/\bsrc\s*=/i.test(attributes)) continue;
 
-    const typeMatch = attributes.match(/\\btype\\s*=\\s*(["'])(.*?)\\1/i);
+    const typeMatch = attributes.match(/\btype\s*=\s*(["'])(.*?)\1/i);
     const type = (typeMatch?.[2] || "text/javascript").toLowerCase();
     if (!["text/javascript", "application/javascript", "text/ecmascript", "application/ecmascript", "module"].includes(type)) continue;
 
@@ -117,7 +117,7 @@ for (const file of htmlFiles) {
       : ["--check", "-"];
     const result = spawnSync(process.execPath, args, { input: code, encoding: "utf8" });
     if (result.status !== 0) {
-      errors.push(`Błąd składni JS inline: ${relative(file)} (blok ${inlineIndex})\\n${(result.stderr || result.stdout || "").trim()}`);
+      errors.push(\`Błąd składni JS inline: \${relative(file)} (blok \${inlineIndex})\n\${(result.stderr || result.stdout || "").trim()}\`);
     }
   }
 }
