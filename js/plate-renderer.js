@@ -194,7 +194,13 @@
                 if (prefix) {
                     setImportant(prefix, "font-size", numberStyle.regionPrefixFontSize + "px");
                     setImportant(prefix, "font-family", numberStyle.fontFamily);
+                    setImportant(prefix, "letter-spacing", numberStyle.regionPrefixLetterSpacing || numberStyle.letterSpacing || "0");
                 }
+            }
+
+            if (numberStyle.offsetY) {
+                setImportant(number, "position", "relative");
+                setImportant(number, "top", numberStyle.offsetY + "px");
             }
         }
 
