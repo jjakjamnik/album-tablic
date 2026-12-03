@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v13.4-plates-redesign-v2";
+const CACHE_NAME = "album-tablic-v13.5-plates-font-refinements";
 
 const APP_SHELL_FILES = [
     "./",
