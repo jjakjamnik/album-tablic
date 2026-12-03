@@ -173,7 +173,7 @@ js/plate-scanner.js
   Skanowanie/rozpoznawanie tablic.
 
 messages/messages.js
-  Logika prywatnych wiadomości.
+  Logika prywatnych wiadomości; pobiera listę znajomych przez js/community-data.js.
 
 ============================================================
 4. SYSTEM TABLIC — DWA ODRĘBNE ZASTOSOWANIA
