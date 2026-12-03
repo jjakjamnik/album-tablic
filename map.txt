@@ -288,6 +288,8 @@ scripts/audit-project.mjs
 
 scripts/community-data.test.js
   Testy wbudowanym runnerem Node.js dla wspólnych helperów społeczności.
+scripts/plate-number-config.test.js
+  Testy konfiguracji typografii GB, CH i TR oraz braku starych reguł CSS.
 
 Uruchomienie lokalne (Node.js 20+):
   node scripts/audit-project.mjs
