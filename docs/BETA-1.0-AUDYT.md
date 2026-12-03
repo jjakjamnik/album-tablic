@@ -21,6 +21,8 @@ Wykonane bezpieczne porządki:
 - dodano testy Node.js dla wspólnych helperów społeczności i uruchamianie ich w GitHub Actions;
 - wprowadzono wspólne tokeny palety dla społeczności i prywatnych wiadomości, bez zmiany użytych wartości kolorów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
+- usunięto potwierdzone powtórzenia reguł przycisków motywów, nadpisane mobilne reguły typografii tablic i przestarzały układ mobilnego nagłówka;
+- podniesiono cache PWA do `album-tablic-v16.10-css-duplicate-cleanup` po zmianach arkuszy CSS;
 - odświeżono mapę projektu oraz dokumentację społeczności, generatora i zasobów referencyjnych.
 
 ## 2. Inwentaryzacja głównych obszarów

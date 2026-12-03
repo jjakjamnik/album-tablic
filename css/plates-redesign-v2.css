@@ -295,10 +295,7 @@
     font-size: 21px !important;
 }
 
-@media (max-width: 520px) {
-    .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
-    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
-}
+
 
 
 /* KOREKTA KOLEJNOŚCI: reguły poniżej celowo kończą arkusz,
@@ -321,7 +318,6 @@
 }
 @media (max-width: 520px) {
     .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
-    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
 }
 
 
