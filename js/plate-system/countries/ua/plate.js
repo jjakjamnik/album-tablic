@@ -1,13 +1,13 @@
-/* UKRAINA — zaakceptowany wzór. */
+/* UKRAINA — zaakceptowany niebieski panel i krój Motor4F. */
 window.PlateSystem.register("UA", {
     status: "approved",
     panel: {
         side: "left",
         width: 25,
         mobileWidth: 22,
-        mark: { kind: "flag", src: "https://flagcdn.com/w20/ua.png", width: 13, height: 9 },
+        mark: { kind: "flag", src: "https://flagcdn.com/w20/ua.png", width: 13, height: 8 },
         variant: "national",
-        background: "linear-gradient(180deg,#06408f 0%,#003477 52%,#00285f 100%)",
+        background: "linear-gradient(180deg,#0878bd 0%,#0065a8 50%,#00528f 100%)",
         color: "#fff"
     },
     number: {
