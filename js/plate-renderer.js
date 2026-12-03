@@ -143,8 +143,9 @@
                 if (panel.mark.src) {
                     setImportant(mark, "background-image", 'url("' + panel.mark.src + '")');
                 }
-                setImportant(mark, "width", (panel.mark.width || 13) + "px");
-                setImportant(mark, "height", (panel.mark.height || 9) + "px");
+                const mobileMark = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+                setImportant(mark, "width", (mobileMark && panel.mark.mobileWidth ? panel.mark.mobileWidth : (panel.mark.width || 13)) + "px");
+                setImportant(mark, "height", (mobileMark && panel.mark.mobileHeight ? panel.mark.mobileHeight : (panel.mark.height || 9)) + "px");
                 country.insertBefore(mark, country.firstChild);
             }
             const isRight = panel.side === "right";
