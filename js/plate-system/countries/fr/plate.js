@@ -1,0 +1,38 @@
+/* FRANCJA — przejściowa konfiguracja dotychczasowego układu SIV.
+   Szczegóły kroju i wyglądu będą dopracowane osobno. */
+window.PlateSystem.register("FR", {
+    status: "legacy-layout",
+    panel: {
+        side: "left",
+        width: 25,
+        mobileWidth: 22,
+        mark: { kind: "flag", src: "https://flagcdn.com/w20/fr.png", width: 13, height: 8 },
+        variant: "eu"
+    },
+    number: {
+        fontFamily: 'Arial, "Helvetica Neue", sans-serif',
+        fontSize: 18,
+        mobileFontSize: 18,
+        minFontSize: 8,
+        fontWeight: 700,
+        letterSpacing: "0.2px",
+        color: "#101010",
+        paddingLeft: 3,
+        paddingRight: 3
+    },
+    layout: {
+        rightPanel: {
+            className: "plate-department",
+            field: "department",
+            width: 25,
+            mobileWidth: 22,
+            background: "linear-gradient(180deg,#174b91 0%,#07316e 100%)",
+            borderLeft: "1px solid rgba(0,0,0,.28)",
+            color: "#fff",
+            fontFamily: "Arial, sans-serif",
+            fontSize: 11,
+            mobileFontSize: 10,
+            fontWeight: 700
+        }
+    }
+});
