@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v15.0-modular-plate-system";
+const CACHE_NAME = "album-tablic-v15.1-country-plate-configs";
 
 const APP_SHELL_FILES = [
     "./",
@@ -22,6 +22,7 @@ const APP_SHELL_FILES = [
     "./css/stickers.css",
     "./css/plates.css",
     "./css/plates-redesign-v2.css",
+    "./css/plate-system.css",
     "./plates/eu-stars.svg",
     "./plates/pl-mark.svg",
     "./css/album.css",
