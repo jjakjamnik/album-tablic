@@ -8,7 +8,8 @@ window.PlateSystem.register("PL", {
         mark: { kind: "eu", width: 16, height: 16, mobileWidth: 15, mobileHeight: 15 },
         variant: "eu",
         background: "linear-gradient(180deg,#06408f 0%,#002b70 100%)",
-        color: "#fff"
+        color: "#fff",
+        border: "1px solid rgba(0,0,0,.32)"
     },
     number: {
         fontFamily: '"Arial Narrow", "Roboto Condensed", Arial, sans-serif',
