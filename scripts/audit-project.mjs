@@ -95,9 +95,9 @@ let inlineStyleCount = 0;
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, "utf8");
   const base = path.dirname(file);
-  const markup = source.replace(/<script\\b[\\s\\S]*?<\\/script\\s*>/gi, "");
-  const styleAttributeCount = [...markup.matchAll(/\\sstyle\\s*=\\s*(["']).*?\\1/gi)].length;
-  const styleBlockCount = [...markup.matchAll(/<style\\b[\\s\\S]*?<\\/style\\s*>/gi)].length;
+  const markup = source.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "");
+  const styleAttributeCount = [...markup.matchAll(/\sstyle\s*=\s*(["']).*?\1/gi)].length;
+  const styleBlockCount = [...markup.matchAll(/<style\b[\s\S]*?<\/style\s*>/gi)].length;
   inlineStyleCount += styleAttributeCount + styleBlockCount;
   if (styleAttributeCount || styleBlockCount) {
     errors.push("Style inline w " + relative(file) + ": atrybuty=" + styleAttributeCount + ", bloki=" + styleBlockCount);
