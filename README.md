@@ -80,3 +80,7 @@ konkretny etap bez naruszania danych kolekcjonerów.
 - Nowe arkusze aktywnych widoków zostały dodane do cache PWA.
 - Mapa projektu została odświeżona, aby odzwierciedlała aktywne moduły społeczności i generatora.
 - Wspólny resolver motywów odtwarza teraz również zapisany motyw różowy z metadanych konta.
+
+
+## Dokumentacja techniczna
+- [Audyt architektury Beta 1.0](docs/BETA-1.0-AUDYT.md)
