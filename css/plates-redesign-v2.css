@@ -3,9 +3,9 @@
    Warstwa nowych wzorów dla wszystkich krajów z JSON.
    Nie zmienia wymiarów kart ani logiki kolekcji.
    ============================================================ */
-
 /* Wspólna metalowa baza — zachowujemy skalę albumu 34/29 px. */
-.sticker .plate {
+.sticker .plate
+{
     /* Wymiary poziome pozostają z bazowego plates.css. */
     height: 34px !important;
     min-height: 34px !important;
@@ -14,10 +14,9 @@
     border: 1px solid rgba(30, 30, 30, .68) !important;
     border-radius: 3px !important;
     box-shadow: 0 2px 5px rgba(15,20,17,.22), inset 0 1px 0 rgba(255,255,255,.95) !important;
-}
-
-/* Pas z oznaczeniem kraju: UE = niebieski pas i gwiazdy, poza UE = flaga. */
-.sticker .plate .plate-country.plate-eu-strip {
+}/* Pas z oznaczeniem kraju: UE = niebieski pas i gwiazdy, poza UE = flaga. */
+.sticker .plate .plate-country.plate-eu-strip
+{
     flex: 0 0 25px !important;
     width: 25px !important;
     min-width: 25px !important;
@@ -31,8 +30,8 @@
     letter-spacing: 0 !important;
     line-height: 1 !important;
     padding: 1px 0 !important;
-}
-.sticker .plate .plate-country.plate-eu-strip::before {
+}.sticker .plate .plate-country.plate-eu-strip::before
+{
     content: "" !important;
     display: block !important;
     width: 16px !important;
@@ -40,47 +39,25 @@
     flex: 0 0 16px !important;
     margin: 0 auto 1px !important;
     background: url("../plates/eu-stars.svg") center / contain no-repeat !important;
-}
-.sticker .plate .plate-country.plate-eu-strip::after {
+}.sticker .plate .plate-country.plate-eu-strip::after
+{
     display: none !important;
     content: none !important;
-}
-
-/* Polska: zachowujemy zatwierdzony wzór, rozmiar i pozycję numeru. */
-.sticker .plate.plate-pl .plate-country.plate-eu-strip {
-    color: #fff !important;
-}
-.sticker .plate.plate-pl .plate-country.plate-eu-strip::before {
-    width: 16px !important;
-    height: 16px !important;
-    flex-basis: 16px !important;
-    background-size: 16px 16px !important;
-}
-.sticker .plate.plate-pl .plate-number {
-    top: 1.5px !important;
-}
-
+}/* Polska: zachowujemy zatwierdzony wzór, rozmiar i pozycję numeru. */
 /* Grupa FE-Schrift: Niemcy, Cypr, Malta, Bośnia, Węgry,
    Armenia, Gruzja, Mołdawia i Uzbekistan. */
 .sticker .plate.plate-de .plate-number,
 .sticker .plate.plate-cy .plate-number,
-.sticker .plate.plate-mt .plate-number,
 .sticker .plate.plate-ba .plate-number,
-.sticker .plate.plate-hu .plate-number,
 .sticker .plate.plate-am .plate-number,
-.sticker .plate.plate-ge .plate-number,
-.sticker .plate.plate-md .plate-number,
-.sticker .plate.plate-uz .plate-number,
-.sticker .plate.plate-uz .plate-registration-main,
-.sticker .plate.plate-uz .plate-region-prefix {
+.sticker .plate.plate-ge .plate-number
+{
     font-family: "FE-Schrift", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .45px !important;
     color: #101010 !important;
     text-shadow: none !important;
-}
-
-/* DIN 1451 — grupa klasyczna lub bliska oryginałowi. */
+}/* DIN 1451 — grupa klasyczna lub bliska oryginałowi. */
 .sticker .plate.plate-me .plate-number,
 .sticker .plate.plate-xk .plate-number,
 .sticker .plate.plate-sk .plate-number,
@@ -95,42 +72,39 @@
 .sticker .plate.plate-gr .plate-number,
 .sticker .plate.plate-rs .plate-number,
 .sticker .plate.plate-mk .plate-number,
-.sticker .plate.plate-si .plate-number {
+.sticker .plate.plate-si .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .35px !important;
     font-variant-numeric: tabular-nums !important;
     color: #101010 !important;
     text-shadow: none !important;
-}
-
-/* DIN zmodyfikowany: Austria, Belgia, Finlandia, Portugalia i Włochy.
+}/* DIN zmodyfikowany: Austria, Belgia, Finlandia, Portugalia i Włochy.
    Polska pozostaje wyjątkiem — jej zaakceptowany wzór nie jest nadpisywany. */
 .sticker .plate.plate-at .plate-number,
 .sticker .plate.plate-be .plate-number,
 .sticker .plate.plate-fi .plate-number,
 .sticker .plate.plate-pt .plate-number,
-.sticker .plate.plate-it .plate-number {
+.sticker .plate.plate-it .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .4px !important;
     color: #101010 !important;
     text-shadow: none !important;
-}
-
-/* Postsowiecki GOST — na razie najbliższa dostępna baza lokalna.
+}/* Postsowiecki GOST — na razie najbliższa dostępna baza lokalna.
    Nie nazywamy tego oryginalnym GOST; osobny plik fontu będzie potrzebny. */
 .sticker .plate.plate-by .plate-number,
 .sticker .plate.plate-az .plate-number,
 .sticker .plate.plate-kz .plate-number,
-.sticker .plate.plate-ru .plate-number {
+.sticker .plate.plate-ru .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .55px !important;
     color: #101010 !important;
-}
-
-/* Kroje niestandardowe: świadomie pozostawiamy czytelny fallback,
+}/* Kroje niestandardowe: świadomie pozostawiamy czytelny fallback,
    dopóki nie dołączymy autentycznych fontów/referencji. */
 .sticker .plate.plate-al .plate-number,
 .sticker .plate.plate-ad .plate-number,
@@ -142,297 +116,232 @@
 .sticker .plate.plate-ch .plate-number,
 .sticker .plate.plate-tr .plate-number,
 .sticker .plate.plate-sm .plate-number,
-.sticker .plate.plate-va .plate-number {
+.sticker .plate.plate-va .plate-number
+{
     font-family: Arial, "Helvetica Neue", sans-serif !important;
     font-weight: 700 !important;
     letter-spacing: .45px !important;
     color: #101010 !important;
-}
-
-/* Wielka Brytania i Irlandia: Charles Wright nie jest jeszcze
+}/* Wielka Brytania i Irlandia: Charles Wright nie jest jeszcze
    dołączony jako plik, więc tymczasowo używamy dostępnego DIN jako fallback. */
 .sticker .plate.plate-gb .plate-number,
-.sticker .plate.plate-ie .plate-number {
+.sticker .plate.plate-ie .plate-number
+{
     font-family: "Arial Narrow", "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .5px !important;
-}
-
-/* Lokalne fonty, które już są w repozytorium. */
-.sticker .plate.plate-cz .plate-number {
+}/* Lokalne fonty, które już są w repozytorium. */
+.sticker .plate.plate-cz .plate-number
+{
     font-family: "CzechLicensePlate", "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .3px !important;
-}
-.sticker .plate.plate-se .plate-number {
+}.sticker .plate.plate-se .plate-number
+{
     font-family: "Tratex", "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .3px !important;
-}
-.sticker .plate.plate-nl .plate-number,
-.sticker .plate.plate-lu .plate-number {
+}.sticker .plate.plate-nl .plate-number,
+.sticker .plate.plate-lu .plate-number
+{
     font-family: "Kenteken", Arial, sans-serif !important;
     font-weight: normal !important;
-}
-.sticker .plate.plate-ua .plate-number {
-    font-family: "Motor4F", "DIN1451", Arial, sans-serif !important;
-    font-weight: normal !important;
-}
-
-/* Mołdawia: szerszy panel flagi narodowej zgodnie z opisem JSON. */
-.sticker .plate.plate-md .plate-country {
-    flex-basis: 31px !important;
-    width: 31px !important;
-    min-width: 31px !important;
-    max-width: 31px !important;
-}
-.sticker .plate.plate-md .plate-country::before {
-    width: 18px !important;
-    height: 11px !important;
-}
-
+}/* Mołdawia: szerszy panel flagi narodowej zgodnie z opisem JSON. */
 /* Wyróżniki kolorystyczne i konstrukcyjne z rozpiski. */
 .sticker .plate.plate-nl,
-.sticker .plate.plate-lu {
+.sticker .plate.plate-lu
+{
     background: linear-gradient(180deg,#f6d02a 0%,#efbd16 52%,#e3a90d 100%) !important;
     border-color: #8a6410 !important;
-}
-.sticker .plate.plate-be .plate-number {
+}.sticker .plate.plate-be .plate-number
+{
     color: #c8102e !important;
-}
-.sticker .plate.plate-mc .plate-number,
-.sticker .plate.plate-sm .plate-number {
+}.sticker .plate.plate-mc .plate-number,
+.sticker .plate.plate-sm .plate-number
+{
     color: #0000aa !important;
-}
-.sticker .plate.plate-at {
+}.sticker .plate.plate-at
+{
     border-top: 2px solid #c8102e !important;
     border-bottom: 2px solid #c8102e !important;
     border-radius: 2px !important;
-}
-.sticker .plate.plate-fr .plate-number {
+}.sticker .plate.plate-fr .plate-number
+{
     font-size: 18px !important;
     letter-spacing: .2px !important;
-}
-
-/* Uzbekistan: FE-Schrift zgodnie z JSON i oryginalną referencją.
+}/* Uzbekistan: FE-Schrift zgodnie z JSON i oryginalną referencją.
    Zachowujemy mniejszy prefiks regionu 01 oraz panel po prawej. */
-.sticker .plate.plate-uz .plate-country {
-    order: 2 !important;
-    background: linear-gradient(180deg,#fff 0%,#fafaf8 45%,#eeeeeb 100%) !important;
-    color: #000 !important;
-    border-right: 0 !important;
-    border-left: 1px solid rgba(25,25,25,.32) !important;
-}
-.sticker .plate.plate-uz .plate-number { order: 1 !important; }
-.sticker .plate.plate-uz .plate-number,
-.sticker .plate.plate-uz .plate-registration-main {
-    font-size: 20px !important;
-    white-space: pre !important;
-}
-.sticker .plate.plate-uz .plate-region-prefix {
-    font-size: 11px !important;
-    line-height: 1 !important;
-    vertical-align: baseline;
-    margin-right: 1px;
-}
-
 /* Norwegia i Dania mają własne kroje; bez legalnych, oryginalnych
    fontów używamy czytelnego fallbacku, nie podszywając go pod oryginał. */
-.sticker .plate.plate-dk .plate-number {
+.sticker .plate.plate-dk .plate-number
+{
     font-family: "Arial", "Helvetica Neue", sans-serif !important;
     font-weight: 600 !important;
     letter-spacing: .25px !important;
-}
+}/* Rozmiary zatwierdzone wcześniej. */
+.sticker .plate.plate-de .plate-number
+{ font-size: 18px !important; }.sticker .plate.plate-nl .plate-number,
+.sticker .plate.plate-lu .plate-number
+{ font-size: 18px !important; }.sticker .plate.plate-fr .plate-number
+{ font-size: 18px !important; }
 
-/* Rozmiary zatwierdzone wcześniej. */
-.sticker .plate.plate-de .plate-number { font-size: 18px !important; }
-.sticker .plate.plate-nl .plate-number,
-.sticker .plate.plate-lu .plate-number { font-size: 18px !important; }
-.sticker .plate.plate-pl .plate-number { font-size: 20px !important; }
-.sticker .plate.plate-fr .plate-number { font-size: 18px !important; }
-
-@media (max-width: 520px) {
-    .sticker .plate {
+@media (max-width: 520px) {.sticker .plate
+{
         height: 29px !important;
         min-height: 29px !important;
         flex-basis: 29px !important;
-    }
-    .sticker .plate .plate-country.plate-eu-strip {
+    }.sticker .plate .plate-country.plate-eu-strip
+{
         flex-basis: 22px !important;
         width: 22px !important;
         min-width: 22px !important;
         max-width: 22px !important;
-    }
-    .sticker .plate .plate-country.plate-eu-strip::before {
+    }.sticker .plate .plate-country.plate-eu-strip::before
+{
         width: 15px !important;
         height: 15px !important;
         flex-basis: 15px !important;
-    }
-    .sticker .plate.plate-de .plate-number { font-size: 18px !important; }
-    .sticker .plate.plate-fr .plate-number { font-size: 18px !important; }
-    .sticker .plate.plate-nl .plate-number,
-    .sticker .plate.plate-lu .plate-number { font-size: 18px !important; }
-    .sticker .plate.plate-uz .plate-number,
-    .sticker .plate.plate-uz .plate-registration-main { font-size: 20px !important; }
-    .sticker .plate.plate-uz .plate-region-prefix { font-size: 11px !important; }
-}
-
-
-/* ============================================================
+    }.sticker .plate.plate-de .plate-number
+{ font-size: 18px !important; }.sticker .plate.plate-fr .plate-number
+{ font-size: 18px !important; }.sticker .plate.plate-nl .plate-number,
+.sticker .plate.plate-lu .plate-number
+{ font-size: 18px !important; }
+}/* ============================================================
    DOPRACOWANIE PO PIERWSZYM PODGLĄDZIE — 2026-12-03
    Szerokość, fonty i obramowania. Szwajcaria celowo pominięta.
    ============================================================ */
-
 /* Wszystkie tablice: cofamy wcześniejsze zwężenie 5%.
    Zachowujemy proporcje i nie rozciągamy samych znaków. */
-.sticker .plate {
+.sticker .plate
+{
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-}
-
-/* Austria: węższy rysunek znaków i wyraźniejsze czerwone pasy. */
-.sticker .plate.plate-at .plate-number {
+}/* Austria: węższy rysunek znaków i wyraźniejsze czerwone pasy. */
+.sticker .plate.plate-at .plate-number
+{
     transform: scaleX(.92) !important;
     transform-origin: center center !important;
     letter-spacing: .15px !important;
-}
-.sticker .plate.plate-at {
+}.sticker .plate.plate-at
+{
     border-top: 3px solid #c8102e !important;
     border-bottom: 3px solid #c8102e !important;
-}
-
-/* Belgia: ramka wyraźniejsza. Font zostaje na razie DIN,
+}/* Belgia: ramka wyraźniejsza. Font zostaje na razie DIN,
    ponieważ dokładnej nazwy kroju ze wczorajszego wzoru nie udało
    się potwierdzić — nie zastępuję go przypadkowym fontem. */
-.sticker .plate.plate-be {
+.sticker .plate.plate-be
+{
     border: 2px solid #8f2525 !important;
     box-shadow: 0 2px 5px rgba(15,20,17,.22),
                 inset 0 0 0 1px rgba(143,37,37,.22) !important;
-}
-
-/* Białoruś: jawnie klasyczny DIN 1451. */
-.sticker .plate.plate-by .plate-number {
+}/* Białoruś: jawnie klasyczny DIN 1451. */
+.sticker .plate.plate-by .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .35px !important;
-}
-
-/* Czechy: rezygnujemy z CzechLicensePlate, który dawał
+}/* Czechy: rezygnujemy z CzechLicensePlate, który dawał
    niepożądany efekt; wracamy do czystego DIN 1451. */
-.sticker .plate.plate-cz .plate-number {
+.sticker .plate.plate-cz .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .35px !important;
-}
-
-/* Dania: bardziej niemiecki charakter — DIN 1451;
+}/* Dania: bardziej niemiecki charakter — DIN 1451;
    ramka wyraźniejsza niż dotychczas. */
-.sticker .plate.plate-dk {
+.sticker .plate.plate-dk
+{
     border: 2px solid rgba(30,30,30,.82) !important;
     box-shadow: 0 2px 5px rgba(15,20,17,.22),
                 inset 0 0 0 1px rgba(30,30,30,.18) !important;
-}
-.sticker .plate.plate-dk .plate-number {
+}.sticker .plate.plate-dk .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .3px !important;
-}
-
-/* Irlandia: usuwamy Arial Narrow z warstwy redesignu;
+}/* Irlandia: usuwamy Arial Narrow z warstwy redesignu;
    stosujemy jawnie lokalny DIN 1451 zamiast nadpisującego fallbacku. */
-.sticker .plate.plate-ie .plate-number {
+.sticker .plate.plate-ie .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .35px !important;
-}
-
-/* Turcja: bardziej geometryczny DIN zamiast ogólnego Arial. */
-.sticker .plate.plate-tr .plate-number {
+}/* Turcja: bardziej geometryczny DIN zamiast ogólnego Arial. */
+.sticker .plate.plate-tr .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     letter-spacing: .3px !important;
-}
-
-/* Wielka Brytania: nieco mniejsze, ale wyraźniej grubsze znaki. */
-.sticker .plate.plate-gb .plate-number {
+}/* Wielka Brytania: nieco mniejsze, ale wyraźniej grubsze znaki. */
+.sticker .plate.plate-gb .plate-number
+{
     font-size: 19px !important;
     font-weight: 700 !important;
     letter-spacing: .35px !important;
-}
-
-/* Włochy: delikatnie większy numer. */
-.sticker .plate.plate-it .plate-number {
+}/* Włochy: delikatnie większy numer. */
+.sticker .plate.plate-it .plate-number
+{
     font-size: 21px !important;
 }
 
-@media (max-width: 520px) {
-    .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
-    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
-}
-
-
-/* KOREKTA KOLEJNOŚCI: reguły poniżej celowo kończą arkusz,
+@media (max-width: 520px) {.sticker .plate.plate-gb .plate-number
+{ font-size: 18px !important; }.sticker .plate.plate-it .plate-number
+{ font-size: 20px !important; }
+}/* KOREKTA KOLEJNOŚCI: reguły poniżej celowo kończą arkusz,
    aby wygrać z wcześniejszymi grupowymi fallbackami. */
-.sticker .plate.plate-dk .plate-number {
+.sticker .plate.plate-dk .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
-}
-
-.sticker .plate.plate-cz .plate-number,
-.sticker .plate.plate-ie .plate-number {
+}.sticker .plate.plate-cz .plate-number,
+.sticker .plate.plate-ie .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
-}
-.sticker .plate.plate-gb .plate-number {
+}.sticker .plate.plate-gb .plate-number
+{
     font-size: 19px !important;
     font-weight: 700 !important;
-}
-.sticker .plate.plate-it .plate-number {
+}.sticker .plate.plate-it .plate-number
+{
     font-size: 21px !important;
 }
-@media (max-width: 520px) {
-    .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
-    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
-}
-
-
-/* ============================================================
+@media (max-width: 520px) {.sticker .plate.plate-gb .plate-number
+{ font-size: 18px !important; }.sticker .plate.plate-it .plate-number
+{ font-size: 20px !important; }
+}/* ============================================================
    KOREKTA PROPORCJI FONTÓW I RAMKI — 2026-12-03
    ============================================================ */
-
 /* Austria: cienka, fabryczna ramka i czerwone pasy tylko przy krawędziach.
    Poprzednia gruba ramka optycznie zabierała zbyt dużo powierzchni tablicy. */
-.sticker .plate.plate-at {
+.sticker .plate.plate-at
+{
     border: 1px solid rgba(30,30,30,.68) !important;
     background: linear-gradient(180deg,
         #c8102e 0%, #c8102e 5%,
         #fff 5%, #fff 95%,
         #c8102e 95%, #c8102e 100%) !important;
     border-radius: 2px !important;
-}
-.sticker .plate.plate-at .plate-number {
+}.sticker .plate.plate-at .plate-number
+{
     transform: scaleX(.88) !important;
     letter-spacing: .05px !important;
-}
-
-/* Belgia: lokalny DIN pozostaje najbliższą dostępną bazą.
+}/* Belgia: lokalny DIN pozostaje najbliższą dostępną bazą.
    Zwężamy rysunek i odstępy, by przybliżyć go do belgijskiego kroju. */
-.sticker .plate.plate-be .plate-number {
+.sticker .plate.plate-be .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
     transform: scaleX(.91) !important;
     transform-origin: center center !important;
     letter-spacing: -.15px !important;
-}
-
-/* Białoruś: węższy rysunek znaków na bazie DIN. */
-.sticker .plate.plate-by .plate-number {
+}/* Białoruś: węższy rysunek znaków na bazie DIN. */
+.sticker .plate.plate-by .plate-number
+{
     transform: scaleX(.90) !important;
     transform-origin: center center !important;
     letter-spacing: .05px !important;
-}
-
-/* Węższy DIN dla całej grupy klasycznej — w tym Bułgarii i Chorwacji.
+}/* Węższy DIN dla całej grupy klasycznej — w tym Bułgarii i Chorwacji.
    Obejmuje również kraje korzystające z tego samego bazowego kroju. */
 .sticker .plate.plate-me .plate-number,
 .sticker .plate.plate-xk .plate-number,
@@ -448,19 +357,17 @@
 .sticker .plate.plate-gr .plate-number,
 .sticker .plate.plate-rs .plate-number,
 .sticker .plate.plate-mk .plate-number,
-.sticker .plate.plate-si .plate-number {
+.sticker .plate.plate-si .plate-number
+{
     transform: scaleX(.94) !important;
     transform-origin: center center !important;
     letter-spacing: .10px !important;
-}
-
-
-/* ============================================================
+}/* ============================================================
    WŁOCHY + NORWEGIA — UJEDNOLICENIE WYGLĄDU (2026-12-03)
    ============================================================ */
-
 /* Włochy: ciaśniejszy tracking liter i cyfr, zachowany większy rozmiar. */
-.sticker .plate.plate-it .plate-number {
+.sticker .plate.plate-it .plate-number
+{
     font-family: "DIN1451", Arial, sans-serif !important;
     font-size: 21px !important;
     letter-spacing: -.25px !important;
@@ -469,30 +376,18 @@
     transform-origin: center center !important;
 }
 
-@media (max-width: 520px) {
-    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
-}
-
-
-/* NORWEGIA — odwzorowanie kroju z podglądu albumu znajomego.
+@media (max-width: 520px) {.sticker .plate.plate-it .plate-number
+{ font-size: 20px !important; }
+}/* NORWEGIA — odwzorowanie kroju z podglądu albumu znajomego.
    W widoku znajomego działa wspólny krój z plates.css:
    Trebuchet MS, bardzo gruby, z trackingiem 0.9px. */
-.sticker .plate.plate-no .plate-number {
-    font-family: "Trebuchet MS", Arial, sans-serif !important;
-    font-size: 20px !important;
-    font-weight: 900 !important;
-    letter-spacing: .9px !important;
-    font-stretch: normal !important;
-    transform: none !important;
-}
+
 
 @media (max-width: 520px) {
-    .sticker .plate.plate-no .plate-number { font-size: 19px !important; }
-}
-
-/* Włochy: prawy niebieski panel prowincji/roku, zgodnie z układem
+}/* Włochy: prawy niebieski panel prowincji/roku, zgodnie z układem
    współczesnych włoskich tablic. Bez fikcyjnych danych prowincji i roku. */
-.sticker .plate.plate-it .plate-it-province-year {
+.sticker .plate.plate-it .plate-it-province-year
+{
     flex: 0 0 20px !important;
     width: 20px !important;
     min-width: 20px !important;
@@ -504,16 +399,14 @@
     position: relative !important;
     z-index: 10 !important;
 }
-@media (max-width: 520px) {
-    .sticker .plate.plate-it .plate-it-province-year {
+@media (max-width: 520px) {.sticker .plate.plate-it .plate-it-province-year
+{
         flex-basis: 18px !important;
         width: 18px !important;
         min-width: 18px !important;
         max-width: 18px !important;
     }
-}
-
-/* ============================================================
+}/* ============================================================
    KOREKTA SZEROKOŚCI NAPISÓW — 14 PAŃSTW (2026-12-03)
    Zmiana dotyczy wyłącznie poziomej skali numeru.
    Bez zmian rozmiaru, grubości, kolorów i konstrukcji tablic.
@@ -531,13 +424,13 @@
 .sticker .plate.plate-si .plate-number,
 .sticker .plate.plate-tr .plate-number,
 .sticker .plate.plate-gb .plate-number,
-.sticker .plate.plate-it .plate-number {
+.sticker .plate.plate-it .plate-number
+{
     transform: scaleX(.90) !important;
     transform-origin: center center !important;
-}
-
-/* Austria była już mocniej skondensowana — zachowujemy jej węższy wariant. */
-.sticker .plate.plate-at .plate-number {
+}/* Austria była już mocniej skondensowana — zachowujemy jej węższy wariant. */
+.sticker .plate.plate-at .plate-number
+{
     transform: scaleX(.88) !important;
 }
 
