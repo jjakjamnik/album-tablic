@@ -10,8 +10,8 @@ window.PlateSystem.register("PL", {
                             "kind": "eu",
                             "width": 13,
                             "height": 13,
-                            "mobileWidth": 12,
-                            "mobileHeight": 12
+                            "mobileWidth": 10,
+                            "mobileHeight": 10
                     }
             ],
             "variant": "eu",
