@@ -108,7 +108,7 @@
             global.document.fonts.ready.then(run).catch(function () {});
         }
         if ("ResizeObserver" in global && !plate._plateFitObserver) {
-            plate._plateFitObserver = new ResizeObserver(run);
+            plate._plateFitObserver = new global.ResizeObserver(run);
             plate._plateFitObserver.observe(plate);
         }
     }
