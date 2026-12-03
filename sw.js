@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.5-beta-extracted-page-css";
+const CACHE_NAME = "album-tablic-v16.6-beta-style-parity";
 
 const APP_SHELL_FILES = [
     "./",
