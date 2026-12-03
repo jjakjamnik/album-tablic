@@ -474,14 +474,14 @@
 }
 
 
-/* NORWEGIA — wzorzec z albumu Jinchuuriki.
-   Mocny, zwarty grotesk; systemowy Arial/Helvetica z wagą 700
-   daje stabilny odpowiednik widocznego kroju bez zależności od Myriad. */
+/* NORWEGIA — odwzorowanie kroju z podglądu albumu znajomego.
+   W widoku znajomego działa wspólny krój z plates.css:
+   Trebuchet MS, bardzo gruby, z trackingiem 0.9px. */
 .sticker .plate.plate-no .plate-number {
-    font-family: Arial, "Helvetica Neue", sans-serif !important;
+    font-family: "Trebuchet MS", Arial, sans-serif !important;
     font-size: 20px !important;
-    font-weight: 700 !important;
-    letter-spacing: .25px !important;
+    font-weight: 900 !important;
+    letter-spacing: .9px !important;
     font-stretch: normal !important;
     transform: none !important;
 }
