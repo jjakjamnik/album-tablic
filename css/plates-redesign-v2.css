@@ -139,7 +139,6 @@
 .sticker .plate.plate-is .plate-number,
 .sticker .plate.plate-li .plate-number,
 .sticker .plate.plate-mc .plate-number,
-.sticker .plate.plate-no .plate-number,
 .sticker .plate.plate-ch .plate-number,
 .sticker .plate.plate-tr .plate-number,
 .sticker .plate.plate-sm .plate-number,
@@ -239,7 +238,6 @@
 
 /* Norwegia i Dania mają własne kroje; bez legalnych, oryginalnych
    fontów używamy czytelnego fallbacku, nie podszywając go pod oryginał. */
-.sticker .plate.plate-no .plate-number,
 .sticker .plate.plate-dk .plate-number {
     font-family: "Arial", "Helvetica Neue", sans-serif !important;
     font-weight: 600 !important;
@@ -349,14 +347,6 @@
     letter-spacing: .35px !important;
 }
 
-/* Norwegia: zmiana z Arial na bardziej geometryczny,
-   dostępny lokalnie krój CzechLicensePlate jako etap testowy. */
-.sticker .plate.plate-no .plate-number {
-    font-family: "CzechLicensePlate", "DIN1451", Arial, sans-serif !important;
-    font-weight: normal !important;
-    letter-spacing: .25px !important;
-}
-
 /* Turcja: bardziej geometryczny DIN zamiast ogólnego Arial. */
 .sticker .plate.plate-tr .plate-number {
     font-family: "DIN1451", Arial, sans-serif !important;
@@ -388,14 +378,7 @@
     font-family: "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
 }
-.sticker .plate.plate-no .plate-number {
-    /* Współczesna Norwegia: krój zbliżony do Myriad Semibold Condensed.
-       Tratex to szwedzki krój drogowy, więc nie używamy go dla Norwegii. */
-    font-family: "Myriad Pro", "Myriad", "Arial Narrow", Arial, sans-serif !important;
-    font-stretch: condensed !important;
-    font-weight: 600 !important;
-    letter-spacing: .15px !important;
-}
+
 .sticker .plate.plate-cz .plate-number,
 .sticker .plate.plate-ie .plate-number {
     font-family: "DIN1451", Arial, sans-serif !important;
@@ -486,23 +469,26 @@
     transform-origin: center center !important;
 }
 
-/* Norwegia: używamy fontu dołączonego do repozytorium.
-   Dzięki @font-face CzechLicensePlate render jest taki sam na różnych urządzeniach;
-   nie polegamy na lokalnie zainstalowanym Myriad/Arial Narrow. */
+@media (max-width: 520px) {
+    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
+}
+
+
+/* NORWEGIA — wzorzec z albumu Jinchuuriki.
+   Mocny, zwarty grotesk; systemowy Arial/Helvetica z wagą 700
+   daje stabilny odpowiednik widocznego kroju bez zależności od Myriad. */
 .sticker .plate.plate-no .plate-number {
-    font-family: "CzechLicensePlate", "DIN1451", Arial, sans-serif !important;
+    font-family: Arial, "Helvetica Neue", sans-serif !important;
     font-size: 20px !important;
-    font-weight: normal !important;
-    letter-spacing: .15px !important;
+    font-weight: 700 !important;
+    letter-spacing: .25px !important;
     font-stretch: normal !important;
     transform: none !important;
 }
 
 @media (max-width: 520px) {
-    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
     .sticker .plate.plate-no .plate-number { font-size: 19px !important; }
 }
-
 
 /* Włochy: prawy niebieski panel prowincji/roku, zgodnie z układem
    współczesnych włoskich tablic. Bez fikcyjnych danych prowincji i roku. */
