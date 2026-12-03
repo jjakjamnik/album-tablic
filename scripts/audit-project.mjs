@@ -91,10 +91,18 @@ const jsFiles = files.filter(file => file.endsWith(".js"));
 const cssFiles = files.filter(file => file.endsWith(".css"));
 
 let inlineScriptCount = 0;
+let inlineStyleCount = 0;
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, "utf8");
   const base = path.dirname(file);
-  for (const match of source.matchAll(/\b(?:src|href)\s*=\s*(["'])(.*?)\1/gi)) {
+  const markup = source.replace(/<script\\b[\\s\\S]*?<\\/script\\s*>/gi, "");
+  const styleAttributeCount = [...markup.matchAll(/\\sstyle\\s*=\\s*(["']).*?\\1/gi)].length;
+  const styleBlockCount = [...markup.matchAll(/<style\\b[\\s\\S]*?<\\/style\\s*>/gi)].length;
+  inlineStyleCount += styleAttributeCount + styleBlockCount;
+  if (styleAttributeCount || styleBlockCount) {
+    errors.push("Style inline w " + relative(file) + ": atrybuty=" + styleAttributeCount + ", bloki=" + styleBlockCount);
+  }
+  for (const match of source.matchAll(/\\b(?:src|href)\\s*=\\s*(["'])(.*?)\\1/gi)) {
     checkLocalReference(match[2], base, relative(file));
   }
 
@@ -177,7 +185,7 @@ if (fs.existsSync(manifestFile)) {
   }
 }
 
-console.log(`Kontrola statyczna: ${htmlFiles.length} HTML, ${cssFiles.length} CSS, ${jsFiles.length} JS oraz ${inlineScriptCount} skryptów inline.`);
+console.log(`Kontrola statyczna: ${htmlFiles.length} HTML, ${cssFiles.length} CSS, ${jsFiles.length} JS oraz ${inlineScriptCount} skryptów inline; style inline: ${inlineStyleCount}.`);
 for (const warning of warnings) console.warn(`OSTRZEŻENIE: ${warning}`);
 for (const error of errors) console.error(`BŁĄD: ${error}`);
 if (errors.length) {
