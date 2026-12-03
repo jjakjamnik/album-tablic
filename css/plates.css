@@ -1483,10 +1483,7 @@
 }
 .sticker .plate.plate-nl .plate-country::before {
     background-image: url("https://flagcdn.com/w20/nl.png") !important;
-}/* POLSKA — prostszy, węższy krój bez geometrycznego wyglądu DIN1451. */
-
-
-/* FRANCJA — spokojniejszy, bardziej zwarty zapis SIV. */
+}/* FRANCJA — spokojniejszy, bardziej zwarty zapis SIV. */
 .sticker .plate.plate-fr .plate-number {
     font-family: Arial, "Helvetica Neue", sans-serif !important;
     font-size: 12px !important;
@@ -1602,11 +1599,6 @@
 .sticker .plate.plate-fr .plate-number {
     font-size: 18px !important;
 }/* =========================================================
-   UKRAINA — NIEBIESKI PAS W KOLORZE WSPÓŁCZESNYCH TABLIC UA
-   ========================================================= */
-
-
-/* =========================================================
    BIAŁORUŚ — NIEBIESKIE POLE KODU KRAJU, BIAŁY NAPIS BY
    ========================================================= */
 .sticker .plate.plate-by .plate-country {
@@ -1655,20 +1647,7 @@
     max-width: 95% !important;
     margin-left: auto !important;
     margin-right: auto !important;
-}/* Polska — większy, złoty wieniec gwiazd UE i złoty kod PL. */
-/* POLSKA — delikatnie mniejszy symbol UE i biały kod PL. */
-/* POLSKA — delikatne opuszczenie napisu rejestracyjnego. */
-/* UZBEKISTAN — kod regionu mniejszy, główny numer krojem zbliżonym do wzoru. */
-
-
-@media (max-width: 520px) {
-}/* UZBEKISTAN — test lokalnego kroju tablicowego.
-   CzechLicensePlate jest dołączony do projektu, więc wygląd nie zależy
-   od fontów zainstalowanych na telefonie ani od systemowych zamienników. */
-
-
-
-/* Dłuższe międzynarodowe oznaczenia na niebieskim polu tablicy. */
+}/* Dłuższe międzynarodowe oznaczenia na niebieskim polu tablicy. */
 .sticker .plate .plate-country.plate-country-sign-long {
     font-size: 7px !important;
     letter-spacing: -0.25px !important;
