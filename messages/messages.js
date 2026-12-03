@@ -13,12 +13,11 @@ async function counts(){
  badge("chat-unread",chat);badge("mail-unread",mail);badge("total-unread",rows.length);
 }
 async function loadFriends(){
- const r=await client.from("friend_connections").select("requester_id,recipient_id").or("requester_id.eq."+user.id+",recipient_id.eq."+user.id).eq("status","accepted");
- if(r.error)throw r.error;
- const ids=[...new Set((r.data||[]).map(x=>x.requester_id===user.id?x.recipient_id:x.requester_id))];
- if(!ids.length){friends=[];renderFriends();return}
- const p=await client.from("account_profiles").select("user_id,username").in("user_id",ids);
- if(p.error)throw p.error;friends=p.data||[];renderFriends();
+ const result=await window.AlbumCommunityData.acceptedConnectionsQuery(client,user.id);
+ if(result.error)throw result.error;
+ const ids=window.AlbumCommunityData.otherUserIds(result.data,user.id);
+ friends=await window.AlbumCommunityData.loadProfiles(client,ids,"user_id,username");
+ renderFriends();
 }
 async function renderFriends(){
  const host=$("friend-list");host.replaceChildren();
