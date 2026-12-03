@@ -275,7 +275,8 @@ Zakres refaktoryzacji:
 
 scripts/audit-project.mjs
   Skrypt bez dodatkowych zależności. Sprawdza lokalne odwołania src/href
-  w HTML, url() w CSS, składnię JS, bilans bloków CSS, zasoby wymienione
+  w HTML, składnię skryptów inline w HTML, url() w CSS, składnię plików JS,
+  bilans bloków CSS, zasoby wymienione
   w APP_SHELL_FILES Service Workera, ikony manifestu oraz tokeny
   --community-*.
 
