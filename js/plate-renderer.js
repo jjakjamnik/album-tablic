@@ -182,7 +182,7 @@
             setImportant(panel, "width", width + "px");
             setImportant(panel, "min-width", width + "px");
             setImportant(panel, "max-width", width + "px");
-            const code = (plate.className.match(/\\bplate-([a-z]{2})\\b/) || [])[1] || "";
+            const code = (plate.className.match(/\bplate-([a-z]{2})\b/) || [])[1] || "";
             const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
             scheduleNumberFit(plate, number, config);
         });
