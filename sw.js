@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.12-community-palette-tokens";
+const CACHE_NAME = "album-tablic-v16.13-approved-country-typography";
 
 const APP_SHELL_FILES = [
     "./",
