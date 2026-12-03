@@ -117,7 +117,7 @@ for (const file of htmlFiles) {
       : ["--check", "-"];
     const result = spawnSync(process.execPath, args, { input: code, encoding: "utf8" });
     if (result.status !== 0) {
-      errors.push(\`Błąd składni JS inline: \${relative(file)} (blok \${inlineIndex})\n\${(result.stderr || result.stdout || "").trim()}\`);
+      errors.push("Błąd składni JS inline: " + relative(file) + " (blok " + inlineIndex + ")\n" + (result.stderr || result.stdout || "").trim());
     }
   }
 }
