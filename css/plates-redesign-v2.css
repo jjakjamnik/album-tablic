@@ -278,3 +278,136 @@
     .sticker .plate.plate-uz .plate-registration-main { font-size: 20px !important; }
     .sticker .plate.plate-uz .plate-region-prefix { font-size: 11px !important; }
 }
+
+
+/* ============================================================
+   DOPRACOWANIE PO PIERWSZYM PODGLĄDZIE — 2026-12-03
+   Szerokość, fonty i obramowania. Szwajcaria celowo pominięta.
+   ============================================================ */
+
+/* Wszystkie tablice: cofamy wcześniejsze zwężenie 5%.
+   Zachowujemy proporcje i nie rozciągamy samych znaków. */
+.sticker .plate {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Austria: węższy rysunek znaków i wyraźniejsze czerwone pasy. */
+.sticker .plate.plate-at .plate-number {
+    transform: scaleX(.92) !important;
+    transform-origin: center center !important;
+    letter-spacing: .15px !important;
+}
+.sticker .plate.plate-at {
+    border-top: 3px solid #c8102e !important;
+    border-bottom: 3px solid #c8102e !important;
+}
+
+/* Belgia: ramka wyraźniejsza. Font zostaje na razie DIN,
+   ponieważ dokładnej nazwy kroju ze wczorajszego wzoru nie udało
+   się potwierdzić — nie zastępuję go przypadkowym fontem. */
+.sticker .plate.plate-be {
+    border: 2px solid #8f2525 !important;
+    box-shadow: 0 2px 5px rgba(15,20,17,.22),
+                inset 0 0 0 1px rgba(143,37,37,.22) !important;
+}
+
+/* Białoruś: jawnie klasyczny DIN 1451. */
+.sticker .plate.plate-by .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .35px !important;
+}
+
+/* Czechy: rezygnujemy z CzechLicensePlate, który dawał
+   niepożądany efekt; wracamy do czystego DIN 1451. */
+.sticker .plate.plate-cz .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .35px !important;
+}
+
+/* Dania: bardziej niemiecki charakter — DIN 1451;
+   ramka wyraźniejsza niż dotychczas. */
+.sticker .plate.plate-dk {
+    border: 2px solid rgba(30,30,30,.82) !important;
+    box-shadow: 0 2px 5px rgba(15,20,17,.22),
+                inset 0 0 0 1px rgba(30,30,30,.18) !important;
+}
+.sticker .plate.plate-dk .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .3px !important;
+}
+
+/* Irlandia: usuwamy Arial Narrow z warstwy redesignu;
+   stosujemy jawnie lokalny DIN 1451 zamiast nadpisującego fallbacku. */
+.sticker .plate.plate-ie .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .35px !important;
+}
+
+/* Norwegia: zmiana z Arial na bardziej geometryczny,
+   dostępny lokalnie krój CzechLicensePlate jako etap testowy. */
+.sticker .plate.plate-no .plate-number {
+    font-family: "CzechLicensePlate", "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .25px !important;
+}
+
+/* Turcja: bardziej geometryczny DIN zamiast ogólnego Arial. */
+.sticker .plate.plate-tr .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    letter-spacing: .3px !important;
+}
+
+/* Wielka Brytania: nieco mniejsze, ale wyraźniej grubsze znaki. */
+.sticker .plate.plate-gb .plate-number {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    letter-spacing: .35px !important;
+}
+
+/* Włochy: delikatnie większy numer. */
+.sticker .plate.plate-it .plate-number {
+    font-size: 21px !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
+    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
+}
+
+
+/* KOREKTA KOLEJNOŚCI: reguły poniżej celowo kończą arkusz,
+   aby wygrać z wcześniejszymi grupowymi fallbackami. */
+.sticker .plate.plate-dk .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+}
+.sticker .plate.plate-no .plate-number {
+    /* Współczesna Norwegia: krój zbliżony do Myriad Semibold Condensed.
+       Tratex to szwedzki krój drogowy, więc nie używamy go dla Norwegii. */
+    font-family: "Myriad Pro", "Myriad", "Arial Narrow", Arial, sans-serif !important;
+    font-stretch: condensed !important;
+    font-weight: 600 !important;
+    letter-spacing: .15px !important;
+}
+.sticker .plate.plate-cz .plate-number,
+.sticker .plate.plate-ie .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+}
+.sticker .plate.plate-gb .plate-number {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+}
+.sticker .plate.plate-it .plate-number {
+    font-size: 21px !important;
+}
+@media (max-width: 520px) {
+    .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
+    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
+}
