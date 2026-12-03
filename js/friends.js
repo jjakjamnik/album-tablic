@@ -59,10 +59,6 @@
     await startFriendPresence();
   }
 
-  function otherUserId(row) {
-    return row.requester_id === state.user.id ? row.recipient_id : row.requester_id;
-  }
-
   function profileName(userId) {
     const profile = state.profileMap && state.profileMap.get(userId);
     return profile ? profile.username : "Nieznany kolekcjoner";
@@ -132,7 +128,7 @@
 
     if (!state.friends.length) showEmpty(friends, "Lista znajomych jest jeszcze pusta.");
     state.friends.forEach((friendship) => {
-      const friendId = otherUserId(friendship);
+      const friendId = window.AlbumCommunityData.otherUserId(friendship, state.user.id);
       const actions = element("div", "row-actions");
       actions.append(button("ALBUM", "", () => viewFriendCollection(friendId)));
       actions.append(button("WIADOMOŚĆ / CZAT", "secondary", () => { window.location.href = "../messages/index.html?friend=" + encodeURIComponent(friendId); }));
