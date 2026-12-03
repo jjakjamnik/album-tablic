@@ -19,7 +19,7 @@ Wykonane bezpieczne porządki:
 - podłączono wcześniej nieużywany `js/community-data.js` do widoku społeczności i wiadomości, eliminując lokalne powtórzenia zapytań zaakceptowanych relacji, mapowania identyfikatorów i pobierania profili;
 - dodano testy Node.js dla wspólnych helperów społeczności i uruchamianie ich w GitHub Actions (w tym osobny test domyślnego zapytania używanego przez wiadomości);
 - wprowadzono 52 wspólne tokeny palety dla społeczności i prywatnych wiadomości; wszystkie 52 są używane, nie ma brakujących ani osieroconych tokenów, a `friends.css` i `messages.css` nie zawierają już bezpośrednich literałów kolorów (hex, RGB ani nazwanych);
-- podniesiono cache PWA do `album-tablic-v16.14-beta-footer-badge` po centralizacji kolorów;
+- odświeżono cache PWA po kolejnych zmianach zasobów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
 - usunięto potwierdzone powtórzenia reguł przycisków motywów, nadpisane mobilne reguły typografii tablic i przestarzały układ mobilnego nagłówka;
 - dodano klikalną etykietę `BETA 1.0` w stopce albumu, z datą wydania 04.12.2026;
