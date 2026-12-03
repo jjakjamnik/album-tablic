@@ -120,8 +120,10 @@
 
         if (panel) {
             const isRight = panel.side === "right";
-            const width = panel.width || 25;
-            const mobileWidth = panel.mobileWidth || width;
+            const desktopWidth = panel.width || 25;
+            const mobileWidth = panel.mobileWidth || desktopWidth;
+            const width = global.matchMedia && global.matchMedia("(max-width: 520px)").matches
+                ? mobileWidth : desktopWidth;
 
             country.classList.toggle("plate-panel-right", isRight);
             if (panel.variant === "eu") country.classList.add("plate-eu-strip");
@@ -139,7 +141,7 @@
             if (numberStyle) setImportant(number, "order", isRight ? "1" : "1");
 
             plate.dataset.platePanelSide = panel.side || "left";
-            plate.dataset.platePanelWidth = String(width);
+            plate.dataset.platePanelWidth = String(desktopWidth);
             plate.dataset.platePanelMobileWidth = String(mobileWidth);
         }
 
@@ -176,6 +178,11 @@
 
         const plate = document.createElement("div");
         plate.className = "plate plate-" + countryCode.toLowerCase();
+        setImportant(plate, "display", "flex");
+        setImportant(plate, "flex-direction", "row");
+        setImportant(plate, "align-items", "stretch");
+        setImportant(plate, "min-width", "0");
+        setImportant(plate, "overflow", "hidden");
 
         const country = document.createElement("div");
         country.className = "plate-country";
@@ -193,6 +200,13 @@
 
         const number = document.createElement("div");
         number.className = "plate-number";
+        setImportant(number, "flex", "1 1 0%");
+        setImportant(number, "min-width", "0");
+        setImportant(number, "width", "0");
+        setImportant(number, "white-space", "nowrap");
+        setImportant(number, "overflow", "visible");
+        setImportant(number, "padding-left", "2px");
+        setImportant(number, "padding-right", "2px");
 
         if (COUNTRY_LAYOUTS[countryCode] === "uzbekistan") {
             const match = plateText.match(/^(\d{2})(\s*)(.+)$/);
