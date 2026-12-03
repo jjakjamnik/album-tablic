@@ -7,7 +7,6 @@ window.PlateSystem.register("MT", {
         mobileWidth: 22,
         mark: { kind: "flag", src: "https://flagcdn.com/w20/mt.png", width: 13, height: 8 },
         variant: "national",
-        background: "linear-gradient(180deg,#193b70 0%,#12305c 48%,#0d2549 100%)",
         color: "#fff"
     },
     number: {
