@@ -11,6 +11,16 @@
    ========================================================= */
 
 /* =========================================================
+   OZNACZENIA PASÓW TABLIC
+   ========================================================= */
+
+const euPlateCountries = new Set([
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI",
+    "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
+    "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
+]);
+
+/* =========================================================
    TWORZENIE KARTY
    ========================================================= */
 
@@ -104,6 +114,9 @@ function createStickerCard(sticker, cardNumber) {
         IT: "I", UZ: "UZ"
     };
     const plateCountrySign = plateCountrySigns[sticker.country] || sticker.country;
+    if (euPlateCountries.has(sticker.country)) {
+        country.classList.add("plate-eu-strip");
+    }
     country.textContent = plateCountrySign;
     if (plateCountrySign.length >= 3) {
         country.classList.add("plate-country-sign-long");

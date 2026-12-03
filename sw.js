@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v13.3-uzbekistan-font-test";
+const CACHE_NAME = "album-tablic-v13.4-plates-redesign-v2";
 
 const APP_SHELL_FILES = [
     "./",
@@ -21,6 +21,7 @@ const APP_SHELL_FILES = [
     "./css/paper.css",
     "./css/stickers.css",
     "./css/plates.css",
+    "./css/plates-redesign-v2.css",
     "./plates/eu-stars.svg",
     "./plates/pl-mark.svg",
     "./css/album.css",
