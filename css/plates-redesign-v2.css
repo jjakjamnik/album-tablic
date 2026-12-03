@@ -411,3 +411,62 @@
     .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
     .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
 }
+
+
+/* ============================================================
+   KOREKTA PROPORCJI FONTÓW I RAMKI — 2026-12-03
+   ============================================================ */
+
+/* Austria: cienka, fabryczna ramka i czerwone pasy tylko przy krawędziach.
+   Poprzednia gruba ramka optycznie zabierała zbyt dużo powierzchni tablicy. */
+.sticker .plate.plate-at {
+    border: 1px solid rgba(30,30,30,.68) !important;
+    background: linear-gradient(180deg,
+        #c8102e 0%, #c8102e 5%,
+        #fff 5%, #fff 95%,
+        #c8102e 95%, #c8102e 100%) !important;
+    border-radius: 2px !important;
+}
+.sticker .plate.plate-at .plate-number {
+    transform: scaleX(.88) !important;
+    letter-spacing: .05px !important;
+}
+
+/* Belgia: lokalny DIN pozostaje najbliższą dostępną bazą.
+   Zwężamy rysunek i odstępy, by przybliżyć go do belgijskiego kroju. */
+.sticker .plate.plate-be .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-weight: normal !important;
+    transform: scaleX(.91) !important;
+    transform-origin: center center !important;
+    letter-spacing: -.15px !important;
+}
+
+/* Białoruś: węższy rysunek znaków na bazie DIN. */
+.sticker .plate.plate-by .plate-number {
+    transform: scaleX(.90) !important;
+    transform-origin: center center !important;
+    letter-spacing: .05px !important;
+}
+
+/* Węższy DIN dla całej grupy klasycznej — w tym Bułgarii i Chorwacji.
+   Obejmuje również kraje korzystające z tego samego bazowego kroju. */
+.sticker .plate.plate-me .plate-number,
+.sticker .plate.plate-xk .plate-number,
+.sticker .plate.plate-sk .plate-number,
+.sticker .plate.plate-ro .plate-number,
+.sticker .plate.plate-es .plate-number,
+.sticker .plate.plate-se .plate-number,
+.sticker .plate.plate-lt .plate-number,
+.sticker .plate.plate-lv .plate-number,
+.sticker .plate.plate-ee .plate-number,
+.sticker .plate.plate-bg .plate-number,
+.sticker .plate.plate-hr .plate-number,
+.sticker .plate.plate-gr .plate-number,
+.sticker .plate.plate-rs .plate-number,
+.sticker .plate.plate-mk .plate-number,
+.sticker .plate.plate-si .plate-number {
+    transform: scaleX(.94) !important;
+    transform-origin: center center !important;
+    letter-spacing: .10px !important;
+}
