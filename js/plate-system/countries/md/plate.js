@@ -4,7 +4,7 @@ window.PlateSystem.register("MD", {
     panel: {
         side: "left",
         width: 25,
-        mobileWidth: 25,
+        mobileWidth: 22,
         mark: { kind: "flag", src: "https://flagcdn.com/w20/md.png", width: 18, height: 11 },
         variant: "national",
         color: "#fff"
