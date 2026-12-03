@@ -159,6 +159,14 @@ function createStickerCard(sticker, cardNumber) {
     plate.appendChild(country);
     plate.appendChild(number);
 
+    // Włochy: prawy niebieski panel prowincji i roku (bez zgadywania danych).
+    if (sticker.country === "IT") {
+        const provinceYear = document.createElement("div");
+        provinceYear.className = "plate-it-province-year";
+        provinceYear.setAttribute("aria-hidden", "true");
+        plate.appendChild(provinceYear);
+    }
+
     if (sticker.country === "FR" && sticker.department) {
 
         const department = document.createElement("div");
