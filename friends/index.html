@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/stickers.css">
   <link rel="stylesheet" href="../css/plates.css">
+  <link rel="stylesheet" href="../css/plate-system.css">
   <title>Społeczność — Album Tablic</title>
   <style>
     :root{color-scheme:dark;--navy:#0b1f3a;--panel:#122b49;--line:#294562;--muted:#a9bbcd;--gold:#e4bd68}
@@ -120,7 +121,17 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
   <script src="../js/auth.js"></script><script src="../js/theme.js"></script>
-  <script src="../js/plate-renderer.js"></script>
+  <script src="../js/plate-system/registry.js"></script>
+<script src="../js/plate-system/countries/pl/plate.js"></script>
+<script src="../js/plate-system/countries/ua/plate.js"></script>
+<script src="../js/plate-system/countries/hu/plate.js"></script>
+<script src="../js/plate-system/countries/mt/plate.js"></script>
+<script src="../js/plate-system/countries/md/plate.js"></script>
+<script src="../js/plate-system/countries/uz/plate.js"></script>
+<script src="../js/plate-system/countries/no/plate.js"></script>
+<script src="../js/plate-system/countries/fr/plate.js"></script>
+<script src="../js/plate-system/countries/it/plate.js"></script>
+<script src="../js/plate-renderer.js"></script>
 <script src="../js/friends.js"></script>
 <script>
 (async function(){try{const c=window.albumAuth.client;const u=await window.albumAuth.requireSession();if(!u)return;const el=document.getElementById("community-message-unread");async function refresh(){const r=await c.from("friend_messages").select("id",{count:"exact",head:true}).eq("recipient_id",u.id).is("read_at",null);if(!r.error){const n=r.count||0;el.textContent=n>99?"99+":String(n);el.hidden=!n;}}await refresh();c.channel("community-message-badge-"+u.id).on("postgres_changes",{event:"*",schema:"public",table:"friend_messages",filter:"recipient_id=eq."+u.id},refresh).subscribe();}catch(e){console.warn("Licznik wiadomości niedostępny",e)}})();

@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v14.1-narrow-plate-text";
+const CACHE_NAME = "album-tablic-v15.4-country-style-files";
 
 const APP_SHELL_FILES = [
     "./",
@@ -22,6 +22,7 @@ const APP_SHELL_FILES = [
     "./css/stickers.css",
     "./css/plates.css",
     "./css/plates-redesign-v2.css",
+    "./css/plate-system.css",
     "./plates/eu-stars.svg",
     "./plates/pl-mark.svg",
     "./css/album.css",
@@ -39,6 +40,16 @@ const APP_SHELL_FILES = [
     "./js/album-form.js",
     "./js/album-form-controller.js",
     "./js/album-private-photos.js",
+    "./js/plate-system/registry.js",
+    "./js/plate-system/countries/pl/plate.js",
+    "./js/plate-system/countries/ua/plate.js",
+    "./js/plate-system/countries/hu/plate.js",
+    "./js/plate-system/countries/mt/plate.js",
+    "./js/plate-system/countries/md/plate.js",
+    "./js/plate-system/countries/uz/plate.js",
+    "./js/plate-system/countries/no/plate.js",
+    "./js/plate-system/countries/fr/plate.js",
+    "./js/plate-system/countries/it/plate.js",
     "./js/plate-renderer.js",
     "./js/album-cards.js",
     "./js/album-stats.js",
