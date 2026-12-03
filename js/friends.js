@@ -302,26 +302,10 @@
       card.owner === "guest" ? (card.gift_from ? "PREZENT OD: " + card.gift_from : "KARTA GOŚCINNA") :
       "COLLECTOR EDITION");
 
-    const plate = element("div", "plate plate-" + String(card.country || "").toLowerCase());
-    plate.append(element("div", "plate-country", String(card.country || "").toUpperCase()));
-    const plateNumber = element("div", "plate-number", card.plate || "—");
-    plate.append(plateNumber);
-    if (String(card.country || "").toUpperCase() === "FR" && card.department) {
-      plate.append(element("div", "plate-department", card.department));
-    }
-
-    // Długie numery automatycznie zmniejszają krój, zamiast być obcinane.
-    const plateLength = String(card.plate || "").length;
-    if (plateLength > 8) {
-      plateNumber.style.setProperty(
-        "font-size",
-        Math.max(8, 13 - (plateLength - 8) * 0.8) + "px",
-        "important"
-      );
-      plateNumber.style.setProperty("letter-spacing", "0.1px", "important");
-      plateNumber.style.setProperty("padding-left", "2px", "important");
-      plateNumber.style.setProperty("padding-right", "2px", "important");
-    }
+    const plate = createRegistrationPlate(card, {
+      signMode: "iso",
+      longNumberMode: "compact"
+    });
 
     const originSection = element("div", "sticker-origin-section");
     originSection.append(element("div", "sticker-section-label", "MIEJSCE POCHODZENIA"));
