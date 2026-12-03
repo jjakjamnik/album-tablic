@@ -22,3 +22,5 @@ jobs:
           node-version: 20
       - name: Run dependency-free project audit
         run: node scripts/audit-project.mjs
+      - name: Test shared community data helpers
+        run: node --test scripts/community-data.test.js
