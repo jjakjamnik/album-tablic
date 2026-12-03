@@ -1,13 +1,13 @@
-/* MOŁDAWIA — zaakceptowany wzór. */
+/* MOŁDAWIA — zaakceptowany szerszy panel flagi i FE-Schrift. */
 window.PlateSystem.register("MD", {
     status: "approved",
     panel: {
         side: "left",
         width: 31,
-        mobileWidth: 27,
-        mark: { kind: "flag", src: "https://flagcdn.com/w20/md.png", width: 13, height: 9 },
+        mobileWidth: 31,
+        mark: { kind: "flag", src: "https://flagcdn.com/w20/md.png", width: 18, height: 11 },
         variant: "national",
-        background: "linear-gradient(180deg,#06408f 0%,#003477 52%,#00285f 100%)",
+        background: "linear-gradient(180deg,#193b70 0%,#12305c 48%,#0d2549 100%)",
         color: "#fff"
     },
     number: {
