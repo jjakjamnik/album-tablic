@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.3-moldova-panel-proportions";
+const CACHE_NAME = "album-tablic-v16.4-beta-pink-theme";
 
 const APP_SHELL_FILES = [
     "./",
