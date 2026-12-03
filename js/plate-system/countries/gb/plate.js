@@ -11,4 +11,13 @@ window.PlateSystem.register("GB", {
         color: "#fff",
         border: "1px solid rgba(0,0,0,.32)"
     }
+    },
+    number: {
+        fontFamily: "\"Arial Narrow\", \"DIN1451\", Arial, sans-serif",
+        fontSize: 19,
+        mobileFontSize: 18,
+        fontWeight: 700,
+        letterSpacing: ".35px",
+        transform: "scaleX(.90)"
+    }
 });
