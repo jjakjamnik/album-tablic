@@ -131,6 +131,9 @@
         plate.classList.add("plate-config-managed");
 
         if (panel) {
+            const globalDefaults = global.PlateSystem && global.PlateSystem.defaults;
+            const globalZones = globalDefaults && globalDefaults.zones;
+            const globalPanel = globalDefaults && globalDefaults.panel;
             if (panel.mark) {
                 const mark = global.document.createElement("span");
                 mark.className = "plate-country-mark";
@@ -145,8 +148,8 @@
                 country.insertBefore(mark, country.firstChild);
             }
             const isRight = panel.side === "right";
-            const desktopWidth = panel.width || 25;
-            const mobileWidth = panel.mobileWidth || desktopWidth;
+            const desktopWidth = panel.width || (globalZones && globalZones.leftPanelWidth) || 25;
+            const mobileWidth = panel.mobileWidth || (globalZones && globalZones.mobileLeftPanelWidth) || desktopWidth;
             const width = global.matchMedia && global.matchMedia("(max-width: 520px)").matches
                 ? mobileWidth : desktopWidth;
 
@@ -158,10 +161,10 @@
             setImportant(country, "width", width + "px");
             setImportant(country, "min-width", width + "px");
             setImportant(country, "max-width", width + "px");
-            setImportant(country, "background", panel.background);
-            setImportant(country, "color", panel.color || "#fff");
-            setImportant(country, "border-right", isRight ? "0" : (panel.border || "1px solid rgba(0,0,0,.32)"));
-            setImportant(country, "border-left", isRight ? (panel.border || "1px solid rgba(0,0,0,.32)") : "0");
+            setImportant(country, "background", panel.background || (globalPanel && globalPanel.background));
+            setImportant(country, "color", panel.color || (globalPanel && globalPanel.color) || "#fff");
+            setImportant(country, "border-right", isRight ? "0" : (panel.border || (globalPanel && globalPanel.borderRight) || "1px solid rgba(0,0,0,.32)"));
+            setImportant(country, "border-left", isRight ? (panel.border || (globalPanel && globalPanel.borderRight) || "1px solid rgba(0,0,0,.32)") : "0");
 
             if (numberStyle) setImportant(number, "order", isRight ? "1" : "1");
 
@@ -251,24 +254,6 @@
 
         const country = document.createElement("div");
         country.className = "plate-country";
-
-        const globalDefaults = global.PlateSystem && global.PlateSystem.defaults;
-        const globalZones = globalDefaults && globalDefaults.zones;
-        const globalPanel = globalDefaults && globalDefaults.panel;
-        const mobileViewport = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
-        const defaultPanelWidth = globalZones
-            ? (mobileViewport ? globalZones.mobileLeftPanelWidth : globalZones.leftPanelWidth)
-            : (mobileViewport ? 22 : 25);
-        plate.dataset.platePanelWidth = String(globalZones ? globalZones.leftPanelWidth : 25);
-        plate.dataset.platePanelMobileWidth = String(globalZones ? globalZones.mobileLeftPanelWidth : 22);
-        setImportant(country, "order", "0");
-        setImportant(country, "flex", "0 0 " + defaultPanelWidth + "px");
-        setImportant(country, "width", defaultPanelWidth + "px");
-        setImportant(country, "min-width", defaultPanelWidth + "px");
-        setImportant(country, "max-width", defaultPanelWidth + "px");
-        setImportant(country, "background", globalPanel && globalPanel.background);
-        setImportant(country, "color", globalPanel && globalPanel.color);
-        setImportant(country, "border-right", globalPanel && globalPanel.borderRight);
 
         const sign = settings.signMode === "iso"
             ? countryCode
