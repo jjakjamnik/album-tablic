@@ -4,9 +4,10 @@ window.PlateSystem.register("MD", {
     panel: {
         side: "left",
         width: 25,
-        mobileWidth: 22,
-        mark: { kind: "flag", src: "https://flagcdn.com/w20/md.png", width: 18, height: 11 },
+        mobileWidth: 25,
+        mark: { kind: "flag", src: "https://flagcdn.com/w20/md.png", width: 13, height: 9, mobileWidth: 13, mobileHeight: 9 },
         variant: "national",
+        codeFontSize: 9,
         color: "#fff"
     },
     number: {
