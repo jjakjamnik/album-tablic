@@ -123,8 +123,8 @@
     color: #101010 !important;
 }
 
-/* Wielka Brytania i Irlandia: Charles Wright nie jest jeszcze
-   dołączony jako plik, więc tymczasowo używamy dostępnego DIN jako fallback. */
+/* Irlandia: Charles Wright nie jest jeszcze dołączony jako plik,
+   więc tymczasowo używamy dostępnego DIN jako fallback. */
 .sticker .plate.plate-ie .plate-number {
     font-family: "Arial Narrow", "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
