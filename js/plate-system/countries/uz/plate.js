@@ -11,6 +11,7 @@ window.PlateSystem.register("UZ", {
         color: "#000",
         border: "1px solid rgba(25,25,25,.32)"
     },
+    layout: { kind: "region-prefix", prefixDigits: 2 },
     number: {
         fontFamily: '"FE-Schrift", Arial, sans-serif',
         fontSize: 20,
