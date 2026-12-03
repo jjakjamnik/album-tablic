@@ -162,6 +162,9 @@ js/paper.js
 js/script.js
   Główny koordynator widoku albumu i inicjalizacji modułów.
 
+js/community-data.js
+  Wspólne zapytania o zaakceptowane relacje i profile znajomych.
+
 js/friends.js
   Logika widoku społeczności i podglądu kolekcji.
 
