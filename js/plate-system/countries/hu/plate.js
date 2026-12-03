@@ -5,6 +5,7 @@ window.PlateSystem.register("HU", {
         side: "left",
         width: 25,
         mobileWidth: 22,
+        mark: { kind: "eu", width: 16, height: 16 },
         variant: "eu",
         background: "linear-gradient(180deg,#06408f 0%,#003477 52%,#00285f 100%)",
         color: "#fff"
