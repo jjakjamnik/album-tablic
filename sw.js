@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v15.7-eu-stars-size";
+const CACHE_NAME = "album-tablic-v15.8-country-panels";
 
 const APP_SHELL_FILES = [
     "./",
@@ -48,6 +48,9 @@ const APP_SHELL_FILES = [
     "./js/plate-system/countries/md/plate.js",
     "./js/plate-system/countries/uz/plate.js",
     "./js/plate-system/countries/no/plate.js",
+    "./js/plate-system/countries/gb/plate.js",
+    "./js/plate-system/countries/ch/plate.js",
+    "./js/plate-system/countries/tr/plate.js",
     "./js/plate-system/countries/fr/plate.js",
     "./js/plate-system/countries/it/plate.js",
     "./js/plate-renderer.js",
