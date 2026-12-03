@@ -78,6 +78,7 @@ konkretny etap bez naruszania danych kolekcjonerów.
 - Style społeczności, wiadomości i skanera zostały wydzielone z HTML do osobnych arkuszy CSS.
 - Style podglądu generatora również mają osobny arkusz.
 - Paleta społeczności i wiadomości korzysta ze wspólnych tokenów w `theme-global.css`.
+- Zapytania o zaakceptowane relacje i profile znajomych są współdzielone przez społeczność i wiadomości.
 - Nowe arkusze aktywnych widoków zostały dodane do cache PWA.
 - Mapa projektu została odświeżona, aby odzwierciedlała aktywne moduły społeczności i generatora.
 - Wspólny resolver motywów odtwarza teraz również zapisany motyw różowy z metadanych konta.
