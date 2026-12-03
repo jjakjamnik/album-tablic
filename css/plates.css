@@ -1678,3 +1678,9 @@
         max-width: 18px !important;
     }
 }
+
+
+/* Wspólny, wyraźniejszy odstęp między flagą a kodem w starszych tablicach. */
+.sticker .plate .plate-country::before {
+    margin-bottom: 5px !important;
+}

@@ -159,6 +159,7 @@
             if (panel.variant === "eu") country.classList.add("plate-eu-strip");
 
             setImportant(country, "order", isRight ? "2" : "0");
+            setImportant(country, "gap", "5px");
             setImportant(country, "flex", "0 0 " + width + "px");
             setImportant(country, "width", width + "px");
             setImportant(country, "min-width", width + "px");

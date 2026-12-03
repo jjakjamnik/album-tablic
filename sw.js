@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.1-uk-country-code-gb";
+const CACHE_NAME = "album-tablic-v16.2-moldova-mobile-gap-fix";
 
 const APP_SHELL_FILES = [
     "./",
