@@ -246,6 +246,22 @@
         const country = document.createElement("div");
         country.className = "plate-country";
 
+        const globalDefaults = global.PlateSystem && global.PlateSystem.defaults;
+        const globalZones = globalDefaults && globalDefaults.zones;
+        const globalPanel = globalDefaults && globalDefaults.panel;
+        const mobileViewport = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+        const defaultPanelWidth = globalZones
+            ? (mobileViewport ? globalZones.mobileLeftPanelWidth : globalZones.leftPanelWidth)
+            : (mobileViewport ? 22 : 25);
+        setImportant(country, "order", "0");
+        setImportant(country, "flex", "0 0 " + defaultPanelWidth + "px");
+        setImportant(country, "width", defaultPanelWidth + "px");
+        setImportant(country, "min-width", defaultPanelWidth + "px");
+        setImportant(country, "max-width", defaultPanelWidth + "px");
+        setImportant(country, "background", globalPanel && globalPanel.background);
+        setImportant(country, "color", globalPanel && globalPanel.color);
+        setImportant(country, "border-right", globalPanel && globalPanel.borderRight);
+
         const sign = settings.signMode === "iso"
             ? countryCode
             : (COUNTRY_SIGNS[countryCode] || countryCode);
