@@ -1,13 +1,13 @@
-/* MALTA — zaakceptowany wzór. */
+/* MALTA — zaakceptowany FE-Schrift i flaga narodowa. */
 window.PlateSystem.register("MT", {
     status: "approved",
     panel: {
         side: "left",
         width: 25,
         mobileWidth: 22,
-        mark: { kind: "eu", width: 16, height: 16 },
-        variant: "eu",
-        background: "linear-gradient(180deg,#06408f 0%,#003477 52%,#00285f 100%)",
+        mark: { kind: "flag", src: "https://flagcdn.com/w20/mt.png", width: 13, height: 8 },
+        variant: "national",
+        background: "linear-gradient(180deg,#193b70 0%,#12305c 48%,#0d2549 100%)",
         color: "#fff"
     },
     number: {
