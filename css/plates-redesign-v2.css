@@ -470,3 +470,35 @@
     transform-origin: center center !important;
     letter-spacing: .10px !important;
 }
+
+
+/* ============================================================
+   WŁOCHY + NORWEGIA — UJEDNOLICENIE WYGLĄDU (2026-12-03)
+   ============================================================ */
+
+/* Włochy: ciaśniejszy tracking liter i cyfr, zachowany większy rozmiar. */
+.sticker .plate.plate-it .plate-number {
+    font-family: "DIN1451", Arial, sans-serif !important;
+    font-size: 21px !important;
+    letter-spacing: -.25px !important;
+    font-weight: normal !important;
+    transform: scaleX(.97) !important;
+    transform-origin: center center !important;
+}
+
+/* Norwegia: używamy fontu dołączonego do repozytorium.
+   Dzięki @font-face CzechLicensePlate render jest taki sam na różnych urządzeniach;
+   nie polegamy na lokalnie zainstalowanym Myriad/Arial Narrow. */
+.sticker .plate.plate-no .plate-number {
+    font-family: "CzechLicensePlate", "DIN1451", Arial, sans-serif !important;
+    font-size: 20px !important;
+    font-weight: normal !important;
+    letter-spacing: .15px !important;
+    font-stretch: normal !important;
+    transform: none !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
+    .sticker .plate.plate-no .plate-number { font-size: 19px !important; }
+}
