@@ -12,6 +12,11 @@
             mobileLeftPanelWidth: 22,
             mobileRightPanelWidth: 0
         }),
+        panel: Object.freeze({
+            background: "linear-gradient(180deg,#193b70 0%,#12305c 48%,#0d2549 100%)",
+            color: "#fff",
+            borderRight: "1px solid rgba(0,0,0,.32)"
+        }),
         number: Object.freeze({
             minFontSize: 8,
             maxFontSize: 20,
