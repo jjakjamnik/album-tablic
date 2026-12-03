@@ -170,6 +170,29 @@
         scheduleNumberFit(plate, number, config);
     }
 
+    function refreshConfiguredPanelWidths() {
+        const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+        global.document.querySelectorAll(".plate[data-plate-panel-width]").forEach(function (plate) {
+            const panel = plate.querySelector(".plate-country");
+            const number = plate.querySelector(".plate-number");
+            if (!panel || !number) return;
+            const width = Number(mobile ? plate.dataset.platePanelMobileWidth : plate.dataset.platePanelWidth);
+            if (!width) return;
+            setImportant(panel, "flex", "0 0 " + width + "px");
+            setImportant(panel, "width", width + "px");
+            setImportant(panel, "min-width", width + "px");
+            setImportant(panel, "max-width", width + "px");
+            const code = (plate.className.match(/\\bplate-([a-z]{2})\\b/) || [])[1] || "";
+            const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
+            scheduleNumberFit(plate, number, config);
+        });
+    }
+
+    if (!global._platePanelResizeBound) {
+        global._platePanelResizeBound = true;
+        global.addEventListener("resize", refreshConfiguredPanelWidths, { passive: true });
+    }
+
     function createRegistrationPlate(sticker, options) {
         const settings = options || {};
         const countryCode = String(sticker.country || "").toUpperCase();
