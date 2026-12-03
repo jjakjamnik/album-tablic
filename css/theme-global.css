@@ -24,6 +24,31 @@
   --community-bubble-mine: #245b86;
   --community-bubble-time: #c0d0df;
   --community-unread: #e53935;
+  --community-hero-gradient-start: #183958;
+  --community-hero-copy: #c3d1df;
+  --community-online-border: #34775b;
+  --community-online-bg: #0b2a25;
+  --community-online-text: #b9f4d0;
+  --community-online-indicator: #32e47b;
+  --community-online-glow: rgba(50,228,123,.8);
+  --community-offline-indicator: #8795a3;
+  --community-avatar-bg: #244766;
+  --community-avatar-border: #55718b;
+  --community-pill-border: #3c806d;
+  --community-pill-text: #9be0c4;
+  --community-stat-bg: #0d223a;
+  --community-mini-bg: #254561;
+  --community-tag-border: #725f3c;
+  --community-action-secondary-border: #46627e;
+  --community-action-danger-bg: #542d37;
+  --community-action-danger-text: #ffdce2;
+  --community-action-danger-border: #82414e;
+  --community-notice-copy: #c1d0df;
+  --community-notice-bg: #0b2037;
+  --community-status: #b9d8f0;
+  --community-status-error: #ffb7bd;
+  --community-status-success: #9be0c4;
+  --community-friend-active-border: #9dc8ee;
 }
 
 /* Wspolna paleta motywow dla spolecznosci, wiadomosci i elementow aplikacji */
