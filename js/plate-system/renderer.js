@@ -187,6 +187,7 @@
             setImportant(number, "font-size", (mobileFontSize || numberStyle.fontSize || 20) + "px");
             setImportant(number, "font-weight", numberStyle.fontWeight || 400);
             setImportant(number, "letter-spacing", numberStyle.letterSpacing || "0");
+            if (numberStyle.transform) setImportant(number, "transform", numberStyle.transform);
             setImportant(number, "color", numberStyle.color || "#101010");
             setImportant(number, "text-shadow", "none");
             if (numberStyle.paddingLeft !== undefined) setImportant(number, "padding-left", numberStyle.paddingLeft + "px");
