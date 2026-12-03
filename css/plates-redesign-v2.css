@@ -115,8 +115,6 @@
 .sticker .plate.plate-is .plate-number,
 .sticker .plate.plate-li .plate-number,
 .sticker .plate.plate-mc .plate-number,
-.sticker .plate.plate-ch .plate-number,
-.sticker .plate.plate-tr .plate-number,
 .sticker .plate.plate-sm .plate-number,
 .sticker .plate.plate-va .plate-number {
     font-family: Arial, "Helvetica Neue", sans-serif !important;
@@ -125,9 +123,8 @@
     color: #101010 !important;
 }
 
-/* Wielka Brytania i Irlandia: Charles Wright nie jest jeszcze
-   dołączony jako plik, więc tymczasowo używamy dostępnego DIN jako fallback. */
-.sticker .plate.plate-gb .plate-number,
+/* Irlandia: Charles Wright nie jest jeszcze dołączony jako plik,
+   więc tymczasowo używamy dostępnego DIN jako fallback. */
 .sticker .plate.plate-ie .plate-number {
     font-family: "Arial Narrow", "DIN1451", Arial, sans-serif !important;
     font-weight: normal !important;
@@ -276,20 +273,6 @@
     letter-spacing: .35px !important;
 }
 
-/* Turcja: bardziej geometryczny DIN zamiast ogólnego Arial. */
-.sticker .plate.plate-tr .plate-number {
-    font-family: "DIN1451", Arial, sans-serif !important;
-    font-weight: normal !important;
-    letter-spacing: .3px !important;
-}
-
-/* Wielka Brytania: nieco mniejsze, ale wyraźniej grubsze znaki. */
-.sticker .plate.plate-gb .plate-number {
-    font-size: 19px !important;
-    font-weight: 700 !important;
-    letter-spacing: .35px !important;
-}
-
 /* Włochy: delikatnie większy numer. */
 .sticker .plate.plate-it .plate-number {
     font-size: 21px !important;
@@ -309,15 +292,8 @@
 .sticker .plate.plate-ie .plate-number {
     font-family: "DIN1451", Arial, sans-serif !important;
 }
-.sticker .plate.plate-gb .plate-number {
-    font-size: 19px !important;
-    font-weight: 700 !important;
-}
 .sticker .plate.plate-it .plate-number {
     font-size: 21px !important;
-}
-@media (max-width: 520px) {
-    .sticker .plate.plate-gb .plate-number { font-size: 18px !important; }
 }
 
 
@@ -442,8 +418,6 @@
 .sticker .plate.plate-ro .plate-number,
 .sticker .plate.plate-sk .plate-number,
 .sticker .plate.plate-si .plate-number,
-.sticker .plate.plate-tr .plate-number,
-.sticker .plate.plate-gb .plate-number,
 .sticker .plate.plate-it .plate-number {
     transform: scaleX(.90) !important;
     transform-origin: center center !important;

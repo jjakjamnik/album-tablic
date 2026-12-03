@@ -10,5 +10,11 @@ window.PlateSystem.register("CH", {
         background: "linear-gradient(180deg,#06408f 0%,#003477 52%,#00285f 100%)",
         color: "#fff",
         border: "1px solid rgba(0,0,0,.32)"
+    },
+    number: {
+        fontFamily: "Arial, \"Helvetica Neue\", sans-serif",
+        fontSize: 20,
+        fontWeight: 700,
+        letterSpacing: ".45px"
     }
 });

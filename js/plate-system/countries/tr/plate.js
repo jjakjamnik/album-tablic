@@ -12,5 +12,12 @@ window.PlateSystem.register("TR", {
         background: "linear-gradient(180deg,#06408f 0%,#002b70 100%)",
         color: "#fff",
         border: "1px solid rgba(0,0,0,.32)"
+    },
+    number: {
+        fontFamily: "\"DIN1451\", Arial, sans-serif",
+        fontSize: 20,
+        fontWeight: 400,
+        letterSpacing: ".3px",
+        transform: "scaleX(.90)"
     }
 });
