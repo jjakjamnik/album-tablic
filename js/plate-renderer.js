@@ -253,6 +253,8 @@
         const defaultPanelWidth = globalZones
             ? (mobileViewport ? globalZones.mobileLeftPanelWidth : globalZones.leftPanelWidth)
             : (mobileViewport ? 22 : 25);
+        plate.dataset.platePanelWidth = String(globalZones ? globalZones.leftPanelWidth : 25);
+        plate.dataset.platePanelMobileWidth = String(globalZones ? globalZones.mobileLeftPanelWidth : 22);
         setImportant(country, "order", "0");
         setImportant(country, "flex", "0 0 " + defaultPanelWidth + "px");
         setImportant(country, "width", defaultPanelWidth + "px");
