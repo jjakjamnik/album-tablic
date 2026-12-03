@@ -128,7 +128,22 @@
         const numberStyle = config && config.number;
         if (!config) return;
 
+        plate.classList.add("plate-config-managed");
+
         if (panel) {
+            if (panel.mark) {
+                const mark = global.document.createElement("span");
+                mark.className = "plate-country-mark";
+                if (panel.mark.kind === "eu") {
+                    mark.classList.add("plate-country-mark--eu");
+                }
+                if (panel.mark.src) {
+                    setImportant(mark, "background-image", 'url("' + panel.mark.src + '")');
+                }
+                setImportant(mark, "width", (panel.mark.width || 13) + "px");
+                setImportant(mark, "height", (panel.mark.height || 9) + "px");
+                country.insertBefore(mark, country.firstChild);
+            }
             const isRight = panel.side === "right";
             const desktopWidth = panel.width || 25;
             const mobileWidth = panel.mobileWidth || desktopWidth;
@@ -164,6 +179,15 @@
             setImportant(number, "letter-spacing", numberStyle.letterSpacing || "0");
             setImportant(number, "color", numberStyle.color || "#101010");
             setImportant(number, "text-shadow", "none");
+
+            const registrationMain = number.querySelector(".plate-registration-main");
+            if (registrationMain) {
+                setImportant(registrationMain, "font-family", numberStyle.fontFamily);
+                setImportant(registrationMain, "font-size", numberStyle.fontSize + "px");
+                setImportant(registrationMain, "font-weight", numberStyle.fontWeight || 400);
+                setImportant(registrationMain, "letter-spacing", numberStyle.letterSpacing || "0");
+                setImportant(registrationMain, "color", numberStyle.color || "#101010");
+            }
 
             if (numberStyle.regionPrefixFontSize) {
                 const prefix = number.querySelector(".plate-region-prefix");
