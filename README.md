@@ -84,6 +84,7 @@ jego wpływ i wycofać go bez naruszania danych kolekcjonerów.
 - Dodano bezpłatny audyt statyczny GitHub Actions: kontroluje lokalne odwołania HTML/CSS, składnię plików JavaScript i skryptów inline w HTML, wykrywa style osadzone w HTML, kontroluje zasoby PWA oraz tokeny palety społeczności.
 - Usunięto potwierdzone powtórzenia reguł motywów i przestarzałe mobilne nadpisania CSS.
 - Typografia Wielkiej Brytanii, Szwajcarii i Turcji została przeniesiona do konfiguracji krajów; stare selektory numerów usunięto z CSS.
+- W stopce albumu znajduje się klikalna etykieta `BETA 1.0` z datą wydania.
 - Wspólny resolver motywów odtwarza teraz również zapisany motyw różowy z metadanych konta.
 
 
