@@ -7,7 +7,7 @@ Generator prototypowy jest zaimplementowany w osobnym module:
 - `js/plate-generator/glyphs-pl.js` — definicje znaków.
 - `js/plate-generator/countries/pl.js` — konfiguracja polskiego wzoru.
 
-To narzędzie jest odrębne od `js/plate-renderer.js`, który
+To narzędzie jest odrębne od `js/plate-system/renderer.js`, który
 renderuje tablice na kartach kolekcji. Nie należy scalać tych
 dwóch rozwiązań bez osobnego projektu i testów porównawczych.
 

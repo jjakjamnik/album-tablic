@@ -4,7 +4,7 @@
 
 - `registry.js` — wspólne ustawienia stref i rejestr konfiguracji.
 - `countries/<kod>/plate.js` — jedyne miejsce na wygląd konkretnego państwa.
-- `../plate-renderer.js` — wspólny silnik DOM, układ paneli i dopasowanie numeru.
+- `renderer.js` — wspólny silnik DOM, układ paneli i dopasowanie numeru.
 
 ## Geometria
 
