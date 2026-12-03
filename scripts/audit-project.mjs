@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
@@ -140,6 +141,86 @@ if (fs.existsSync(themeFile)) {
   }
   for (const token of definitions) {
     if (!used.has(token)) warnings.push(`Nie używany token CSS: ${token}`);
+  }
+}
+
+const communityHelperFile = path.join(root, "js/community-data.js");
+if (fs.existsSync(communityHelperFile)) {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(communityHelperFile, "utf8"), sandbox, {
+    filename: "js/community-data.js"
+  });
+  const community = sandbox.window.AlbumCommunityData;
+
+  if (!community) {
+    errors.push("Nie zainicjalizowano window.AlbumCommunityData");
+  } else {
+    const sampleRelations = [
+      { requester_id: "user-1", recipient_id: "friend-1" },
+      { requester_id: "friend-2", recipient_id: "user-1" },
+      { requester_id: "user-1", recipient_id: "friend-1" }
+    ];
+    const ids = Array.from(community.otherUserIds(sampleRelations, "user-1"));
+    if (JSON.stringify(ids) !== JSON.stringify(["friend-1", "friend-2"])) {
+      errors.push("Niepoprawne mapowanie lub usuwanie duplikatów ID znajomych");
+    }
+    if (community.otherUserId(sampleRelations[0], "user-1") !== "friend-1") {
+      errors.push("Niepoprawne mapowanie pojedynczego ID znajomego");
+    }
+
+    const queryCalls = [];
+    const query = {
+      select(value) { queryCalls.push(["select", value]); return this; },
+      or(value) { queryCalls.push(["or", value]); return this; },
+      eq(key, value) { queryCalls.push(["eq", key, value]); return this; },
+      order(key, value) { queryCalls.push(["order", key, value]); return this; }
+    };
+    const queryClient = { from(table) { queryCalls.push(["from", table]); return query; } };
+    const builtQuery = community.acceptedConnectionsQuery(queryClient, "user-1", {
+      select: "id,requester_id,recipient_id,status,created_at",
+      orderByCreatedAt: true
+    });
+    const expectedQueryCalls = [
+      ["from", "friend_connections"],
+      ["select", "id,requester_id,recipient_id,status,created_at"],
+      ["or", "requester_id.eq.user-1,recipient_id.eq.user-1"],
+      ["eq", "status", "accepted"],
+      ["order", "created_at", { ascending: false }]
+    ];
+    if (builtQuery !== query || JSON.stringify(queryCalls) !== JSON.stringify(expectedQueryCalls)) {
+      errors.push("Zapytanie o zaakceptowane relacje nie zachowuje oczekiwanych filtrów i sortowania");
+    }
+
+    const profileRows = [{ user_id: "friend-1", username: "test" }];
+    const profileCalls = [];
+    const profileQuery = {
+      select(value) { profileCalls.push(["select", value]); return this; },
+      in(key, values) {
+        profileCalls.push(["in", key, values]);
+        return Promise.resolve({ data: profileRows, error: null });
+      }
+    };
+    const profileClient = {
+      from(table) { profileCalls.push(["from", table]); return profileQuery; }
+    };
+    const profiles = await community.loadProfiles(
+      profileClient,
+      ["friend-1", "friend-1"],
+      "user_id,username"
+    );
+    if (JSON.stringify(profiles) !== JSON.stringify(profileRows) ||
+        JSON.stringify(profileCalls) !== JSON.stringify([
+          ["from", "account_profiles"],
+          ["select", "user_id,username"],
+          ["in", "user_id", ["friend-1"]]
+        ])) {
+      errors.push("Zapytanie o profile nie zachowuje selekcji lub deduplikacji ID");
+    }
+    const callsBeforeEmpty = profileCalls.length;
+    const emptyProfiles = await community.loadProfiles(profileClient, [], "user_id,username");
+    if (emptyProfiles.length !== 0 || profileCalls.length !== callsBeforeEmpty) {
+      errors.push("Pusta lista znajomych powinna pomijać zapytanie o profile");
+    }
   }
 }
 
