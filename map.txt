@@ -208,8 +208,9 @@ fonts/
   Fonty tablicowe i dodatkowe kroje używane przez CSS/renderery.
 
 plates/
-  Grafiki i zasoby oznaczeń tablic (m.in. symbole UE i PL)
-  oraz materiały związane z prototypami generatora.
+  Zasoby oznaczeń (eu-stars.svg, pl-mark.svg), opisowa specyfikacja TXT,
+  strukturalna specyfikacja JSON v2 (52 kody) oraz katalogi materiałów.
+  Role plików opisuje plates/README.md.
 
 reference-plates/
   Materiały referencyjne tablic. Przed usunięciem plików
