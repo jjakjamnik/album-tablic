@@ -102,7 +102,7 @@ for (const file of htmlFiles) {
   if (styleAttributeCount || styleBlockCount) {
     errors.push("Style inline w " + relative(file) + ": atrybuty=" + styleAttributeCount + ", bloki=" + styleBlockCount);
   }
-  for (const match of source.matchAll(/\\b(?:src|href)\\s*=\\s*(["'])(.*?)\\1/gi)) {
+  for (const match of source.matchAll(/\b(?:src|href)\s*=\s*(["'])(.*?)\1/gi)) {
     checkLocalReference(match[2], base, relative(file));
   }
 
