@@ -502,3 +502,27 @@
     .sticker .plate.plate-it .plate-number { font-size: 20px !important; }
     .sticker .plate.plate-no .plate-number { font-size: 19px !important; }
 }
+
+
+/* Włochy: prawy niebieski panel prowincji/roku, zgodnie z układem
+   współczesnych włoskich tablic. Bez fikcyjnych danych prowincji i roku. */
+.sticker .plate.plate-it .plate-it-province-year {
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(180deg, #06408f 0%, #003477 52%, #00285f 100%) !important;
+    border-left: 1px solid rgba(0,0,0,.28) !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+@media (max-width: 520px) {
+    .sticker .plate.plate-it .plate-it-province-year {
+        flex-basis: 18px !important;
+        width: 18px !important;
+        min-width: 18px !important;
+        max-width: 18px !important;
+    }
+}
