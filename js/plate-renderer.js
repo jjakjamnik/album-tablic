@@ -160,6 +160,10 @@
 
             setImportant(country, "order", isRight ? "2" : "0");
             setImportant(country, "gap", "5px");
+            if (panel.codeFontSize) {
+                const codeElement = country.querySelector(".plate-country-code");
+                if (codeElement) setImportant(codeElement, "font-size", panel.codeFontSize + "px");
+            }
             setImportant(country, "flex", "0 0 " + width + "px");
             setImportant(country, "width", width + "px");
             setImportant(country, "min-width", width + "px");
