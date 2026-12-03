@@ -17,7 +17,7 @@
         MT: "M", MD: "MD", MC: "MC", DE: "D", NO: "N",
         PL: "PL", PT: "P", RU: "RUS", RO: "RO", SM: "RSM",
         RS: "SRB", SK: "SK", SI: "SLO", CH: "CH", SE: "S",
-        TR: "TR", UA: "UA", VA: "V", HU: "H", GB: "UK",
+        TR: "TR", UA: "UA", VA: "V", HU: "H", GB: "GB",
         IT: "I", UZ: "UZ"
     });
 
