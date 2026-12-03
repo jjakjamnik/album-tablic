@@ -11,4 +11,11 @@ window.PlateSystem.register("CH", {
         color: "#fff",
         border: "1px solid rgba(0,0,0,.32)"
     }
+    },
+    number: {
+        fontFamily: "Arial, \"Helvetica Neue\", sans-serif",
+        fontSize: 20,
+        fontWeight: 700,
+        letterSpacing: ".45px"
+    }
 });
