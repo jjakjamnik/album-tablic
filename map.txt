@@ -1,266 +1,252 @@
 ALBUM TABLIC — MAPA PROJEKTU
-WERSJA 5.0 — WYSZUKIWARKA KOLEKCJI
-Data: 30.11.2026
+BETA 1.0 — INWENTARYZACJA ARCHITEKTURY
+Aktualizacja: 03.12.2026
 
 ============================================================
-1. PLIK GŁÓWNY — KATALOG GŁÓWNY
+1. PUNKTY WEJŚCIA I WIDOKI
 ============================================================
-
-album.html
-  Główna aplikacja albumu po zalogowaniu. Zawiera formularz dodawania
-  tablic, spis treści, rozkładówki krajów, kieszonki i miejsca na karty.
-  Ładuje skrypty krajowe, moduły z js/ oraz arkusze z css/.
 
 index.html
-  Okładka aplikacji i ekran konta: logowanie, zakładanie konta,
-  odzyskiwanie hasła, wylogowanie i przejście do albumu.
+  Okładka, logowanie, rejestracja i odzyskiwanie hasła.
+  Ładuje style strony startowej, wspólny silnik motywów,
+  moduł Auth i ustawienia konta.
 
-manifest.json
-  Konfiguracja instalowanej aplikacji PWA: nazwa, ikony, adres startowy,
-  tryb wyświetlania i skrót do albumu.
+album.html
+  Główny widok prywatnego albumu po zalogowaniu.
+  Zawiera formularz, spis treści, strony krajów, kieszonki,
+  wyszukiwarkę i statystyki. Ładuje dane krajów, system tablic
+  i moduły albumu w kolejności zapisanej w znacznikach script.
 
-sw.js
-  Service Worker. Obsługuje cache aplikacji, aktualizacje PWA i tryb offline.
-  Przy zmianie zasobów należy podnieść CACHE_NAME i sprawdzić APP_SHELL_FILES.
+friends/index.html
+  Aktywny widok społeczności: profile, znajomi i podgląd
+  kolekcji. Korzysta ze wspólnego renderera tablic.
 
-README.md
-  Dokumentacja projektu i skrócona historia zmian od wersji 3.0 do 5.0.
+messages/index.html
+  Widok prywatnych wiadomości; logika w messages/messages.js.
 
+help.html
+  Pomoc i instrukcja aplikacji.
+
+scan.html
+  Widok skanera tablic. Korzysta z js/plate-scanner.js
+  oraz biblioteki Tesseract.js ładowanej z CDN.
+
+plate-generator-preview.html
+  Samodzielny podgląd generatora tablic. Ładuje
+  js/plate-generator/engine.js, glyphs-pl.js i countries/pl.js.
+  To narzędzie podglądowe, odrębne od renderera kart albumu.
 
 ============================================================
-2. FOLDER css/ — WYGLĄD APLIKACJI
+2. CSS — WARSTWY WYGLĄDU
 ============================================================
 
 css/style.css
-  Główne style albumu: układ książki, strony, rozkładówki, tła,
-  nagłówki, formularz i ogólna oprawa wizualna.
+  Wspólna baza i główne elementy oprawy aplikacji.
 
 css/stickers.css
-  Wygląd kart kolekcjonerskich: kolory rzadkości, kieszonki,
-  przyciski i elementy kart.
+  Karty kolekcjonerskie, kieszonki i ich elementy.
 
 css/plates.css
-  Wygląd tablic rejestracyjnych poszczególnych państw, ich układy,
-  oznaczenia, flagi oraz deklaracje fontów tablicowych.
-  Fonty są ładowane z ../fonts/.
+  Starsza/bazowa warstwa wyglądu tablic i fontów krajowych.
+  Nadal jest dołączana do głównych widoków — nie usuwać bez
+  migracji i porównania wizualnego.
+
+css/plates-redesign-v2.css
+  Warstwa redesignu tablic używana przez album.html.
+  Jej selektory mogą nadpisywać bazowe css/plates.css.
+
+css/plate-system.css
+  Style wspierające skonfigurowane tablice i wspólny renderer.
+  Jest używany przez album.html oraz friends/index.html.
 
 css/paper.css
-  Faktura papieru, tekstura stron, włókna i efekty papieru albumowego.
+  Tekstury i efekty papieru albumowego.
 
 css/album.css
-  Dodatkowe style głównego albumu i formularza, wydzielone z album.html.
+  Dodatkowe style widoku albumu.
 
 css/index.css
-  Wygląd okładki i ekranu logowania na stronie index.html.
+  Okładka i ekran logowania.
 
+css/account-settings.css
+  Ustawienia konta i modal profilu.
+
+css/theme-global.css
+  Wspólne reguły motywów dla stron aplikacji. Ładowany
+  w widokach index, album, friends, messages, help i scan.
+
+css/help.css
+  Style strony pomocy.
+
+Uwaga:
+  Kolejność linków CSS w HTML ma znaczenie. Nie scalać ani nie
+  usuwać warstw tablic wyłącznie na podstawie podobnych nazw.
+  Wymagane są porównania renderingu dla albumu i podglądu znajomych.
 
 ============================================================
-3. FOLDER js/ — LOGIKA APLIKACJI
+3. JAVASCRIPT — WSPÓLNE USŁUGI I ALBUM
 ============================================================
-
-js/script.js
-  Główny punkt startowy albumu. Przechowuje wspólny stan aplikacji,
-  sprawdza sesję użytkownika, pobiera kolekcję i uruchamia moduły.
 
 js/auth.js
-  Supabase Auth: logowanie, rejestracja, sesja, wylogowanie,
-  odzyskiwanie hasła i kontrola dostępu do albumu.
+  Inicjalizacja Supabase Auth, sesja i kontrola dostępu.
 
-js/album-storage.js
-  Warstwa danych Supabase: pobieranie kart, dodawanie, aktualizowanie,
-  usuwanie i uzupełnianie brakujących danych starszych kart.
+js/theme.js
+  Wspólny resolver motywów: light, dark, night, pink, auto.
+  Odczytuje ustawienie lokalne i motyw zapisany w metadanych konta.
 
-js/album-collection.js
-  Wspólne operacje na kolekcji: pobieranie listy kart, wykrywanie
-  duplikatów, usuwanie kart i generowanie identyfikatorów.
+js/account-settings.js
+  Modal ustawień konta, profil, preferencje i powiadomienia.
+  Korzysta z window.applyAlbumTheme z js/theme.js.
 
-js/album-form.js
-  Pomocnicza obsługa pól formularza, w tym wybór departamentu Francji.
-
-js/album-form-controller.js
-  Obsługa formularza: zdarzenia, walidacja, dodawanie nowych kart,
-  wyliczanie danych karty i zapis zmian.
-
-js/album-editing.js
-  Wypełnianie formularza danymi istniejącej karty i resetowanie
-  trybu edycji.
-
-js/album-cards.js
-  Budowanie wyglądu kart wyświetlanych w głównym albumie,
-  w tym kart zwykłych, GUEST i VIP oraz przycisków akcji.
-
-js/album-renderer.js
-  Renderowanie stron albumu, rozkładówek, krajów i kieszonek.
-  Odpowiada za rozmieszczenie kart na stronach.
-
-js/album-navigation.js
-  Spis treści, przechodzenie między stronami, paginacja
-  i nawigacja formularz/spis treści/album.
-
-js/album-stats.js
-  Renderowanie panelu statystyk kolekcji.
-
-js/album-country-lookup.js
-  Rozpoznawanie miasta lub regionu na podstawie numeru tablicy,
-  obsługa kodów krajowych i regionalnych oraz wyliczanie gwiazdek
-  na podstawie odległości.
-
-js/album-rarity.js
-  Stałe reguły rzadkości państw i wartości awaryjne gwiazdek.
+js/global-countries.js
+  Globalna lista państw i podpowiedzi wyboru kraju.
 
 js/distance.js
-  Obliczanie odległości drogowej i obsługa usług geograficznych
-  wykorzystywanych przy ustalaniu pochodzenia tablic.
+  Obliczanie odległości drogowej i obsługa usługi tras.
+
+js/album-form.js
+  Pomocnicza obsługa pól formularza.
+
+js/album-form-controller.js
+  Zdarzenia, walidacja i zapis formularza dodawania/edycji.
+
+js/album-private-photos.js
+  Obsługa prywatnych zdjęć przypisanych do kart.
+
+js/album-country-lookup.js
+  Rozpoznawanie kraju/regionu na podstawie danych tablic.
+
+js/album-storage.js
+  Odczyt i zapis kolekcji w Supabase.
+
+js/album-rarity.js
+  Reguły rzadkości i wartości gwiazdek.
+
+js/album-editing.js
+  Wypełnianie i reset formularza edycji.
+
+js/album-collection.js
+  Operacje na kolekcji i kontrola duplikatów.
+
+js/album-search.js
+  Wyszukiwanie i filtrowanie kolekcji.
+
+js/album-cards.js
+  Budowanie kart kolekcjonerskich.
+
+js/album-stats.js
+  Statystyki kolekcji.
+
+js/album-navigation.js
+  Spis treści, paginacja i nawigacja stron.
+
+js/album-renderer.js
+  Renderowanie stron albumu i kieszonek.
 
 js/paper.js
-  Animacja przewracania stron albumu.
+  Efekty i animacja przewracania stron.
 
+js/script.js
+  Główny koordynator widoku albumu i inicjalizacji modułów.
 
-============================================================
-4. FOLDER countries/ — BAZY DANYCH PAŃSTW
-============================================================
+js/friends.js
+  Logika widoku społeczności i podglądu kolekcji.
 
-W folderze znajdują się skrypty JS z danymi kodów rejestracyjnych,
-miast, regionów i innych informacji potrzebnych do rozpoznawania
-pochodzenia tablic. Są ładowane przez album.html.
+js/plate-scanner.js
+  Skanowanie/rozpoznawanie tablic.
 
-austria.js          — Austria
-bialorus.js         — Białoruś
-bulgaria.js         — Bułgaria
-chorwacja.js        — Chorwacja
-czarnogora.js       — Czarnogóra
-czechy.js           — Czechy
-francja.js          — Francja
-grecja.js           — Grecja
-irlandia.js         — Irlandia
-niemcy.js           — Niemcy
-polska.js           — Polska
-rumunia.js          — Rumunia
-serbia.js           — Serbia
-slowacja.js         — Słowacja
-slowenia.js         — Słowenia
-szwajcaria.js       — Szwajcaria
-turcja.js           — Turcja
-ukraina.js          — Ukraina
-uzbekistan.js       — Uzbekistan
-wielkabrytania.js   — Wielka Brytania
-
-Ważne:
-- Folder zawiera wyłącznie skrypty danych krajowych.
-- Wspólna logika rozpoznawania znajduje się w js/album-country-lookup.js.
-- Nie tworzymy osobnych kopii funkcji rozpoznawania w każdym kraju.
-
+messages/messages.js
+  Logika prywatnych wiadomości.
 
 ============================================================
-5. FOLDER fonts/ — KROJE PISMA
+4. SYSTEM TABLIC — DWA ODRĘBNE ZASTOSOWANIA
 ============================================================
 
-CzechLicensePlate.ttf  — font tablic czeskich
-DIN1451.ttf            — font DIN używany na tablicach
-FE-Schrift.TTF         — niemiecki font tablicowy
-KeepCalm.ttf           — font dodatkowy
-Kenteken.ttf           — font tablic holenderskich
-Motor4F.ttf            — font tablicowy
-Tratex.TTF             — font szwedzki
-fontsme.com.url        — zapisany odnośnik źródłowy
+js/plate-renderer.js
+  Wspólny renderer tablic używany w albumie i widoku znajomych.
 
+js/plate-system/registry.js
+  Rejestr konfiguracji tablic i wartości domyślne.
 
-============================================================
-6. FOLDER icons/ — IKONY PWA
-============================================================
+js/plate-system/countries/<iso>/plate.js
+  Konfiguracje wizualne wybranych krajów. Pliki są ładowane
+  jawnie przez strony korzystające z renderera.
 
-favicon.png
-  Ikona karty przeglądarki.
+js/plate-generator/engine.js
+js/plate-generator/glyphs-pl.js
+js/plate-generator/countries/pl.js
+  Osobny silnik eksperymentalnego generatora/podglądu.
+  Nie jest tym samym co renderer kart albumu; używa go
+  plate-generator-preview.html.
 
-icon-192.png
-  Ikona aplikacji PWA w rozmiarze 192×192.
-
-icon-512.png
-  Duża ikona aplikacji PWA w rozmiarze 512×512.
-
+Nie usuwać konfiguracji krajów ani fontów na podstawie
+braku bezpośredniego importu — część jest ładowana z HTML,
+rejestru lub ścieżek podglądu.
 
 ============================================================
-7. PRZEPŁYW DZIAŁANIA APLIKACJI
+5. DANE I ZASOBY
 ============================================================
 
-1. Użytkownik otwiera index.html i loguje się przez js/auth.js.
-2. Po przejściu do album.html sprawdzana jest aktywna sesja.
-3. js/script.js uruchamia nawigację i pobieranie kolekcji.
-4. js/album-storage.js pobiera karty zalogowanego użytkownika z Supabase.
-5. Moduły js/album-renderer.js i js/album-cards.js budują widok albumu.
-6. Formularz i edycja korzystają z modułów formularza, edycji,
-   rozpoznawania kraju, rzadkości i zapisu danych.
-7. sw.js utrzymuje zasoby aplikacji w cache PWA.
+countries/
+  Dane rozpoznawania tablic: kody, miasta, regiony i departamenty.
+  Ładowane jawnie przez album.html.
 
-DANE I BEZPIECZEŃSTWO
-- Główna tabela danych w Supabase: stickers.
-- Kolekcje są oddzielone dla zalogowanych użytkowników.
-- Dostęp do danych kontroluje Supabase Auth i RLS.
-- Nie zmieniać tabeli, RLS ani danych użytkowników podczas zwykłego
-  porządkowania plików.
-- Nie umieszczać kluczy prywatnych ani sekretów w repozytorium.
-
-UWAGA O STARYCH PLIKACH
-- Dawne samodzielne strony krajów HTML zostały usunięte.
-- Stary cards.js został usunięty.
-- Aktualny system kart to js/album-cards.js.
-- Główne widoki krajów są renderowane wewnątrz album.html.
-
-
-========================================
-AKTUALIZACJA — WERSJA 5.0
-========================================
-
-NOWE MODUŁY:
-- js/global-countries.js — globalna lista państw i wyszukiwane pola wyboru.
-- js/album-search.js — wyszukiwarka prywatnej kolekcji.
-
-ZMIANY:
-- Osobne wyszukiwanie pochodzenia tablicy oraz miasta, w którym ją znaleziono.
-- Wyszukiwanie po numerze tablicy, regionie, departamencie i kraju znalezienia.
-- Wyszukiwanie tekstowe uruchamia się od dwóch wpisanych znaków.
-- Wyniki wyszukiwarki są stronicowane: 30 kart na desktopie i 20 na urządzeniach mobilnych.
-- Pole miasta znalezienia obsługuje także zdarzenia klawiatury i wyszukiwania na urządzeniach mobilnych.
-- Podpowiedzi państw w formularzu rozwijają się automatycznie podczas wpisywania.
-- Filtr kraju znalezienia oraz rzadkości 1–5 gwiazdek.
-- Dodatkowe filtry VIP i GUEST po polu owner (special/guest), niezależne od zwykłych gwiazdek.
-- Państwa świata są dostępne w formularzu przez podpowiedzi; europejski spis treści pozostaje bez zmian.
-- Karta wysuwa się lekko do góry z kieszonki po najechaniu.
-- Oznaczenia wersji na okładce i w albumie zaktualizowane do 5.0.
-- Wyśrodkowanie tekstu w stopkach.
-- Service Worker otrzymał nową wersję cache.
-
-BEZ ZMIAN:
-- Układ europejskiego albumu, kolejność państw, kolekcje GUEST/VIP.
-- Struktura danych, rekordy i polityki RLS w Supabase.
-
-
-============================================================
-8. NOWE MODUŁY — PRZYGOTOWANIE PRZYSZŁYCH FUNKCJI
-============================================================
-
-sounds/
-  Osobny katalog na przyszłą muzykę tła i efekty dźwiękowe.
-  Docelowo planowane podkatalogi music/ i effects/.
-  Na tym etapie nie zawiera aktywnych plików audio.
+fonts/
+  Fonty tablicowe i dodatkowe kroje używane przez CSS/renderery.
 
 plates/
-  Miejsce na przyszły generator graficznych wzorów tablic.
-  Planowane oddzielenie szablonów krajowych, fontów i renderer'a
-  od głównego kodu albumu. Moduł nie jest jeszcze podłączony.
+  Grafiki i zasoby oznaczeń tablic (m.in. symbole UE i PL)
+  oraz materiały związane z prototypami generatora.
 
-friends/
-  Rezerwacja katalogu dla funkcji społecznościowych planowanych
-  na wersję 7.0. Nie zawiera jeszcze aktywnej funkcjonalności.
+reference-plates/
+  Materiały referencyjne tablic. Przed usunięciem plików
+  należy sprawdzić, czy są używane jako wzory lub źródła.
 
-PRYWATNE ZDJĘCIA KART
-  Fotografie rzeczywistych tablic nie mogą trafiać do publicznego
-  repozytorium GitHub ani do publicznego katalogu countries/.
-  Docelowe przechowywanie: prywatny Supabase Storage z politykami
-  dostępu ograniczającymi odczyt do właściciela zdjęcia.
-  Nie tworzyć bucketu ani zmieniać RLS bez osobnego etapu wdrożenia.
+icons/
+  Ikony aplikacji i powiadomień PWA.
 
-IKONA APARATU — PROTOTYP
-  js/album-cards.js renderuje nieaktywną ikonę aparatu na każdej
-  karcie. Jest to wyłącznie placeholder wizualny; nie otwiera plików,
-  nie wysyła zdjęć i nie zapisuje żadnych danych.
+sounds/
+  Katalog rezerwowy na przyszłe dźwięki; pusty katalog
+  nie jest sam w sobie błędem ani powodem do usunięcia.
+
+============================================================
+6. PWA I PUBLIKACJA
+============================================================
+
+manifest.json
+  Nazwa, ikony, adres startowy i tryb wyświetlania PWA.
+
+sw.js
+  Cache aplikacji, aktualizacje, tryb offline i powiadomienia.
+  Po zmianie zasobów należy podnieść CACHE_NAME i sprawdzić
+  APP_SHELL_FILES względem plików rzeczywiście potrzebnych offline.
+
+GitHub Pages
+  Publikacja: https://jjakjamnik.github.io/album-tablic/
+
+============================================================
+7. SUPABASE I GRANICE BEZPIECZEŃSTWA
+============================================================
+
+Supabase Auth i tabela stickers obsługują konta oraz kolekcje.
+Dostęp do rekordów jest ograniczany przez polityki RLS.
+
+Zakres refaktoryzacji:
+- nie zmieniać rekordów użytkowników;
+- nie zmieniać schematu tabel, RLS ani konfiguracji Auth;
+- nie usuwać ani nie przenosić sekretów/konfiguracji;
+- zmiany w logice danych ograniczać do bezpiecznych, sprawdzonych
+  refaktorów bez zmiany formatu danych.
+
+============================================================
+8. ZASADY DALSZEGO PORZĄDKOWANIA
+============================================================
+
+1. Najpierw ustalić rzeczywiste użycie pliku w każdym HTML,
+   CSS, JS, Service Workerze i podglądzie.
+2. Nie usuwać starszej warstwy CSS bez porównania wyglądu.
+3. Nie scalać generatora z rendererem — to różne narzędzia.
+4. Po zmianach sprawdzić składnię JS, odwołania do zasobów,
+   kolejność ładowania, cache PWA i izolację danych kont.
+5. Każdy etap prowadzić w osobnej gałęzi/PR, z możliwością
+   wycofania bez naruszania danych kolekcjonerów.
