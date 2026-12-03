@@ -88,11 +88,32 @@ function createStickerCard(sticker, cardNumber) {
 
     const country = document.createElement("div");
     country.className = "plate-country";
-    country.textContent = sticker.country;
+    // Norwegia używa na tablicy jednoliterowego oznaczenia N.
+    country.textContent = sticker.country === "NO" ? "N" : sticker.country;
 
     const number = document.createElement("div");
     number.className = "plate-number";
-    number.textContent = sticker.plate;
+
+    if (sticker.country === "UZ") {
+        // Kod regionu (np. 01) jest mniejszy, jak na wzorze Uzbekistanu.
+        const uzMatch = String(sticker.plate || "").match(/^(\\d{2})(\\s*)(.+)$/);
+        if (uzMatch) {
+            const region = document.createElement("span");
+            region.className = "plate-region-prefix";
+            region.textContent = uzMatch[1];
+            number.appendChild(region);
+            number.appendChild(document.createTextNode(uzMatch[2]));
+
+            const registration = document.createElement("span");
+            registration.className = "plate-registration-main";
+            registration.textContent = uzMatch[3];
+            number.appendChild(registration);
+        } else {
+            number.textContent = sticker.plate;
+        }
+    } else {
+        number.textContent = sticker.plate;
+    }
 
     // Długie numery (np. z dodatkowym prefiksem) dopasuj do szerokości
     // tablicy, zamiast pozwolić, by ostatnie znaki zostały obcięte.
