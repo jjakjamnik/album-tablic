@@ -152,14 +152,11 @@
     font-display:
         swap;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    GŁÓWNA TABLICA — DOMYŚLNA
    ========================================================= */
-
-.sticker .plate {
+.sticker .plate
+{
 
     position: relative;
     z-index: 5;
@@ -199,14 +196,11 @@
         "Trebuchet MS",
         Arial,
         sans-serif;
-}
-
-
-/* =========================================================
+}/* =========================================================
    WEWNĘTRZNY OBRYS — KAŻDA TABLICA
    ========================================================= */
-
-.sticker .plate::after {
+.sticker .plate::after
+{
 
     content:
         "";
@@ -229,14 +223,11 @@
     z-index:
         20;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    PANEL KRAJU — WSPÓLNY SYSTEM
    ========================================================= */
-
-.sticker .plate .plate-country {
+.sticker .plate .plate-country
+{
 
     position:
         relative;
@@ -317,14 +308,11 @@
     z-index:
         10;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    FLAGA W PANELU
    ========================================================= */
-
-.sticker .plate .plate-country::before {
+.sticker .plate .plate-country::before
+{
 
     content:
         "";
@@ -353,267 +341,183 @@
     background-size:
         contain;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    FLAGI — FLAGCDN
    ========================================================= */
-
-.sticker .plate.plate-pl .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/pl.png");
-}
-
-.sticker .plate.plate-de .plate-country::before {
+.sticker .plate.plate-de .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/de.png");
-}
-
-.sticker .plate.plate-nl .plate-country::before {
+}.sticker .plate.plate-nl .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/nl.png");
-}
-
-.sticker .plate.plate-cz .plate-country::before {
+}.sticker .plate.plate-cz .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/cz.png");
-}
-
-.sticker .plate.plate-dk .plate-country::before {
+}.sticker .plate.plate-dk .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/dk.png");
-}
-
-.sticker .plate.plate-se .plate-country::before {
+}.sticker .plate.plate-se .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/se.png");
-}
-
-.sticker .plate.plate-ua .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/ua.png");
-}
-
-.sticker .plate.plate-by .plate-country::before {
+}.sticker .plate.plate-by .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/by.png");
-}
-
-.sticker .plate.plate-at .plate-country::before {
+}.sticker .plate.plate-at .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/at.png");
-}
-
-.sticker .plate.plate-be .plate-country::before {
+}.sticker .plate.plate-be .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/be.png");
-}
-
-.sticker .plate.plate-bg .plate-country::before {
+}.sticker .plate.plate-bg .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/bg.png");
-}
-
-.sticker .plate.plate-hr .plate-country::before {
+}.sticker .plate.plate-hr .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/hr.png");
-}
-
-.sticker .plate.plate-ee .plate-country::before {
+}.sticker .plate.plate-ee .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/ee.png");
-}
-
-.sticker .plate.plate-fi .plate-country::before {
+}.sticker .plate.plate-fi .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/fi.png");
-}
-
-.sticker .plate.plate-fr .plate-country::before {
+}.sticker .plate.plate-fr .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/fr.png");
-}
-
-.sticker .plate.plate-gr .plate-country::before {
+}.sticker .plate.plate-gr .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/gr.png");
-}
-
-.sticker .plate.plate-es .plate-country::before {
+}.sticker .plate.plate-es .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/es.png");
-}
-
-.sticker .plate.plate-ie .plate-country::before {
+}.sticker .plate.plate-ie .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/ie.png");
-}
-
-.sticker .plate.plate-is .plate-country::before {
+}.sticker .plate.plate-is .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/is.png");
-}
-
-.sticker .plate.plate-lt .plate-country::before {
+}.sticker .plate.plate-lt .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/lt.png");
-}
-
-.sticker .plate.plate-lv .plate-country::before {
+}.sticker .plate.plate-lv .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/lv.png");
-}
-
-.sticker .plate.plate-no .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/no.png");
-}
-
-.sticker .plate.plate-pt .plate-country::before {
+}.sticker .plate.plate-pt .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/pt.png");
-}
-
-.sticker .plate.plate-ro .plate-country::before {
+}.sticker .plate.plate-ro .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/ro.png");
-}
-
-.sticker .plate.plate-sk .plate-country::before {
+}.sticker .plate.plate-sk .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/sk.png");
-}
-
-.sticker .plate.plate-si .plate-country::before {
+}.sticker .plate.plate-si .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/si.png");
-}
-
-.sticker .plate.plate-ch .plate-country::before {
+}.sticker .plate.plate-ch .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/ch.png");
-}
-
-.sticker .plate.plate-hu .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/hu.png");
-}
-
-.sticker .plate.plate-gb .plate-country::before {
+}.sticker .plate.plate-gb .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/gb.png");
-}
-
-.sticker .plate.plate-it .plate-country::before {
+}.sticker .plate.plate-it .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/it.png");
-}
-
-.sticker .plate.plate-xk .plate-country::before {
+}.sticker .plate.plate-xk .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/xk.png");
-}
-
-.sticker .plate.plate-al .plate-country::before {
+}.sticker .plate.plate-al .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/al.png");
-}
-
-.sticker .plate.plate-ba .plate-country::before {
+}.sticker .plate.plate-ba .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/ba.png");
-}
-
-.sticker .plate.plate-me .plate-country::before {
+}.sticker .plate.plate-me .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/me.png");
-}
-
-.sticker .plate.plate-mk .plate-country::before {
+}.sticker .plate.plate-mk .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/mk.png");
-}
-
-.sticker .plate.plate-rs .plate-country::before {
+}.sticker .plate.plate-rs .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/rs.png");
-}
-
-.sticker .plate.plate-md .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/md.png");
-}
-
-.sticker .plate.plate-tr .plate-country::before {
+}.sticker .plate.plate-tr .plate-country::before
+{
     background-image:
         url("https://flagcdn.com/w20/tr.png");
-}
-
-/* BRAKUJĄCE FLAGI PAŃSTW Z ALBUMU */
-
-.sticker .plate.plate-ad .plate-country::before {
+}/* BRAKUJĄCE FLAGI PAŃSTW Z ALBUMU */
+.sticker .plate.plate-ad .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/ad.png");
-}
-
-.sticker .plate.plate-am .plate-country::before {
+}.sticker .plate.plate-am .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/am.png");
-}
-
-.sticker .plate.plate-az .plate-country::before {
+}.sticker .plate.plate-az .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/az.png");
-}
-
-.sticker .plate.plate-cy .plate-country::before {
+}.sticker .plate.plate-cy .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/cy.png");
-}
-
-.sticker .plate.plate-ge .plate-country::before {
+}.sticker .plate.plate-ge .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/ge.png");
-}
-
-.sticker .plate.plate-kz .plate-country::before {
+}.sticker .plate.plate-kz .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/kz.png");
-}
-
-.sticker .plate.plate-li .plate-country::before {
+}.sticker .plate.plate-li .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/li.png");
-}
-
-.sticker .plate.plate-lu .plate-country::before {
+}.sticker .plate.plate-lu .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/lu.png");
-}
-
-.sticker .plate.plate-mt .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/mt.png");
-}
-
-.sticker .plate.plate-mc .plate-country::before {
+}.sticker .plate.plate-mc .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/mc.png");
-}
-
-.sticker .plate.plate-ru .plate-country::before {
+}.sticker .plate.plate-ru .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/ru.png");
-}
-
-.sticker .plate.plate-sm .plate-country::before {
+}.sticker .plate.plate-sm .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/sm.png");
-}
-
-.sticker .plate.plate-va .plate-country::before {
+}.sticker .plate.plate-va .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/va.png");
-}
-
-/* UZBEKISTAN — TYLKO KARTY SPECJALNE */
-
-.sticker .plate.plate-uz .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/uz.png");
-}
+}/* UZBEKISTAN — TYLKO KARTY SPECJALNE */
 /* =========================================================
    🇮🇪 IRLANDIA
    IRL + DIN 1451
    ========================================================= */
-
 /*
    JavaScript nadal używa klasy .plate-ie.
 
@@ -622,17 +526,14 @@
 
    CSS wizualnie zamienia "IE" na "IRL".
 */
-
-
-.sticker .plate.plate-ie .plate-country {
+.sticker .plate.plate-ie .plate-country
+{
 
     font-size:
         0 !important;
 
-}
-
-
-.sticker .plate.plate-ie .plate-country::after {
+}.sticker .plate.plate-ie .plate-country::after
+{
 
     content:
         "IRL";
@@ -663,14 +564,11 @@
     line-height:
         1;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    NUMER TABLICY — DOMYŚLNY
    ========================================================= */
-
-.sticker .plate .plate-number {
+.sticker .plate .plate-number
+{
 
     position:
         relative;
@@ -737,14 +635,11 @@
     z-index:
         10;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    SUBTELNY POŁYSK
    ========================================================= */
-
-.sticker .plate .plate-number::before {
+.sticker .plate .plate-number::before
+{
 
     content:
         "";
@@ -770,15 +665,12 @@
     pointer-events:
         none;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇩🇪 NIEMCY
    FE-SCHRIFT
    ========================================================= */
-
-.sticker .plate.plate-de .plate-number {
+.sticker .plate.plate-de .plate-number
+{
 
     font-family:
         "FE-Schrift",
@@ -791,36 +683,16 @@
     letter-spacing:
         0.6px !important;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇵🇱 POLSKA
    KEEP CALM
    ========================================================= */
-
-.sticker .plate.plate-pl .plate-number {
-
-    font-family:
-        "KeepCalm",
-        Arial,
-        sans-serif !important;
-
-    font-weight:
-        normal !important;
-
-    letter-spacing:
-        0.5px !important;
-
-}
-
-
 /* =========================================================
    🇨🇿 CZECHY
    CZECH LICENSE PLATE
    ========================================================= */
-
-.sticker .plate.plate-cz .plate-number {
+.sticker .plate.plate-cz .plate-number
+{
 
     font-family:
         "CzechLicensePlate",
@@ -842,15 +714,12 @@
     transform:
         translateY(1px);
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇳🇱 HOLANDIA
    KENTEKEN
    ========================================================= */
-
-.sticker .plate.plate-nl {
+.sticker .plate.plate-nl
+{
 
     background:
         linear-gradient(
@@ -863,18 +732,14 @@
     border:
         1px solid rgba(90,75,0,0.70) !important;
 
-}
-
-
-.sticker .plate.plate-nl::after {
+}.sticker .plate.plate-nl::after
+{
 
     border:
         1px solid rgba(90,75,0,0.28) !important;
 
-}
-
-
-.sticker .plate.plate-nl .plate-number {
+}.sticker .plate.plate-nl .plate-number
+{
 
     font-family:
         "Kenteken",
@@ -890,15 +755,12 @@
     letter-spacing:
         0.8px !important;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇸🇪 SZWECJA
    TRATEX
    ========================================================= */
-
-.sticker .plate.plate-se .plate-number {
+.sticker .plate.plate-se .plate-number
+{
 
     font-family:
         "Tratex",
@@ -911,36 +773,16 @@
     letter-spacing:
         0.7px !important;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇺🇦 UKRAINA
    MOTOR4F
    ========================================================= */
-
-.sticker .plate.plate-ua .plate-number {
-
-    font-family:
-        "Motor4F",
-        Arial,
-        sans-serif !important;
-
-    font-weight:
-        normal !important;
-
-    letter-spacing:
-        0.7px !important;
-
-}
-
-
 /* =========================================================
    🇮🇪 IRLANDIA
    DIN 1451
    ========================================================= */
-
-.sticker .plate.plate-ie .plate-number {
+.sticker .plate.plate-ie .plate-number
+{
 
     font-family:
         "DIN1451",
@@ -959,14 +801,11 @@
     padding:
         0 6px !important;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇩🇰 DANIA
    ========================================================= */
-
-.sticker .plate.plate-dk {
+.sticker .plate.plate-dk
+{
 
     border:
         1px solid #c51f2b !important;
@@ -984,10 +823,8 @@
 
         inset 0 1px 0 rgba(255,255,255,0.95);
 
-}
-
-
-.sticker .plate.plate-dk .plate-number {
+}.sticker .plate.plate-dk .plate-number
+{
 
     font-family:
         Arial,
@@ -999,15 +836,12 @@
     letter-spacing:
         0.8px !important;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇧🇪 BELGIA
    BORDOWA OBWÓDKA
    ========================================================= */
-
-.sticker .plate.plate-be {
+.sticker .plate.plate-be
+{
 
     border:
         1px solid #8f2525 !important;
@@ -1025,23 +859,18 @@
 
         inset 0 1px 0 rgba(255,255,255,0.95);
 
-}
-
-
-.sticker .plate.plate-be .plate-number {
+}.sticker .plate.plate-be .plate-number
+{
 
     color:
         #8f2525 !important;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇮🇹 WŁOCHY
    WĄSKIE LITERY — STYL TABLIC WŁOSKICH
    ========================================================= */
-
-.sticker .plate.plate-it .plate-number {
+.sticker .plate.plate-it .plate-number
+{
 
     font-family:
         "Arial Narrow",
@@ -1066,14 +895,10 @@
         scaleX(0.78)
         translateX(1px);
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇫🇷 FRANCJA
    STYL FRANCUSKIEJ TABLICY
    ========================================================= */
-
 /*
    Lewy panel pozostaje taki sam jak w innych krajach:
    flaga Francji + F.
@@ -1084,21 +909,17 @@
    Numer departamentu jest pobierany przez JS
    jako element .plate-department.
 */
-
-
-.sticker .plate.plate-fr {
+.sticker .plate.plate-fr
+{
 
     position:
         relative;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇫🇷 FRANCJA — NUMER TABLICY
    ========================================================= */
-
-.sticker .plate.plate-fr .plate-number {
+.sticker .plate.plate-fr .plate-number
+{
 
     font-family:
         Arial,
@@ -1117,14 +938,11 @@
     padding:
         0 5px !important;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇫🇷 FRANCJA — PRAWY NIEBIESKI PANEL
    ========================================================= */
-
-.sticker .plate.plate-fr .plate-department {
+.sticker .plate.plate-fr .plate-department
+{
 
     position:
         relative;
@@ -1202,14 +1020,11 @@
     z-index:
         10;
 
-}
-
-
-/* =========================================================
+}/* =========================================================
    🇫🇷 FRANCJA — DELIKATNY EFEKT NA NUMERZE
    ========================================================= */
-
-.sticker .plate.plate-fr .plate-department::after {
+.sticker .plate.plate-fr .plate-department::after
+{
 
     content:
         "";
@@ -1252,9 +1067,8 @@
    RESPONSIVE
    ========================================================= */
 
-@media (max-width: 520px) {
-
-    .sticker .plate {
+@media (max-width: 520px) {.sticker .plate
+{
 
         width:
             100% !important;
@@ -1262,10 +1076,8 @@
         height:
             29px !important;
 
-    }
-
-
-    .sticker .plate .plate-country {
+    }.sticker .plate .plate-country
+{
 
         flex-basis:
             22px !important;
@@ -1285,10 +1097,8 @@
         font-size:
             8px !important;
 
-    }
-
-
-    .sticker .plate .plate-country::before {
+    }.sticker .plate .plate-country::before
+{
 
         width:
             12px;
@@ -1299,10 +1109,8 @@
         margin-bottom:
             3px;
 
-    }
-
-
-    .sticker .plate .plate-number {
+    }.sticker .plate .plate-number
+{
 
         font-size:
             12px !important;
@@ -1310,14 +1118,11 @@
         letter-spacing:
             0.7px !important;
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        🇮🇪 IRLANDIA — RESPONSIVE
        ===================================================== */
-
-    .sticker .plate.plate-ie .plate-country::after {
+.sticker .plate.plate-ie .plate-country::after
+{
 
         font-size:
             7px !important;
@@ -1325,10 +1130,8 @@
         letter-spacing:
             0.15px;
 
-    }
-
-
-    .sticker .plate.plate-ie .plate-number {
+    }.sticker .plate.plate-ie .plate-number
+{
 
         font-size:
             13px !important;
@@ -1336,10 +1139,8 @@
         letter-spacing:
             0.7px !important;
 
-    }
-
-
-    .sticker .plate.plate-fr .plate-department {
+    }.sticker .plate.plate-fr .plate-department
+{
 
         flex-basis:
             22px !important;
@@ -1356,10 +1157,8 @@
         font-size:
             11px !important;
 
-    }
-
-
-    .sticker .plate.plate-fr .plate-number {
+    }.sticker .plate.plate-fr .plate-number
+{
 
         font-size:
             11px !important;
@@ -1369,31 +1168,24 @@
 
     }
 
-}
-
-
-
-/* =========================================================
+}/* =========================================================
    V5.0 — REALISTYCZNE TABLICE: POLSKA / NIEMCY / FRANCJA / HOLANDIA
    Zachowujemy dotychczasowe wymiary tablic: 34px / 29px mobile.
    ========================================================= */
-
-.sticker .plate.plate-pl .plate-country,
 .sticker .plate.plate-de .plate-country,
 .sticker .plate.plate-fr .plate-country,
-.sticker .plate.plate-nl .plate-country {
+.sticker .plate.plate-nl .plate-country
+{
     background: linear-gradient(180deg, #06408f 0%, #002b70 100%) !important;
     border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
     color: #ffffff !important;
     font-size: 0 !important;
     padding: 2px 0 !important;
     overflow: visible !important;
-}
-
-.sticker .plate.plate-pl .plate-country::before,
-.sticker .plate.plate-de .plate-country::before,
+}.sticker .plate.plate-de .plate-country::before,
 .sticker .plate.plate-fr .plate-country::before,
-.sticker .plate.plate-nl .plate-country::before {
+.sticker .plate.plate-nl .plate-country::before
+{
     content: "✦";
     display: block;
     width: 17px;
@@ -1417,12 +1209,10 @@
         -3.8px 1.2px 0 #ffdf00,
         -3.8px -1.2px 0 #ffdf00,
         -2px -3.4px 0 #ffdf00;
-}
-
-.sticker .plate.plate-pl .plate-country::after,
-.sticker .plate.plate-de .plate-country::after,
+}.sticker .plate.plate-de .plate-country::after,
 .sticker .plate.plate-fr .plate-country::after,
-.sticker .plate.plate-nl .plate-country::after {
+.sticker .plate.plate-nl .plate-country::after
+{
     display: block;
     margin: 0;
     color: #ffffff;
@@ -1432,46 +1222,28 @@
     letter-spacing: 0;
     line-height: 1;
     text-align: center;
-}
-
-.sticker .plate.plate-pl .plate-country::after { content: "PL"; }
-.sticker .plate.plate-de .plate-country::after { content: "D"; }
-.sticker .plate.plate-fr .plate-country::after { content: "F"; }
-.sticker .plate.plate-nl .plate-country::after { content: "NL"; }
-
-.sticker .plate.plate-pl {
-    background: linear-gradient(180deg, #ffffff 0%, #fbfbfa 48%, #e9e9e7 100%) !important;
-    border: 1px solid #777d82 !important;
-    box-shadow: 0 2px 5px rgba(15,20,17,0.22), inset 0 1px 0 rgba(255,255,255,0.98) !important;
-}
-.sticker .plate.plate-pl .plate-number {
-    font-family: "DIN1451", "Arial Narrow", Arial, sans-serif !important;
-    color: #101010 !important;
-    font-size: 15px !important;
-    font-weight: normal !important;
-    letter-spacing: 0.8px !important;
-    text-shadow: 0 0.25px 0 #111111;
-}
-
-.sticker .plate.plate-de {
+}.sticker .plate.plate-de .plate-country::after
+{ content: "D"; }.sticker .plate.plate-fr .plate-country::after
+{ content: "F"; }.sticker .plate.plate-nl .plate-country::after
+{ content: "NL"; }.sticker .plate.plate-de
+{
     background: linear-gradient(180deg, #ffffff 0%, #fafaf9 50%, #e9e9e7 100%) !important;
     border: 1px solid #777d82 !important;
     box-shadow: 0 2px 5px rgba(15,20,17,0.22), inset 0 1px 0 rgba(255,255,255,0.98) !important;
-}
-.sticker .plate.plate-de .plate-number {
+}.sticker .plate.plate-de .plate-number
+{
     font-family: "FE-Schrift", Arial, sans-serif !important;
     color: #101010 !important;
     font-size: 15px !important;
     font-weight: normal !important;
     letter-spacing: 0.55px !important;
-}
-
-.sticker .plate.plate-fr {
+}.sticker .plate.plate-fr
+{
     background: linear-gradient(180deg, #ffffff 0%, #fafaf9 50%, #e9e9e7 100%) !important;
     border: 1px solid #777d82 !important;
     box-shadow: 0 2px 5px rgba(15,20,17,0.22), inset 0 1px 0 rgba(255,255,255,0.98) !important;
-}
-.sticker .plate.plate-fr .plate-number {
+}.sticker .plate.plate-fr .plate-number
+{
     font-family: Arial, "Helvetica Neue", sans-serif !important;
     color: #101010 !important;
     font-size: 12px !important;
@@ -1479,8 +1251,8 @@
     letter-spacing: 0.75px !important;
     padding-left: 3px !important;
     padding-right: 3px !important;
-}
-.sticker .plate.plate-fr .plate-department {
+}.sticker .plate.plate-fr .plate-department
+{
     flex: 0 0 25px !important;
     width: 25px !important;
     min-width: 25px !important;
@@ -1501,14 +1273,13 @@
     line-height: 1 !important;
     text-align: center !important;
     z-index: 10;
-}
-
-.sticker .plate.plate-nl {
+}.sticker .plate.plate-nl
+{
     background: linear-gradient(180deg, #fff36a 0%, #f7e13d 48%, #e8cf24 100%) !important;
     border: 1px solid #8a7620 !important;
     box-shadow: 0 2px 5px rgba(15,20,17,0.22), inset 0 1px 0 rgba(255,255,255,0.72) !important;
-}
-.sticker .plate.plate-nl .plate-number {
+}.sticker .plate.plate-nl .plate-number
+{
     font-family: "Kenteken", Arial, sans-serif !important;
     color: #101010 !important;
     font-size: 15px !important;
@@ -1516,51 +1287,43 @@
     letter-spacing: 0.75px !important;
 }
 
-@media (max-width: 520px) {
-    .sticker .plate.plate-pl .plate-number,
-    .sticker .plate.plate-de .plate-number,
-    .sticker .plate.plate-nl .plate-number {
+@media (max-width: 520px) {.sticker .plate.plate-de .plate-number,
+.sticker .plate.plate-nl .plate-number
+{
         font-size: 13px !important;
         letter-spacing: 0.55px !important;
-    }
-    .sticker .plate.plate-fr .plate-number {
+    }.sticker .plate.plate-fr .plate-number
+{
         font-size: 10px !important;
         letter-spacing: 0.45px !important;
-    }
-    .sticker .plate.plate-fr .plate-department {
+    }.sticker .plate.plate-fr .plate-department
+{
         flex-basis: 22px !important;
         width: 22px !important;
         min-width: 22px !important;
         max-width: 22px !important;
         font-size: 10px !important;
     }
-}
-
-
-
-/* =========================================================
+}/* =========================================================
    V5.0 — KOREKTA PO PIERWSZYM PODGLĄDZIE
    Przywrócenie flag narodowych i dopracowanie krojów/koloru.
    ========================================================= */
-
 /* Zamiast imitacji gwiazd UE wracają flagi narodowe z FlagCDN.
    Kod kraju pozostaje zwykłym tekstem pod flagą. */
-.sticker .plate.plate-pl .plate-country,
 .sticker .plate.plate-de .plate-country,
 .sticker .plate.plate-fr .plate-country,
-.sticker .plate.plate-nl .plate-country {
+.sticker .plate.plate-nl .plate-country
+{
     font-family: "KeepCalm", Arial, sans-serif !important;
     font-size: 8px !important;
     font-weight: normal !important;
     letter-spacing: 0.1px !important;
     line-height: 1 !important;
     padding: 2px 0 1px !important;
-}
-
-.sticker .plate.plate-pl .plate-country::before,
-.sticker .plate.plate-de .plate-country::before,
+}.sticker .plate.plate-de .plate-country::before,
 .sticker .plate.plate-fr .plate-country::before,
-.sticker .plate.plate-nl .plate-country::before {
+.sticker .plate.plate-nl .plate-country::before
+{
     content: "" !important;
     display: block !important;
     width: 13px !important;
@@ -1571,41 +1334,25 @@
     background-position: center !important;
     background-size: contain !important;
     text-shadow: none !important;
-}
-
-.sticker .plate.plate-pl .plate-country::after,
-.sticker .plate.plate-de .plate-country::after,
+}.sticker .plate.plate-de .plate-country::after,
 .sticker .plate.plate-fr .plate-country::after,
-.sticker .plate.plate-nl .plate-country::after {
+.sticker .plate.plate-nl .plate-country::after
+{
     content: none !important;
     display: none !important;
-}
-
-.sticker .plate.plate-pl .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/pl.png") !important;
-}
-.sticker .plate.plate-de .plate-country::before {
+}.sticker .plate.plate-de .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/de.png") !important;
-}
-.sticker .plate.plate-fr .plate-country::before {
+}.sticker .plate.plate-fr .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/fr.png") !important;
-}
-.sticker .plate.plate-nl .plate-country::before {
+}.sticker .plate.plate-nl .plate-country::before
+{
     background-image: url("https://flagcdn.com/w20/nl.png") !important;
-}
-
-/* POLSKA — prostszy, węższy krój bez geometrycznego wyglądu DIN1451. */
-.sticker .plate.plate-pl .plate-number {
-    font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.65px !important;
-    color: #101010 !important;
-    text-shadow: none !important;
-}
-
+}/* POLSKA — prostszy, węższy krój bez geometrycznego wyglądu DIN1451. */
 /* FRANCJA — spokojniejszy, bardziej zwarty zapis SIV. */
-.sticker .plate.plate-fr .plate-number {
+.sticker .plate.plate-fr .plate-number
+{
     font-family: Arial, "Helvetica Neue", sans-serif !important;
     font-size: 12px !important;
     font-weight: 600 !important;
@@ -1613,10 +1360,9 @@
     padding-left: 3px !important;
     padding-right: 3px !important;
     color: #101010 !important;
-}
-
-/* HOLANDIA — głębszy żółty, lekko wpadający w pomarańcz. */
-.sticker .plate.plate-nl {
+}/* HOLANDIA — głębszy żółty, lekko wpadający w pomarańcz. */
+.sticker .plate.plate-nl
+{
     background: linear-gradient(180deg, #f6d02a 0%, #efbd16 52%, #e3a90d 100%) !important;
     border-color: #8a6410 !important;
     box-shadow:
@@ -1624,40 +1370,31 @@
         inset 0 1px 0 rgba(255,244,190,0.65) !important;
 }
 
-@media (max-width: 520px) {
-    .sticker .plate.plate-pl .plate-number {
-        font-size: 13px !important;
-        letter-spacing: 0.45px !important;
-    }
-    .sticker .plate.plate-fr .plate-number {
+@media (max-width: 520px) {.sticker .plate.plate-fr .plate-number
+{
         font-size: 10px !important;
         letter-spacing: 0.2px !important;
     }
-}
-
-
-/* =========================================================
+}/* =========================================================
    LUKSEMBURG — TEN SAM WZÓR TABLICY CO HOLANDIA
    ========================================================= */
-
-.sticker .plate.plate-lu {
+.sticker .plate.plate-lu
+{
     background: linear-gradient(180deg, #f6d02a 0%, #efbd16 52%, #e3a90d 100%) !important;
     border: 1px solid #8a6410 !important;
     border-color: #8a6410 !important;
     box-shadow:
         0 2px 5px rgba(15,20,17,0.22),
         inset 0 1px 0 rgba(255,244,190,0.65) !important;
-}
-
-.sticker .plate.plate-lu .plate-number {
+}.sticker .plate.plate-lu .plate-number
+{
     font-family: "Kenteken", Arial, sans-serif !important;
     color: #101010 !important;
     font-size: 15px !important;
     font-weight: normal !important;
     letter-spacing: 0.75px !important;
-}
-
-.sticker .plate.plate-lu .plate-country {
+}.sticker .plate.plate-lu .plate-country
+{
     background: linear-gradient(180deg, #06408f 0%, #002b70 100%) !important;
     border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
     color: #ffffff !important;
@@ -1667,9 +1404,8 @@
     letter-spacing: 0.1px !important;
     line-height: 1 !important;
     padding: 2px 0 1px !important;
-}
-
-.sticker .plate.plate-lu .plate-country::before {
+}.sticker .plate.plate-lu .plate-country::before
+{
     content: "" !important;
     display: block !important;
     width: 13px !important;
@@ -1680,233 +1416,110 @@
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: contain !important;
-}
-
-.sticker .plate.plate-lu .plate-country::after {
+}.sticker .plate.plate-lu .plate-country::after
+{
     content: none !important;
     display: none !important;
 }
 
-@media (max-width: 520px) {
-    .sticker .plate.plate-lu .plate-number {
+@media (max-width: 520px) {.sticker .plate.plate-lu .plate-number
+{
         font-size: 13px !important;
         letter-spacing: 0.55px !important;
     }
-}
-
-
-/* =========================================================
+}/* =========================================================
    FIX — TABLICA NIE MOŻE KURCZYĆ SIĘ W UKŁADZIE FLEX
    Zachowujemy dotychczasową wysokość: 34px / 29px mobile.
    ========================================================= */
-
-.sticker .plate {
+.sticker .plate
+{
     flex: 0 0 34px !important;
     min-height: 34px !important;
 }
 
-@media (max-width: 520px) {
-    .sticker .plate {
+@media (max-width: 520px) {.sticker .plate
+{
         flex-basis: 29px !important;
         min-height: 29px !important;
     }
-}
-
-
-/* =========================================================
+}/* =========================================================
    ROZMIAR NUMERÓW — WSPÓLNY STANDARD
    Wszystkie kraje: 20px; Francja: 18px.
    Reguły obowiązują również na telefonach.
    ========================================================= */
-.sticker .plate .plate-number {
+.sticker .plate .plate-number
+{
     font-size: 20px !important;
-}
-.sticker .plate.plate-fr .plate-number {
+}.sticker .plate.plate-fr .plate-number
+{
     font-size: 18px !important;
-}
-
-/* =========================================================
+}/* =========================================================
    UKRAINA — NIEBIESKI PAS W KOLORZE WSPÓŁCZESNYCH TABLIC UA
    ========================================================= */
-.sticker .plate.plate-ua .plate-country {
-    background: linear-gradient(180deg, #0878bd 0%, #0065a8 50%, #00528f 100%) !important;
-    border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
-}
-
 /* =========================================================
    BIAŁORUŚ — NIEBIESKIE POLE KODU KRAJU, BIAŁY NAPIS BY
    ========================================================= */
-.sticker .plate.plate-by .plate-country {
+.sticker .plate.plate-by .plate-country
+{
     background: linear-gradient(180deg, #0878bd 0%, #0065a8 50%, #00528f 100%) !important;
     color: #000000 !important;
     border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
-}
-
-
-/* =========================================================
+}/* =========================================================
    ROZMIARY NUMERÓW — WYMUSZENIE DLA KRAJÓW Z OSOBNYMI REGUŁAMI
    PL i DE: 20px. NL i LU: 18px. Dotyczy też telefonów.
    ========================================================= */
-.sticker .plate.plate-pl .plate-number,
-.sticker .plate.plate-de .plate-number {
+.sticker .plate.plate-de .plate-number
+{
     font-size: 20px !important;
-}
-
-.sticker .plate.plate-nl .plate-number,
-.sticker .plate.plate-lu .plate-number {
+}.sticker .plate.plate-nl .plate-number,
+.sticker .plate.plate-lu .plate-number
+{
     font-size: 18px !important;
-}
-
-/* BIAŁORUŚ — biały panel kodu kraju i czarny napis BY.
+}/* BIAŁORUŚ — biały panel kodu kraju i czarny napis BY.
    Niebieski panel pozostaje wyłącznie na tablicy Ukrainy. */
-.sticker .plate.plate-by .plate-country {
+.sticker .plate.plate-by .plate-country
+{
     background: linear-gradient(180deg, #ffffff 0%, #fafaf8 45%, #eeeeeb 100%) !important;
     background-color: #ffffff !important;
     color: #000000 !important;
     border-right: 1px solid rgba(25, 25, 25, 0.32) !important;
-}
-
-
-/* =========================================================
+}/* =========================================================
    FINALNE DOPRACOWANIE TABLIC — POLSKA / NIEMCY / UZBEKISTAN
    ========================================================= */
-
 /* Niemcy — numer 18px, również na telefonach. */
-.sticker .plate.plate-de .plate-number {
+.sticker .plate.plate-de .plate-number
+{
     font-size: 18px !important;
-}
-
-/* Polska — symbol gwiazd UE zamiast flagi narodowej. */
-.sticker .plate.plate-pl .plate-country::before {
-    background-image: url("../plates/eu-stars.svg") !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: contain !important;
-}
-
+}/* Polska — symbol gwiazd UE zamiast flagi narodowej. */
 /* Uzbekistan — biały panel z prawej strony, czarny kod i flaga.
    Numer przesuwamy na lewo, panel kraju na prawo. */
-.sticker .plate.plate-uz .plate-country {
-    order: 2 !important;
-    background: linear-gradient(180deg, #ffffff 0%, #fafaf8 45%, #eeeeeb 100%) !important;
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    border-right: none !important;
-    border-left: 1px solid rgba(25, 25, 25, 0.32) !important;
-}
-
-.sticker .plate.plate-uz .plate-number {
-    order: 1 !important;
-}
-
 /* Wszystkie tablice na kartach — o 5% węższe, wyśrodkowane. */
-.sticker .plate {
+.sticker .plate
+{
     width: 95% !important;
     max-width: 95% !important;
     margin-left: auto !important;
     margin-right: auto !important;
-}
-
-/* Polska — większy, złoty wieniec gwiazd UE i złoty kod PL. */
-.sticker .plate.plate-pl .plate-country {
-    color: #d6b24c !important;
-}
-
-.sticker .plate.plate-pl .plate-country::before {
-    width: 18px !important;
-    height: 18px !important;
-    flex: 0 0 18px !important;
-    margin: 0 auto 1px !important;
-    background-size: 18px 18px !important;
-}
-
-
+}/* Polska — większy, złoty wieniec gwiazd UE i złoty kod PL. */
 /* POLSKA — delikatnie mniejszy symbol UE i biały kod PL. */
-.sticker .plate.plate-pl .plate-country {
-    color: #ffffff !important;
-}
-
-.sticker .plate.plate-pl .plate-country::before {
-    width: 16px !important;
-    height: 16px !important;
-    flex: 0 0 16px !important;
-    background-size: 16px 16px !important;
-}
-
-
 /* POLSKA — delikatne opuszczenie napisu rejestracyjnego. */
-.sticker .plate.plate-pl .plate-number {
-    position: relative !important;
-    top: 1.5px !important;
-}
-
-
 /* UZBEKISTAN — kod regionu mniejszy, główny numer krojem zbliżonym do wzoru. */
-.sticker .plate.plate-uz .plate-number {
-    font-family: "DIN1451", Arial, sans-serif !important;
-    font-size: 20px !important;
-    font-weight: normal !important;
-    letter-spacing: 0.65px !important;
-    color: #101010 !important;
-    text-shadow: none !important;
-    white-space: pre !important;
-}
 
-.sticker .plate.plate-uz .plate-region-prefix {
-    display: inline-block;
-    font-size: 11px !important;
-    line-height: 1 !important;
-    vertical-align: baseline;
-    margin-right: 1px;
-}
-
-.sticker .plate.plate-uz .plate-registration-main {
-    display: inline-block;
-    font-size: 20px !important;
-    line-height: 1 !important;
-}
 
 @media (max-width: 520px) {
-    .sticker .plate.plate-uz .plate-number,
-    .sticker .plate.plate-uz .plate-registration-main {
-        font-size: 20px !important;
-    }
-    .sticker .plate.plate-uz .plate-region-prefix {
-        font-size: 11px !important;
-    }
-}
-
-
-/* UZBEKISTAN — test lokalnego kroju tablicowego.
+}/* UZBEKISTAN — test lokalnego kroju tablicowego.
    CzechLicensePlate jest dołączony do projektu, więc wygląd nie zależy
    od fontów zainstalowanych na telefonie ani od systemowych zamienników. */
-.sticker .plate.plate-uz .plate-number,
-.sticker .plate.plate-uz .plate-registration-main {
-    font-family: "CzechLicensePlate", "DIN1451", Arial, sans-serif !important;
-    font-weight: normal !important;
-    letter-spacing: 0.35px !important;
-    color: #101010 !important;
-    text-shadow: none !important;
-}
-
-.sticker .plate.plate-uz .plate-region-prefix {
-    font-family: "CzechLicensePlate", "DIN1451", Arial, sans-serif !important;
-    font-weight: normal !important;
-    letter-spacing: 0.1px !important;
-}
-
-
 /* Dłuższe międzynarodowe oznaczenia na niebieskim polu tablicy. */
-.sticker .plate .plate-country.plate-country-sign-long {
+.sticker .plate .plate-country.plate-country-sign-long
+{
     font-size: 7px !important;
     letter-spacing: -0.25px !important;
     white-space: nowrap !important;
-}
-
-
-/* WŁOCHY — prawy panel prowincji/roku.
+}/* WŁOCHY — prawy panel prowincji/roku.
    Wspólna definicja działa również w podglądzie kolekcji znajomych. */
-.sticker .plate.plate-it .plate-it-province-year {
+.sticker .plate.plate-it .plate-it-province-year
+{
     flex: 0 0 20px !important;
     width: 20px !important;
     min-width: 20px !important;
@@ -1919,8 +1532,8 @@
     z-index: 10 !important;
 }
 
-@media (max-width: 520px) {
-    .sticker .plate.plate-it .plate-it-province-year {
+@media (max-width: 520px) {.sticker .plate.plate-it .plate-it-province-year
+{
         flex-basis: 18px !important;
         width: 18px !important;
         min-width: 18px !important;
