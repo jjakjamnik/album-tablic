@@ -66,7 +66,7 @@ test("loadProfiles deduplicates IDs and returns profile rows", async () => {
   const result = await communityData.loadProfiles(client, ["friend-a", "friend-a", "friend-b"], "user_id,username");
 
   assert.deepEqual(result, expected);
-  assert.deepEqual(calls, [
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
     ["from", "account_profiles"],
     ["select", "user_id,username"],
     ["in", "user_id", ["friend-a", "friend-b"]]
