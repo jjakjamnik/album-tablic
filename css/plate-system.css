@@ -17,3 +17,50 @@
 .plate .plate-country-mark--eu {
     background-image: url("../plates/eu-stars.svg");
 }
+
+
+/* Panele skonfigurowane: jedna kontrolowana kolumna oznaczeń, bez starych pseudo-elementów. */
+.sticker .plate.plate-config-managed .plate-country,
+.plate.plate-config-managed .plate-country {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    padding: 1px 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    line-height: 1 !important;
+}
+.sticker .plate.plate-config-managed .plate-country.plate-eu-strip::before,
+.sticker .plate.plate-config-managed .plate-country.plate-eu-strip::after,
+.plate.plate-config-managed .plate-country::before,
+.plate.plate-config-managed .plate-country::after {
+    content: none !important;
+    display: none !important;
+}
+.plate .plate-country-mark {
+    display: block;
+    flex: 0 0 auto;
+    margin: 0 auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+}
+.plate .plate-country-mark--eu {
+    background-image: url("../plates/eu-stars.svg");
+}
+.plate .plate-country-code {
+    display: block;
+    flex: 0 0 auto;
+    max-width: 100%;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+}

@@ -135,20 +135,20 @@
             const globalDefaults = global.PlateSystem && global.PlateSystem.defaults;
             const globalZones = globalDefaults && globalDefaults.zones;
             const globalPanel = globalDefaults && globalDefaults.panel;
-            if (panel.mark) {
+            const marks = panel.marks || (panel.mark ? [panel.mark] : []);
+            const mobileMark = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+            marks.slice().reverse().forEach(function (markConfig) {
                 const mark = global.document.createElement("span");
                 mark.className = "plate-country-mark";
-                if (panel.mark.kind === "eu") {
-                    mark.classList.add("plate-country-mark--eu");
-                }
-                if (panel.mark.src) {
-                    setImportant(mark, "background-image", 'url("' + panel.mark.src + '")');
-                }
-                const mobileMark = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
-                setImportant(mark, "width", (mobileMark && panel.mark.mobileWidth ? panel.mark.mobileWidth : (panel.mark.width || 13)) + "px");
-                setImportant(mark, "height", (mobileMark && panel.mark.mobileHeight ? panel.mark.mobileHeight : (panel.mark.height || 9)) + "px");
+                if (markConfig.kind === "eu") mark.classList.add("plate-country-mark--eu");
+                if (markConfig.src) setImportant(mark, "background-image", 'url("' + markConfig.src + '")');
+                const markWidth = mobileMark && markConfig.mobileWidth ? markConfig.mobileWidth : (markConfig.width || 13);
+                const markHeight = mobileMark && markConfig.mobileHeight ? markConfig.mobileHeight : (markConfig.height || 9);
+                setImportant(mark, "width", markWidth + "px");
+                setImportant(mark, "height", markHeight + "px");
+                setImportant(mark, "flex", "0 0 " + markHeight + "px");
                 country.insertBefore(mark, country.firstChild);
-            }
+            });
             const isRight = panel.side === "right";
             const desktopWidth = panel.width || (globalZones && globalZones.leftPanelWidth) || 25;
             const mobileWidth = panel.mobileWidth || (globalZones && globalZones.mobileLeftPanelWidth) || desktopWidth;
@@ -296,7 +296,14 @@
             country.classList.add("plate-eu-strip");
         }
 
-        country.textContent = sign;
+        if (config) {
+            const codeLabel = document.createElement("span");
+            codeLabel.className = "plate-country-code";
+            codeLabel.textContent = sign;
+            country.appendChild(codeLabel);
+        } else {
+            country.textContent = sign;
+        }
         if (sign.length >= 3) country.classList.add("plate-country-sign-long");
 
         const number = document.createElement("div");
