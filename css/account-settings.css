@@ -301,79 +301,8 @@ body.account-settings-open { overflow: hidden; }
 
 
 /* Uporządkowany nagłówek albumu na telefonach */
-@media (max-width: 750px) {
-    .country-header.album-v3-header {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas: "heading account" "back account";
-        align-items: center;
-        gap: 12px 10px;
-        min-height: 0;
-        padding: 23px 20px 19px;
-    }
-    .country-header.album-v3-header > div:first-child { grid-area: heading; min-width: 0; }
-    .country-header.album-v3-header > .country-back {
-        grid-area: back;
-        justify-self: start;
-        min-height: 34px;
-        padding: 0 11px;
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-    .country-header.album-v3-header > .album-auth-controls {
-        grid-area: account;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        justify-content: center;
-        gap: 8px;
-        min-width: 0;
-        max-width: 48vw;
-    }
-    .country-header.album-v3-header > .album-auth-controls[hidden] { display: none !important; }
-    .country-header.album-v3-header .account-identity-row {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-end;
-        gap: 5px;
-        width: auto;
-        max-width: 100%;
-        margin: 0;
-    }
-    .country-header.album-v3-header .account-avatar-small,
-    .country-header.album-v3-header .account-avatar-placeholder,
-    .country-header.album-v3-header .account-settings-trigger {
-        width: 31px;
-        height: 31px;
-        flex-basis: 31px;
-    }
-    .country-header.album-v3-header .account-settings-trigger { font-size: 18px; }
-    .country-header.album-v3-header .logged-in-username {
-        max-width: 28vw;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        font-size: 10px;
-    }
-    .country-header.album-v3-header .account-home-country { font-size: 13px; }
-    .country-header.album-v3-header #album-logout-button {
-        min-height: 33px;
-        padding: 5px 9px;
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-    .country-header.album-v3-header .country-title { font-size: clamp(24px, 7vw, 32px); line-height: 1.1; }
-    .country-header.album-v3-header .album-subtitle { margin-top: 6px; font-size: 7px; letter-spacing: 1.2px; }
-    .country-header.album-v3-header::after { display: none; }
-}
-@media (max-width: 380px) {
-    .country-header.album-v3-header { padding-left: 15px; padding-right: 15px; }
-    .country-header.album-v3-header .account-identity-row { gap: 4px; }
-    .country-header.album-v3-header .account-avatar-small,
-    .country-header.album-v3-header .account-avatar-placeholder,
-    .country-header.album-v3-header .account-settings-trigger { width: 28px; height: 28px; flex-basis: 28px; }
-    .country-header.album-v3-header .logged-in-username { max-width: 24vw; }
-}
+
+
 
 
 /* =========================================================
@@ -603,6 +532,7 @@ html[data-album-theme="dark"] .album-frontmatter-page .album-page-footer {
     }
     .album-v3-header .album-header-nav { justify-content: flex-start; }
 }
+/* Aktualny układ mobilny nagłówka z osobną nawigacją i kontrolami konta. */
 @media (max-width: 750px) {
     .country-header.album-v3-header {
         display: grid;
