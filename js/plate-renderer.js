@@ -137,7 +137,7 @@
             const globalPanel = globalDefaults && globalDefaults.panel;
             const marks = panel.marks || (panel.mark ? [panel.mark] : []);
             const mobileMark = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
-            marks.forEach(function (markConfig) {
+            marks.slice().reverse().forEach(function (markConfig) {
                 const mark = global.document.createElement("span");
                 mark.className = "plate-country-mark";
                 if (markConfig.kind === "eu") mark.classList.add("plate-country-mark--eu");
