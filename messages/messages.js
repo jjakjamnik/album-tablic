@@ -13,8 +13,9 @@ async function counts(){
  badge("chat-unread",chat);badge("mail-unread",mail);badge("total-unread",rows.length);
 }
 async function loadFriends(){
- const connections=await window.AlbumCommunityData.loadAcceptedConnections(client,user.id);
- const ids=window.AlbumCommunityData.otherUserIds(connections,user.id);
+ const result=await window.AlbumCommunityData.acceptedConnectionsQuery(client,user.id);
+ if(result.error)throw result.error;
+ const ids=window.AlbumCommunityData.otherUserIds(result.data,user.id);
  friends=await window.AlbumCommunityData.loadProfiles(client,ids,"user_id,username");
  renderFriends();
 }
