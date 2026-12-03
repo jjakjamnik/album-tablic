@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.0-moldova-panel-width";
+const CACHE_NAME = "album-tablic-v16.1-uk-country-code-gb";
 
 const APP_SHELL_FILES = [
     "./",
