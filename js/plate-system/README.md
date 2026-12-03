@@ -18,9 +18,9 @@ Numer jest dopasowywany do rzeczywistej szerokości białego pola po wyrenderowa
 
 ## Dodawanie lub poprawianie kraju
 
-Dodaj plik `countries/<kod ISO>/plate.js` i zarejestruj konfigurację przez `window.PlateSystem.register("XX", {...})`. Wpisz tam panel, położenie panelu, znacznik (flaga lub gwiazdy UE), krój pisma, rozmiar, odstępy, kolor oraz ramkę. Nie dopisuj wyjątków kraju na końcu wspólnego CSS.
+Dodaj plik `countries/<kod ISO>/plate.js` i zarejestruj konfigurację przez `window.PlateSystem.register("XX", {...})`. Wpisz tam lewy lub prawy panel, znacznik (flaga lub gwiazdy UE), krój pisma, rozmiar, odstępy, kolor, ramkę i ewentualny `layout.rightPanel` dla dodatków. Dla tablic z prefiksem regionu użyj `layout.kind: "region-prefix"`. Nie dopisuj wyjątków kraju na końcu wspólnego CSS.
 
-Konfiguracje oznaczone `status: "approved"` są przeniesione z dotychczasowych ustawień zaakceptowanych wzorów. Pozostałe kraje nadal korzystają z obecnych reguł i będą migrowane osobno po zatwierdzaniu.
+Konfiguracje oznaczone `status: "approved"` są przeniesione z dotychczasowych ustawień zaakceptowanych wzorów. Zatwierdzone kraje nie mają już indywidualnych reguł w `plates.css` ani `plates-redesign-v2.css`. Pozostałe kraje nadal korzystają z dotychczasowych reguł i będą migrowane osobno po zatwierdzaniu.
 
 ## Konfiguracje przeniesione w pierwszym etapie
 
