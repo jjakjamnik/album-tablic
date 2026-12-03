@@ -630,3 +630,96 @@ html[data-album-theme] body.help-page :is(.help-hero>p,.help-section p,.help-sec
 html[data-album-theme] body.scanner-page :is(p,.muted,.crop-hint) {
   color:var(--type-b) !important;
 }
+
+
+/* =========================================================
+   BETA 1.0 — MOTYW RÓŻOWY / CUKIERKOWY
+   Opcjonalna paleta; nie zmienia kolorów samych tablic.
+   ========================================================= */
+html[data-album-theme="pink"] {
+  color-scheme: light;
+  --type-a:#552b43;
+  --type-b:#8c6178;
+  --type-c:#bd5688;
+  --pink-bg:#fff0f6;
+  --pink-surface:#fff8fb;
+  --pink-panel:#ffe4ef;
+  --pink-border:#e9a9c5;
+  --pink-accent:#d85b98;
+  --pink-accent-dark:#a93e76;
+  --pink-shadow:rgba(151,65,108,.16);
+}
+html[data-album-theme="pink"] body {
+  color:#552b43 !important;
+  background:
+    radial-gradient(ellipse at 12% 0%,#ffe1ef 0%,transparent 42%),
+    radial-gradient(ellipse at 95% 100%,#f8d7e8 0%,transparent 38%),
+    linear-gradient(145deg,#fff5f9,#f8e5ee 55%,#f4dce8) !important;
+}
+html[data-album-theme="pink"] body :is(h1,h2,h3,h4,.brand,.hero h1,.panel h2,.thread-head,.collection-heading-row h2,.album-page-title,.album-toc-heading) {
+  color:#743451 !important;
+}
+html[data-album-theme="pink"] body :is(p,label,small,.muted,.empty,.status,.rowtext small,.album-subtitle,.album-page-subtitle,.album-page-footer,.help-section p,.help-section li) {
+  color:#875d73 !important;
+}
+html[data-album-theme="pink"] body :is(.eyebrow,.tag,.section-label,.album-page-code,.country-title,.logged-in-username) {
+  color:#b4487d !important;
+}
+html[data-album-theme="pink"] body :is(.hero,.panel,.collection-panel,.help-shell,.scanner,.thread,.friends) {
+  background:linear-gradient(145deg,#fffafd,#ffeaf3) !important;
+  border-color:#e9b4ca !important;
+  box-shadow:0 8px 24px var(--pink-shadow) !important;
+}
+html[data-album-theme="pink"] body :is(input,textarea,select) {
+  color:#552b43 !important;
+  background:#fffafd !important;
+  border:1px solid #e6b0c7 !important;
+}
+html[data-album-theme="pink"] body :is(button,input[type="button"],input[type="submit"],.back,.action,.send,.friend,.tab,.country-back,#album-logout-button,.help-footer a,.friend-gallery-pagination button,.row-actions button,.scanner-actions a,.cover-auth-button) {
+  color:#fff !important;
+  background:linear-gradient(180deg,#ec8fba,#ce5d94) !important;
+  border:1px solid #bd4d85 !important;
+  border-radius:9px !important;
+  box-shadow:0 3px 8px rgba(170,65,119,.2) !important;
+}
+html[data-album-theme="pink"] body :is(button,.back,.action,.send,.friend,.tab,.country-back):hover:not(:disabled) {
+  filter:brightness(1.05) saturate(1.08);
+}
+html[data-album-theme="pink"] body[data-page-type="album"] .album {
+  color:#553348 !important;
+  background:linear-gradient(135deg,#fff8fb,#fceaf2 52%,#f4dce8) !important;
+}
+html[data-album-theme="pink"] body[data-page-type="album"] .album main,
+html[data-album-theme="pink"] body[data-page-type="album"] .album-page {
+  background-color:#fff5f9 !important;
+}
+html[data-album-theme="pink"] body.community-page,
+html[data-album-theme="pink"] body.messages-page,
+html[data-album-theme="pink"] body.help-page,
+html[data-album-theme="pink"] body.scanner-page {
+  background:linear-gradient(145deg,#fff2f7,#f8e1ec) !important;
+}
+html[data-album-theme="pink"] body.community-page .stat,
+html[data-album-theme="pink"] body.community-page .notice,
+html[data-album-theme="pink"] body.messages-page .messages,
+html[data-album-theme="pink"] body.messages-page .compose,
+html[data-album-theme="pink"] body.help-page .help-section details,
+html[data-album-theme="pink"] body.help-page .rarity-list>div,
+html[data-album-theme="pink"] body.help-page .special-cards article {
+  color:#63364e !important;
+  background:#fff8fb !important;
+  border-color:#edbfd3 !important;
+}
+html[data-album-theme="pink"] body .account-settings-dialog {
+  color:#63364e !important;
+  background:linear-gradient(155deg,#fff8fb,#f8dfeb 75%) !important;
+  border-color:#e6a9c5 !important;
+}
+html[data-album-theme="pink"] body .account-settings-dialog :is(h2,h3,label,span,p,small) {
+  color:#79435e !important;
+}
+html[data-album-theme="pink"] body .account-settings-dialog :is(input,select) {
+  color:#552b43 !important;
+  background:#fffafd !important;
+  border-color:#e6b0c7 !important;
+}
