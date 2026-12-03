@@ -73,7 +73,7 @@ css/account-settings.css
   Ustawienia konta i modal profilu.
 
 css/theme-global.css
-  Wspólne reguły motywów dla stron aplikacji. Ładowany
+  Wspólne tokeny palety i reguły motywów dla stron aplikacji. Ładowany
   w widokach index, album, friends, messages, help i scan.
 
 css/help.css

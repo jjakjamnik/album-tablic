@@ -14,6 +14,7 @@ Wykonane bezpieczne porządki:
 - dodano arkusze aktywnych widoków do cache PWA i podniesiono wersję cache;
 - przeniesiono wspólny renderer do `js/plate-system/renderer.js`, obok rejestru i konfiguracji krajów;
 - ujednolicono warstwy CSS tablic w albumie i widoku kolekcji znajomego;
+- wprowadzono wspólne tokeny palety dla społeczności i prywatnych wiadomości, bez zmiany użytych wartości kolorów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
 - odświeżono mapę projektu oraz dokumentację społeczności, generatora i zasobów referencyjnych.
 
@@ -95,7 +96,7 @@ Funkcje Supabase i migracje zostały potraktowane jako obszar tylko do odczytu.
 
 1. Stopniowa migracja reguł krajowych z dwóch starszych arkuszy do konfiguracji `plate-system/countries/<kod>/plate.js`.
 2. Wizualne porównanie tablic w albumie i społeczności na telefonie oraz komputerze.
-3. Dalsza standaryzacja tokenów kolorów, typografii, formularzy i przycisków w głównych arkuszach.
+3. Dalsza standaryzacja tokenów kolorów, typografii, formularzy i przycisków w głównych arkuszach (pozostałe widoki).
 4. Przegląd poszczególnych funkcji danych pod kątem możliwych uproszczeń — wyłącznie tam, gdzie można wykazać równoważność zachowania.
 5. Potwierdzenie publikacji GitHub Pages po stronie środowiska wdrożeniowego.
 
