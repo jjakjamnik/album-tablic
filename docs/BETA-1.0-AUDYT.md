@@ -19,7 +19,8 @@ Wykonane bezpieczne porządki:
 - rozszerzono automatyczny audyt o składnię skryptów inline i wykrywanie stylów osadzonych w HTML;
 - podłączono wcześniej nieużywany `js/community-data.js` do widoku społeczności i wiadomości, eliminując lokalne powtórzenia zapytań zaakceptowanych relacji, mapowania identyfikatorów i pobierania profili;
 - dodano testy Node.js dla wspólnych helperów społeczności i uruchamianie ich w GitHub Actions (w tym osobny test domyślnego zapytania używanego przez wiadomości);
-- wprowadzono wspólne tokeny palety dla społeczności i prywatnych wiadomości, bez zmiany użytych wartości kolorów;
+- wprowadzono 52 wspólne tokeny palety dla społeczności i prywatnych wiadomości; wszystkie 52 są używane, nie ma brakujących ani osieroconych tokenów, a `friends.css` i `messages.css` nie zawierają już bezpośrednich literałów kolorów (hex, RGB ani nazwanych);
+- podniesiono cache PWA do `album-tablic-v16.12-community-palette-tokens` po centralizacji kolorów;
 - usunięto z ekranu logowania niepotrzebne arkusze kart i tablic;
 - usunięto potwierdzone powtórzenia reguł przycisków motywów, nadpisane mobilne reguły typografii tablic i przestarzały układ mobilnego nagłówka;
 - podniesiono cache PWA do `album-tablic-v16.10-css-duplicate-cleanup` po zmianach arkuszy CSS;

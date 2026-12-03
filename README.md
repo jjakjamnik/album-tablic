@@ -77,7 +77,7 @@ jego wpływ i wycofać go bez naruszania danych kolekcjonerów.
 ### Porządkowanie widoków — etap audytu
 - Style społeczności, wiadomości i skanera zostały wydzielone z HTML do osobnych arkuszy CSS.
 - Style podglądu generatora również mają osobny arkusz.
-- Paleta społeczności i wiadomości korzysta ze wspólnych tokenów w `theme-global.css`.
+- Paleta społeczności i wiadomości korzysta z 52 wspólnych tokenów w `theme-global.css`; arkusze `friends.css` i `messages.css` nie zawierają już bezpośrednich literałów kolorów.
 - Nowe arkusze aktywnych widoków zostały dodane do cache PWA.
 - Mapa projektu została odświeżona, aby odzwierciedlała aktywne moduły społeczności i generatora.
 - Podłączono `js/community-data.js` jako wspólną warstwę zapytań i mapowania znajomych w społeczności oraz wiadomościach; testy helperów uruchamia GitHub Actions.
