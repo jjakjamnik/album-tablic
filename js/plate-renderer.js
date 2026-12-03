@@ -27,12 +27,6 @@
         "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
     ]);
 
-    const COUNTRY_LAYOUTS = Object.freeze({
-        UZ: "uzbekistan",
-        IT: "italy-right-strip",
-        FR: "department-right"
-    });
-
     function setImportant(element, property, value) {
         if (value !== undefined && value !== null && value !== "") {
             element.style.setProperty(property, String(value), "important");
@@ -311,18 +305,37 @@
         plate.appendChild(country);
         plate.appendChild(number);
 
-        if (COUNTRY_LAYOUTS[countryCode] === "italy-right-strip") {
-            const provinceYear = document.createElement("div");
-            provinceYear.className = "plate-it-province-year";
-            provinceYear.setAttribute("aria-hidden", "true");
-            plate.appendChild(provinceYear);
-        }
-
-        if (COUNTRY_LAYOUTS[countryCode] === "department-right" && sticker.department) {
-            const department = document.createElement("div");
-            department.className = "plate-department";
-            department.textContent = sticker.department;
-            plate.appendChild(department);
+        if (layout && layout.rightPanel) {
+            const rightConfig = layout.rightPanel;
+            const rightContent = rightConfig.field ? sticker[rightConfig.field] : rightConfig.content;
+            if (rightConfig.always || (rightContent !== undefined && rightContent !== null && String(rightContent) !== "")) {
+                const rightPanel = document.createElement("div");
+                rightPanel.className = rightConfig.className || "plate-right-panel";
+                if (rightContent !== undefined && rightContent !== null) {
+                    rightPanel.textContent = String(rightContent);
+                }
+                rightPanel.setAttribute("aria-hidden", rightConfig.ariaHidden ? "true" : "false");
+                const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+                const panelWidth = mobile && rightConfig.mobileWidth ? rightConfig.mobileWidth : rightConfig.width;
+                if (panelWidth) {
+                    setImportant(rightPanel, "flex", "0 0 " + panelWidth + "px");
+                    setImportant(rightPanel, "width", panelWidth + "px");
+                    setImportant(rightPanel, "min-width", panelWidth + "px");
+                    setImportant(rightPanel, "max-width", panelWidth + "px");
+                }
+                setImportant(rightPanel, "background", rightConfig.background);
+                setImportant(rightPanel, "color", rightConfig.color);
+                setImportant(rightPanel, "border-left", rightConfig.borderLeft);
+                setImportant(rightPanel, "font-family", rightConfig.fontFamily);
+                setImportant(rightPanel, "font-size", (mobile && rightConfig.mobileFontSize ? rightConfig.mobileFontSize : rightConfig.fontSize) + "px");
+                setImportant(rightPanel, "font-weight", rightConfig.fontWeight);
+                setImportant(rightPanel, "text-align", rightConfig.textAlign || "center");
+                setImportant(rightPanel, "display", "flex");
+                setImportant(rightPanel, "align-items", "center");
+                setImportant(rightPanel, "justify-content", "center");
+                setImportant(rightPanel, "box-sizing", "border-box");
+                plate.appendChild(rightPanel);
+            }
         }
 
         if (plateText.length > 8) {
