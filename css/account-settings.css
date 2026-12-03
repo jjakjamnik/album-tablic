@@ -786,3 +786,15 @@ html[data-album-theme="dark"] .album-v3-header .album-auth-controls button {
   .country-header.album-v3-header { padding-left: 10px !important; padding-right: 10px !important; }
   .country-header.album-v3-header .logged-in-username { max-width: 48vw !important; }
 }
+
+
+/* Akcent ustawień konta dopasowany do motywu cukierkowego. */
+html[data-album-theme="pink"] .account-settings-trigger {
+  color:#fff;
+  background:linear-gradient(145deg,#ed9bc0,#c95b91);
+  border-color:#bd4d85;
+}
+html[data-album-theme="pink"] .account-settings-avatar-small,
+html[data-album-theme="pink"] .account-settings-avatar-preview {
+  border-color:#e58ab4;
+}

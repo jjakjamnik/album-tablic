@@ -53,3 +53,22 @@ Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako str
 
 ## Publikacja
 https://jjakjamnik.github.io/album-tablic/
+
+
+## Beta 1.0 — porządkowanie architektury
+
+Prace porządkowe są prowadzone na osobnej gałęzi `refactor/beta-1.0-cleanup`.
+Zmiany są dzielone na małe zakresy, aby można było prześledzić ich wpływ i wycofać
+konkretny etap bez naruszania danych kolekcjonerów.
+
+### Motywy aplikacji
+- Jasny, ciemny, nocny i automatyczny pozostają dostępne.
+- Dodano opcjonalny motyw **Różowy — cukierkowy**.
+- Motyw jest wybierany w Ustawieniach konta i zapamiętywany na koncie tak jak pozostałe.
+- Kolory samych tablic rejestracyjnych nie są zmieniane przez motywy.
+
+### Zakres bezpieczeństwa refaktoryzacji
+- Nie zmieniamy rekordów, tabel, polityk RLS ani konfiguracji uwierzytelniania Supabase.
+- Przenoszenie plików wymaga równoczesnej aktualizacji odwołań HTML, CSS, JS i Service Workera.
+- Pliki uznane za nieużywane muszą być sprawdzone pod kątem odwołań dynamicznych, PWA i widoków społeczności.
+- Każdy etap powinien przejść kontrolę składni, odwołań do zasobów i testy funkcjonalne przed scaleniem.

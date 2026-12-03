@@ -5,20 +5,6 @@
     display: none !important;
 }
 
-.plate .plate-country-mark {
-    display: block;
-    flex: 0 0 auto;
-    margin: 0 auto 2px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    pointer-events: none;
-}
-.plate .plate-country-mark--eu {
-    background-image: url("../plates/eu-stars.svg");
-}
-
-
 /* Panele skonfigurowane: jedna kontrolowana kolumna oznaczeń, bez starych pseudo-elementów. */
 .sticker .plate.plate-config-managed .plate-country,
 .plate.plate-config-managed .plate-country {
