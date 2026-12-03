@@ -1875,3 +1875,21 @@
         font-size: 11px !important;
     }
 }
+
+
+/* UZBEKISTAN — krój zbliżony do oryginalnej tablicy:
+   mocniejszy, zwarty i lekko skondensowany. */
+.sticker .plate.plate-uz .plate-number,
+.sticker .plate.plate-uz .plate-registration-main {
+    font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.25px !important;
+    font-stretch: condensed !important;
+    color: #101010 !important;
+}
+
+.sticker .plate.plate-uz .plate-region-prefix {
+    font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1px !important;
+}
