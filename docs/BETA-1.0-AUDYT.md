@@ -112,7 +112,7 @@ Nie usuwano modułów, danych krajowych, fontów ani materiałów referencyjnych
 
 ## 8. Uzupełnienie inwentaryzacji — 04.12.2026
 
-- Repozytorium przed integracją wspólnego modułu zawierało 166 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 62 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic. Integracja dodaje test społeczności i podpina istniejący moduł danych.
+- Repozytorium po integracji zawiera 167 plików śledzonych w drzewie Git (w tym 18 znaczników `.gitkeep`), 7 stron HTML, 63 pliki JavaScript, 15 arkuszy CSS i 12 konfiguracji wyglądu tablic.
 - Wszystkie 7 stron HTML nie zawiera już atrybutów `style` ani bloków `<style>`; nawigacja powrotna skanera korzysta z `css/scan.css`.
 - Audyt GitHub Actions sprawdza składnię zewnętrznych plików JS i skryptów inline w HTML. Nie zastępuje testów przeglądarkowych ani end-to-end.
 - Inwentaryzacja selektorów wykazała pozostałe reguły typografii dla GB, CH i TR w starszych arkuszach. Zostały udokumentowane jako prace migracyjne, a nie usunięte bez porównania renderingu.
