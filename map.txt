@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.8
+Aktualizacja: 04.12.2026 — etap Beta 1.1.9
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -19,22 +19,22 @@ album.html
 
 friends/index.html
   Aktywny widok społeczności: profile, znajomi i podgląd
-  kolekcji. Korzysta ze wspólnego renderera tablic i css/friends.css.
+  kolekcji. Korzysta ze wspólnego renderera tablic i css/pages/friends.css.
 
 messages/index.html
-  Widok prywatnych wiadomości; logika w messages/messages.js, style w css/messages.css.
+  Widok prywatnych wiadomości; logika w messages/messages.js, style w css/pages/messages.css.
 
 help.html
   Pomoc i instrukcja aplikacji.
 
 scan.html
   Widok skanera tablic. Korzysta z js/scanner/plate-scanner.js,
-  css/scan.css oraz biblioteki Tesseract.js ładowanej z CDN.
+  css/pages/scan.css oraz biblioteki Tesseract.js ładowanej z CDN.
 
 plate-generator-preview.html
   Samodzielny podgląd generatora tablic. Ładuje
   js/plate-generator/engine.js, glyphs-pl.js i countries/pl.js.
-  Style podglądu są w css/plate-generator-preview.css.
+  Style podglądu są w css/pages/plate-generator-preview.css.
   To narzędzie podglądowe, odrębne od renderera kart albumu.
 
 ============================================================
@@ -63,10 +63,10 @@ css/plate-system.css
 css/paper.css
   Tekstury i efekty papieru albumowego.
 
-css/album.css
+css/pages/album.css
   Dodatkowe style widoku albumu.
 
-css/index.css
+css/pages/index.css
   Okładka i ekran logowania.
 
 css/account-settings.css
@@ -76,20 +76,23 @@ css/theme-global.css
   Wspólne tokeny palety i reguły motywów dla stron aplikacji. Ładowany
   w widokach index, album, friends, messages, help i scan.
 
-css/help.css
+css/pages/help.css
   Style strony pomocy.
 
-css/friends.css
+css/pages/friends.css
   Wydzielone style strony społeczności (wcześniej inline w friends/index.html).
 
-css/messages.css
+css/pages/messages.css
   Wydzielone style strony wiadomości (wcześniej inline w messages/index.html).
 
-css/scan.css
+css/pages/scan.css
   Wydzielone style strony skanera (wcześniej inline w scan.html).
 
-css/plate-generator-preview.css
+css/pages/plate-generator-preview.css
   Style samodzielnego podglądu generatora (wcześniej inline w HTML).
+
+css/pages/README.md
+  Opis arkuszy stron i zasad zachowania kaskady.
 
 Uwaga:
   Kolejność linków CSS w HTML ma znaczenie. Nie scalać ani nie
