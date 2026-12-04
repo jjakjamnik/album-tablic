@@ -1,7 +1,7 @@
 /* =========================================================
    ALBUM TABLIC — WSPÓLNY RENDERER TABLIC REJESTRACYJNYCH
    Struktura: panel lewy | białe pole numeru | panel prawy.
-   Wygląd zatwierdzonych krajów pochodzi z PlateSystem/countries.
+   Wspólny panel kraju + krajowe ustawienia numeru pochodzą z PlateSystem.
    ========================================================= */
 
 (function (global) {
@@ -262,6 +262,19 @@
             setImportant(panel, "max-width", width + "px");
             const code = plate.dataset.countryCode || "";
             const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
+            if (config && config.layout && config.layout.rightPanel) {
+                const rightConfig = config.layout.rightPanel;
+                const rightPanel = plate.querySelector("." + rightConfig.className);
+                if (rightPanel) {
+                    const rightWidth = mobile && rightConfig.mobileWidth ? rightConfig.mobileWidth : rightConfig.width;
+                    if (rightWidth) {
+                        setImportant(rightPanel, "flex", "0 0 " + rightWidth + "px");
+                        setImportant(rightPanel, "width", rightWidth + "px");
+                        setImportant(rightPanel, "min-width", rightWidth + "px");
+                        setImportant(rightPanel, "max-width", rightWidth + "px");
+                    }
+                }
+            }
             scheduleNumberFit(plate, number, config);
         });
     }
