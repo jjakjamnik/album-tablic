@@ -7,7 +7,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const context = { window: {} };
-const source = fs.readFileSync(path.join(__dirname, "../js/community-data.js"), "utf8");
+const source = fs.readFileSync(path.join(__dirname, "../js/community/community-data.js"), "utf8");
 vm.runInNewContext(source, context);
 const communityData = context.window.AlbumCommunityData;
 
