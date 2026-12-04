@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.31-beta11-plate-frame-by-uz";
+const CACHE_NAME = "album-tablic-v16.32-beta11-redeploy-by-uz";
 
 const APP_SHELL_FILES = [
     "./",
