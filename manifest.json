@@ -15,9 +15,16 @@
   "orientation": "any",
   "icons": [
     {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "src": "./icons/app-icon.jpg",
       "sizes": "1024x1024",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ],
   "shortcuts": [
@@ -27,9 +34,9 @@
       "url": "./album.html",
       "icons": [
         {
-          "src": "./icons/app-icon.jpg",
-          "sizes": "1024x1024",
-          "type": "image/jpeg"
+          "src": "./icons/app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
         }
       ]
     }

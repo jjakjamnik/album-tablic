@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.37-home-auth-theme";
+const CACHE_NAME = "album-tablic-v16.38-premium-launch-screen";
 
 const APP_SHELL_FILES = [
     "./",
@@ -16,6 +16,8 @@ const APP_SHELL_FILES = [
     "./messages/index.html",
     "./messages/messages.js",
     "./manifest.json",
+    "./css/pages/launch-screen.css?v=1.0",
+    "./icons/app-icon.svg",
     "./css/base/style.css",
     "./css/pages/index.css",
     "./css/components/paper.css",

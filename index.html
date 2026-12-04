@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/jpeg" href="./icons/app-icon.jpg">
+    <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
     <link rel="apple-touch-icon" href="./icons/app-icon.jpg">
 
     <title>Album Tablic – Europejska Kolekcja</title>
@@ -23,11 +23,13 @@
     <link rel="stylesheet" href="./css/base/theme-global.css?v=8.7">
     <link rel="stylesheet" href="./css/base/theme-system.css?v=1.1">
     <link rel="stylesheet" href="./css/base/album-design-system.css?v=0.2">
+    <link rel="stylesheet" href="./css/pages/launch-screen.css?v=1.0">
 </head>
 
 <body class="album-index">
     <div class="album-loading-screen" id="album-loading-screen" role="status" aria-live="polite">
         <div class="album-loading-content">
+            <img class="album-loading-logo" src="./icons/app-icon.svg" alt="" width="184" height="184" fetchpriority="high">
             <div class="album-loading-name">ALBUM TABLIC</div>
             <div class="album-loading-edition">EUROPEJSKA KOLEKCJA</div>
             <p class="album-loading-message">Przygotowujemy Twoją kolekcję…</p>
