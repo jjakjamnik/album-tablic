@@ -1,5 +1,5 @@
 ALBUM TABLIC — MAPA PROJEKTU
-BETA 1.0 — INWENTARYZACJA ARCHITEKTURY
+BETA 1.0 — MAPA PROJEKTU / PLAN BETA 1.1
 Aktualizacja: 04.12.2026
 
 ============================================================
@@ -238,7 +238,10 @@ sw.js
   Cache aplikacji, aktualizacje, tryb offline i powiadomienia.
   Po zmianie zasobów należy podnieść CACHE_NAME i sprawdzić
   APP_SHELL_FILES względem plików rzeczywiście potrzebnych offline.
-  Aktualny cache: album-tablic-v16.12-community-palette-tokens.
+  Aktualny cache: album-tablic-v16.14-beta-footer-badge.
+
+Szczegółowa inwentaryzacja i plan bezpiecznej reorganizacji Beta 1.1:
+  docs/BETA-1.1-INWENTARYZACJA.md
 
 GitHub Pages
   Publikacja: https://jjakjamnik.github.io/album-tablic/
