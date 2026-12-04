@@ -48,9 +48,9 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | `css/pages/album.css` | Układ głównego albumu | Przeniesiono do `css/pages/` w Beta 1.1.9 |
 | `css/components/paper.css` | Papier, strony i efekty albumu | Przeniesiono do `css/components/` w Beta 1.1.10 |
 | `css/components/stickers.css` | Karty kolekcjonerskie i kieszonki | Przeniesiono do `css/components/` w Beta 1.1.10 |
-| `plates.css` | Bazowa/starsza warstwa tablic i fontów | Zachować; nie usuwać bez migracji i testów wizualnych |
-| `plates-redesign-v2.css` | Warstwa redesignu tablic | Zachować; kolejność nadpisywania ma znaczenie |
-| `plate-system.css` | Style wspólnego systemu renderowania tablic | Zachować; używany w albumie i społeczności |
+| `css/plates/plates.css` | Bazowa/starsza warstwa tablic i fontów | Przeniesiono do `css/plates/` w Beta 1.1.11; zachować jako warstwę |
+| `css/plates/plates-redesign-v2.css` | Warstwa redesignu tablic | Przeniesiono do `css/plates/` w Beta 1.1.11; kolejność nadpisywania ma znaczenie |
+| `css/plates/plate-system.css` | Style wspólnego systemu renderowania tablic | Przeniesiono do `css/plates/` w Beta 1.1.11; używany w albumie i społeczności |
 | `css/components/account-settings.css` | Modal i ustawienia konta | Przeniesiono do `css/components/` w Beta 1.1.10 |
 | `theme-global.css` | Tokeny i wspólne reguły motywów | Zostawić jako wspólny arkusz |
 | `css/pages/help.css` | Strona pomocy | Przeniesiono do `css/pages/` w Beta 1.1.9 |
