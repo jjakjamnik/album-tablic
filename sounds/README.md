@@ -1,10 +1,12 @@
 # Dźwięki aplikacji
 
-Katalog zawiera oryginalny system audio Albumu Tablic.
+System audio jest aktywny na stronie głównej, w albumie, społeczności, wiadomościach, skanerze i FAQ.
 
-- `effects/` — krótkie efekty interfejsu i przewracania kart.
-- `music/` — nastrojowa, generowana lokalnie pętla jazzowa.
+- `effects/` — syntetyczne kliknięcia oraz szelest przewracanej strony/karty.
+- `music/` — autorska, spokojna kompozycja jazzowa generowana lokalnie.
 
-Muzyka i efekty są syntezowane przez Web Audio API w `js/shared/sound-manager.js`; nie pobierają zewnętrznych próbek ani nie wymagają połączenia z usługą audio. Odtwarzanie rozpoczyna się dopiero po pierwszej interakcji użytkownika, zgodnie z ograniczeniami przeglądarek.
+Dźwięk powstaje w przeglądarce przez Web Audio API — bez zewnętrznych nagrań, pobierania próbek i połączenia z usługą audio. Przeglądarki mobilne wymagają pierwszego dotknięcia ekranu lub klawisza, zanim zezwolą na odtwarzanie.
 
-Ustawienia głośności i włączania muzyki/efektów są zapisywane lokalnie na urządzeniu.
+Na Androidzie/iOS system może wstrzymać audio po przejściu aplikacji do tła lub zablokowaniu ekranu. Po powrocie do aplikacji system próbuje wznowić odtwarzanie. Zachowanie w tle nadal zależy od przeglądarki i systemu.
+
+Przycisk `♫` otwiera ustawienia muzyki, efektów i ich głośności. Preferencje są zapisywane lokalnie na urządzeniu.
