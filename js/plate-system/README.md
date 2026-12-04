@@ -34,4 +34,4 @@ Nie dodawaj reguł `.plate-XX .plate-country` ani wyjątków panelu do starszych
 - Białoruś: flaga i kod BY na jasnym polu tablicy, bez niebieskiego panelu; kod jest czarny.
 - Wielka Brytania i Turcja: w panelu używają oznaczenia gwiazd UE zamiast flagi narodowej.
 - Uzbekistan: zachowany jasny panel po prawej stronie tablicy; kod UZ jest czarny.
-- Szwajcaria: bez lewego niebieskiego panelu.
+- Szwajcaria: po lewej sama flaga narodowa na przezroczystym polu, bez kodu CH i bez niebieskiego tła.
