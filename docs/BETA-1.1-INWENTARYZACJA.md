@@ -311,22 +311,22 @@ Wszystkie poniższe pliki są klasycznymi skryptami danych, a nie niezależnymi 
 | `js/country-data/uzbekistan.js` | Kody uzbeckie i funkcja rozpoznawania miasta | Zostawić w `js/country-data/` |
 | `js/country-data/wielkabrytania.js` | Kody brytyjskie | Zostawić w `js/country-data/` |
 
-### CSS — `css/`
+### CSS — warstwy i style stron
 
 Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery można wykonać dopiero po zamrożeniu i zapisaniu kolejności ładowania na każdej stronie.
 
 - `css/account-settings.css` — ustawienia konta; kandydat: `components/`.
-- `css/album.css` — układ albumu; kandydat: `pages/`.
-- `css/friends.css` — społeczność; kandydat: `pages/`.
-- `css/help.css` — pomoc; kandydat: `pages/`.
-- `css/index.css` — okładka i logowanie; kandydat: `pages/`.
-- `css/messages.css` — wiadomości; kandydat: `pages/`.
+- `css/pages/album.css` — układ albumu; przeniesiono do `css/pages/` w Beta 1.1.9.
+- `css/pages/friends.css` — społeczność; przeniesiono do `css/pages/` w Beta 1.1.9.
+- `css/pages/help.css` — pomoc; przeniesiono do `css/pages/` w Beta 1.1.9.
+- `css/pages/index.css` — okładka i logowanie; przeniesiono do `css/pages/` w Beta 1.1.9.
+- `css/pages/messages.css` — wiadomości; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/paper.css` — papier i animacja stron; kandydat: `components/`.
-- `css/plate-generator-preview.css` — generator preview; kandydat: `pages/` lub `plates/generator/`.
+- `css/pages/plate-generator-preview.css` — generator preview; przeniesiono do `css/pages/` w Beta 1.1.9 lub `plates/generator/`.
 - `css/plate-system.css` — system tablic; kandydat: `plates/`.
 - `css/plates-redesign-v2.css` — redesign tablic; kandydat: `plates/`; zachować jako warstwę.
 - `css/plates.css` — baza tablic; kandydat: `plates/`; zachować jako warstwę.
-- `css/scan.css` — skaner; kandydat: `pages/`.
+- `css/pages/scan.css` — skaner; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/stickers.css` — karty i kieszonki; kandydat: `components/`.
 - `css/style.css` — wspólna baza; pozostawić jako arkusz bazowy.
 - `css/theme-global.css` — tokeny i motywy; pozostawić jako arkusz globalny.
