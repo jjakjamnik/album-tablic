@@ -233,404 +233,6 @@
 
 
 /* =========================================================
-   PANEL KRAJU — WSPÓLNY SYSTEM
-   ========================================================= */
-
-.sticker .plate .plate-country {
-
-    position:
-        relative;
-
-    display:
-        flex !important;
-
-    flex-direction:
-        column !important;
-
-    align-items:
-        center !important;
-
-    justify-content:
-        center !important;
-
-    flex:
-        0 0 25px !important;
-
-    width:
-        25px !important;
-
-    min-width:
-        25px !important;
-
-    max-width:
-        25px !important;
-
-    height:
-        100% !important;
-
-    margin:
-        0 !important;
-
-    padding:
-        2px 0 1px !important;
-
-    box-sizing:
-        border-box !important;
-
-    background:
-        linear-gradient(
-            180deg,
-            #193b70 0%,
-            #12305c 48%,
-            #0d2549 100%
-        ) !important;
-
-    color:
-        #ffffff !important;
-
-    border:
-        none !important;
-
-    border-right:
-        1px solid rgba(0,0,0,0.30) !important;
-
-    font-family:
-        "KeepCalm",
-        Arial,
-        sans-serif !important;
-
-    font-size:
-        9px !important;
-
-    font-weight:
-        normal !important;
-
-    letter-spacing:
-        0.2px !important;
-
-    line-height:
-        1 !important;
-
-    text-align:
-        center !important;
-
-    z-index:
-        10;
-
-}
-
-
-/* =========================================================
-   FLAGA W PANELU
-   ========================================================= */
-
-.sticker .plate .plate-country::before {
-
-    content:
-        "";
-
-    display:
-        block;
-
-    width:
-        13px;
-
-    height:
-        8px;
-
-    margin:
-        0 0 3px 0;
-
-    flex:
-        0 0 auto;
-
-    background-repeat:
-        no-repeat;
-
-    background-position:
-        center;
-
-    background-size:
-        contain;
-
-}/* =========================================================
-   FLAGI — FLAGCDN
-   ========================================================= */
-
-
-.sticker .plate.plate-de .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/de.png");
-}
-
-.sticker .plate.plate-nl .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/nl.png");
-}
-
-.sticker .plate.plate-cz .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/cz.png");
-}
-
-.sticker .plate.plate-dk .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/dk.png");
-}
-
-.sticker .plate.plate-se .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/se.png");
-}
-
-.sticker .plate.plate-by .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/by.png");
-}
-
-.sticker .plate.plate-at .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/at.png");
-}
-
-.sticker .plate.plate-be .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/be.png");
-}
-
-.sticker .plate.plate-bg .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/bg.png");
-}
-
-.sticker .plate.plate-hr .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/hr.png");
-}
-
-.sticker .plate.plate-ee .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/ee.png");
-}
-
-.sticker .plate.plate-fi .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/fi.png");
-}
-
-.sticker .plate.plate-fr .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/fr.png");
-}
-
-.sticker .plate.plate-gr .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/gr.png");
-}
-
-.sticker .plate.plate-es .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/es.png");
-}
-
-.sticker .plate.plate-ie .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/ie.png");
-}
-
-.sticker .plate.plate-is .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/is.png");
-}
-
-.sticker .plate.plate-lt .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/lt.png");
-}
-
-.sticker .plate.plate-lv .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/lv.png");
-}
-
-.sticker .plate.plate-pt .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/pt.png");
-}
-
-.sticker .plate.plate-ro .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/ro.png");
-}
-
-.sticker .plate.plate-sk .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/sk.png");
-}
-
-.sticker .plate.plate-si .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/si.png");
-}
-
-.sticker .plate.plate-ch .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/ch.png");
-}
-
-.sticker .plate.plate-gb .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/gb.png");
-}
-
-.sticker .plate.plate-it .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/it.png");
-}
-
-.sticker .plate.plate-xk .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/xk.png");
-}
-
-.sticker .plate.plate-al .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/al.png");
-}
-
-.sticker .plate.plate-ba .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/ba.png");
-}
-
-.sticker .plate.plate-me .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/me.png");
-}
-
-.sticker .plate.plate-mk .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/mk.png");
-}
-
-.sticker .plate.plate-rs .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/rs.png");
-}
-
-.sticker .plate.plate-tr .plate-country::before {
-    background-image:
-        url("https://flagcdn.com/w20/tr.png");
-}
-
-/* BRAKUJĄCE FLAGI PAŃSTW Z ALBUMU */
-
-.sticker .plate.plate-ad .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/ad.png");
-}
-
-.sticker .plate.plate-am .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/am.png");
-}
-
-.sticker .plate.plate-az .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/az.png");
-}
-
-.sticker .plate.plate-cy .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/cy.png");
-}
-
-.sticker .plate.plate-ge .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/ge.png");
-}
-
-.sticker .plate.plate-kz .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/kz.png");
-}
-
-.sticker .plate.plate-li .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/li.png");
-}
-
-.sticker .plate.plate-lu .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/lu.png");
-}
-
-.sticker .plate.plate-mc .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/mc.png");
-}
-
-.sticker .plate.plate-ru .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/ru.png");
-}
-
-.sticker .plate.plate-sm .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/sm.png");
-}
-
-.sticker .plate.plate-va .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/va.png");
-}/* UZBEKISTAN — TYLKO KARTY SPECJALNE */
-
-/* =========================================================
-   🇮🇪 IRLANDIA
-   IRL + DIN 1451
-   ========================================================= */
-
-/*
-   JavaScript nadal używa klasy .plate-ie.
-
-   Nie zmieniamy mechaniki JS.
-   Nie zmieniamy skrótu w JavaScript.
-
-   CSS wizualnie zamienia "IE" na "IRL".
-*/
-
-
-.sticker .plate.plate-ie .plate-country {
-
-    font-size:
-        0 !important;
-
-}
-
-
-.sticker .plate.plate-ie .plate-country::after {
-
-    content:
-        "IRL";
-
-    display:
-        block;
-
-    margin:
-        0;
-
-    color:
-        #ffffff;
-
-    font-family:
-        "KeepCalm",
-        Arial,
-        sans-serif;
-
-    font-size:
-        8px;
-
-    font-weight:
-        normal;
-
-    letter-spacing:
-        0.2px;
-
-    line-height:
-        1;
-
-}
-
-
-/* =========================================================
    NUMER TABLICY — DOMYŚLNY
    ========================================================= */
 
@@ -1195,43 +797,6 @@
     }
 
 
-    .sticker .plate .plate-country {
-
-        flex-basis:
-            22px !important;
-
-        width:
-            22px !important;
-
-        min-width:
-            22px !important;
-
-        max-width:
-            22px !important;
-
-        padding:
-            2px 0 1px !important;
-
-        font-size:
-            8px !important;
-
-    }
-
-
-    .sticker .plate .plate-country::before {
-
-        width:
-            12px;
-
-        height:
-            7px;
-
-        margin-bottom:
-            3px;
-
-    }
-
-
     .sticker .plate .plate-number {
 
         font-size:
@@ -1239,21 +804,6 @@
 
         letter-spacing:
             0.7px !important;
-
-    }
-
-
-    /* =====================================================
-       🇮🇪 IRLANDIA — RESPONSIVE
-       ===================================================== */
-
-    .sticker .plate.plate-ie .plate-country::after {
-
-        font-size:
-            7px !important;
-
-        letter-spacing:
-            0.15px;
 
     }
 
@@ -1299,64 +849,7 @@
 
     }
 
-}/* =========================================================
-   V5.0 — REALISTYCZNE TABLICE: POLSKA / NIEMCY / FRANCJA / HOLANDIA
-   Zachowujemy dotychczasowe wymiary tablic: 34px / 29px mobile.
-   ========================================================= */
-
-.sticker .plate.plate-de .plate-country,
-.sticker .plate.plate-fr .plate-country,
-.sticker .plate.plate-nl .plate-country {
-    background: linear-gradient(180deg, #06408f 0%, #002b70 100%) !important;
-    border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
-    color: #ffffff !important;
-    font-size: 0 !important;
-    padding: 2px 0 !important;
-    overflow: visible !important;
 }
-.sticker .plate.plate-de .plate-country::before,
-.sticker .plate.plate-fr .plate-country::before,
-.sticker .plate.plate-nl .plate-country::before {
-    content: "✦";
-    display: block;
-    width: 17px;
-    height: 13px;
-    flex: 0 0 13px;
-    margin: 0 auto 2px;
-    background: none !important;
-    color: #ffdf00;
-    font-family: Arial, sans-serif;
-    font-size: 5px;
-    line-height: 13px;
-    text-align: center;
-    text-shadow:
-        0 -4px 0 #ffdf00,
-        2px -3.4px 0 #ffdf00,
-        3.8px -1.2px 0 #ffdf00,
-        3.8px 1.2px 0 #ffdf00,
-        2px 3.4px 0 #ffdf00,
-        0 4px 0 #ffdf00,
-        -2px 3.4px 0 #ffdf00,
-        -3.8px 1.2px 0 #ffdf00,
-        -3.8px -1.2px 0 #ffdf00,
-        -2px -3.4px 0 #ffdf00;
-}
-.sticker .plate.plate-de .plate-country::after,
-.sticker .plate.plate-fr .plate-country::after,
-.sticker .plate.plate-nl .plate-country::after {
-    display: block;
-    margin: 0;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1;
-    text-align: center;
-}
-.sticker .plate.plate-de .plate-country::after { content: "D"; }
-.sticker .plate.plate-fr .plate-country::after { content: "F"; }
-.sticker .plate.plate-nl .plate-country::after { content: "NL"; }
 
 .sticker .plate.plate-de {
     background: linear-gradient(180deg, #ffffff 0%, #fafaf9 50%, #e9e9e7 100%) !important;
@@ -1438,51 +931,6 @@
         max-width: 22px !important;
         font-size: 10px !important;
     }
-}/* =========================================================
-   V5.0 — KOREKTA PO PIERWSZYM PODGLĄDZIE
-   Przywrócenie flag narodowych i dopracowanie krojów/koloru.
-   ========================================================= */
-/* Zamiast imitacji gwiazd UE wracają flagi narodowe z FlagCDN.
-   Kod kraju pozostaje zwykłym tekstem pod flagą. */
-
-.sticker .plate.plate-de .plate-country,
-.sticker .plate.plate-fr .plate-country,
-.sticker .plate.plate-nl .plate-country {
-    font-family: "KeepCalm", Arial, sans-serif !important;
-    font-size: 8px !important;
-    font-weight: normal !important;
-    letter-spacing: 0.1px !important;
-    line-height: 1 !important;
-    padding: 2px 0 1px !important;
-}
-.sticker .plate.plate-de .plate-country::before,
-.sticker .plate.plate-fr .plate-country::before,
-.sticker .plate.plate-nl .plate-country::before {
-    content: "" !important;
-    display: block !important;
-    width: 13px !important;
-    height: 8px !important;
-    flex: 0 0 8px !important;
-    margin: 0 0 3px 0 !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: contain !important;
-    text-shadow: none !important;
-}
-.sticker .plate.plate-de .plate-country::after,
-.sticker .plate.plate-fr .plate-country::after,
-.sticker .plate.plate-nl .plate-country::after {
-    content: none !important;
-    display: none !important;
-}
-.sticker .plate.plate-de .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/de.png") !important;
-}
-.sticker .plate.plate-fr .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/fr.png") !important;
-}
-.sticker .plate.plate-nl .plate-country::before {
-    background-image: url("https://flagcdn.com/w20/nl.png") !important;
 }/* FRANCJA — spokojniejszy, bardziej zwarty zapis SIV. */
 .sticker .plate.plate-fr .plate-number {
     font-family: Arial, "Helvetica Neue", sans-serif !important;
@@ -1532,36 +980,6 @@
     letter-spacing: 0.75px !important;
 }
 
-.sticker .plate.plate-lu .plate-country {
-    background: linear-gradient(180deg, #06408f 0%, #002b70 100%) !important;
-    border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
-    color: #ffffff !important;
-    font-family: "KeepCalm", Arial, sans-serif !important;
-    font-size: 8px !important;
-    font-weight: normal !important;
-    letter-spacing: 0.1px !important;
-    line-height: 1 !important;
-    padding: 2px 0 1px !important;
-}
-
-.sticker .plate.plate-lu .plate-country::before {
-    content: "" !important;
-    display: block !important;
-    width: 13px !important;
-    height: 8px !important;
-    flex: 0 0 8px !important;
-    margin: 0 0 3px 0 !important;
-    background-image: url("https://flagcdn.com/w20/lu.png") !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: contain !important;
-}
-
-.sticker .plate.plate-lu .plate-country::after {
-    content: none !important;
-    display: none !important;
-}
-
 @media (max-width: 520px) {
     .sticker .plate.plate-lu .plate-number {
         font-size: 13px !important;
@@ -1599,13 +1017,6 @@
 .sticker .plate.plate-fr .plate-number {
     font-size: 18px !important;
 }/* =========================================================
-   BIAŁORUŚ — NIEBIESKIE POLE KODU KRAJU, BIAŁY NAPIS BY
-   ========================================================= */
-.sticker .plate.plate-by .plate-country {
-    background: linear-gradient(180deg, #0878bd 0%, #0065a8 50%, #00528f 100%) !important;
-    color: #000000 !important;
-    border-right: 1px solid rgba(0, 0, 0, 0.32) !important;
-}/* =========================================================
    ROZMIARY NUMERÓW — WYMUSZENIE DLA KRAJÓW Z OSOBNYMI REGUŁAMI
    PL i DE: 20px. NL i LU: 18px. Dotyczy też telefonów.
    ========================================================= */
@@ -1617,15 +1028,6 @@
 .sticker .plate.plate-nl .plate-number,
 .sticker .plate.plate-lu .plate-number {
     font-size: 18px !important;
-}
-
-/* BIAŁORUŚ — biały panel kodu kraju i czarny napis BY.
-   Niebieski panel pozostaje wyłącznie na tablicy Ukrainy. */
-.sticker .plate.plate-by .plate-country {
-    background: linear-gradient(180deg, #ffffff 0%, #fafaf8 45%, #eeeeeb 100%) !important;
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    border-right: 1px solid rgba(25, 25, 25, 0.32) !important;
 }
 
 
@@ -1647,11 +1049,6 @@
     max-width: 95% !important;
     margin-left: auto !important;
     margin-right: auto !important;
-}/* Dłuższe międzynarodowe oznaczenia na niebieskim polu tablicy. */
-.sticker .plate .plate-country.plate-country-sign-long {
-    font-size: 7px !important;
-    letter-spacing: -0.25px !important;
-    white-space: nowrap !important;
 }
 
 
@@ -1677,10 +1074,4 @@
         min-width: 18px !important;
         max-width: 18px !important;
     }
-}
-
-
-/* Wspólny, wyraźniejszy odstęp między flagą a kodem w starszych tablicach. */
-.sticker .plate .plate-country::before {
-    margin-bottom: 5px !important;
 }
