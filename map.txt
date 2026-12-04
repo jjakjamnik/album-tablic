@@ -251,7 +251,10 @@ assets/assets/reference-plates/
   należy sprawdzić, czy są używane jako wzory lub źródła.
 
 icons/
-  Ikony aplikacji i powiadomień PWA.
+  Ikony aplikacji i powiadomień PWA; katalog główny zachowany z powodu publicznych ścieżek.
+
+icons/README.md
+  Opis zależności manifestu, Service Workera i Edge Function.
 
 sounds/
   Katalog rezerwowy na przyszłe dźwięki; pusty katalog
