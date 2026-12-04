@@ -260,3 +260,217 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
 **Status:** inwentaryzacja statyczna i plan etapów. Na tym etapie nie przeniesiono ani nie usunięto żadnego pliku aplikacji.
+
+
+## 13. Rejestr śledzonych plików — dokładne ścieżki
+
+Migawka drzewa Git z 04.12.2026: 169 śledzonych plików, drzewo kompletne (API nie zgłosiło obcięcia wyników). Poniższe zestawienie doprecyzowuje grupy z poprzednich sekcji. Decyzja „zostawić” oznacza zachować obecny plik i rolę; „przenieść później” oznacza wyłącznie kandydaturę po aktualizacji wszystkich zależności; nie ma tu potwierdzonego pliku do usunięcia.
+
+### Root i dokumentacja
+
+| Ścieżka | Rola | Decyzja |
+|---|---|---|
+| `README.md` | Wprowadzenie, historia wersji, publikacja | Zostawić w root |
+| `map.txt` | Skrócona mapa modułów i ścieżek | Zostawić w root; aktualizować po zmianach |
+| `index.html` | Okładka / Auth | Zostawić w root |
+| `album.html` | Główny album | Zostawić w root |
+| `help.html` | Pomoc | Zostawić w root |
+| `scan.html` | Skaner | Zostawić w root |
+| `plate-generator-preview.html` | Podgląd generatora | Zostawić w root |
+| `manifest.json` | Manifest PWA | Zostawić w root |
+| `sw.js` | Service Worker | Zostawić w root |
+| `docs/BETA-1.0-AUDYT.md` | Raport zamknięcia Beta 1.0 | Zostawić jako historię |
+| `docs/BETA-1.1-INWENTARYZACJA.md` | Ten rejestr i plan reorganizacji | Zostawić; dokument nadrzędny |
+
+### Dane krajowe — `countries/`
+
+Wszystkie poniższe pliki są klasycznymi skryptami danych, a nie niezależnymi stronami. Są jawnie ładowane z `album.html`, dlatego ich ścieżki są częścią kontraktu runtime.
+
+| Ścieżka | Rola | Decyzja |
+|---|---|---|
+| `countries/README.md` | Zasady przechowywania baz krajowych i zdjęć | Zostawić; aktualizować przy migracji |
+| `countries/austria.js` | Kody austriackich tablic | Przenieść później jako część całej grupy |
+| `countries/bialorus.js` | Kody białoruskie | Przenieść później jako część całej grupy |
+| `countries/bulgaria.js` | Kody bułgarskie | Przenieść później jako część całej grupy |
+| `countries/chorwacja.js` | Kody chorwackie | Przenieść później jako część całej grupy |
+| `countries/czarnogora.js` | Kody czarnogórskie | Przenieść później jako część całej grupy |
+| `countries/czechy.js` | Kody czeskie | Przenieść później jako część całej grupy |
+| `countries/francja.js` | Kody departamentów Francji | Przenieść później jako część całej grupy |
+| `countries/grecja.js` | Kody greckie | Przenieść później jako część całej grupy |
+| `countries/irlandia.js` | Kody irlandzkie | Przenieść później jako część całej grupy |
+| `countries/niemcy.js` | Kody niemieckie | Przenieść później jako część całej grupy |
+| `countries/polska.js` | Kody polskie | Przenieść później jako część całej grupy |
+| `countries/rumunia.js` | Kody rumuńskie | Przenieść później jako część całej grupy |
+| `countries/serbia.js` | Kody serbskie | Przenieść później jako część całej grupy |
+| `countries/slowacja.js` | Kody słowackie i dodatkowe reguły gwiazdek | Przenieść później jako część całej grupy |
+| `countries/slowenia.js` | Kody słoweńskie | Przenieść później jako część całej grupy |
+| `countries/szwajcaria.js` | Kody szwajcarskie | Przenieść później jako część całej grupy |
+| `countries/turcja.js` | Kody tureckie | Przenieść później jako część całej grupy; zachować wersjonowane odwołanie |
+| `countries/ukraina.js` | Kody ukraińskie | Przenieść później jako część całej grupy |
+| `countries/uzbekistan.js` | Kody uzbeckie i funkcja rozpoznawania miasta | Przenieść później jako część całej grupy |
+| `countries/wielkabrytania.js` | Kody brytyjskie | Przenieść później jako część całej grupy |
+
+### CSS — `css/`
+
+Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery można wykonać dopiero po zamrożeniu i zapisaniu kolejności ładowania na każdej stronie.
+
+- `css/account-settings.css` — ustawienia konta; kandydat: `components/`.
+- `css/album.css` — układ albumu; kandydat: `pages/`.
+- `css/friends.css` — społeczność; kandydat: `pages/`.
+- `css/help.css` — pomoc; kandydat: `pages/`.
+- `css/index.css` — okładka i logowanie; kandydat: `pages/`.
+- `css/messages.css` — wiadomości; kandydat: `pages/`.
+- `css/paper.css` — papier i animacja stron; kandydat: `components/`.
+- `css/plate-generator-preview.css` — generator preview; kandydat: `pages/` lub `plates/generator/`.
+- `css/plate-system.css` — system tablic; kandydat: `plates/`.
+- `css/plates-redesign-v2.css` — redesign tablic; kandydat: `plates/`; zachować jako warstwę.
+- `css/plates.css` — baza tablic; kandydat: `plates/`; zachować jako warstwę.
+- `css/scan.css` — skaner; kandydat: `pages/`.
+- `css/stickers.css` — karty i kieszonki; kandydat: `components/`.
+- `css/style.css` — wspólna baza; pozostawić jako arkusz bazowy.
+- `css/theme-global.css` — tokeny i motywy; pozostawić jako arkusz globalny.
+
+### JavaScript — pliki bezpośrednio w `js/`
+
+- `js/account-settings.js` — profil, awatar, preferencje i powiadomienia; kandydat: `account/`.
+- `js/album-cards.js` — budowanie kart; kandydat: `album/`.
+- `js/album-collection.js` — operacje kolekcji i duplikaty; kandydat: `album/`.
+- `js/album-country-lookup.js` — rozpoznawanie kraju/regionu; kandydat: `album/`.
+- `js/album-editing.js` — edycja formularza; kandydat: `album/`.
+- `js/album-form-controller.js` — kontroler formularza; kandydat: `album/`.
+- `js/album-form.js` — pola formularza; kandydat: `album/`.
+- `js/album-navigation.js` — nawigacja; kandydat: `album/`.
+- `js/album-private-photos.js` — prywatne zdjęcia i integracja skanera; kandydat: `album/`.
+- `js/album-rarity.js` — reguły rzadkości; kandydat: `album/`.
+- `js/album-renderer.js` — render stron albumu; kandydat: `album/`.
+- `js/album-search.js` — wyszukiwarka; kandydat: `album/`.
+- `js/album-stats.js` — statystyki; kandydat: `album/`.
+- `js/album-storage.js` — zapis/odczyt kolekcji i migracja lokalna; kandydat: `album/`; szczególnie chronić.
+- `js/auth.js` — Auth i ochrona sesji; kandydat: `core/`.
+- `js/community-data.js` — wspólne dane relacji i profili; kandydat: `community/`.
+- `js/distance.js` — obliczanie tras; kandydat: `services/`.
+- `js/friends.js` — logika społeczności; kandydat: `community/`.
+- `js/global-countries.js` — globalne nazwy/flagowanie krajów; kandydat: `shared/` lub `data/`.
+- `js/paper.js` — efekty przewracania stron; kandydat: `album/` lub `effects/`.
+- `js/plate-scanner.js` — kamera i OCR; kandydat: `scanner/`.
+- `js/script.js` — koordynator albumu; kandydat: `album/`.
+- `js/theme.js` — silnik motywów; kandydat: `core/`.
+
+### System tablic — konfiguracje krajów
+
+- `js/plate-system/README.md` — opis architektury systemu; zostawić.
+- `js/plate-system/registry.js` — rejestr; zostawić w tym samym obszarze co renderer.
+- `js/plate-system/renderer.js` — renderer współdzielony przez album i społeczność; zostawić w tym samym obszarze co rejestr.
+- `js/plate-system/countries/ch/plate.js` — konfiguracja Szwajcarii.
+- `js/plate-system/countries/fr/plate.js` — konfiguracja Francji.
+- `js/plate-system/countries/gb/plate.js` — konfiguracja Wielkiej Brytanii.
+- `js/plate-system/countries/hu/plate.js` — konfiguracja Węgier.
+- `js/plate-system/countries/it/plate.js` — konfiguracja Włoch.
+- `js/plate-system/countries/md/plate.js` — konfiguracja Mołdawii.
+- `js/plate-system/countries/mt/plate.js` — konfiguracja Malty.
+- `js/plate-system/countries/no/plate.js` — konfiguracja Norwegii.
+- `js/plate-system/countries/pl/plate.js` — konfiguracja Polski.
+- `js/plate-system/countries/tr/plate.js` — konfiguracja Turcji.
+- `js/plate-system/countries/ua/plate.js` — konfiguracja Ukrainy.
+- `js/plate-system/countries/uz/plate.js` — konfiguracja Uzbekistanu.
+
+Wszystkie 12 plików konfiguracji krajów jest ładowanych jawnie przez strony używające renderera. Nie przenosić ich niezależnie od rejestru, renderera, znaczników skryptów w HTML i app shell.
+
+### Generator prototypowy
+
+- `js/plate-generator/engine.js` — niezależny silnik SVG; zostawić w obszarze generatora.
+- `js/plate-generator/glyphs-pl.js` — polskie wektorowe glify znaków; zostawić przy silniku.
+- `js/plate-generator/countries/pl.js` — szablon Polski; zostawić przy silniku.
+
+### Strony społeczności i wiadomości
+
+- `friends/index.html` — aktywna strona; nie przenosić.
+- `friends/README.md` — dokumentacja społeczności; zostawić.
+- `messages/index.html` — aktywna strona wiadomości; nie przenosić.
+- `messages/messages.js` — logika wiadomości; obecna ścieżka jest używana w HTML i cache PWA. Kandydat do późniejszego wspólnego katalogu społeczności, ale tylko z aktualizacją obu referencji.
+
+### Fonty i ikony
+
+Fonty w `fonts/` — zachować wszystkie, ponieważ użycie odbywa się przez CSS i konfiguracje renderera:
+- `fonts/CzechLicensePlate.ttf`
+- `fonts/DIN1451.ttf`
+- `fonts/FE-Schrift.TTF`
+- `fonts/KeepCalm.ttf`
+- `fonts/Kenteken.ttf`
+- `fonts/Motor4F.ttf`
+- `fonts/Tratex.TTF`
+- `fonts/fontsme.com.url` — plik pomocniczy/odnośnik źródłowy, nie font runtime; zachować do weryfikacji pochodzenia/licencji.
+
+Ikony w `icons/`:
+- `icons/app-icon.jpg` — ikona PWA i aplikacji; manifest oraz Service Worker.
+- `icons/notification-book.png` — ikona/badge powiadomień; Service Worker.
+- `icons/notification-book.svg` — wektorowy wariant ikony; nie zakładać użycia runtime bez dalszej kontroli referencji.
+
+### Zasoby systemu tablic
+
+- `plates/README.md` — dokumentacja.
+- `plates/eu-stars.svg` — gwiazdy UE; zachować.
+- `plates/pl-mark.svg` — oznaczenie Polski; zachować.
+- `plates/tablice_europejskie_szczegoly (1).txt` — opisowa specyfikacja; zachować.
+- `plates/tablice_europejskie_szczegoly_v2.json` — strukturalna specyfikacja 52 kodów; zachować.
+- `plates/backgrounds/README.md`, `plates/fonts/README.md`, `plates/templates/README.md` — dokumentacja rezerwowych katalogów; zachować.
+
+### Materiały referencyjne
+
+Pliki obrazów zachować w oryginalnych nazwach i bez modyfikacji:
+- `reference-plates/AT.webp`
+- `reference-plates/BE.webp`
+- `reference-plates/BY.webp`
+- `reference-plates/CH.webp`
+- `reference-plates/CZ.webp`
+- `reference-plates/DE.webp`
+- `reference-plates/DK.webp`
+- `reference-plates/ES.webp`
+- `reference-plates/F.webp`
+- `reference-plates/GB.webp`
+- `reference-plates/IRL.webp`
+- `reference-plates/IT.jpg`
+- `reference-plates/LT.webp`
+- `reference-plates/LU.webp`
+- `reference-plates/LV.webp`
+- `reference-plates/MD.webp`
+- `reference-plates/NL.webp`
+- `reference-plates/NO.webp`
+- `reference-plates/PL.webp`
+- `reference-plates/S.webp`
+- `reference-plates/SK.webp`
+- `reference-plates/TR.jpg`
+- `reference-plates/UA.webp`
+- `reference-plates/UZ.webp`
+- `reference-plates/INDEX.md`, `reference-plates/README.md` — indeks i zasady.
+
+Znaczniki `.gitkeep` w katalogach `AT/`, `BE/`, `CH/`, `CZ/`, `DK/`, `DE/`, `ES/`, `FI/`, `FR/`, `GB/`, `IT/`, `LU/`, `NL/`, `NO/`, `PL/`, `SE/`, `SK/` i `pozostale/` utrzymują przygotowane foldery na przyszłe wzory. Zachować; nie są martwymi plikami aplikacji.
+
+### Dźwięki
+
+- `sounds/effects/README.md` — rezerwowy katalog efektów.
+- `sounds/music/README.md` — rezerwowy katalog muzyki.
+
+Oba pliki są dokumentacją planowanej struktury, nie aktywnymi plikami runtime. Zachować.
+
+### Narzędzia i testy
+
+- `.github/workflows/project-audit.yml` — workflow CI; zostawić.
+- `scripts/audit-project.mjs` — audyt statyczny; zostawić.
+- `scripts/community-data.test.js` — testy helperów społeczności; zostawić.
+- `scripts/plate-number-config.test.js` — testy konfiguracji tablic; zostawić.
+
+### Supabase
+
+- `supabase/functions/send-push/index.ts` — funkcja wysyłania powiadomień; zostawić w obecnej ścieżce.
+- `supabase/migrations/20261130142000_community_friend_connections_v1.sql` — migracja relacji znajomych; historia, nie przenosić ani nie edytować.
+- `supabase/migrations/20261130142139_restrict_friend_connection_updates.sql` — ograniczenia aktualizacji relacji; historia, nie przenosić ani nie edytować.
+- `supabase/migrations/20261130165000_private_card_photos_all_cards.sql` — prywatne zdjęcia kart; historia, nie przenosić ani nie edytować.
+- `supabase/migrations/20261130180000_web_push_subscriptions.sql` — subskrypcje push; historia, nie przenosić ani nie edytować.
+- `supabase/migrations/20261130211000_grant_friend_connections_service_role_read.sql` — dostęp funkcji serwerowej do relacji; historia, nie przenosić ani nie edytować.
+- `supabase/migrations/20261130223000_create_private_friend_messages.sql` — prywatne wiadomości; historia, nie przenosić ani nie edytować.
+- `supabase/migrations/20261201120000_fix_friend_messages_rls_policies.sql` — poprawki RLS wiadomości; historia, nie przenosić ani nie edytować.
+
+### Korekta zakresu
+
+W aktualnym drzewie znajduje się **7 migracji Supabase** (nie 6, jak podano w jednej z wcześniejszych roboczych notatek) oraz `countries/README.md`, który należy zachować razem z bazami krajowymi. Rejestr powyżej opiera się na rzeczywistym, kompletnym drzewie Git z 04.12.2026.
