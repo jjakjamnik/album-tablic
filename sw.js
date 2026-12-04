@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.21-beta11-album-modules";
+const CACHE_NAME = "album-tablic-v16.22-beta11-shared";
 
 const APP_SHELL_FILES = [
     "./",
@@ -33,7 +33,7 @@ const APP_SHELL_FILES = [
     "./css/messages.css",
     "./css/scan.css",
     "./js/album/album-country-lookup.js",
-    "./js/global-countries.js",
+    "./js/shared/global-countries.js",
     "./js/album/album-search.js",
     "./js/album/album-storage.js",
     "./js/album/album-rarity.js",
