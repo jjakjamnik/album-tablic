@@ -388,6 +388,7 @@ Wszystkie 12 plików konfiguracji krajów jest ładowanych jawnie przez strony u
 - `friends/index.html` — aktywna strona; nie przenosić.
 - `friends/README.md` — dokumentacja społeczności; zostawić.
 - `messages/index.html` — aktywna strona wiadomości; nie przenosić.
+- `messages/README.md` — opis strony, kolejności skryptów i granic bezpieczeństwa; zostawić.
 - `messages/messages.js` — logika wiadomości; obecna ścieżka jest używana w HTML i cache PWA. Kandydat do późniejszego wspólnego katalogu społeczności, ale tylko z aktualizacją obu referencji.
 
 ### Fonty i ikony
