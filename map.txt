@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.10
+Aktualizacja: 04.12.2026 — etap Beta 1.1.11
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -50,17 +50,20 @@ css/components/stickers.css
 css/components/README.md
   Opis arkuszy komponentów i miejsc ich użycia.
 
-css/plates.css
+css/plates/plates.css
   Starsza/bazowa warstwa wyglądu tablic i fontów krajowych.
   Nadal jest dołączana do głównych widoków — nie usuwać bez
   migracji i porównania wizualnego.
 
-css/plates-redesign-v2.css
+css/plates/plates-redesign-v2.css
   Warstwa redesignu tablic używana przez album.html.
-  Jej selektory mogą nadpisywać bazowe css/plates.css.
+  Jej selektory mogą nadpisywać bazowe css/plates/plates.css.
 
-css/plate-system.css
+css/plates/plate-system.css
   Style wspierające skonfigurowane tablice i wspólny renderer.
+
+css/plates/README.md
+  Opis trzech warstw tablic, kolejności kaskady i ścieżek fontów.
   Jest używany przez album.html oraz friends/index.html.
 
 css/components/paper.css
