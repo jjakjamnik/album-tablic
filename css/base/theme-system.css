@@ -1,0 +1,354 @@
+/* =========================================================
+   ALBUM TABLIC — SYSTEM MOTYWÓW 1.0
+   Cztery spójne osobowości. Warstwa wyłącznie wizualna.
+   Nie zmienia wyglądu samych tablic ani flag.
+   ========================================================= */
+
+:root {
+  --theme-bg: #e8dfd0;
+  --theme-bg-glow: #f7f0e5;
+  --theme-surface: #f8f2e8;
+  --theme-surface-raised: #fffaf2;
+  --theme-page: #eee5d5;
+  --theme-page-edge: #c9b895;
+  --theme-border: #c6b28d;
+  --theme-border-strong: #a88c5d;
+  --theme-ink: #382d22;
+  --theme-muted: #766854;
+  --theme-accent: #98713c;
+  --theme-accent-soft: #e7d6b7;
+  --theme-accent-contrast: #2f251a;
+  --theme-button-top: #fffaf1;
+  --theme-button-bottom: #e7d8bd;
+  --theme-button-border: #b99e72;
+  --theme-button-ink: #3a2d1e;
+  --theme-input: #fffdf8;
+  --theme-input-border: #c7b38f;
+  --theme-shadow: rgba(67, 49, 26, .13);
+  --theme-focus: rgba(152, 113, 60, .34);
+  --theme-font-body: "Segoe UI", Arial, sans-serif;
+  --theme-font-heading: Georgia, "Times New Roman", serif;
+  --theme-font-ui: "Segoe UI", Arial, sans-serif;
+}
+
+html[data-album-theme="light"] {
+  color-scheme: light;
+  --theme-bg: #e8dfd0;
+  --theme-bg-glow: #f7f0e5;
+  --theme-surface: #f8f2e8;
+  --theme-surface-raised: #fffaf2;
+  --theme-page: #eee5d5;
+  --theme-page-edge: #c9b895;
+  --theme-border: #c6b28d;
+  --theme-border-strong: #a88c5d;
+  --theme-ink: #382d22;
+  --theme-muted: #766854;
+  --theme-accent: #98713c;
+  --theme-accent-soft: #e7d6b7;
+  --theme-accent-contrast: #2f251a;
+  --theme-button-top: #fffaf1;
+  --theme-button-bottom: #e7d8bd;
+  --theme-button-border: #b99e72;
+  --theme-button-ink: #3a2d1e;
+  --theme-input: #fffdf8;
+  --theme-input-border: #c7b38f;
+  --theme-shadow: rgba(67, 49, 26, .13);
+  --theme-focus: rgba(152, 113, 60, .34);
+  --theme-font-body: "Segoe UI", Arial, sans-serif;
+  --theme-font-heading: Georgia, "Times New Roman", serif;
+  --theme-font-ui: "Segoe UI", Arial, sans-serif;
+}
+
+html[data-album-theme="dark"] {
+  color-scheme: dark;
+  --theme-bg: #20252b;
+  --theme-bg-glow: #343c45;
+  --theme-surface: #2c333b;
+  --theme-surface-raised: #353e48;
+  --theme-page: #303943;
+  --theme-page-edge: #56616d;
+  --theme-border: #56616d;
+  --theme-border-strong: #778492;
+  --theme-ink: #edf0f3;
+  --theme-muted: #b9c2cb;
+  --theme-accent: #c5a36d;
+  --theme-accent-soft: #514638;
+  --theme-accent-contrast: #fff6e8;
+  --theme-button-top: #46515d;
+  --theme-button-bottom: #303943;
+  --theme-button-border: #71808e;
+  --theme-button-ink: #f2f4f6;
+  --theme-input: #20272e;
+  --theme-input-border: #596673;
+  --theme-shadow: rgba(0, 0, 0, .28);
+  --theme-focus: rgba(197, 163, 109, .38);
+  --theme-font-body: "Segoe UI", Arial, sans-serif;
+  --theme-font-heading: "Trebuchet MS", "Segoe UI", sans-serif;
+  --theme-font-ui: "Segoe UI", Arial, sans-serif;
+}
+
+html[data-album-theme="night"] {
+  color-scheme: dark;
+  --theme-bg: #0c1928;
+  --theme-bg-glow: #1b3550;
+  --theme-surface: #14283d;
+  --theme-surface-raised: #1b3550;
+  --theme-page: #1a3047;
+  --theme-page-edge: #36536f;
+  --theme-border: #36536f;
+  --theme-border-strong: #527b9e;
+  --theme-ink: #e0eaf4;
+  --theme-muted: #afc2d5;
+  --theme-accent: #55b9df;
+  --theme-accent-soft: #1d4963;
+  --theme-accent-contrast: #f0fbff;
+  --theme-button-top: #294b68;
+  --theme-button-bottom: #19364f;
+  --theme-button-border: #527b9e;
+  --theme-button-ink: #eaf6ff;
+  --theme-input: #0e2032;
+  --theme-input-border: #3e607d;
+  --theme-shadow: rgba(0, 0, 0, .34);
+  --theme-focus: rgba(85, 185, 223, .4);
+  --theme-font-body: "Segoe UI", Arial, sans-serif;
+  --theme-font-heading: "Trebuchet MS", "Segoe UI", sans-serif;
+  --theme-font-ui: "Segoe UI", Arial, sans-serif;
+}
+
+html[data-album-theme="pink"] {
+  color-scheme: light;
+  --theme-bg: #f3dfe8;
+  --theme-bg-glow: #fff1f7;
+  --theme-surface: #fff5f9;
+  --theme-surface-raised: #fffafd;
+  --theme-page: #fbeaf1;
+  --theme-page-edge: #e2b2c7;
+  --theme-border: #e4b2c8;
+  --theme-border-strong: #c9789d;
+  --theme-ink: #542b41;
+  --theme-muted: #91677e;
+  --theme-accent: #c45186;
+  --theme-accent-soft: #f4d0e0;
+  --theme-accent-contrast: #fff8fc;
+  --theme-button-top: #ec9fc1;
+  --theme-button-bottom: #ce6798;
+  --theme-button-border: #bd5a8b;
+  --theme-button-ink: #fffafd;
+  --theme-input: #fffafd;
+  --theme-input-border: #e1abc2;
+  --theme-shadow: rgba(143, 57, 101, .17);
+  --theme-focus: rgba(196, 81, 134, .34);
+  --theme-font-body: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --theme-font-heading: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --theme-font-ui: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+
+/* Globalna typografia i tło stron. */
+html[data-album-theme] body {
+  color: var(--theme-ink) !important;
+  font-family: var(--theme-font-body) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--theme-bg-glow), transparent 58%),
+    var(--theme-bg) !important;
+}
+
+html[data-album-theme] body :is(h1, h2, h3, h4, .brand, .cover-title,
+  .cover-auth-title, .album-page-title, .album-toc-heading,
+  .country-title, .help-section h2, .thread-head, .panel h2,
+  .hero h1, .collection-heading-row h2) {
+  color: var(--theme-ink) !important;
+  font-family: var(--theme-font-heading) !important;
+}
+
+html[data-album-theme] body :is(button, input, select, textarea,
+  .country-back, .tab, .action, .send, .back, .friend) {
+  font-family: var(--theme-font-ui) !important;
+}
+
+html[data-album-theme] body :is(p, small, label, .muted, .empty,
+  .status, .album-subtitle, .album-page-subtitle, .album-page-footer,
+  .cover-description, .cover-auth-note, .help-section li) {
+  color: var(--theme-muted);
+}
+
+/* Jedna kolorystyka wszystkich stron albumu — niezależnie od kraju.
+   Faktura papieru pozostaje, ale kolor kartki pochodzi z motywu. */
+html[data-album-theme] body[data-page-type="album"] .album-v3 .album-page,
+html[data-album-theme] body[data-page-type="album"] .album-v3 .album-frontmatter-page {
+  background-color: var(--theme-page) !important;
+  color: var(--theme-ink) !important;
+  border-color: var(--theme-page-edge) !important;
+}
+
+html[data-album-theme] body[data-page-type="album"] .album-v3 .album-page-header {
+  color: var(--theme-ink) !important;
+  border-bottom: 1px solid var(--theme-border) !important;
+}
+
+html[data-album-theme] body[data-page-type="album"] :is(
+  .album-page-title, .album-toc-heading, .album-page-header h2
+) {
+  color: var(--theme-ink) !important;
+  font-family: var(--theme-font-heading) !important;
+}
+
+html[data-album-theme] body[data-page-type="album"] :is(
+  .album-page-subtitle, .album-page-code, .album-toc-code,
+  .album-form-field label, .album-search-fields label
+) {
+  color: var(--theme-accent) !important;
+  font-family: var(--theme-font-ui) !important;
+}
+
+html[data-album-theme] body[data-page-type="album"] :is(
+  .album-toc-link, .album-toc-list, .album-form-intro,
+  .album-form-help-note, .album-search-count, .album-search-page-status
+) {
+  color: var(--theme-muted) !important;
+}
+
+html[data-album-theme] body[data-page-type="album"] :is(
+  .album-form-field input, .album-form-field select,
+  .album-search-fields input, .album-search-fields select,
+  .sticker-form input, .sticker-form select,
+  .album-search-panel, .sticker-form, .global-country-suggestions
+) {
+  color: var(--theme-ink) !important;
+  background: var(--theme-input) !important;
+  border-color: var(--theme-input-border) !important;
+}
+
+html[data-album-theme] body[data-page-type="album"] .album-search-panel > summary {
+  color: var(--theme-accent) !important;
+  border-color: var(--theme-border) !important;
+}
+
+/* Wspólny charakter nagłówków i ramek w całej aplikacji. */
+html[data-album-theme] body :is(
+  .album-v3-header, .index-cover, .cover-auth,
+  .hero, .panel, .collection-panel, .help-shell, .help-hero,
+  .help-section, .scanner, .thread, .friends, .compose,
+  .account-settings-dialog
+) {
+  border-color: var(--theme-border) !important;
+  box-shadow: 0 10px 26px var(--theme-shadow) !important;
+}
+
+html[data-album-theme] body :is(.hero, .panel, .collection-panel,
+  .help-section, .scanner, .thread, .friends, .compose) {
+  background: var(--theme-surface) !important;
+  color: var(--theme-ink) !important;
+}
+
+html[data-album-theme] body :is(.eyebrow, .section-label, .tag,
+  .help-eyebrow, .album-page-code, .album-page-subtitle) {
+  color: var(--theme-accent) !important;
+}
+
+html[data-album-theme] body :is(input, select, textarea) {
+  color: var(--theme-ink) !important;
+  background: var(--theme-input) !important;
+  border-color: var(--theme-input-border) !important;
+}
+
+html[data-album-theme] body :is(input, textarea, select):focus-visible {
+  outline: 3px solid var(--theme-focus) !important;
+  outline-offset: 2px;
+}
+
+html[data-album-theme] body :is(button, input[type="button"],
+  input[type="submit"], .country-back, .back, .action, .send,
+  .friend, .tab, .help-footer a, .scanner-actions a,
+  .cover-auth-button, #album-logout-button) {
+  color: var(--theme-button-ink) !important;
+  background: linear-gradient(180deg, var(--theme-button-top), var(--theme-button-bottom)) !important;
+  border: 1px solid var(--theme-button-border) !important;
+  border-radius: 7px !important;
+  box-shadow: 0 3px 8px var(--theme-shadow), inset 0 1px 0 rgba(255,255,255,.28) !important;
+  font-family: var(--theme-font-ui) !important;
+  font-weight: 700 !important;
+  letter-spacing: .055em;
+  transition: filter .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+html[data-album-theme] body :is(button, .country-back, .back, .action,
+  .send, .friend, .tab, .help-footer a):hover:not(:disabled) {
+  filter: brightness(1.07) !important;
+  transform: translateY(-1px);
+}
+
+html[data-album-theme] body :is(.tab.active, .friend.active,
+  .album-page-nav:not(:disabled), .album-toc-link[aria-current="page"]) {
+  border-color: var(--theme-border-strong) !important;
+}
+
+html[data-album-theme] body :is(.cover-auth, .account-settings-dialog,
+  .account-settings-header, .account-settings-footer) {
+  background: var(--theme-surface-raised) !important;
+  color: var(--theme-ink) !important;
+  border-color: var(--theme-border) !important;
+}
+
+html[data-album-theme] body :is(.account-settings-dialog h2,
+  .account-settings-dialog h3, .account-settings-field,
+  .account-settings-field span, .account-settings-notifications h3) {
+  color: var(--theme-ink) !important;
+}
+
+html[data-album-theme] body :is(.account-settings-dialog p,
+  .account-settings-dialog small, .account-settings-field small) {
+  color: var(--theme-muted) !important;
+}
+
+/* Motyw jasny — elegancki papier i ciepłe, stonowane detale. */
+html[data-album-theme="light"] body[data-page-type="album"] .album-v3-header {
+  background: linear-gradient(120deg, #f8f1e5, #e9dcc6 55%, #f5ecdf) !important;
+  color: #382d22 !important;
+}
+html[data-album-theme="light"] body.album-index .index-cover {
+  background: linear-gradient(145deg, #faf4e9, #eee2ce 58%, #e4d4b8) !important;
+}
+
+/* Motyw ciemny — grafit, stal i przygaszone mosiężne akcenty. */
+html[data-album-theme="dark"] body[data-page-type="album"] .album-v3-header {
+  background: linear-gradient(120deg, #39434e, #29323b 55%, #343e49) !important;
+}
+html[data-album-theme="dark"] body.album-index .index-cover {
+  background: linear-gradient(145deg, #3b4651, #29323b 60%, #222a32) !important;
+}
+
+/* Motyw nocny — głęboki granat i chłodny turkus. */
+html[data-album-theme="night"] body[data-page-type="album"] .album-v3-header {
+  background: linear-gradient(120deg, #234663, #142b41 58%, #1c3a55) !important;
+}
+html[data-album-theme="night"] body.album-index .index-cover {
+  background: linear-gradient(145deg, #244966, #17344e 60%, #10263b) !important;
+}
+html[data-album-theme="night"] body :is(.country-title, .album-page-code,
+  .album-page-subtitle, .help-eyebrow) {
+  text-shadow: 0 0 12px rgba(85,185,223,.12);
+}
+
+/* Motyw różowy — pudrowy róż, jagodowy tekst i wyraźne obramowania. */
+html[data-album-theme="pink"] body[data-page-type="album"] .album-v3-header {
+  background: linear-gradient(120deg, #fff4f8, #f6dce8 58%, #fbeaf1) !important;
+}
+html[data-album-theme="pink"] body.album-index .index-cover {
+  background: linear-gradient(145deg, #fff8fb, #f9e3ed 58%, #f0d2e0) !important;
+}
+
+/* Czytelność statusów i kolorów znaczeniowych pozostaje niezależna od palety. */
+html[data-album-theme] body :is(.action.danger, .danger) {
+  background: linear-gradient(180deg, #a34f59, #793640) !important;
+  border-color: #b76570 !important;
+  color: #fff !important;
+}
+html[data-album-theme] body :is(.pill, .online-count) {
+  border-color: var(--theme-border) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-album-theme] body * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
