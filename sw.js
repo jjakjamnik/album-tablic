@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.35-theme-refresh-ua-at";
+const CACHE_NAME = "album-tablic-v16.36-unified-design-foundation";
 
 const APP_SHELL_FILES = [
     "./",
@@ -29,6 +29,7 @@ const APP_SHELL_FILES = [
     "./css/components/account-settings.css",
     "./css/base/theme-global.css",
     "./css/base/theme-system.css?v=1.1",
+  "./css/base/album-design-system.css?v=0.1",
     "./css/pages/help.css",
     "./css/pages/friends.css",
     "./css/pages/messages.css",
