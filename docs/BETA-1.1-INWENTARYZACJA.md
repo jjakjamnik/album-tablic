@@ -44,8 +44,8 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | Plik | Odpowiedzialność | Decyzja |
 |---|---|---|
 | `style.css` | Wspólna baza i główna oprawa aplikacji | Zostawić jako wspólną bazę |
-| `index.css` | Okładka i ekran logowania | Zostawić; kandydat do `css/pages/` w późniejszym etapie |
-| `album.css` | Układ głównego albumu | Zostawić; kandydat do `css/pages/` |
+| `css/pages/index.css` | Okładka i ekran logowania | Przeniesiono do `css/pages/` w Beta 1.1.9 |
+| `css/pages/album.css` | Układ głównego albumu | Przeniesiono do `css/pages/` w Beta 1.1.9 |
 | `paper.css` | Papier, strony i efekty albumu | Zostawić; kandydat do `css/components/` |
 | `stickers.css` | Karty kolekcjonerskie i kieszonki | Zostawić; kandydat do `css/components/` |
 | `plates.css` | Bazowa/starsza warstwa tablic i fontów | Zachować; nie usuwać bez migracji i testów wizualnych |
@@ -53,11 +53,11 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | `plate-system.css` | Style wspólnego systemu renderowania tablic | Zachować; używany w albumie i społeczności |
 | `account-settings.css` | Modal i ustawienia konta | Zostawić; kandydat do `css/components/` |
 | `theme-global.css` | Tokeny i wspólne reguły motywów | Zostawić jako wspólny arkusz |
-| `help.css` | Strona pomocy | Zostawić; kandydat do `css/pages/` |
-| `friends.css` | Widok społeczności | Zostawić; kandydat do `css/pages/` |
-| `messages.css` | Widok wiadomości | Zostawić; kandydat do `css/pages/` |
-| `scan.css` | Widok skanera | Zostawić; kandydat do `css/pages/` |
-| `plate-generator-preview.css` | Samodzielny podgląd generatora | Zostawić; kandydat do `css/pages/` lub osobnego obszaru generatora |
+| `css/pages/help.css` | Strona pomocy | Przeniesiono do `css/pages/` w Beta 1.1.9 |
+| `css/pages/friends.css` | Widok społeczności | Przeniesiono do `css/pages/` w Beta 1.1.9 |
+| `css/pages/messages.css` | Widok wiadomości | Przeniesiono do `css/pages/` w Beta 1.1.9 |
+| `css/pages/scan.css` | Widok skanera | Przeniesiono do `css/pages/` w Beta 1.1.9 |
+| `css/pages/plate-generator-preview.css` | Samodzielny podgląd generatora | Przeniesiono do `css/pages/` w Beta 1.1.9; nadal poza app shell PWA |
 
 **Ważna zależność:** `plates.css`, `plates-redesign-v2.css` i `plate-system.css` nie są trzema przypadkowymi kopiami. Ich selektory częściowo się pokrywają, a kolejność w znacznikach `<link>` wpływa na wygląd. Nie scalać ani nie przenosić ich w ramach zwykłego porządkowania folderów.
 
@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`). Żaden z tych etapów nie usuwał logiki aplikacji.
+**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`). Żaden z tych etapów nie usuwał logiki aplikacji.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -311,22 +311,22 @@ Wszystkie poniższe pliki są klasycznymi skryptami danych, a nie niezależnymi 
 | `js/country-data/uzbekistan.js` | Kody uzbeckie i funkcja rozpoznawania miasta | Zostawić w `js/country-data/` |
 | `js/country-data/wielkabrytania.js` | Kody brytyjskie | Zostawić w `js/country-data/` |
 
-### CSS — `css/`
+### CSS — warstwy i style stron
 
 Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery można wykonać dopiero po zamrożeniu i zapisaniu kolejności ładowania na każdej stronie.
 
 - `css/account-settings.css` — ustawienia konta; kandydat: `components/`.
-- `css/album.css` — układ albumu; kandydat: `pages/`.
-- `css/friends.css` — społeczność; kandydat: `pages/`.
-- `css/help.css` — pomoc; kandydat: `pages/`.
-- `css/index.css` — okładka i logowanie; kandydat: `pages/`.
-- `css/messages.css` — wiadomości; kandydat: `pages/`.
+- `css/pages/album.css` — układ albumu; przeniesiono do `css/pages/` w Beta 1.1.9.
+- `css/pages/friends.css` — społeczność; przeniesiono do `css/pages/` w Beta 1.1.9.
+- `css/pages/help.css` — pomoc; przeniesiono do `css/pages/` w Beta 1.1.9.
+- `css/pages/index.css` — okładka i logowanie; przeniesiono do `css/pages/` w Beta 1.1.9.
+- `css/pages/messages.css` — wiadomości; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/paper.css` — papier i animacja stron; kandydat: `components/`.
-- `css/plate-generator-preview.css` — generator preview; kandydat: `pages/` lub `plates/generator/`.
+- `css/pages/plate-generator-preview.css` — generator preview; przeniesiono do `css/pages/` w Beta 1.1.9; nadal poza app shell PWA.
 - `css/plate-system.css` — system tablic; kandydat: `plates/`.
 - `css/plates-redesign-v2.css` — redesign tablic; kandydat: `plates/`; zachować jako warstwę.
 - `css/plates.css` — baza tablic; kandydat: `plates/`; zachować jako warstwę.
-- `css/scan.css` — skaner; kandydat: `pages/`.
+- `css/pages/scan.css` — skaner; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/stickers.css` — karty i kieszonki; kandydat: `components/`.
 - `css/style.css` — wspólna baza; pozostawić jako arkusz bazowy.
 - `css/theme-global.css` — tokeny i motywy; pozostawić jako arkusz globalny.
