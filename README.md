@@ -90,3 +90,4 @@ jego wpływ i wycofać go bez naruszania danych kolekcjonerów.
 
 ## Dokumentacja techniczna
 - [Audyt architektury Beta 1.0](docs/BETA-1.0-AUDYT.md)
+- [Inwentaryzacja struktury i plan reorganizacji Beta 1.1](docs/BETA-1.1-INWENTARYZACJA.md)
