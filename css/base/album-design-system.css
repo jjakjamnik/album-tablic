@@ -472,3 +472,120 @@ html[data-album-theme] body :is(.back,.action,.send,.tab,.friend,.country-back,
     padding: 10px 6px 20px !important;
   }
 }
+
+
+/* ---------------------------------------------------------
+   HOME ACCOUNT AREA — theme-aware login, presence and actions
+   Scoped to the home cover so other views remain untouched.
+   --------------------------------------------------------- */
+html[data-album-theme] body.album-index .cover-auth {
+  color: var(--theme-ink) !important;
+  background: linear-gradient(145deg, var(--theme-surface-raised), var(--theme-surface)) !important;
+  border-color: var(--theme-border-strong) !important;
+}
+html[data-album-theme] body.album-index .cover-auth-title,
+html[data-album-theme] body.album-index .cover-auth-logged-in,
+html[data-album-theme] body.album-index .cover-auth-status {
+  color: var(--theme-ink) !important;
+}
+html[data-album-theme] body.album-index .cover-auth-note,
+html[data-album-theme] body.album-index .cover-auth label {
+  color: var(--theme-muted) !important;
+}
+html[data-album-theme] body.album-index .cover-auth input {
+  color: var(--theme-ink) !important;
+  background: var(--theme-input) !important;
+  border-color: var(--theme-input-border) !important;
+  box-shadow: inset 0 1px 3px var(--theme-shadow) !important;
+}
+html[data-album-theme] body.album-index .cover-auth input::placeholder {
+  color: var(--theme-muted) !important;
+  opacity: .8;
+}
+html[data-album-theme] body.album-index .cover-auth-actions .cover-auth-button,
+html[data-album-theme] body.album-index .cover-auth-recovery .cover-auth-button {
+  color: var(--theme-button-ink) !important;
+  background: linear-gradient(180deg, var(--theme-button-top), var(--theme-button-bottom)) !important;
+  border: 1px solid var(--theme-button-border) !important;
+  box-shadow: 0 3px 9px var(--theme-shadow) !important;
+}
+html[data-album-theme] body.album-index .cover-auth-actions .cover-auth-button.secondary {
+  color: var(--theme-ink) !important;
+  background: var(--theme-accent-soft) !important;
+  border-color: var(--theme-border) !important;
+}
+html[data-album-theme] body.album-index .cover-auth-link {
+  color: var(--theme-accent) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+html[data-album-theme] body.album-index .cover-auth-link:hover {
+  color: var(--theme-ink) !important;
+  background: var(--theme-accent-soft) !important;
+  border-color: var(--theme-border) !important;
+}
+html[data-album-theme] body.album-index #cover-auth-user,
+html[data-album-theme] body.album-index .logged-in-username {
+  color: var(--theme-ink) !important;
+  background: var(--theme-accent-soft) !important;
+  border: 1px solid var(--theme-border-strong) !important;
+  box-shadow: 0 3px 10px var(--theme-shadow) !important;
+  text-shadow: none !important;
+}
+html[data-album-theme] body.album-index #cover-auth-user::before,
+html[data-album-theme] body.album-index .logged-in-username::before {
+  color: #269b61 !important;
+  text-shadow: 0 0 7px rgba(38,155,97,.3) !important;
+}
+html[data-album-theme] body.album-index #home-online-count {
+  color: var(--theme-ink) !important;
+  background: var(--theme-accent-soft) !important;
+  border: 1px solid var(--theme-border) !important;
+  box-shadow: 0 2px 8px var(--theme-shadow) !important;
+}
+html[data-album-theme] body.album-index #home-online-count .online-dot {
+  background: #269b61 !important;
+  box-shadow: 0 0 8px rgba(38,155,97,.45) !important;
+}
+html[data-album-theme] body.album-index #home-online-count .online-dot.offline {
+  background: #d34b52 !important;
+  box-shadow: 0 0 7px rgba(211,75,82,.4) !important;
+}
+html[data-album-theme] body.album-index .start-menu-option,
+html[data-album-theme] body.album-index .start-menu-camera,
+html[data-album-theme] body.album-index .start-menu-community {
+  color: var(--theme-ink) !important;
+  background: linear-gradient(145deg, var(--theme-surface-raised), var(--theme-surface)) !important;
+  border: 1px solid var(--theme-border) !important;
+  box-shadow: 0 4px 12px var(--theme-shadow), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+html[data-album-theme] body.album-index .start-menu-option:hover {
+  background: linear-gradient(145deg, var(--theme-accent-soft), var(--theme-surface)) !important;
+  border-color: var(--theme-border-strong) !important;
+  box-shadow: 0 7px 16px var(--theme-shadow) !important;
+}
+html[data-album-theme] body.album-index .start-menu-option strong {
+  color: var(--theme-ink) !important;
+}
+html[data-album-theme] body.album-index .start-menu-option small {
+  color: var(--theme-muted) !important;
+}
+html[data-album-theme] body.album-index .cover-auth-status[data-state="error"] {
+  color: #b8323e !important;
+  background: color-mix(in srgb, #d94b55 10%, var(--theme-surface)) !important;
+  border: 1px solid color-mix(in srgb, #d94b55 38%, var(--theme-border)) !important;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+html[data-album-theme] body.album-index .cover-auth-status[data-state="success"] {
+  color: #237b4d !important;
+  background: color-mix(in srgb, #36a66c 10%, var(--theme-surface)) !important;
+  border: 1px solid color-mix(in srgb, #36a66c 35%, var(--theme-border)) !important;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+html[data-album-theme] body.album-index .start-menu-unread {
+  border-color: var(--theme-surface-raised) !important;
+}
