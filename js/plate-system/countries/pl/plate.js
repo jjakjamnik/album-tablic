@@ -13,7 +13,7 @@ window.PlateSystem.register("PL", {
     },
     plateBackground: "linear-gradient(180deg,#ffffff 0%,#fbfbfa 48%,#e9e9e7 100%)",
     frame: {
-        border: "1px solid #777d82",
+        border: "2px solid #000",
         radius: "3px",
         boxShadow: "0 2px 5px rgba(15,20,17,0.22), inset 0 1px 0 rgba(255,255,255,0.98)"
     }

@@ -42,7 +42,12 @@
             background: "linear-gradient(180deg,#ffffff 0%,#fafaf8 45%,#eeeeeb 100%)",
             color: "#000", codeColor: "#000", borderLeft: "1px solid rgba(25,25,25,.32)"
         },
-        CH: { enabled: false }
+        CH: {
+            side: "left", width: 25, mobileWidth: 22,
+            markWidth: 16, markHeight: 12, gap: 0,
+            background: "transparent", color: "#000",
+            showCode: false, borderRight: "0"
+        }
     });
 
     function applySharedCountryPanel(plate, country, countryCode, sign) {
@@ -87,7 +92,11 @@
         setImportant(codeLabel, "height", "8px");
         setImportant(codeLabel, "line-height", "8px");
         setImportant(codeLabel, "font-size", (panel.codeFontSize || 8) + "px");
-        country.append(mark, codeLabel);
+        if (panel.showCode !== false) {
+            country.append(mark, codeLabel);
+        } else {
+            country.append(mark);
+        }
 
         setImportant(country, "position", "relative");
         setImportant(country, "display", "flex");
