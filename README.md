@@ -40,7 +40,7 @@ Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako str
 - `js/country-data/` — dane rozpoznawania tablic poszczególnych państw.
 - `css/` — arkusze stylów.
 - `js/` — logika aplikacji podzielona na moduły.
-- `fonts/` — fonty.
+- `assets/fonts/` — fonty tablicowe i pomocnicze.
 - `icons/` — ikony PWA.
 - `manifest.json`, `sw.js` — instalacja PWA i cache offline.
 - `map.txt` — szczegółowa mapa plików i przepływu aplikacji.
