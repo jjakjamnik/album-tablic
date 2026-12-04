@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.14
+Aktualizacja: 04.12.2026 — etap Beta 1.1.15
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -246,7 +246,7 @@ assets/plates/
   strukturalna specyfikacja JSON v2 (52 kody) oraz katalogi materiałów.
   Role plików opisuje assets/plates/README.md.
 
-reference-plates/
+assets/assets/reference-plates/
   Materiały referencyjne tablic. Przed usunięciem plików
   należy sprawdzić, czy są używane jako wzory lub źródła.
 
