@@ -72,7 +72,7 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | `js/account-settings.js` | Ustawienia profilu, awatar, kraj, powiadomienia i motyw; korzysta z Auth, motywów i globalnej listy krajów | Kandydat do `js/account/` |
 | `js/global-countries.js` | Globalna lista krajów i funkcje nazw/flag używane w formularzach i ustawieniach | Kandydat do `js/data/` lub `js/shared/`; wymaga sprawdzenia wszystkich globalnych wywołań |
 | `js/distance.js` | Obliczanie odległości drogowej i zapytania do usługi tras | Kandydat do `js/services/` |
-| `js/community-data.js` | Wspólne pobieranie zaakceptowanych relacji i profili znajomych | Kandydat do `js/community/` lub `js/shared/`; ładowany przed logiką społeczności i wiadomości |
+| `js/community/community-data.js` | Wspólne pobieranie zaakceptowanych relacji i profili znajomych | Kandydat do `js/community/` lub `js/shared/`; ładowany przed logiką społeczności i wiadomości |
 
 ### Moduły albumu
 
@@ -100,7 +100,7 @@ Moduły albumu są ładowane klasycznymi znacznikami skryptów i współpracują
 
 | Obecny plik | Rola | Decyzja |
 |---|---|---|
-| `js/friends.js` | Zaproszenia, lista znajomych i podgląd kolekcji | Kandydat do `js/community/` |
+| `js/community/friends.js` | Zaproszenia, lista znajomych i podgląd kolekcji | Kandydat do `js/community/` |
 | `messages/messages.js` | Logika wiadomości prywatnych | Kandydat do `js/community/` lub `js/messages/`; obecna ścieżka jest jawnie wpisana do cache PWA |
 | `js/plate-scanner.js` | Kamera, zdjęcia, OCR i przekazanie wyniku do albumu | Kandydat do `js/scanner/` |
 
@@ -155,7 +155,7 @@ Każde przeniesienie pliku używanego przez aplikację wymaga jednoczesnego spra
 |---|---|---|
 | `supabase/migrations/` | Historia zmian schematu i polityk | Zostawić bez zmian |
 | `supabase/functions/send-push/` | Funkcja powiadomień push | Zostawić bez zmian |
-| `js/auth.js`, `js/album-storage.js`, `js/account-settings.js`, `js/community-data.js`, `js/friends.js`, `messages/messages.js` | Klient aplikacji korzystający z Auth, tabel, Storage i Functions | Przenosiny ścieżek są dopuszczalne; zmiany logiki danych wymagają osobnego zakresu i testów |
+| `js/auth.js`, `js/album-storage.js`, `js/account-settings.js`, `js/community/community-data.js`, `js/community/friends.js`, `messages/messages.js` | Klient aplikacji korzystający z Auth, tabel, Storage i Functions | Przenosiny ścieżek są dopuszczalne; zmiany logiki danych wymagają osobnego zakresu i testów |
 
 W Beta 1.1 nie wykonujemy zmian danych ani konfiguracji Supabase. Nie zmieniamy nazw tabel, kolumn, polityk RLS, bucketów, endpointów, migracji ani sposobu przypisywania rekordów do użytkowników.
 
@@ -232,7 +232,7 @@ Uwagi do docelowego układu:
 2. **Narzędzia i dokumentacja** — uporządkowanie opisów, bez przenoszenia aktywnych plików aplikacji.
 3. **Zasoby statyczne** — ewentualne przenosiny fontów/ikon/oznaczeń w osobnych grupach; aktualizacja CSS, manifestu, HTML i workera.
 4. **Dane krajów — zakończone** — 20 skryptów i README przeniesiono do `js/country-data/`; zaktualizowano `album.html`, `sw.js` i dokumentację.
-5. **Moduły JavaScript** — przenosiny małymi grupami, z zachowaniem kolejności klasycznych skryptów i globalnych punktów integracji.
+5. **Moduły JavaScript** — rozpoczęte: `js/community-data.js` i `js/friends.js` przeniesiono do `js/community/`; kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
 6. **CSS** — dopiero po ustaleniu ostatecznych granic; aktualizacja ścieżek fontów/obrazów i linków w HTML. Nie łączyć automatycznie trzech warstw tablic.
 7. **Końcowy audyt** — kontrola statyczna, testy Node, wszystkie lokalne ścieżki, PWA, GitHub Pages oraz ręczne sprawdzenie wyglądu i działania przez właściciela aplikacji.
 
@@ -259,7 +259,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** inwentaryzacja statyczna; etap Beta 1.1.1 przeniósł 20 skryptów danych krajowych i README do `js/country-data/`. Pozostałe moduły runtime nie zostały w tym etapie przeniesione ani usunięte.
+**Status:** etap Beta 1.1.1 przeniósł 20 skryptów danych krajowych do `js/country-data/`; etap Beta 1.1.2 przeniósł dwa moduły społeczności do `js/community/`. Pozostałe moduły runtime nie zostały w tych etapach usunięte.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -347,9 +347,9 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 - `js/album-stats.js` — statystyki; kandydat: `album/`.
 - `js/album-storage.js` — zapis/odczyt kolekcji i migracja lokalna; kandydat: `album/`; szczególnie chronić.
 - `js/auth.js` — Auth i ochrona sesji; kandydat: `core/`.
-- `js/community-data.js` — wspólne dane relacji i profili; kandydat: `community/`.
+- `js/community/community-data.js` — wspólne dane relacji i profili; kandydat: `community/`.
 - `js/distance.js` — obliczanie tras; kandydat: `services/`.
-- `js/friends.js` — logika społeczności; kandydat: `community/`.
+- `js/community/friends.js` — logika społeczności; kandydat: `community/`.
 - `js/global-countries.js` — globalne nazwy/flagowanie krajów; kandydat: `shared/` lub `data/`.
 - `js/paper.js` — efekty przewracania stron; kandydat: `album/` lub `effects/`.
 - `js/plate-scanner.js` — kamera i OCR; kandydat: `scanner/`.
@@ -382,7 +382,7 @@ Wszystkie 12 plików konfiguracji krajów jest ładowanych jawnie przez strony u
 - `js/plate-generator/glyphs-pl.js` — polskie wektorowe glify znaków; zostawić przy silniku.
 - `js/plate-generator/countries/pl.js` — szablon Polski; zostawić przy silniku.
 
-### Strony społeczności i wiadomości
+### Moduły społeczności oraz strony wiadomości
 
 - `friends/index.html` — aktywna strona; nie przenosić.
 - `friends/README.md` — dokumentacja społeczności; zostawić.
