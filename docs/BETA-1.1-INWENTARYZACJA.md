@@ -124,7 +124,7 @@ Nie scalać generatora z rendererem albumu. To dwa różne zastosowania i dwa ni
 | `assets/plates/tablice_europejskie_szczegoly_v2.json` | Ustrukturyzowane dane 52 kodów | Zachować; nie jest duplikatem pliku TXT |
 | `assets/plates/backgrounds/`, `assets/plates/fonts/`, `assets/plates/templates/` | Katalogi przygotowane na przyszłe zasoby; zawierają README | Zachować, nie usuwać pustych katalogów |
 | `assets/reference-plates/*` | Oryginalne wzory referencyjne i katalogi krajów | Przeniesiono do `assets/reference-plates/` w Beta 1.1.15; zachować oryginały |
-| `icons/*` | Ikony aplikacji i powiadomień | Zachować; ścieżki występują w manifeście i Service Workerze |
+| `icons/*` | Ikony aplikacji i powiadomień | Zachować w katalogu głównym; ścieżki publiczne używane przez manifest, HTML, Service Worker i Supabase Edge Function |
 | `sounds/effects/`, `sounds/music/` | Rezerwowe katalogi przyszłych dźwięków | Zachować README i katalogi |
 | `friends/README.md`, `assets/plates/README.md`, `js/plate-system/README.md` | Dokumentacja odpowiednich obszarów | Zachować i aktualizować po każdej zmianie struktury |
 
