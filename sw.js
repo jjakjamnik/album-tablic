@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.18-beta11-scanner";
+const CACHE_NAME = "album-tablic-v16.19-beta11-distance";
 
 const APP_SHELL_FILES = [
     "./",
@@ -68,7 +68,7 @@ const APP_SHELL_FILES = [
     "./js/community/community-data.js",
     "./js/community/friends.js",
     "./js/paper.js",
-    "./js/distance.js",
+    "./js/services/distance.js",
     "./js/country-data/austria.js",
     "./js/country-data/bialorus.js",
     "./js/country-data/czechy.js",
