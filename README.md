@@ -37,7 +37,7 @@ Prywatny album kolekcjonerski tablic rejestracyjnych. Aplikacja działa jako str
 ## Struktura projektu
 - `album.html` — formularz, spis treści i widok kolekcji.
 - `index.html` — okładka i logowanie.
-- `countries/` — dane rozpoznawania tablic poszczególnych państw.
+- `js/country-data/` — dane rozpoznawania tablic poszczególnych państw.
 - `css/` — arkusze stylów.
 - `js/` — logika aplikacji podzielona na moduły.
 - `fonts/` — fonty.

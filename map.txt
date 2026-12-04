@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
-BETA 1.0 — MAPA PROJEKTU / PLAN BETA 1.1
-Aktualizacja: 04.12.2026
+BETA 1.1 — MAPA PROJEKTU
+Aktualizacja: 04.12.2026 — etap Beta 1.1.1
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -204,7 +204,7 @@ rejestru lub ścieżek podglądu.
 5. DANE I ZASOBY
 ============================================================
 
-countries/
+js/country-data/
   Dane rozpoznawania tablic: kody, miasta, regiony i departamenty.
   Ładowane jawnie przez album.html.
 
@@ -238,7 +238,7 @@ sw.js
   Cache aplikacji, aktualizacje, tryb offline i powiadomienia.
   Po zmianie zasobów należy podnieść CACHE_NAME i sprawdzić
   APP_SHELL_FILES względem plików rzeczywiście potrzebnych offline.
-  Aktualny cache: album-tablic-v16.14-beta-footer-badge.
+  Aktualny cache: album-tablic-v16.15-beta11-country-data.
 
 Szczegółowa inwentaryzacja i plan bezpiecznej reorganizacji Beta 1.1:
   docs/BETA-1.1-INWENTARYZACJA.md
