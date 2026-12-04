@@ -172,6 +172,9 @@ js/community/friends.js
 js/plate-scanner.js
   Skanowanie/rozpoznawanie tablic.
 
+messages/README.md
+  Opis punktu wejścia, kolejności skryptów i granic bezpieczeństwa.
+
 messages/messages.js
   Logika prywatnych wiadomości; pobiera listę znajomych przez js/community/community-data.js.
 
