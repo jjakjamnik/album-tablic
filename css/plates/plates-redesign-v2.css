@@ -387,3 +387,19 @@
     transform: scaleX(.88) !important;
 }
 
+
+
+/* WSPÓLNA RAMKA I NIECO WIĘKSZA POWIERZCHNIA TABLIC — 2 PX CZARNEGO OBRYSU. */
+.sticker .plate.plate-config-managed {
+    height: 38px !important;
+    min-height: 38px !important;
+    border: 2px solid #000 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 520px) {
+    .sticker .plate.plate-config-managed {
+        height: 33px !important;
+        min-height: 33px !important;
+    }
+}
