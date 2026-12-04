@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.28-beta11-plate-assets";
+const CACHE_NAME = "album-tablic-v16.29-beta11-unified-country-panel";
 
 const APP_SHELL_FILES = [
     "./",
