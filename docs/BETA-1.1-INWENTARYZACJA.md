@@ -164,6 +164,7 @@ W Beta 1.1 nie wykonujemy zmian danych ani konfiguracji Supabase. Nie zmieniamy 
 | Lokalizacja | Rola | Decyzja |
 |---|---|---|
 | `.github/workflows/project-audit.yml` | Uruchamia audyt statyczny i testy w PR/push do main | Zostawić |
+| `scripts/README.md` | Instrukcja uruchamiania audytu i testów | Zostawić; punkt wejścia dla osób rozwijających projekt |
 | `scripts/audit-project.mjs` | Kontrola lokalnych odwołań HTML/CSS, składni JS, stylów inline, cache PWA, manifestu i tokenów | Zostawić; rozważyć rozszerzenie kontroli dynamicznych zależności |
 | `scripts/community-data.test.js` | Testy wspólnych helperów społeczności | Zostawić |
 | `scripts/plate-number-config.test.js` | Testy konfiguracji typografii tablic | Zostawić |
@@ -455,6 +456,7 @@ Oba pliki są dokumentacją planowanej struktury, nie aktywnymi plikami runtime.
 
 ### Narzędzia i testy
 
+- `scripts/README.md` — instrukcja uruchamiania audytu i testów; zostawić.
 - `.github/workflows/project-audit.yml` — workflow CI; zostawić.
 - `scripts/audit-project.mjs` — audyt statyczny; zostawić.
 - `scripts/community-data.test.js` — testy helperów społeczności; zostawić.
