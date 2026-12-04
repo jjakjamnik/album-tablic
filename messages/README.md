@@ -11,8 +11,8 @@
 Strona ładuje klasyczne skrypty w następującej kolejności:
 
 1. Supabase JS z CDN.
-2. `../js/auth.js` — inicjalizacja klienta i kontrola sesji.
-3. `../js/theme.js` — wspólny silnik motywów.
+2. `../js/core/auth.js` — inicjalizacja klienta i kontrola sesji.
+3. `../js/core/theme.js` — wspólny silnik motywów.
 4. `../js/community/community-data.js` — współdzielone zapytania zaakceptowanych relacji i profili.
 5. `messages.js` — logika prywatnych wiadomości.
 
