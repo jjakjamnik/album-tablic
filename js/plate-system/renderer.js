@@ -283,12 +283,13 @@
         const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
         const defaults = global.PlateSystem && global.PlateSystem.defaults;
         const panelDefaults = defaults && defaults.panel ? defaults.panel : {};
-        const width = mobile ? (panelDefaults.mobileWidth || 22) : (panelDefaults.width || 25);
+        const defaultWidth = mobile ? (panelDefaults.mobileWidth || 22) : (panelDefaults.width || 25);
 
         global.document.querySelectorAll(".plate[data-plate-panel-width]").forEach(function (plate) {
             const panel = plate.querySelector(".plate-country");
             const number = plate.querySelector(".plate-number");
             if (!panel || !number) return;
+            const width = Number(mobile ? plate.dataset.platePanelMobileWidth : plate.dataset.platePanelWidth) || defaultWidth;
             setImportant(panel, "flex", "0 0 " + width + "px");
             setImportant(panel, "width", width + "px");
             setImportant(panel, "min-width", width + "px");
