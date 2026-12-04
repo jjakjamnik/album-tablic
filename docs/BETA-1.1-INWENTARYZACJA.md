@@ -125,7 +125,7 @@ Nie scalać generatora z rendererem albumu. To dwa różne zastosowania i dwa ni
 | `assets/plates/backgrounds/`, `assets/plates/fonts/`, `assets/plates/templates/` | Katalogi przygotowane na przyszłe zasoby; zawierają README | Zachować, nie usuwać pustych katalogów |
 | `assets/reference-plates/*` | Oryginalne wzory referencyjne i katalogi krajów | Przeniesiono do `assets/reference-plates/` w Beta 1.1.15; zachować oryginały |
 | `icons/*` | Ikony aplikacji i powiadomień | Zachować w katalogu głównym; ścieżki publiczne używane przez manifest, HTML, Service Worker i Supabase Edge Function |
-| `sounds/effects/`, `sounds/music/` | Rezerwowe katalogi przyszłych dźwięków | Zachować README i katalogi |
+| `sounds/` | Rezerwowy katalog audio z podziałem na efekty i muzykę | Zachować w katalogu głównym; brak plików runtime nie oznacza zbędności |
 | `friends/README.md`, `assets/plates/README.md`, `js/plate-system/README.md` | Dokumentacja odpowiednich obszarów | Zachować i aktualizować po każdej zmianie struktury |
 
 Zdjęcia w `assets/reference-plates/` służą do analizy wzorów, a nie do bezpośredniego renderowania kart. Przed publikacją nowych fotografii należy zasłonić rzeczywiste numery pojazdów lub użyć materiału, do którego projekt ma prawa.
@@ -456,6 +456,7 @@ Znaczniki `.gitkeep` w katalogach `AT/`, `BE/`, `CH/`, `CZ/`, `DK/`, `DE/`, `ES/
 
 ### Dźwięki
 
+- `sounds/README.md` — opis podkatalogów i zasad dodawania audio.
 - `sounds/effects/README.md` — rezerwowy katalog efektów.
 - `sounds/music/README.md` — rezerwowy katalog muzyki.
 
