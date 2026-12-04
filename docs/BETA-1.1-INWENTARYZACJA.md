@@ -78,10 +78,10 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 
 | Obecny plik | Rola | Decyzja |
 |---|---|---|
-| `js/album/script.js` | Koordynator widoku albumu i inicjalizacji | Kandydat do `js/album/`; ważny punkt integracji |
+| `js/album/script.js` | Koordynator widoku albumu i inicjalizacji | Przeniesiono do `js/album/` w Beta 1.1.7; ważny punkt integracji |
 | `js/album/album-form.js` | Pomocnicza obsługa pól formularza | Przeniesiono do `js/album/` w Beta 1.1.7 |
 | `js/album/album-form-controller.js` | Zdarzenia, walidacja i zapis formularza; współpracuje ze skanerem i zdjęciami | Przeniesiono do `js/album/` w Beta 1.1.7 |
-| `js/album/album-private-photos.js` | Prywatne zdjęcia kart i przekazanie zdjęcia ze skanera | Przeniesiono do `js/album/` w Beta 1.1.7 lub `js/services/`; zachować globalne punkty integracji |
+| `js/album/album-private-photos.js` | Prywatne zdjęcia kart i przekazanie zdjęcia ze skanera | Przeniesiono do `js/album/` w Beta 1.1.7; zachować globalne punkty integracji |
 | `js/album/album-country-lookup.js` | Rozpoznawanie kraju/regionu na podstawie tablic | Przeniesiono do `js/album/` w Beta 1.1.7 |
 | `js/album/album-storage.js` | Odczyt/zapis kolekcji i obsługa migracji lokalnej | Przeniesiono do `js/album/` w Beta 1.1.7; szczególnie ostrożnie, bez zmiany formatu danych |
 | `js/album/album-rarity.js` | Reguły rzadkości i gwiazdek | Przeniesiono do `js/album/` w Beta 1.1.7 |
@@ -92,7 +92,7 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | `js/album/album-stats.js` | Statystyki kolekcji | Przeniesiono do `js/album/` w Beta 1.1.7 |
 | `js/album/album-navigation.js` | Spis treści, paginacja i nawigacja | Przeniesiono do `js/album/` w Beta 1.1.7 |
 | `js/album/album-renderer.js` | Renderowanie stron albumu i kieszonek | Przeniesiono do `js/album/` w Beta 1.1.7 |
-| `js/album/paper.js` | Efekty i animacja przewracania stron | Kandydat do `js/album/` lub `js/effects/` |
+| `js/album/paper.js` | Efekty i animacja przewracania stron | Przeniesiono do `js/album/` w Beta 1.1.7 |
 
 Moduły albumu są ładowane klasycznymi znacznikami skryptów i współpracują przez globalny zakres strony. Nie wolno zamieniać ich automatycznie na moduły ES ani zmieniać kolejności ładowania przy okazji przenosin.
 
@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** etap Beta 1.1.1 przeniósł 20 skryptów danych krajowych do `js/country-data/`; etap Beta 1.1.2 przeniósł dwa moduły społeczności do `js/community/`, a etap Beta 1.1.3 przeniósł dwa wspólne moduły do `js/core/`, a etap Beta 1.1.4 przeniósł skaner do `js/scanner/`, a etap Beta 1.1.5 przeniósł moduł odległości do `js/services/`, a etap Beta 1.1.6 przeniósł ustawienia konta do `js/account/`, a etap Beta 1.1.7 przeniósł 15 modułów albumu do `js/album/`. Pozostałe moduły runtime nie zostały w tych etapach usunięte.
+**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`). Żaden z tych etapów nie usuwał logiki aplikacji.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -335,7 +335,7 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 
 - `js/account/account-settings.js` — profil, awatar, preferencje i powiadomienia; przeniesiono do `account/` w Beta 1.1.6.
 - `js/account/README.md` — opis modułu ustawień konta.
-- `js/album/album-cards.js` — budowanie kart; kandydat: `album/`.
+- `js/album/album-cards.js` — budowanie kart; przeniesiono do `album/` w Beta 1.1.7.
 - `js/album/album-collection.js` — operacje kolekcji i duplikaty; kandydat: `album/`.
 - `js/album/album-country-lookup.js` — rozpoznawanie kraju/regionu; kandydat: `album/`.
 - `js/album/album-editing.js` — edycja formularza; kandydat: `album/`.
@@ -347,7 +347,7 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 - `js/album/album-renderer.js` — render stron albumu; kandydat: `album/`.
 - `js/album/album-search.js` — wyszukiwarka; kandydat: `album/`.
 - `js/album/album-stats.js` — statystyki; kandydat: `album/`.
-- `js/album/album-storage.js` — zapis/odczyt kolekcji i migracja lokalna; kandydat: `album/`; szczególnie chronić.
+- `js/album/album-storage.js` — zapis/odczyt kolekcji i migracja lokalna; przeniesiono do `album/` w Beta 1.1.7; szczególnie chronić.
 - `js/core/auth.js` — Auth i ochrona sesji; przeniesiono do `core/` w Beta 1.1.3.
 - `js/community/community-data.js` — wspólne dane relacji i profili; kandydat: `community/`.
 - `js/services/distance.js` — obliczanie tras; przeniesiono do `services/` w Beta 1.1.5.
