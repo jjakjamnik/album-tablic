@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.1
+Aktualizacja: 04.12.2026 — etap Beta 1.1.2
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -162,18 +162,18 @@ js/paper.js
 js/script.js
   Główny koordynator widoku albumu i inicjalizacji modułów.
 
-js/community-data.js
+js/community/community-data.js
   Wspólne zapytania zaakceptowanych relacji i pobieranie profili znajomych.
-  Ładowany przed js/friends.js i messages/messages.js; uwzględniony w cache PWA.
+  Ładowany przed js/community/friends.js i messages/messages.js; uwzględniony w cache PWA.
 
-js/friends.js
+js/community/friends.js
   Logika widoku społeczności i podglądu kolekcji.
 
 js/plate-scanner.js
   Skanowanie/rozpoznawanie tablic.
 
 messages/messages.js
-  Logika prywatnych wiadomości; pobiera listę znajomych przez js/community-data.js.
+  Logika prywatnych wiadomości; pobiera listę znajomych przez js/community/community-data.js.
 
 ============================================================
 4. SYSTEM TABLIC — DWA ODRĘBNE ZASTOSOWANIA
@@ -238,7 +238,7 @@ sw.js
   Cache aplikacji, aktualizacje, tryb offline i powiadomienia.
   Po zmianie zasobów należy podnieść CACHE_NAME i sprawdzić
   APP_SHELL_FILES względem plików rzeczywiście potrzebnych offline.
-  Aktualny cache: album-tablic-v16.15-beta11-country-data.
+  Aktualny cache: album-tablic-v16.16-beta11-community-modules.
 
 Szczegółowa inwentaryzacja i plan bezpiecznej reorganizacji Beta 1.1:
   docs/BETA-1.1-INWENTARYZACJA.md
