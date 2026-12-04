@@ -347,7 +347,7 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 - `js/album-search.js` — wyszukiwarka; kandydat: `album/`.
 - `js/album-stats.js` — statystyki; kandydat: `album/`.
 - `js/album-storage.js` — zapis/odczyt kolekcji i migracja lokalna; kandydat: `album/`; szczególnie chronić.
-- `js/core/auth.js` — Auth i ochrona sesji; kandydat: `core/`.
+- `js/core/auth.js` — Auth i ochrona sesji; przeniesiono do `core/` w Beta 1.1.3.
 - `js/community/community-data.js` — wspólne dane relacji i profili; kandydat: `community/`.
 - `js/distance.js` — obliczanie tras; kandydat: `services/`.
 - `js/community/friends.js` — logika społeczności; kandydat: `community/`.
@@ -355,7 +355,7 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 - `js/paper.js` — efekty przewracania stron; kandydat: `album/` lub `effects/`.
 - `js/plate-scanner.js` — kamera i OCR; kandydat: `scanner/`.
 - `js/script.js` — koordynator albumu; kandydat: `album/`.
-- `js/core/theme.js` — silnik motywów; kandydat: `core/`.
+- `js/core/theme.js` — silnik motywów; przeniesiono do `core/` w Beta 1.1.3.
 
 ### System tablic — konfiguracje krajów
 
