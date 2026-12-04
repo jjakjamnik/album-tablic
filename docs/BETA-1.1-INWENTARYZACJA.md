@@ -72,7 +72,7 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | `js/account-settings.js` | Ustawienia profilu, awatar, kraj, powiadomienia i motyw; korzysta z Auth, motywów i globalnej listy krajów | Kandydat do `js/account/` |
 | `js/global-countries.js` | Globalna lista krajów i funkcje nazw/flag używane w formularzach i ustawieniach | Kandydat do `js/data/` lub `js/shared/`; wymaga sprawdzenia wszystkich globalnych wywołań |
 | `js/distance.js` | Obliczanie odległości drogowej i zapytania do usługi tras | Kandydat do `js/services/` |
-| `js/community/community-data.js` | Wspólne pobieranie zaakceptowanych relacji i profili znajomych | Kandydat do `js/community/` lub `js/shared/`; ładowany przed logiką społeczności i wiadomości |
+| `js/community/community-data.js` | Wspólne pobieranie zaakceptowanych relacji i profili znajomych | Przeniesiono do `js/community/` w Beta 1.1.2; ładowany przed logiką znajomych i wiadomości |
 
 ### Moduły albumu
 
@@ -100,7 +100,7 @@ Moduły albumu są ładowane klasycznymi znacznikami skryptów i współpracują
 
 | Obecny plik | Rola | Decyzja |
 |---|---|---|
-| `js/community/friends.js` | Zaproszenia, lista znajomych i podgląd kolekcji | Kandydat do `js/community/` |
+| `js/community/friends.js` | Zaproszenia, lista znajomych i podgląd kolekcji | Przeniesiono do `js/community/` w Beta 1.1.2 |
 | `messages/messages.js` | Logika wiadomości prywatnych | Kandydat do `js/community/` lub `js/messages/`; obecna ścieżka jest jawnie wpisana do cache PWA |
 | `js/plate-scanner.js` | Kamera, zdjęcia, OCR i przekazanie wyniku do albumu | Kandydat do `js/scanner/` |
 
@@ -232,7 +232,7 @@ Uwagi do docelowego układu:
 2. **Narzędzia i dokumentacja** — uporządkowanie opisów, bez przenoszenia aktywnych plików aplikacji.
 3. **Zasoby statyczne** — ewentualne przenosiny fontów/ikon/oznaczeń w osobnych grupach; aktualizacja CSS, manifestu, HTML i workera.
 4. **Dane krajów — zakończone** — 20 skryptów i README przeniesiono do `js/country-data/`; zaktualizowano `album.html`, `sw.js` i dokumentację.
-5. **Moduły JavaScript** — rozpoczęte: `js/community-data.js` i `js/friends.js` przeniesiono do `js/community/`; kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
+5. **Moduły JavaScript** — rozpoczęte: `js/community/community-data.js` i `js/community/friends.js` przeniesiono do `js/community/` w Beta 1.1.2; kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
 6. **CSS** — dopiero po ustaleniu ostatecznych granic; aktualizacja ścieżek fontów/obrazów i linków w HTML. Nie łączyć automatycznie trzech warstw tablic.
 7. **Końcowy audyt** — kontrola statyczna, testy Node, wszystkie lokalne ścieżki, PWA, GitHub Pages oraz ręczne sprawdzenie wyglądu i działania przez właściciela aplikacji.
 
