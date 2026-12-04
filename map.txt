@@ -281,6 +281,9 @@ Zakres refaktoryzacji:
 .github/workflows/project-audit.yml
   Uruchamia kontrolę dla pull requestów do main i pushy na main.
 
+scripts/README.md
+  Instrukcja uruchamiania audytu i testów.
+
 scripts/audit-project.mjs
   Skrypt bez dodatkowych zależności. Sprawdza lokalne odwołania src/href
   w HTML, składnię skryptów inline w HTML, wykrywa atrybuty i bloki stylów
