@@ -102,7 +102,7 @@ Moduły albumu są ładowane klasycznymi znacznikami skryptów i współpracują
 |---|---|---|
 | `js/community/friends.js` | Zaproszenia, lista znajomych i podgląd kolekcji | Przeniesiono do `js/community/` w Beta 1.1.2 |
 | `messages/messages.js` | Logika wiadomości prywatnych | Kandydat do `js/community/` lub `js/messages/`; obecna ścieżka jest jawnie wpisana do cache PWA |
-| `js/plate-scanner.js` | Kamera, zdjęcia, OCR i przekazanie wyniku do albumu | Kandydat do `js/scanner/` |
+| `js/scanner/plate-scanner.js` | Kamera, zdjęcia, OCR i przekazanie wyniku do albumu | Przeniesiono do `js/scanner/` w Beta 1.1.4 |
 
 ### Dwa osobne systemy tablic
 
@@ -233,7 +233,7 @@ Uwagi do docelowego układu:
 2. **Narzędzia i dokumentacja** — uporządkowanie opisów, bez przenoszenia aktywnych plików aplikacji.
 3. **Zasoby statyczne** — ewentualne przenosiny fontów/ikon/oznaczeń w osobnych grupach; aktualizacja CSS, manifestu, HTML i workera.
 4. **Dane krajów — zakończone** — 20 skryptów i README przeniesiono do `js/country-data/`; zaktualizowano `album.html`, `sw.js` i dokumentację.
-5. **Moduły JavaScript** — rozpoczęte: moduły społeczności przeniesiono do `js/community/` w Beta 1.1.2; `auth.js` i `theme.js` przeniesiono do `js/core/` w Beta 1.1.3. Kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
+5. **Moduły JavaScript** — moduły społeczności przeniesiono do `js/community/` w Beta 1.1.2; `auth.js` i `theme.js` do `js/core/` w Beta 1.1.3; skaner do `js/scanner/` w Beta 1.1.4. Kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
 6. **CSS** — dopiero po ustaleniu ostatecznych granic; aktualizacja ścieżek fontów/obrazów i linków w HTML. Nie łączyć automatycznie trzech warstw tablic.
 7. **Końcowy audyt** — kontrola statyczna, testy Node, wszystkie lokalne ścieżki, PWA, GitHub Pages oraz ręczne sprawdzenie wyglądu i działania przez właściciela aplikacji.
 
@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** etap Beta 1.1.1 przeniósł 20 skryptów danych krajowych do `js/country-data/`; etap Beta 1.1.2 przeniósł dwa moduły społeczności do `js/community/`, a etap Beta 1.1.3 przeniósł dwa wspólne moduły do `js/core/`. Pozostałe moduły runtime nie zostały w tych etapach usunięte.
+**Status:** etap Beta 1.1.1 przeniósł 20 skryptów danych krajowych do `js/country-data/`; etap Beta 1.1.2 przeniósł dwa moduły społeczności do `js/community/`, a etap Beta 1.1.3 przeniósł dwa wspólne moduły do `js/core/`, a etap Beta 1.1.4 przeniósł skaner do `js/scanner/`. Pozostałe moduły runtime nie zostały w tych etapach usunięte.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -353,7 +353,8 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 - `js/community/friends.js` — logika społeczności; kandydat: `community/`.
 - `js/global-countries.js` — globalne nazwy/flagowanie krajów; kandydat: `shared/` lub `data/`.
 - `js/paper.js` — efekty przewracania stron; kandydat: `album/` lub `effects/`.
-- `js/plate-scanner.js` — kamera i OCR; kandydat: `scanner/`.
+- `js/scanner/plate-scanner.js` — kamera i OCR; przeniesiono do `scanner/` w Beta 1.1.4.
+- `js/scanner/README.md` — opis skanera i kontraktu przekazania zdjęcia.
 - `js/script.js` — koordynator albumu; kandydat: `album/`.
 - `js/core/theme.js` — silnik motywów; przeniesiono do `core/` w Beta 1.1.3.
 
