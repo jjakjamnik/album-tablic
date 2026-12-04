@@ -1,3 +1,7 @@
 # Efekty dźwiękowe
 
-Miejsce na autorskie efekty interfejsu, m.in. kliknięcie, dodanie karty, przewracanie strony, otwieranie saszetki i powiadomienia. Odtwarzanie i ustawienia dźwięku nie są jeszcze aktywne.
+Aktywne efekty są generowane lokalnie przez Web Audio API w `js/shared/sound-manager.js`:
+- krótkie, subtelne kliknięcie przycisków i elementów interfejsu;
+- miękki szelest przy przewracaniu stron albumu i nawigacji po kartach.
+
+Efekty nie wymagają zewnętrznych plików audio. Otwieranie saszetki i dźwięk wyjmowania karty pozostają osobnym, przyszłym elementem animacji.

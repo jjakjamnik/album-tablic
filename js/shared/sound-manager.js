@@ -148,6 +148,23 @@
   }
   document.addEventListener("pointerdown", firstGesture, true);
   document.addEventListener("keydown", firstGesture, true);
+
+  // Mobile browsers may suspend Web Audio when the PWA is backgrounded.
+  function resumeAfterBackground() {
+    if (!audio || document.visibilityState === "hidden") return;
+    if (audio.state === "suspended") {
+      audio.resume().then(() => {
+        if (settings.music) {
+          if (!musicTimer) startMusic();
+          else nextBarTime = audio.currentTime + .12;
+        }
+      }).catch(() => {});
+    } else if (settings.music && !musicTimer) {
+      startMusic();
+    }
+  }
+  document.addEventListener("visibilitychange", resumeAfterBackground);
+  window.addEventListener("pageshow", resumeAfterBackground);
   document.addEventListener("click", event => {
     const target = event.target;
     if (!target || !target.closest || target.closest(".album-sound-widget")) return;

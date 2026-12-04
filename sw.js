@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.39-original-sound-system";
+const CACHE_NAME = "album-tablic-v16.40-mobile-audio-resume";
 
 const APP_SHELL_FILES = [
     "./",
@@ -16,7 +16,7 @@ const APP_SHELL_FILES = [
     "./messages/index.html",
     "./messages/messages.js",
     "./manifest.json",
-    "./js/shared/sound-manager.js?v=1.0",
+    "./js/shared/sound-manager.js?v=1.1",
     "./css/components/sound-widget.css?v=1.0",
     "./css/pages/launch-screen.css?v=1.0",
     "./icons/app-icon.svg",
