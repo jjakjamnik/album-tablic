@@ -43,7 +43,6 @@
         mark.className = "plate-country-mark";
         if (isEu) {
             mark.classList.add("plate-country-mark--eu");
-            setImportant(mark, "background-image", 'url("../../assets/plates/eu-stars.svg")');
         } else {
             mark.classList.add("plate-country-mark--flag");
             setImportant(mark, "background-image", 'url("https://flagcdn.com/w20/' + countryCode.toLowerCase() + '.png")');
@@ -89,6 +88,7 @@
         setImportant(country, "line-height", "1");
         setImportant(country, "text-align", "center");
 
+        plate.dataset.countryCode = countryCode;
         plate.dataset.platePanelWidth = String(panel.width || 25);
         plate.dataset.platePanelMobileWidth = String(panel.mobileWidth || 22);
     }
@@ -260,7 +260,7 @@
             setImportant(panel, "width", width + "px");
             setImportant(panel, "min-width", width + "px");
             setImportant(panel, "max-width", width + "px");
-            const code = (plate.className.match(/\\bplate-([a-z]{2})\\b/) || [])[1] || "";
+            const code = plate.dataset.countryCode || "";
             const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
             scheduleNumberFit(plate, number, config);
         });
