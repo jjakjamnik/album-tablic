@@ -119,14 +119,14 @@ Nie scalać generatora z rendererem albumu. To dwa różne zastosowania i dwa ni
 |---|---|---|
 | `js/country-data/*.js` | Dane rozpoznawania tablic państw, regionów i departamentów | Przeniesione w etapie Beta 1.1.1; są jawnie ładowane z `album.html`. Zachować kolejność skryptów i wpisy cache PWA |
 | `assets/fonts/` | Fonty tablicowe i kroje używane przez CSS/renderery | Przeniesiono z `fonts/` do `assets/fonts/` w Beta 1.1.13; zachować oryginalne pliki |
-| `plates/eu-stars.svg`, `plates/pl-mark.svg` | Oznaczenia wykorzystywane przez system tablic | Zachować; referencje CSS i cache PWA |
-| `plates/tablice_europejskie_szczegoly (1).txt` | Czytelna specyfikacja dla człowieka | Zachować jako źródło dokumentacyjne |
-| `plates/tablice_europejskie_szczegoly_v2.json` | Ustrukturyzowane dane 52 kodów | Zachować; nie jest duplikatem pliku TXT |
-| `plates/backgrounds/`, `plates/fonts/`, `plates/templates/` | Katalogi przygotowane na przyszłe zasoby; zawierają README | Zachować, nie usuwać pustych katalogów |
+| `assets/plates/eu-stars.svg`, `assets/plates/pl-mark.svg` | Oznaczenia wykorzystywane przez system tablic | Przeniesiono do `assets/plates/` w Beta 1.1.14; referencje CSS i cache PWA zaktualizowane |
+| `assets/plates/tablice_europejskie_szczegoly (1).txt` | Czytelna specyfikacja dla człowieka | Zachować jako źródło dokumentacyjne |
+| `assets/plates/tablice_europejskie_szczegoly_v2.json` | Ustrukturyzowane dane 52 kodów | Zachować; nie jest duplikatem pliku TXT |
+| `assets/plates/backgrounds/`, `assets/plates/fonts/`, `assets/plates/templates/` | Katalogi przygotowane na przyszłe zasoby; zawierają README | Zachować, nie usuwać pustych katalogów |
 | `reference-plates/*` | Oryginalne wzory referencyjne i katalogi krajów | Zachować pliki źródłowe; nie kompresować ani nie zmieniać nazw bez potrzeby |
 | `icons/*` | Ikony aplikacji i powiadomień | Zachować; ścieżki występują w manifeście i Service Workerze |
 | `sounds/effects/`, `sounds/music/` | Rezerwowe katalogi przyszłych dźwięków | Zachować README i katalogi |
-| `friends/README.md`, `plates/README.md`, `js/plate-system/README.md` | Dokumentacja odpowiednich obszarów | Zachować i aktualizować po każdej zmianie struktury |
+| `friends/README.md`, `assets/plates/README.md`, `js/plate-system/README.md` | Dokumentacja odpowiednich obszarów | Zachować i aktualizować po każdej zmianie struktury |
 
 Zdjęcia w `reference-plates/` służą do analizy wzorów, a nie do bezpośredniego renderowania kart. Przed publikacją nowych fotografii należy zasłonić rzeczywiste numery pojazdów lub użyć materiału, do którego projekt ma prawa.
 
@@ -246,7 +246,7 @@ Każdy etap ma osobny PR, ograniczony diff i czytelny opis ryzyka. Jeżeli kontr
 - W `sw.js` znajduje się wersjonowany wpis `js/country-data/turcja.js?v=20261126`; nie usuwać query string bez sprawdzenia cache i aktualizacji.
 - Część konfiguracji tablic jest ładowana jawnie z HTML, nie przez importy JS. Sam brak `import` nie świadczy o nieużywaniu pliku.
 - Fonty są zależnościami arkuszy CSS; należy je prześledzić przez `url()` przed przenoszeniem.
-- Katalogi `sounds/`, `plates/backgrounds/`, `plates/fonts/`, `plates/templates/` i katalogi referencyjne z `.gitkeep` są rezerwami/strukturą materiałów, nie potwierdzonymi śmieciami.
+- Katalogi `sounds/`, `assets/plates/backgrounds/`, `assets/plates/fonts/`, `assets/plates/templates/` i katalogi referencyjne z `.gitkeep` są rezerwami/strukturą materiałów, nie potwierdzonymi śmieciami.
 - Audyt statyczny sprawdza istniejące odwołania HTML/CSS, składnię skryptów i wpisy app shell, ale nie jest pełnym testem dynamicznego działania przeglądarki. Nie zastępuje testu PWA, Auth, społeczności ani wizualnego.
 
 ## 12. Kryterium zakończenia Beta 1.1
@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`); Beta 1.1.11 — trzy warstwy tablic (`css/plates/`) z aktualizacją ścieżek fontów i SVG; Beta 1.1.12 — dwa arkusze bazowe i motywów (`css/base/`); Beta 1.1.13 — fonty aplikacji (`assets/fonts/`) z aktualizacją ścieżek `@font-face`. Żaden z tych etapów nie usuwał logiki aplikacji.
+**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`); Beta 1.1.11 — trzy warstwy tablic (`css/plates/`) z aktualizacją ścieżek fontów i SVG; Beta 1.1.12 — dwa arkusze bazowe i motywów (`css/base/`); Beta 1.1.13 — fonty aplikacji (`assets/fonts/`) z aktualizacją ścieżek `@font-face`; Beta 1.1.14 — zasoby i specyfikacje tablic (`assets/plates/`) z aktualizacją SVG i cache. Żaden z tych etapów nie usuwał logiki aplikacji.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -416,12 +416,12 @@ Ikony w `icons/`:
 
 ### Zasoby systemu tablic
 
-- `plates/README.md` — dokumentacja.
-- `plates/eu-stars.svg` — gwiazdy UE; zachować.
-- `plates/pl-mark.svg` — oznaczenie Polski; zachować.
-- `plates/tablice_europejskie_szczegoly (1).txt` — opisowa specyfikacja; zachować.
-- `plates/tablice_europejskie_szczegoly_v2.json` — strukturalna specyfikacja 52 kodów; zachować.
-- `plates/backgrounds/README.md`, `plates/fonts/README.md`, `plates/templates/README.md` — dokumentacja rezerwowych katalogów; zachować.
+- `assets/plates/README.md` — dokumentacja.
+- `assets/plates/eu-stars.svg` — gwiazdy UE; zachować.
+- `assets/plates/pl-mark.svg` — oznaczenie Polski; zachować.
+- `assets/plates/tablice_europejskie_szczegoly (1).txt` — opisowa specyfikacja; zachować.
+- `assets/plates/tablice_europejskie_szczegoly_v2.json` — strukturalna specyfikacja 52 kodów; zachować.
+- `assets/plates/backgrounds/README.md`, `assets/plates/fonts/README.md`, `assets/plates/templates/README.md` — dokumentacja rezerwowych katalogów; zachować.
 
 ### Materiały referencyjne
 
