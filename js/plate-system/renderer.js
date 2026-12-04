@@ -31,14 +31,16 @@
     /* Wyjątki historyczne zachowane świadomie po ujednoliceniu panelu. */
     const COUNTRY_PANEL_OVERRIDES = Object.freeze({
         BY: {
+            side: "left", width: 25, mobileWidth: 22,
             markWidth: 13, markHeight: 8, gap: 3, codeFontSize: 9,
-            background: "linear-gradient(180deg,#193b70 0%,#12305c 48%,#0d2549 100%)"
+            background: "transparent", color: "#000", codeColor: "#000",
+            borderRight: "0"
         },
         UZ: {
             side: "right", width: 25, mobileWidth: 25,
             markWidth: 13, markHeight: 8, gap: 5,
             background: "linear-gradient(180deg,#ffffff 0%,#fafaf8 45%,#eeeeeb 100%)",
-            color: "#000", borderLeft: "1px solid rgba(25,25,25,.32)"
+            color: "#000", codeColor: "#000", borderLeft: "1px solid rgba(25,25,25,.32)"
         },
         CH: { enabled: false }
     });
@@ -81,6 +83,7 @@
         const codeLabel = global.document.createElement("span");
         codeLabel.className = "plate-country-code";
         codeLabel.textContent = sign;
+        setImportant(codeLabel, "color", panel.codeColor || panel.color || "#fff");
         setImportant(codeLabel, "height", "8px");
         setImportant(codeLabel, "line-height", "8px");
         setImportant(codeLabel, "font-size", (panel.codeFontSize || 8) + "px");

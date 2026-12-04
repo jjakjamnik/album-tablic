@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.30-beta11-country-panel-exceptions";
+const CACHE_NAME = "album-tablic-v16.31-beta11-plate-frame-by-uz";
 
 const APP_SHELL_FILES = [
     "./",
