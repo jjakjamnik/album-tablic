@@ -1,69 +1,21 @@
-/* Plate System — one shared blue country panel for every registration plate. */
+/* Wspolny system lewego niebieskiego panelu na wszystkich tablicach. */
 .plate.plate-config-managed .plate-country::before,
 .plate.plate-config-managed .plate-country::after {
     content: none !important;
     display: none !important;
 }
 
-/* Panele skonfigurowane: jedna kontrolowana kolumna oznaczeń, bez starych pseudo-elementów. */
-.sticker .plate.plate-config-managed .plate-country,
 .plate.plate-config-managed .plate-country {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 5px !important;
-    padding: 1px 0 !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-    line-height: 1 !important;
-}
-.sticker .plate.plate-config-managed .plate-country.plate-eu-strip::before,
-.sticker .plate.plate-config-managed .plate-country.plate-eu-strip::after,
-.plate.plate-config-managed .plate-country::before,
-.plate.plate-config-managed .plate-country::after {
-    content: none !important;
-    display: none !important;
-}
-.plate .plate-country-mark {
-    display: block;
-    flex: 0 0 auto;
-    margin: 0 auto;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    pointer-events: none;
-}
-.plate .plate-country-mark--eu {
-    background-image: url("../../assets/plates/eu-stars.svg");
-}
-.plate .plate-country-code {
-    display: block;
-    flex: 0 0 auto;
-    max-width: 100%;
-    color: #fff;
-    font-family: Arial, sans-serif;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1;
-    text-align: center;
-    white-space: nowrap;
-}
-
-
-/* Wspolny panel kraju: stala geometria, flaga/gwiazdy nad kodem. */
-.plate .plate-country {
-    position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
     padding: 1px 0 !important;
     line-height: 1 !important;
 }
+
 .plate .plate-country-mark {
     display: block !important;
     flex: 0 0 12px !important;
@@ -73,10 +25,13 @@
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: contain !important;
+    pointer-events: none !important;
 }
+
 .plate .plate-country-mark--eu {
     background-image: url("../../assets/plates/eu-stars.svg");
 }
+
 .plate .plate-country-code {
     display: block !important;
     flex: 0 0 8px !important;
