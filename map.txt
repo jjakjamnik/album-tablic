@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.11
+Aktualizacja: 04.12.2026 — etap Beta 1.1.12
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -41,7 +41,7 @@ plate-generator-preview.html
 2. CSS — WARSTWY WYGLĄDU
 ============================================================
 
-css/style.css
+css/base/style.css
   Wspólna baza i główne elementy oprawy aplikacji.
 
 css/components/stickers.css
@@ -78,8 +78,11 @@ css/pages/index.css
 css/components/account-settings.css
   Ustawienia konta i modal profilu.
 
-css/theme-global.css
-  Wspólne tokeny palety i reguły motywów dla stron aplikacji. Ładowany
+css/base/theme-global.css
+  Wspólne tokeny palety i reguły motywów dla stron aplikacji.
+
+css/base/README.md
+  Opis wspólnych arkuszy bazowych i motywów. Ładowany
   w widokach index, album, friends, messages, help i scan.
 
 css/pages/help.css
