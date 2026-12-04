@@ -70,7 +70,7 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | `js/core/auth.js` | Supabase Auth, sesja, ochrona stron, obecność online, przekierowania i udostępnienie `window.albumAuth` | Przeniesiono do `js/core/` w Beta 1.1.3 |
 | `js/core/theme.js` | Wspólny resolver motywów; udostępnia `window.applyAlbumTheme` | Przeniesiono do `js/core/` w Beta 1.1.3 |
 | `js/account/account-settings.js` | Ustawienia profilu, awatar, kraj, powiadomienia i motyw; korzysta z Auth, motywów i globalnej listy krajów | Przeniesiono do `js/account/` w Beta 1.1.6 |
-| `js/global-countries.js` | Globalna lista krajów i funkcje nazw/flag używane w formularzach i ustawieniach | Kandydat do `js/data/` lub `js/shared/`; wymaga sprawdzenia wszystkich globalnych wywołań |
+| `js/shared/global-countries.js` | Globalna lista krajów i funkcje nazw/flag używane w formularzach i ustawieniach | Przeniesiono do `js/shared/` w Beta 1.1.8; ładowany w index i album |
 | `js/services/distance.js` | Obliczanie odległości drogowej i zapytania do usługi tras | Przeniesiono do `js/services/` w Beta 1.1.5 |
 | `js/community/community-data.js` | Wspólne pobieranie zaakceptowanych relacji i profili znajomych | Przeniesiono do `js/community/` w Beta 1.1.2; ładowany przed logiką znajomych i wiadomości |
 
@@ -233,7 +233,7 @@ Uwagi do docelowego układu:
 2. **Narzędzia i dokumentacja** — uporządkowanie opisów, bez przenoszenia aktywnych plików aplikacji.
 3. **Zasoby statyczne** — ewentualne przenosiny fontów/ikon/oznaczeń w osobnych grupach; aktualizacja CSS, manifestu, HTML i workera.
 4. **Dane krajów — zakończone** — 20 skryptów i README przeniesiono do `js/country-data/`; zaktualizowano `album.html`, `sw.js` i dokumentację.
-5. **Moduły JavaScript** — społeczność w `js/community/` (Beta 1.1.2), rdzeń w `js/core/` (Beta 1.1.3), skaner w `js/scanner/` (Beta 1.1.4), odległość w `js/services/` (Beta 1.1.5), ustawienia konta w `js/account/` (Beta 1.1.6), a 15 modułów albumu w `js/album/` (Beta 1.1.7). Kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
+5. **Moduły JavaScript** — społeczność w `js/community/` (Beta 1.1.2), rdzeń w `js/core/` (Beta 1.1.3), skaner w `js/scanner/` (Beta 1.1.4), odległość w `js/services/` (Beta 1.1.5), ustawienia konta w `js/account/` (Beta 1.1.6), a 15 modułów albumu w `js/album/` (Beta 1.1.7) oraz globalną listę państw w `js/shared/` (Beta 1.1.8). Kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
 6. **CSS** — dopiero po ustaleniu ostatecznych granic; aktualizacja ścieżek fontów/obrazów i linków w HTML. Nie łączyć automatycznie trzech warstw tablic.
 7. **Końcowy audyt** — kontrola statyczna, testy Node, wszystkie lokalne ścieżki, PWA, GitHub Pages oraz ręczne sprawdzenie wyglądu i działania przez właściciela aplikacji.
 
@@ -353,7 +353,8 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 - `js/services/distance.js` — obliczanie tras; przeniesiono do `services/` w Beta 1.1.5.
 - `js/services/README.md` — opis usług i modułu odległości.
 - `js/community/friends.js` — logika społeczności; kandydat: `community/`.
-- `js/global-countries.js` — globalne nazwy/flagowanie krajów; kandydat: `shared/` lub `data/`.
+- `js/shared/global-countries.js` — globalne nazwy/flagowanie krajów; przeniesiono do `shared/` w Beta 1.1.8.
+- `js/shared/README.md` — opis wspólnych danych i kolejności ładowania.
 - `js/album/paper.js` — efekty przewracania stron; przeniesiono do `album/` w Beta 1.1.7.
 - `js/scanner/plate-scanner.js` — kamera i OCR; przeniesiono do `scanner/` w Beta 1.1.4.
 - `js/scanner/README.md` — opis skanera i kontraktu przekazania zdjęcia.
