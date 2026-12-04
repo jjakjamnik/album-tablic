@@ -26,22 +26,46 @@
         "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
         "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
     ]);
+    const STAR_MARK_COUNTRIES = new Set(["GB", "TR"]);
+
+    /* Wyjątki historyczne zachowane świadomie po ujednoliceniu panelu. */
+    const COUNTRY_PANEL_OVERRIDES = Object.freeze({
+        BY: {
+            markWidth: 13, markHeight: 8, gap: 3, codeFontSize: 9,
+            background: "linear-gradient(180deg,#193b70 0%,#12305c 48%,#0d2549 100%)"
+        },
+        UZ: {
+            side: "right", width: 25, mobileWidth: 25,
+            markWidth: 13, markHeight: 8, gap: 5,
+            background: "linear-gradient(180deg,#ffffff 0%,#fafaf8 45%,#eeeeeb 100%)",
+            color: "#000", borderLeft: "1px solid rgba(25,25,25,.32)"
+        },
+        CH: { enabled: false }
+    });
+
     function applySharedCountryPanel(plate, country, countryCode, sign) {
         const defaults = global.PlateSystem && global.PlateSystem.defaults;
-        const panel = defaults && defaults.panel ? defaults.panel : {};
+        const base = defaults && defaults.panel ? defaults.panel : {};
+        const override = COUNTRY_PANEL_OVERRIDES[countryCode] || {};
+        const panel = Object.assign({}, base, override);
         const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
         const width = mobile ? (panel.mobileWidth || 22) : (panel.width || 25);
         const markWidth = panel.markWidth || 14;
         const markHeight = panel.markHeight || 12;
-        const isEu = EU_COUNTRIES.has(countryCode);
+        const isStarMark = EU_COUNTRIES.has(countryCode) || STAR_MARK_COUNTRIES.has(countryCode);
 
         country.classList.add("plate-config-managed");
-        country.classList.toggle("plate-eu-strip", isEu);
+        country.classList.toggle("plate-eu-strip", isStarMark);
         country.replaceChildren();
+
+        if (panel.enabled === false) {
+            country.style.setProperty("display", "none", "important");
+            return false;
+        }
 
         const mark = global.document.createElement("span");
         mark.className = "plate-country-mark";
-        if (isEu) {
+        if (isStarMark) {
             mark.classList.add("plate-country-mark--eu");
         } else {
             mark.classList.add("plate-country-mark--flag");
@@ -80,7 +104,8 @@
         setImportant(country, "background", panel.background || "#06408f");
         setImportant(country, "color", panel.color || "#fff");
         setImportant(country, "border", "0");
-        setImportant(country, "border-right", panel.borderRight || "1px solid rgba(0,0,0,.32)");
+        setImportant(country, "border-right", panel.side === "right" ? "0" : (panel.borderRight || "1px solid rgba(0,0,0,.32)"));
+        setImportant(country, "border-left", panel.side === "right" ? (panel.borderLeft || "1px solid rgba(0,0,0,.32)") : "0");
         setImportant(country, "font-family", "Arial, sans-serif");
         setImportant(country, "font-size", (panel.codeFontSize || 8) + "px");
         setImportant(country, "font-weight", "700");
@@ -88,9 +113,17 @@
         setImportant(country, "line-height", "1");
         setImportant(country, "text-align", "center");
 
+        if (panel.side === "right") {
+            setImportant(country, "order", "2");
+            plate.dataset.platePanelSide = "right";
+        } else {
+            setImportant(country, "order", "0");
+            plate.dataset.platePanelSide = "left";
+        }
         plate.dataset.countryCode = countryCode;
         plate.dataset.platePanelWidth = String(panel.width || 25);
         plate.dataset.platePanelMobileWidth = String(panel.mobileWidth || 22);
+        return true;
     }
 
 
@@ -260,6 +293,11 @@
             setImportant(panel, "width", width + "px");
             setImportant(panel, "min-width", width + "px");
             setImportant(panel, "max-width", width + "px");
+            if (plate.dataset.platePanelSide === "right") {
+                setImportant(panel, "order", "2");
+            } else {
+                setImportant(panel, "order", "0");
+            }
             const code = plate.dataset.countryCode || "";
             const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
             if (config && config.layout && config.layout.rightPanel) {
@@ -304,7 +342,7 @@
         const sign = settings.signMode === "iso"
             ? countryCode
             : (COUNTRY_SIGNS[countryCode] || countryCode);
-        applySharedCountryPanel(plate, country, countryCode, sign);
+        const hasCountryPanel = applySharedCountryPanel(plate, country, countryCode, sign);
 
         const number = document.createElement("div");
         number.className = "plate-number";
@@ -338,7 +376,7 @@
             number.textContent = plateText || "—";
         }
 
-        plate.appendChild(country);
+        if (hasCountryPanel) plate.appendChild(country);
         plate.appendChild(number);
 
         if (layout && layout.rightPanel) {
@@ -381,7 +419,11 @@
             setImportant(number, "padding-right", "2px");
         }
 
-        applyCountryConfig(plate, country, number, countryCode, config);
+        if (hasCountryPanel) {
+            applyCountryConfig(plate, country, number, countryCode, config);
+        } else {
+            applyCountryConfig(plate, country, number, countryCode, config);
+        }
 
         return plate;
     }
