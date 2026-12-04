@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.14-beta-footer-badge";
+const CACHE_NAME = "album-tablic-v16.15-beta11-country-data";
 
 const APP_SHELL_FILES = [
     "./",
@@ -69,26 +69,26 @@ const APP_SHELL_FILES = [
     "./js/friends.js",
     "./js/paper.js",
     "./js/distance.js",
-    "./countries/austria.js",
-    "./countries/bialorus.js",
-    "./countries/czechy.js",
-    "./countries/francja.js",
-    "./countries/irlandia.js",
-    "./countries/polska.js",
-    "./countries/niemcy.js",
-    "./countries/slowacja.js",
-    "./countries/rumunia.js",
-    "./countries/szwajcaria.js",
-    "./countries/turcja.js?v=20261126",
-    "./countries/ukraina.js",
-    "./countries/uzbekistan.js",
-    "./countries/wielkabrytania.js",
-    "./countries/bulgaria.js",
-    "./countries/chorwacja.js",
-    "./countries/serbia.js",
-    "./countries/slowenia.js",
-    "./countries/czarnogora.js",
-    "./countries/grecja.js",
+    "./js/country-data/austria.js",
+    "./js/country-data/bialorus.js",
+    "./js/country-data/czechy.js",
+    "./js/country-data/francja.js",
+    "./js/country-data/irlandia.js",
+    "./js/country-data/polska.js",
+    "./js/country-data/niemcy.js",
+    "./js/country-data/slowacja.js",
+    "./js/country-data/rumunia.js",
+    "./js/country-data/szwajcaria.js",
+    "./js/country-data/turcja.js?v=20261126",
+    "./js/country-data/ukraina.js",
+    "./js/country-data/uzbekistan.js",
+    "./js/country-data/wielkabrytania.js",
+    "./js/country-data/bulgaria.js",
+    "./js/country-data/chorwacja.js",
+    "./js/country-data/serbia.js",
+    "./js/country-data/slowenia.js",
+    "./js/country-data/czarnogora.js",
+    "./js/country-data/grecja.js",
     "./icons/app-icon.jpg",
     "./icons/notification-book.png"
 ];

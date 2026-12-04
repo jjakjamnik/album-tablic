@@ -117,7 +117,7 @@ Nie scalać generatora z rendererem albumu. To dwa różne zastosowania i dwa ni
 
 | Obecna lokalizacja | Rola | Zależności / decyzja |
 |---|---|---|
-| `countries/*.js` | Dane rozpoznawania tablic państw, regionów i departamentów | Album ładuje je jawnie z HTML. Docelowo można przenieść do `js/country-data/`, ale dopiero w jednym skoordynowanym PR obejmującym wszystkie znaczniki skryptów i cache |
+| `js/country-data/*.js` | Dane rozpoznawania tablic państw, regionów i departamentów | Przeniesione w etapie Beta 1.1.1; są jawnie ładowane z `album.html`. Zachować kolejność skryptów i wpisy cache PWA |
 | `fonts/*` | Fonty tablicowe i kroje używane przez CSS/renderery | Zachować; ścieżki fontów są zależnościami CSS i muszą być aktualizowane wraz z arkuszami |
 | `plates/eu-stars.svg`, `plates/pl-mark.svg` | Oznaczenia wykorzystywane przez system tablic | Zachować; referencje CSS i cache PWA |
 | `plates/tablice_europejskie_szczegoly (1).txt` | Czytelna specyfikacja dla człowieka | Zachować jako źródło dokumentacyjne |
@@ -144,7 +144,7 @@ Zdjęcia w `reference-plates/` służą do analizy wzorów, a nie do bezpośredn
 - `APP_SHELL_FILES` zawiera jawne ścieżki stron, CSS, JS, konfiguracji tablic, danych krajów i ikon.
 - `messages/messages.js` jest wymieniony jawnie w cache.
 - Katalog generatora podglądowego nie jest obecnie częścią app shell. Nie dodawać go automatycznie bez decyzji, czy narzędzie ma działać offline.
-- Wpis dla `countries/turcja.js` zawiera query string wersji. Należy zachować semantykę cache-bustingu podczas zmian.
+- Wpis dla `js/country-data/turcja.js` zawiera query string wersji. Należy zachować semantykę cache-bustingu podczas zmian.
 - Worker obsługuje cache-first w trybie offline po nieudanym żądaniu sieciowym, nawigację awaryjną do `index.html` oraz powiadomienia push i kliknięcia powiadomień.
 
 Każde przeniesienie pliku używanego przez aplikację wymaga jednoczesnego sprawdzenia: HTML `src/href`, CSS `url()`, odwołań JS, `manifest.json`, `APP_SHELL_FILES`, linków wewnętrznych, przekierowań i dokumentacji. Po zmianie ścieżek należy podnieść `CACHE_NAME`.
@@ -223,7 +223,7 @@ Uwagi do docelowego układu:
 - Pliki wejściowe HTML, manifest i Service Worker pozostają w root.
 - Wspólny system tablic i generator pozostają rozdzielone.
 - `assets/` jest możliwym docelowym miejscem dla zasobów statycznych, ale przenosiny fontów, ikon i oznaczeń tablic muszą uwzględnić CSS, manifest i worker.
-- Dane krajów nie powinny być przenoszone, dopóki wszystkie jawne znaczniki skryptów w `album.html` i wpisy cache nie będą aktualizowane razem.
+- Dane krajów zostały przeniesione w etapie Beta 1.1.1; znaczniki skryptów w `album.html` i wpisy `APP_SHELL_FILES` wskazują teraz `js/country-data/`.
 - Nie tworzyć nowych warstw katalogów wyłącznie dla estetyki, jeżeli utrudni to znalezienie plików.
 
 ## 10. Kolejność bezpiecznych etapów
@@ -231,7 +231,7 @@ Uwagi do docelowego układu:
 1. **Dokumentacja i mapa** — ta inwentaryzacja, korekta nieaktualnych informacji i ustalenie docelowych granic katalogów. Bez zmian runtime.
 2. **Narzędzia i dokumentacja** — uporządkowanie opisów, bez przenoszenia aktywnych plików aplikacji.
 3. **Zasoby statyczne** — ewentualne przenosiny fontów/ikon/oznaczeń w osobnych grupach; aktualizacja CSS, manifestu, HTML i workera.
-4. **Dane krajów** — jeden skoordynowany etap przenosin skryptów rozpoznawania krajów; aktualizacja HTML i cache.
+4. **Dane krajów — zakończone** — 20 skryptów i README przeniesiono do `js/country-data/`; zaktualizowano `album.html`, `sw.js` i dokumentację.
 5. **Moduły JavaScript** — przenosiny małymi grupami, z zachowaniem kolejności klasycznych skryptów i globalnych punktów integracji.
 6. **CSS** — dopiero po ustaleniu ostatecznych granic; aktualizacja ścieżek fontów/obrazów i linków w HTML. Nie łączyć automatycznie trzech warstw tablic.
 7. **Końcowy audyt** — kontrola statyczna, testy Node, wszystkie lokalne ścieżki, PWA, GitHub Pages oraz ręczne sprawdzenie wyglądu i działania przez właściciela aplikacji.
@@ -240,9 +240,9 @@ Każdy etap ma osobny PR, ograniczony diff i czytelny opis ryzyka. Jeżeli kontr
 
 ## 11. Znane rozbieżności i punkty do dalszej weryfikacji
 
-- W poprzedniej wersji `map.txt` numer cache PWA był opisany jako `album-tablic-v16.12-community-palette-tokens`; rzeczywisty worker Beta 1.0 ma `album-tablic-v16.14-beta-footer-badge`. Dokumentacja wymaga korekty.
+- W poprzedniej wersji `map.txt` występowała nieaktualna wersja cache v16.12; została skorygowana do v16.14, a po migracji danych krajowych worker używa `album-tablic-v16.15-beta11-country-data`.
 - `plate-generator-preview.html` i jego zasoby nie są w `APP_SHELL_FILES`. To może być zamierzone, ponieważ jest to samodzielny podgląd, a nie główna ścieżka użytkownika.
-- W `sw.js` znajduje się wersjonowany wpis `countries/turcja.js?v=20261126`; nie usuwać query string bez sprawdzenia cache i aktualizacji.
+- W `sw.js` znajduje się wersjonowany wpis `js/country-data/turcja.js?v=20261126`; nie usuwać query string bez sprawdzenia cache i aktualizacji.
 - Część konfiguracji tablic jest ładowana jawnie z HTML, nie przez importy JS. Sam brak `import` nie świadczy o nieużywaniu pliku.
 - Fonty są zależnościami arkuszy CSS; należy je prześledzić przez `url()` przed przenoszeniem.
 - Katalogi `sounds/`, `plates/backgrounds/`, `plates/fonts/`, `plates/templates/` i katalogi referencyjne z `.gitkeep` są rezerwami/strukturą materiałów, nie potwierdzonymi śmieciami.
@@ -259,7 +259,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** inwentaryzacja statyczna i plan etapów. Na tym etapie nie przeniesiono ani nie usunięto żadnego pliku aplikacji.
+**Status:** inwentaryzacja statyczna; etap Beta 1.1.1 przeniósł 20 skryptów danych krajowych i README do `js/country-data/`. Pozostałe moduły runtime nie zostały w tym etapie przeniesione ani usunięte.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -282,33 +282,33 @@ Migawka drzewa Git z 04.12.2026: 169 śledzonych plików, drzewo kompletne (API 
 | `docs/BETA-1.0-AUDYT.md` | Raport zamknięcia Beta 1.0 | Zostawić jako historię |
 | `docs/BETA-1.1-INWENTARYZACJA.md` | Ten rejestr i plan reorganizacji | Zostawić; dokument nadrzędny |
 
-### Dane krajowe — `countries/`
+### Dane krajowe — `js/country-data/`
 
-Wszystkie poniższe pliki są klasycznymi skryptami danych, a nie niezależnymi stronami. Są jawnie ładowane z `album.html`, dlatego ich ścieżki są częścią kontraktu runtime.
+Wszystkie poniższe pliki są klasycznymi skryptami danych, a nie niezależnymi stronami. Od etapu Beta 1.1.1 znajdują się w `js/country-data/` i są jawnie ładowane z `album.html`, dlatego ich ścieżki są częścią kontraktu runtime.
 
 | Ścieżka | Rola | Decyzja |
 |---|---|---|
-| `countries/README.md` | Zasady przechowywania baz krajowych i zdjęć | Zostawić; aktualizować przy migracji |
-| `countries/austria.js` | Kody austriackich tablic | Przenieść później jako część całej grupy |
-| `countries/bialorus.js` | Kody białoruskie | Przenieść później jako część całej grupy |
-| `countries/bulgaria.js` | Kody bułgarskie | Przenieść później jako część całej grupy |
-| `countries/chorwacja.js` | Kody chorwackie | Przenieść później jako część całej grupy |
-| `countries/czarnogora.js` | Kody czarnogórskie | Przenieść później jako część całej grupy |
-| `countries/czechy.js` | Kody czeskie | Przenieść później jako część całej grupy |
-| `countries/francja.js` | Kody departamentów Francji | Przenieść później jako część całej grupy |
-| `countries/grecja.js` | Kody greckie | Przenieść później jako część całej grupy |
-| `countries/irlandia.js` | Kody irlandzkie | Przenieść później jako część całej grupy |
-| `countries/niemcy.js` | Kody niemieckie | Przenieść później jako część całej grupy |
-| `countries/polska.js` | Kody polskie | Przenieść później jako część całej grupy |
-| `countries/rumunia.js` | Kody rumuńskie | Przenieść później jako część całej grupy |
-| `countries/serbia.js` | Kody serbskie | Przenieść później jako część całej grupy |
-| `countries/slowacja.js` | Kody słowackie i dodatkowe reguły gwiazdek | Przenieść później jako część całej grupy |
-| `countries/slowenia.js` | Kody słoweńskie | Przenieść później jako część całej grupy |
-| `countries/szwajcaria.js` | Kody szwajcarskie | Przenieść później jako część całej grupy |
-| `countries/turcja.js` | Kody tureckie | Przenieść później jako część całej grupy; zachować wersjonowane odwołanie |
-| `countries/ukraina.js` | Kody ukraińskie | Przenieść później jako część całej grupy |
-| `countries/uzbekistan.js` | Kody uzbeckie i funkcja rozpoznawania miasta | Przenieść później jako część całej grupy |
-| `countries/wielkabrytania.js` | Kody brytyjskie | Przenieść później jako część całej grupy |
+| `js/country-data/README.md` | Zasady przechowywania baz krajowych i zdjęć | Zostawić; aktualizować przy migracji |
+| `js/country-data/austria.js` | Kody austriackich tablic | Zostawić w `js/country-data/` |
+| `js/country-data/bialorus.js` | Kody białoruskie | Zostawić w `js/country-data/` |
+| `js/country-data/bulgaria.js` | Kody bułgarskie | Zostawić w `js/country-data/` |
+| `js/country-data/chorwacja.js` | Kody chorwackie | Zostawić w `js/country-data/` |
+| `js/country-data/czarnogora.js` | Kody czarnogórskie | Zostawić w `js/country-data/` |
+| `js/country-data/czechy.js` | Kody czeskie | Zostawić w `js/country-data/` |
+| `js/country-data/francja.js` | Kody departamentów Francji | Zostawić w `js/country-data/` |
+| `js/country-data/grecja.js` | Kody greckie | Zostawić w `js/country-data/` |
+| `js/country-data/irlandia.js` | Kody irlandzkie | Zostawić w `js/country-data/` |
+| `js/country-data/niemcy.js` | Kody niemieckie | Zostawić w `js/country-data/` |
+| `js/country-data/polska.js` | Kody polskie | Zostawić w `js/country-data/` |
+| `js/country-data/rumunia.js` | Kody rumuńskie | Zostawić w `js/country-data/` |
+| `js/country-data/serbia.js` | Kody serbskie | Zostawić w `js/country-data/` |
+| `js/country-data/slowacja.js` | Kody słowackie i dodatkowe reguły gwiazdek | Zostawić w `js/country-data/` |
+| `js/country-data/slowenia.js` | Kody słoweńskie | Zostawić w `js/country-data/` |
+| `js/country-data/szwajcaria.js` | Kody szwajcarskie | Zostawić w `js/country-data/` |
+| `js/country-data/turcja.js` | Kody tureckie | Zostawić w `js/country-data/`; zachować wersjonowane odwołanie |
+| `js/country-data/ukraina.js` | Kody ukraińskie | Zostawić w `js/country-data/` |
+| `js/country-data/uzbekistan.js` | Kody uzbeckie i funkcja rozpoznawania miasta | Zostawić w `js/country-data/` |
+| `js/country-data/wielkabrytania.js` | Kody brytyjskie | Zostawić w `js/country-data/` |
 
 ### CSS — `css/`
 
@@ -473,4 +473,4 @@ Oba pliki są dokumentacją planowanej struktury, nie aktywnymi plikami runtime.
 
 ### Korekta zakresu
 
-W aktualnym drzewie znajduje się **7 migracji Supabase** (nie 6, jak podano w jednej z wcześniejszych roboczych notatek) oraz `countries/README.md`, który należy zachować razem z bazami krajowymi. Rejestr powyżej opiera się na rzeczywistym, kompletnym drzewie Git z 04.12.2026.
+W aktualnym drzewie znajduje się **7 migracji Supabase** (nie 6, jak podano w jednej z wcześniejszych roboczych notatek). README baz krajowych przeniesiono razem ze skryptami do `js/country-data/README.md`. Rejestr powyżej opiera się na rzeczywistym, kompletnym drzewie Git z 04.12.2026.
