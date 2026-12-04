@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.25-beta11-css-plates";
+const CACHE_NAME = "album-tablic-v16.26-beta11-css-base";
 
 const APP_SHELL_FILES = [
     "./",
@@ -16,7 +16,7 @@ const APP_SHELL_FILES = [
     "./messages/index.html",
     "./messages/messages.js",
     "./manifest.json",
-    "./css/style.css",
+    "./css/base/style.css",
     "./css/pages/index.css",
     "./css/components/paper.css",
     "./css/components/stickers.css",
@@ -27,7 +27,7 @@ const APP_SHELL_FILES = [
     "./plates/pl-mark.svg",
     "./css/pages/album.css",
     "./css/components/account-settings.css",
-    "./css/theme-global.css",
+    "./css/base/theme-global.css",
     "./css/pages/help.css",
     "./css/pages/friends.css",
     "./css/pages/messages.css",
