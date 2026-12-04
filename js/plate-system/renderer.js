@@ -26,7 +26,7 @@
         "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
         "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
     ]);
-    function applySharedCountryPanel(country, countryCode, sign) {
+    function applySharedCountryPanel(plate, country, countryCode, sign) {
         const defaults = global.PlateSystem && global.PlateSystem.defaults;
         const panel = defaults && defaults.panel ? defaults.panel : {};
         const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
@@ -89,8 +89,8 @@
         setImportant(country, "line-height", "1");
         setImportant(country, "text-align", "center");
 
-        country.dataset.platePanelWidth = String(panel.width || 25);
-        country.dataset.platePanelMobileWidth = String(panel.mobileWidth || 22);
+        plate.dataset.platePanelWidth = String(panel.width || 25);
+        plate.dataset.platePanelMobileWidth = String(panel.mobileWidth || 22);
     }
 
 
@@ -248,42 +248,20 @@
 
     function refreshConfiguredPanelWidths() {
         const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+        const defaults = global.PlateSystem && global.PlateSystem.defaults;
+        const panelDefaults = defaults && defaults.panel ? defaults.panel : {};
+        const width = mobile ? (panelDefaults.mobileWidth || 22) : (panelDefaults.width || 25);
+
         global.document.querySelectorAll(".plate[data-plate-panel-width]").forEach(function (plate) {
             const panel = plate.querySelector(".plate-country");
             const number = plate.querySelector(".plate-number");
             if (!panel || !number) return;
-            const width = Number(mobile ? plate.dataset.platePanelMobileWidth : plate.dataset.platePanelWidth);
-            if (!width) return;
             setImportant(panel, "flex", "0 0 " + width + "px");
             setImportant(panel, "width", width + "px");
             setImportant(panel, "min-width", width + "px");
             setImportant(panel, "max-width", width + "px");
-            const code = (plate.className.match(/\bplate-([a-z]{2})\b/) || [])[1] || "";
+            const code = (plate.className.match(/\\bplate-([a-z]{2})\\b/) || [])[1] || "";
             const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
-            if (!config && number.style && number.style.removeProperty) {
-                number.style.removeProperty("font-size");
-                const stylesheetFontSize = parseFloat(global.getComputedStyle(number).fontSize);
-                if (stylesheetFontSize) number.dataset.plateBaseFontSize = String(stylesheetFontSize);
-            }
-            const mark = panel.querySelector(".plate-country-mark");
-            if (mark && config && config.panel && config.panel.mark) {
-                const markConfig = config.panel.mark;
-                setImportant(mark, "width", (mobile && markConfig.mobileWidth ? markConfig.mobileWidth : (markConfig.width || 13)) + "px");
-                setImportant(mark, "height", (mobile && markConfig.mobileHeight ? markConfig.mobileHeight : (markConfig.height || 9)) + "px");
-            }
-            if (config && config.layout && config.layout.rightPanel) {
-                const rightConfig = config.layout.rightPanel;
-                const rightPanel = plate.querySelector("." + rightConfig.className);
-                if (rightPanel) {
-                    const rightWidth = mobile && rightConfig.mobileWidth ? rightConfig.mobileWidth : rightConfig.width;
-                    if (rightWidth) {
-                        setImportant(rightPanel, "flex", "0 0 " + rightWidth + "px");
-                        setImportant(rightPanel, "width", rightWidth + "px");
-                        setImportant(rightPanel, "min-width", rightWidth + "px");
-                        setImportant(rightPanel, "max-width", rightWidth + "px");
-                    }
-                }
-            }
             scheduleNumberFit(plate, number, config);
         });
     }
@@ -313,7 +291,7 @@
         const sign = settings.signMode === "iso"
             ? countryCode
             : (COUNTRY_SIGNS[countryCode] || countryCode);
-        applySharedCountryPanel(country, countryCode, sign);
+        applySharedCountryPanel(plate, country, countryCode, sign);
 
         const number = document.createElement("div");
         number.className = "plate-number";
