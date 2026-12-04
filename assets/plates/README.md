@@ -16,7 +16,7 @@ Przy aktualizacji danych należy zachować oba pliki i sprawdzić, czy opis oraz
 ## Materiały przygotowane na przyszłość
 
 - `backgrounds/` — miejsce na odpowiednio licencjonowane tła.
-- `assets/fonts/` — wspólny katalog fontów; sprawdzaj licencję przed dodaniem.
+- `fonts/` — miejsce na fonty przyszłego generatora; sprawdzaj licencję przed dodaniem.
 - `templates/` — dokumentacja szablonów i generatora.
 
 Generator prototypowy znajduje się w `js/plate-generator/` i ma osobną stronę `plate-generator-preview.html`. Nie jest tym samym co renderer kart `js/plate-system/renderer.js`.
