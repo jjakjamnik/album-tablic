@@ -1,4 +1,4 @@
-/* SZWAJCARIA — flaga i kod CH na wspólnym panelu. */
+/* SZWAJCARIA — sama flaga po lewej, bez kodu i niebieskiego panelu. */
 window.PlateSystem.register("CH", {
     status: "approved",
     number: {
