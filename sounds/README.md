@@ -1,17 +1,10 @@
 # Dźwięki aplikacji
 
-Katalog jest zarezerwowany na oryginalne pliki audio aplikacji. Pozostaje w katalogu głównym celowo jako osobny obszar zasobów dźwiękowych.
+Katalog zawiera oryginalny system audio Albumu Tablic.
 
-## Podkatalogi
+- `effects/` — krótkie efekty interfejsu i przewracania kart.
+- `music/` — nastrojowa, generowana lokalnie pętla jazzowa.
 
-- `effects/` — krótkie efekty interfejsu i zdarzeń.
-- `music/` — ewentualna oryginalna muzyka aplikacji.
+Muzyka i efekty są syntezowane przez Web Audio API w `js/shared/sound-manager.js`; nie pobierają zewnętrznych próbek ani nie wymagają połączenia z usługą audio. Odtwarzanie rozpoczyna się dopiero po pierwszej interakcji użytkownika, zgodnie z ograniczeniami przeglądarek.
 
-Oba podkatalogi zawierają obecnie tylko README. Nie ma jeszcze aktywnych odwołań runtime ani wpisów Service Workera do plików audio.
-
-## Zasady dodawania
-
-- Dodawać tylko materiały oryginalne lub takie, do których projekt ma odpowiednie prawa.
-- Zachowywać logiczny podział na efekty i muzykę.
-- Po dodaniu audio aktualizować Service Workera i cache tylko wtedy, gdy pliki mają być dostępne offline.
-- Przed podłączeniem dźwięków sprawdzić ustawienia użytkownika i możliwość ich wyłączenia.
+Ustawienia głośności i włączania muzyki/efektów są zapisywane lokalnie na urządzeniu.
