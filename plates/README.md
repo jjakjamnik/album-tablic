@@ -11,12 +11,12 @@ Przy aktualizacji danych należy zachować oba pliki i sprawdzić, czy opis oraz
 
 - `eu-stars.svg` — symbol gwiazd UE wykorzystywany przez style tablic.
 - `pl-mark.svg` — oznaczenie Polski.
-- Fonty renderera znajdują się w głównym katalogu `fonts/`.
+- Fonty renderera znajdują się w `assets/fonts/`.
 
 ## Materiały przygotowane na przyszłość
 
 - `backgrounds/` — miejsce na odpowiednio licencjonowane tła.
-- `fonts/` — miejsce na fonty generatora; sprawdzaj licencję przed dodaniem.
+- `assets/fonts/` — wspólny katalog fontów; sprawdzaj licencję przed dodaniem.
 - `templates/` — dokumentacja szablonów i generatora.
 
 Generator prototypowy znajduje się w `js/plate-generator/` i ma osobną stronę `plate-generator-preview.html`. Nie jest tym samym co renderer kart `js/plate-system/renderer.js`.
