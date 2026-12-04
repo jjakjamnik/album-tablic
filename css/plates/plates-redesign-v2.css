@@ -14,36 +14,6 @@
     border: 1px solid rgba(30, 30, 30, .68) !important;
     border-radius: 3px !important;
     box-shadow: 0 2px 5px rgba(15,20,17,.22), inset 0 1px 0 rgba(255,255,255,.95) !important;
-}
-
-/* Pas z oznaczeniem kraju: UE = niebieski pas i gwiazdy, poza UE = flaga. */
-.sticker .plate .plate-country.plate-eu-strip {
-    flex: 0 0 25px !important;
-    width: 25px !important;
-    min-width: 25px !important;
-    max-width: 25px !important;
-    background: linear-gradient(180deg,#06408f 0%,#003477 52%,#00285f 100%) !important;
-    color: #fff !important;
-    border-right: 1px solid rgba(0,0,0,.32) !important;
-    font-family: Arial, sans-serif !important;
-    font-size: 8px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0 !important;
-    line-height: 1 !important;
-    padding: 1px 0 !important;
-}
-.sticker .plate .plate-country.plate-eu-strip::before {
-    content: "" !important;
-    display: block !important;
-    width: 16px !important;
-    height: 16px !important;
-    flex: 0 0 16px !important;
-    margin: 0 auto 1px !important;
-    background: url("../../assets/plates/eu-stars.svg") center / contain no-repeat !important;
-}
-.sticker .plate .plate-country.plate-eu-strip::after {
-    display: none !important;
-    content: none !important;
 }/* FE-Schrift: Niemcy, Cypr, Bośnia, Armenia i Gruzja. */
 .sticker .plate.plate-de .plate-number,
 .sticker .plate.plate-cy .plate-number,
@@ -185,17 +155,6 @@
         height: 29px !important;
         min-height: 29px !important;
         flex-basis: 29px !important;
-    }
-    .sticker .plate .plate-country.plate-eu-strip {
-        flex-basis: 22px !important;
-        width: 22px !important;
-        min-width: 22px !important;
-        max-width: 22px !important;
-    }
-    .sticker .plate .plate-country.plate-eu-strip::before {
-        width: 15px !important;
-        height: 15px !important;
-        flex-basis: 15px !important;
     }
     .sticker .plate.plate-de .plate-number { font-size: 18px !important; }
     .sticker .plate.plate-fr .plate-number { font-size: 18px !important; }

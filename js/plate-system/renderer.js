@@ -26,6 +26,73 @@
         "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
         "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
     ]);
+    function applySharedCountryPanel(plate, country, countryCode, sign) {
+        const defaults = global.PlateSystem && global.PlateSystem.defaults;
+        const panel = defaults && defaults.panel ? defaults.panel : {};
+        const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+        const width = mobile ? (panel.mobileWidth || 22) : (panel.width || 25);
+        const markWidth = panel.markWidth || 14;
+        const markHeight = panel.markHeight || 12;
+        const isEu = EU_COUNTRIES.has(countryCode);
+
+        country.classList.add("plate-config-managed");
+        country.classList.toggle("plate-eu-strip", isEu);
+        country.replaceChildren();
+
+        const mark = global.document.createElement("span");
+        mark.className = "plate-country-mark";
+        if (isEu) {
+            mark.classList.add("plate-country-mark--eu");
+        } else {
+            mark.classList.add("plate-country-mark--flag");
+            setImportant(mark, "background-image", 'url("https://flagcdn.com/w20/' + countryCode.toLowerCase() + '.png")');
+        }
+        setImportant(mark, "width", markWidth + "px");
+        setImportant(mark, "height", markHeight + "px");
+        setImportant(mark, "flex", "0 0 " + markHeight + "px");
+        setImportant(mark, "background-repeat", "no-repeat");
+        setImportant(mark, "background-position", "center");
+        setImportant(mark, "background-size", "contain");
+
+        const codeLabel = global.document.createElement("span");
+        codeLabel.className = "plate-country-code";
+        codeLabel.textContent = sign;
+        setImportant(codeLabel, "height", "8px");
+        setImportant(codeLabel, "line-height", "8px");
+        setImportant(codeLabel, "font-size", (panel.codeFontSize || 8) + "px");
+        country.append(mark, codeLabel);
+
+        setImportant(country, "position", "relative");
+        setImportant(country, "display", "flex");
+        setImportant(country, "flex-direction", "column");
+        setImportant(country, "align-items", "center");
+        setImportant(country, "justify-content", "center");
+        setImportant(country, "gap", (panel.gap === undefined ? 2 : panel.gap) + "px");
+        setImportant(country, "flex", "0 0 " + width + "px");
+        setImportant(country, "width", width + "px");
+        setImportant(country, "min-width", width + "px");
+        setImportant(country, "max-width", width + "px");
+        setImportant(country, "height", "100%");
+        setImportant(country, "margin", "0");
+        setImportant(country, "padding", "1px 0");
+        setImportant(country, "box-sizing", "border-box");
+        setImportant(country, "overflow", "hidden");
+        setImportant(country, "background", panel.background || "#06408f");
+        setImportant(country, "color", panel.color || "#fff");
+        setImportant(country, "border", "0");
+        setImportant(country, "border-right", panel.borderRight || "1px solid rgba(0,0,0,.32)");
+        setImportant(country, "font-family", "Arial, sans-serif");
+        setImportant(country, "font-size", (panel.codeFontSize || 8) + "px");
+        setImportant(country, "font-weight", "700");
+        setImportant(country, "letter-spacing", "0");
+        setImportant(country, "line-height", "1");
+        setImportant(country, "text-align", "center");
+
+        plate.dataset.countryCode = countryCode;
+        plate.dataset.platePanelWidth = String(panel.width || 25);
+        plate.dataset.platePanelMobileWidth = String(panel.mobileWidth || 22);
+    }
+
 
     function setImportant(element, property, value) {
         if (value !== undefined && value !== null && value !== "") {
@@ -125,60 +192,9 @@
     }
 
     function applyCountryConfig(plate, country, number, code, config) {
-        const panel = config && config.panel;
-        const numberStyle = config && config.number;
-        if (!config) return;
-
+        config = config || {};
+        const numberStyle = config.number;
         plate.classList.add("plate-config-managed");
-
-        if (panel) {
-            const globalDefaults = global.PlateSystem && global.PlateSystem.defaults;
-            const globalZones = globalDefaults && globalDefaults.zones;
-            const globalPanel = globalDefaults && globalDefaults.panel;
-            const marks = panel.marks || (panel.mark ? [panel.mark] : []);
-            const mobileMark = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
-            marks.slice().reverse().forEach(function (markConfig) {
-                const mark = global.document.createElement("span");
-                mark.className = "plate-country-mark";
-                if (markConfig.kind === "eu") mark.classList.add("plate-country-mark--eu");
-                if (markConfig.src) setImportant(mark, "background-image", 'url("' + markConfig.src + '")');
-                const markWidth = mobileMark && markConfig.mobileWidth ? markConfig.mobileWidth : (markConfig.width || 13);
-                const markHeight = mobileMark && markConfig.mobileHeight ? markConfig.mobileHeight : (markConfig.height || 9);
-                setImportant(mark, "width", markWidth + "px");
-                setImportant(mark, "height", markHeight + "px");
-                setImportant(mark, "flex", "0 0 " + markHeight + "px");
-                country.insertBefore(mark, country.firstChild);
-            });
-            const isRight = panel.side === "right";
-            const desktopWidth = panel.width || (globalZones && globalZones.leftPanelWidth) || 25;
-            const mobileWidth = panel.mobileWidth || (globalZones && globalZones.mobileLeftPanelWidth) || desktopWidth;
-            const width = global.matchMedia && global.matchMedia("(max-width: 520px)").matches
-                ? mobileWidth : desktopWidth;
-
-            country.classList.toggle("plate-panel-right", isRight);
-            if (panel.variant === "eu") country.classList.add("plate-eu-strip");
-
-            setImportant(country, "order", isRight ? "2" : "0");
-            setImportant(country, "gap", "5px");
-            if (panel.codeFontSize) {
-                const codeElement = country.querySelector(".plate-country-code");
-                if (codeElement) setImportant(codeElement, "font-size", panel.codeFontSize + "px");
-            }
-            setImportant(country, "flex", "0 0 " + width + "px");
-            setImportant(country, "width", width + "px");
-            setImportant(country, "min-width", width + "px");
-            setImportant(country, "max-width", width + "px");
-            setImportant(country, "background", panel.background || (globalPanel && globalPanel.background));
-            setImportant(country, "color", panel.color || (globalPanel && globalPanel.color) || "#fff");
-            setImportant(country, "border-right", isRight ? "0" : (panel.border || (globalPanel && globalPanel.borderRight) || "1px solid rgba(0,0,0,.32)"));
-            setImportant(country, "border-left", isRight ? (panel.border || (globalPanel && globalPanel.borderRight) || "1px solid rgba(0,0,0,.32)") : "0");
-
-            if (numberStyle) setImportant(number, "order", isRight ? "1" : "1");
-
-            plate.dataset.platePanelSide = panel.side || "left";
-            plate.dataset.platePanelWidth = String(desktopWidth);
-            plate.dataset.platePanelMobileWidth = String(mobileWidth);
-        }
 
         if (numberStyle) {
             setImportant(number, "font-family", numberStyle.fontFamily);
@@ -232,42 +248,20 @@
 
     function refreshConfiguredPanelWidths() {
         const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+        const defaults = global.PlateSystem && global.PlateSystem.defaults;
+        const panelDefaults = defaults && defaults.panel ? defaults.panel : {};
+        const width = mobile ? (panelDefaults.mobileWidth || 22) : (panelDefaults.width || 25);
+
         global.document.querySelectorAll(".plate[data-plate-panel-width]").forEach(function (plate) {
             const panel = plate.querySelector(".plate-country");
             const number = plate.querySelector(".plate-number");
             if (!panel || !number) return;
-            const width = Number(mobile ? plate.dataset.platePanelMobileWidth : plate.dataset.platePanelWidth);
-            if (!width) return;
             setImportant(panel, "flex", "0 0 " + width + "px");
             setImportant(panel, "width", width + "px");
             setImportant(panel, "min-width", width + "px");
             setImportant(panel, "max-width", width + "px");
-            const code = (plate.className.match(/\bplate-([a-z]{2})\b/) || [])[1] || "";
+            const code = plate.dataset.countryCode || "";
             const config = global.PlateSystem ? global.PlateSystem.get(code) : null;
-            if (!config && number.style && number.style.removeProperty) {
-                number.style.removeProperty("font-size");
-                const stylesheetFontSize = parseFloat(global.getComputedStyle(number).fontSize);
-                if (stylesheetFontSize) number.dataset.plateBaseFontSize = String(stylesheetFontSize);
-            }
-            const mark = panel.querySelector(".plate-country-mark");
-            if (mark && config && config.panel && config.panel.mark) {
-                const markConfig = config.panel.mark;
-                setImportant(mark, "width", (mobile && markConfig.mobileWidth ? markConfig.mobileWidth : (markConfig.width || 13)) + "px");
-                setImportant(mark, "height", (mobile && markConfig.mobileHeight ? markConfig.mobileHeight : (markConfig.height || 9)) + "px");
-            }
-            if (config && config.layout && config.layout.rightPanel) {
-                const rightConfig = config.layout.rightPanel;
-                const rightPanel = plate.querySelector("." + rightConfig.className);
-                if (rightPanel) {
-                    const rightWidth = mobile && rightConfig.mobileWidth ? rightConfig.mobileWidth : rightConfig.width;
-                    if (rightWidth) {
-                        setImportant(rightPanel, "flex", "0 0 " + rightWidth + "px");
-                        setImportant(rightPanel, "width", rightWidth + "px");
-                        setImportant(rightPanel, "min-width", rightWidth + "px");
-                        setImportant(rightPanel, "max-width", rightWidth + "px");
-                    }
-                }
-            }
             scheduleNumberFit(plate, number, config);
         });
     }
@@ -297,20 +291,7 @@
         const sign = settings.signMode === "iso"
             ? countryCode
             : (COUNTRY_SIGNS[countryCode] || countryCode);
-
-        if (settings.signMode !== "iso" && EU_COUNTRIES.has(countryCode)) {
-            country.classList.add("plate-eu-strip");
-        }
-
-        if (config) {
-            const codeLabel = document.createElement("span");
-            codeLabel.className = "plate-country-code";
-            codeLabel.textContent = sign;
-            country.appendChild(codeLabel);
-        } else {
-            country.textContent = sign;
-        }
-        if (sign.length >= 3) country.classList.add("plate-country-sign-long");
+        applySharedCountryPanel(plate, country, countryCode, sign);
 
         const number = document.createElement("div");
         number.className = "plate-number";
@@ -388,7 +369,6 @@
         }
 
         applyCountryConfig(plate, country, number, countryCode, config);
-        if (!config) scheduleNumberFit(plate, number, null);
 
         return plate;
     }
