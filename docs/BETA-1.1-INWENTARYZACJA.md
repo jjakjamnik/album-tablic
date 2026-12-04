@@ -118,7 +118,7 @@ Nie scalać generatora z rendererem albumu. To dwa różne zastosowania i dwa ni
 | Obecna lokalizacja | Rola | Zależności / decyzja |
 |---|---|---|
 | `js/country-data/*.js` | Dane rozpoznawania tablic państw, regionów i departamentów | Przeniesione w etapie Beta 1.1.1; są jawnie ładowane z `album.html`. Zachować kolejność skryptów i wpisy cache PWA |
-| `fonts/*` | Fonty tablicowe i kroje używane przez CSS/renderery | Zachować; ścieżki fontów są zależnościami CSS i muszą być aktualizowane wraz z arkuszami |
+| `assets/fonts/` | Fonty tablicowe i kroje używane przez CSS/renderery | Przeniesiono z `fonts/` do `assets/fonts/` w Beta 1.1.13; zachować oryginalne pliki |
 | `plates/eu-stars.svg`, `plates/pl-mark.svg` | Oznaczenia wykorzystywane przez system tablic | Zachować; referencje CSS i cache PWA |
 | `plates/tablice_europejskie_szczegoly (1).txt` | Czytelna specyfikacja dla człowieka | Zachować jako źródło dokumentacyjne |
 | `plates/tablice_europejskie_szczegoly_v2.json` | Ustrukturyzowane dane 52 kodów | Zachować; nie jest duplikatem pliku TXT |
@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`); Beta 1.1.11 — trzy warstwy tablic (`css/plates/`) z aktualizacją ścieżek fontów i SVG; Beta 1.1.12 — dwa arkusze bazowe i motywów (`css/base/`). Żaden z tych etapów nie usuwał logiki aplikacji.
+**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`); Beta 1.1.11 — trzy warstwy tablic (`css/plates/`) z aktualizacją ścieżek fontów i SVG; Beta 1.1.12 — dwa arkusze bazowe i motywów (`css/base/`); Beta 1.1.13 — fonty aplikacji (`assets/fonts/`) z aktualizacją ścieżek `@font-face`. Żaden z tych etapów nie usuwał logiki aplikacji.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -399,15 +399,15 @@ Wszystkie 12 plików konfiguracji krajów jest ładowanych jawnie przez strony u
 
 ### Fonty i ikony
 
-Fonty w `fonts/` — zachować wszystkie, ponieważ użycie odbywa się przez CSS i konfiguracje renderera:
-- `fonts/CzechLicensePlate.ttf`
-- `fonts/DIN1451.ttf`
-- `fonts/FE-Schrift.TTF`
-- `fonts/KeepCalm.ttf`
-- `fonts/Kenteken.ttf`
-- `fonts/Motor4F.ttf`
-- `fonts/Tratex.TTF`
-- `fonts/fontsme.com.url` — plik pomocniczy/odnośnik źródłowy, nie font runtime; zachować do weryfikacji pochodzenia/licencji.
+Fonty w `assets/fonts/` — zachować wszystkie, ponieważ użycie odbywa się przez CSS i konfiguracje renderera:
+- `assets/fonts/CzechLicensePlate.ttf`
+- `assets/fonts/DIN1451.ttf`
+- `assets/fonts/FE-Schrift.TTF`
+- `assets/fonts/KeepCalm.ttf`
+- `assets/fonts/Kenteken.ttf`
+- `assets/fonts/Motor4F.ttf`
+- `assets/fonts/Tratex.TTF`
+- `assets/fonts/fontsme.com.url` — plik pomocniczy/odnośnik źródłowy, nie font runtime; zachować do weryfikacji pochodzenia/licencji.
 
 Ikony w `icons/`:
 - `icons/app-icon.jpg` — ikona PWA i aplikacji; manifest oraz Service Worker.
