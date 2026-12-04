@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.17-beta11-core-modules";
+const CACHE_NAME = "album-tablic-v16.18-beta11-scanner";
 
 const APP_SHELL_FILES = [
     "./",
@@ -64,7 +64,7 @@ const APP_SHELL_FILES = [
     "./js/core/auth.js",
     "./js/account-settings.js",
     "./js/core/theme.js",
-    "./js/plate-scanner.js",
+    "./js/scanner/plate-scanner.js",
     "./js/community/community-data.js",
     "./js/community/friends.js",
     "./js/paper.js",
