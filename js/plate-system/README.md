@@ -24,3 +24,10 @@ Pliki `countries/<kod>/plate.js` opisują wyłącznie wygląd numeru rejestracyj
 Każda tablica ma wspólny lewy panel, elastyczne białe pole numeru oraz opcjonalny prawy dodatek (np. departament lub prowincja). Dopasowanie numeru najpierw zmniejsza font do minimum z konfiguracji, a następnie proporcjonalnie zwęża zawartość. Dopasowanie ponawia się po zmianie szerokości tablicy i po załadowaniu fontów.
 
 Nie dodawaj reguł `.plate-XX .plate-country` ani wyjątków panelu do starszych arkuszy CSS. Nie umieszczaj konfiguracji panelu w plikach krajowych.
+
+
+## Zachowane wyjątki panelu
+- Białoruś: zachowany wcześniejszy rozmiar flagi i ciemniejszy odcień niebieskiego panelu.
+- Wielka Brytania i Turcja: w panelu używają oznaczenia gwiazd UE zamiast flagi narodowej.
+- Uzbekistan: zachowany jasny panel po prawej stronie tablicy.
+- Szwajcaria: bez lewego niebieskiego panelu.
