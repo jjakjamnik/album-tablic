@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.4
+Aktualizacja: 04.12.2026 — etap Beta 1.1.5
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -117,8 +117,11 @@ js/account-settings.js
 js/global-countries.js
   Globalna lista państw i podpowiedzi wyboru kraju.
 
-js/distance.js
+js/services/distance.js
   Obliczanie odległości drogowej i obsługa usługi tras.
+
+js/services/README.md
+  Opis usług aplikacji i modułu odległości.
 
 js/album-form.js
   Pomocnicza obsługa pól formularza.
