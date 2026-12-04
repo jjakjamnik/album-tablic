@@ -30,6 +30,10 @@
 
     /* Wyjątki historyczne zachowane świadomie po ujednoliceniu panelu. */
     const COUNTRY_PANEL_OVERRIDES = Object.freeze({
+        UA: {
+            background: "linear-gradient(180deg,#0878bd 0%,#0065a8 50%,#00528f 100%)",
+            color: "#fff", codeColor: "#fff"
+        },
         BY: {
             side: "left", width: 25, mobileWidth: 22,
             markWidth: 13, markHeight: 8, gap: 3, codeFontSize: 9,

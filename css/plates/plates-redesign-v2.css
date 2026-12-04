@@ -384,7 +384,7 @@
 
 /* Austria była już mocniej skondensowana — zachowujemy jej węższy wariant. */
 .sticker .plate.plate-at .plate-number {
-    transform: scaleX(.88) !important;
+    transform: scaleX(.84) !important;
 }
 
 
