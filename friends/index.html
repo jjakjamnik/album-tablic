@@ -110,8 +110,8 @@
 <script src="../js/plate-system/countries/fr/plate.js"></script>
 <script src="../js/plate-system/countries/it/plate.js"></script>
 <script src="../js/plate-system/renderer.js"></script>
-<script src="../js/community-data.js"></script>
-<script src="../js/friends.js"></script>
+<script src="../js/community/community-data.js"></script>
+<script src="../js/community/friends.js"></script>
 <script>
 (async function(){try{const c=window.albumAuth.client;const u=await window.albumAuth.requireSession();if(!u)return;const el=document.getElementById("community-message-unread");async function refresh(){const r=await c.from("friend_messages").select("id",{count:"exact",head:true}).eq("recipient_id",u.id).is("read_at",null);if(!r.error){const n=r.count||0;el.textContent=n>99?"99+":String(n);el.hidden=!n;}}await refresh();c.channel("community-message-badge-"+u.id).on("postgres_changes",{event:"*",schema:"public",table:"friend_messages",filter:"recipient_id=eq."+u.id},refresh).subscribe();}catch(e){console.warn("Licznik wiadomości niedostępny",e)}})();
 </script>
