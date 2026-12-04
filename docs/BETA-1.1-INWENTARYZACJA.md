@@ -71,7 +71,7 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | `js/core/theme.js` | Wspólny resolver motywów; udostępnia `window.applyAlbumTheme` | Przeniesiono do `js/core/` w Beta 1.1.3 |
 | `js/account-settings.js` | Ustawienia profilu, awatar, kraj, powiadomienia i motyw; korzysta z Auth, motywów i globalnej listy krajów | Kandydat do `js/account/` |
 | `js/global-countries.js` | Globalna lista krajów i funkcje nazw/flag używane w formularzach i ustawieniach | Kandydat do `js/data/` lub `js/shared/`; wymaga sprawdzenia wszystkich globalnych wywołań |
-| `js/distance.js` | Obliczanie odległości drogowej i zapytania do usługi tras | Kandydat do `js/services/` |
+| `js/services/distance.js` | Obliczanie odległości drogowej i zapytania do usługi tras | Przeniesiono do `js/services/` w Beta 1.1.5 |
 | `js/community/community-data.js` | Wspólne pobieranie zaakceptowanych relacji i profili znajomych | Przeniesiono do `js/community/` w Beta 1.1.2; ładowany przed logiką znajomych i wiadomości |
 
 ### Moduły albumu
@@ -233,7 +233,7 @@ Uwagi do docelowego układu:
 2. **Narzędzia i dokumentacja** — uporządkowanie opisów, bez przenoszenia aktywnych plików aplikacji.
 3. **Zasoby statyczne** — ewentualne przenosiny fontów/ikon/oznaczeń w osobnych grupach; aktualizacja CSS, manifestu, HTML i workera.
 4. **Dane krajów — zakończone** — 20 skryptów i README przeniesiono do `js/country-data/`; zaktualizowano `album.html`, `sw.js` i dokumentację.
-5. **Moduły JavaScript** — moduły społeczności przeniesiono do `js/community/` w Beta 1.1.2; `auth.js` i `theme.js` do `js/core/` w Beta 1.1.3; skaner do `js/scanner/` w Beta 1.1.4. Kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
+5. **Moduły JavaScript** — moduły społeczności przeniesiono do `js/community/` w Beta 1.1.2; `auth.js` i `theme.js` do `js/core/` w Beta 1.1.3; skaner do `js/scanner/` w Beta 1.1.4; odległość drogową do `js/services/` w Beta 1.1.5. Kolejne grupy przenosić oddzielnie, zachowując kolejność klasycznych skryptów i globalne punkty integracji.
 6. **CSS** — dopiero po ustaleniu ostatecznych granic; aktualizacja ścieżek fontów/obrazów i linków w HTML. Nie łączyć automatycznie trzech warstw tablic.
 7. **Końcowy audyt** — kontrola statyczna, testy Node, wszystkie lokalne ścieżki, PWA, GitHub Pages oraz ręczne sprawdzenie wyglądu i działania przez właściciela aplikacji.
 
@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** etap Beta 1.1.1 przeniósł 20 skryptów danych krajowych do `js/country-data/`; etap Beta 1.1.2 przeniósł dwa moduły społeczności do `js/community/`, a etap Beta 1.1.3 przeniósł dwa wspólne moduły do `js/core/`, a etap Beta 1.1.4 przeniósł skaner do `js/scanner/`. Pozostałe moduły runtime nie zostały w tych etapach usunięte.
+**Status:** etap Beta 1.1.1 przeniósł 20 skryptów danych krajowych do `js/country-data/`; etap Beta 1.1.2 przeniósł dwa moduły społeczności do `js/community/`, a etap Beta 1.1.3 przeniósł dwa wspólne moduły do `js/core/`, a etap Beta 1.1.4 przeniósł skaner do `js/scanner/`, a etap Beta 1.1.5 przeniósł moduł odległości do `js/services/`. Pozostałe moduły runtime nie zostały w tych etapach usunięte.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -349,7 +349,8 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 - `js/album-storage.js` — zapis/odczyt kolekcji i migracja lokalna; kandydat: `album/`; szczególnie chronić.
 - `js/core/auth.js` — Auth i ochrona sesji; przeniesiono do `core/` w Beta 1.1.3.
 - `js/community/community-data.js` — wspólne dane relacji i profili; kandydat: `community/`.
-- `js/distance.js` — obliczanie tras; kandydat: `services/`.
+- `js/services/distance.js` — obliczanie tras; przeniesiono do `services/` w Beta 1.1.5.
+- `js/services/README.md` — opis usług i modułu odległości.
 - `js/community/friends.js` — logika społeczności; kandydat: `community/`.
 - `js/global-countries.js` — globalne nazwy/flagowanie krajów; kandydat: `shared/` lub `data/`.
 - `js/paper.js` — efekty przewracania stron; kandydat: `album/` lub `effects/`.
