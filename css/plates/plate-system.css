@@ -1,4 +1,4 @@
-/* Plate System — shared presentation for configured country panels. */
+/* Plate System — one shared blue country panel for every registration plate. */
 .plate.plate-config-managed .plate-country::before,
 .plate.plate-config-managed .plate-country::after {
     content: none !important;
@@ -49,4 +49,45 @@
     line-height: 1;
     text-align: center;
     white-space: nowrap;
+}
+
+
+/* Wspolny panel kraju: stala geometria, flaga/gwiazdy nad kodem. */
+.plate .plate-country {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 1px 0 !important;
+    line-height: 1 !important;
+}
+.plate .plate-country-mark {
+    display: block !important;
+    flex: 0 0 12px !important;
+    width: 14px !important;
+    height: 12px !important;
+    margin: 0 auto !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+}
+.plate .plate-country-mark--eu {
+    background-image: url("../../assets/plates/eu-stars.svg");
+}
+.plate .plate-country-code {
+    display: block !important;
+    flex: 0 0 8px !important;
+    height: 8px !important;
+    max-width: 100% !important;
+    color: #fff !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    line-height: 8px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
 }
