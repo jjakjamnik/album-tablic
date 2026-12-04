@@ -1,24 +1,6 @@
 /* MALTA — gwiazdy UE, flaga maltańska i pełny kod M. */
 window.PlateSystem.register("MT", {
     status: "approved",
-    panel: {
-            "side": "left",
-            "width": 25,
-            "mobileWidth": 22,
-            "marks": [
-                    {
-                            "kind": "eu",
-                            "width": 16,
-                            "height": 16,
-                            "mobileWidth": 15,
-                            "mobileHeight": 15
-                    }
-            ],
-            "variant": "eu",
-            "background": "linear-gradient(180deg,#06408f 0%,#002b70 100%)",
-            "color": "#fff",
-            "border": "1px solid rgba(0,0,0,.32)"
-    },
     number: {
             "fontFamily": "\"FE-Schrift\", Arial, sans-serif",
             "fontSize": 20,
