@@ -117,7 +117,7 @@ Nie scalać generatora z rendererem albumu. To dwa różne zastosowania i dwa ni
 
 | Obecna lokalizacja | Rola | Zależności / decyzja |
 |---|---|---|
-| `js/country-data/*.js` | Dane rozpoznawania tablic państw, regionów i departamentów | Album ładuje je jawnie z HTML. Docelowo można przenieść do `js/country-data/`, ale dopiero w jednym skoordynowanym PR obejmującym wszystkie znaczniki skryptów i cache |
+| `js/country-data/*.js` | Dane rozpoznawania tablic państw, regionów i departamentów | Przeniesione w etapie Beta 1.1.1; są jawnie ładowane z `album.html`. Zachować kolejność skryptów i wpisy cache PWA |
 | `fonts/*` | Fonty tablicowe i kroje używane przez CSS/renderery | Zachować; ścieżki fontów są zależnościami CSS i muszą być aktualizowane wraz z arkuszami |
 | `plates/eu-stars.svg`, `plates/pl-mark.svg` | Oznaczenia wykorzystywane przez system tablic | Zachować; referencje CSS i cache PWA |
 | `plates/tablice_europejskie_szczegoly (1).txt` | Czytelna specyfikacja dla człowieka | Zachować jako źródło dokumentacyjne |
@@ -289,26 +289,26 @@ Wszystkie poniższe pliki są klasycznymi skryptami danych, a nie niezależnymi 
 | Ścieżka | Rola | Decyzja |
 |---|---|---|
 | `js/country-data/README.md` | Zasady przechowywania baz krajowych i zdjęć | Zostawić; aktualizować przy migracji |
-| `js/country-data/austria.js` | Kody austriackich tablic | Przenieść później jako część całej grupy |
-| `js/country-data/bialorus.js` | Kody białoruskie | Przenieść później jako część całej grupy |
-| `js/country-data/bulgaria.js` | Kody bułgarskie | Przenieść później jako część całej grupy |
-| `js/country-data/chorwacja.js` | Kody chorwackie | Przenieść później jako część całej grupy |
-| `js/country-data/czarnogora.js` | Kody czarnogórskie | Przenieść później jako część całej grupy |
-| `js/country-data/czechy.js` | Kody czeskie | Przenieść później jako część całej grupy |
-| `js/country-data/francja.js` | Kody departamentów Francji | Przenieść później jako część całej grupy |
-| `js/country-data/grecja.js` | Kody greckie | Przenieść później jako część całej grupy |
-| `js/country-data/irlandia.js` | Kody irlandzkie | Przenieść później jako część całej grupy |
-| `js/country-data/niemcy.js` | Kody niemieckie | Przenieść później jako część całej grupy |
-| `js/country-data/polska.js` | Kody polskie | Przenieść później jako część całej grupy |
-| `js/country-data/rumunia.js` | Kody rumuńskie | Przenieść później jako część całej grupy |
-| `js/country-data/serbia.js` | Kody serbskie | Przenieść później jako część całej grupy |
-| `js/country-data/slowacja.js` | Kody słowackie i dodatkowe reguły gwiazdek | Przenieść później jako część całej grupy |
-| `js/country-data/slowenia.js` | Kody słoweńskie | Przenieść później jako część całej grupy |
-| `js/country-data/szwajcaria.js` | Kody szwajcarskie | Przenieść później jako część całej grupy |
-| `js/country-data/turcja.js` | Kody tureckie | Przenieść później jako część całej grupy; zachować wersjonowane odwołanie |
-| `js/country-data/ukraina.js` | Kody ukraińskie | Przenieść później jako część całej grupy |
-| `js/country-data/uzbekistan.js` | Kody uzbeckie i funkcja rozpoznawania miasta | Przenieść później jako część całej grupy |
-| `js/country-data/wielkabrytania.js` | Kody brytyjskie | Przenieść później jako część całej grupy |
+| `js/country-data/austria.js` | Kody austriackich tablic | Zostawić w `js/country-data/` |
+| `js/country-data/bialorus.js` | Kody białoruskie | Zostawić w `js/country-data/` |
+| `js/country-data/bulgaria.js` | Kody bułgarskie | Zostawić w `js/country-data/` |
+| `js/country-data/chorwacja.js` | Kody chorwackie | Zostawić w `js/country-data/` |
+| `js/country-data/czarnogora.js` | Kody czarnogórskie | Zostawić w `js/country-data/` |
+| `js/country-data/czechy.js` | Kody czeskie | Zostawić w `js/country-data/` |
+| `js/country-data/francja.js` | Kody departamentów Francji | Zostawić w `js/country-data/` |
+| `js/country-data/grecja.js` | Kody greckie | Zostawić w `js/country-data/` |
+| `js/country-data/irlandia.js` | Kody irlandzkie | Zostawić w `js/country-data/` |
+| `js/country-data/niemcy.js` | Kody niemieckie | Zostawić w `js/country-data/` |
+| `js/country-data/polska.js` | Kody polskie | Zostawić w `js/country-data/` |
+| `js/country-data/rumunia.js` | Kody rumuńskie | Zostawić w `js/country-data/` |
+| `js/country-data/serbia.js` | Kody serbskie | Zostawić w `js/country-data/` |
+| `js/country-data/slowacja.js` | Kody słowackie i dodatkowe reguły gwiazdek | Zostawić w `js/country-data/` |
+| `js/country-data/slowenia.js` | Kody słoweńskie | Zostawić w `js/country-data/` |
+| `js/country-data/szwajcaria.js` | Kody szwajcarskie | Zostawić w `js/country-data/` |
+| `js/country-data/turcja.js` | Kody tureckie | Zostawić w `js/country-data/`; zachować wersjonowane odwołanie |
+| `js/country-data/ukraina.js` | Kody ukraińskie | Zostawić w `js/country-data/` |
+| `js/country-data/uzbekistan.js` | Kody uzbeckie i funkcja rozpoznawania miasta | Zostawić w `js/country-data/` |
+| `js/country-data/wielkabrytania.js` | Kody brytyjskie | Zostawić w `js/country-data/` |
 
 ### CSS — `css/`
 
