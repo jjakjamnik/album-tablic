@@ -13,7 +13,7 @@ Kolejność ta jest zachowana w `album.html` i `friends/index.html`.
 ## Zależności zasobów
 
 - Fonty pozostają w `assets/fonts/`.
-- Oznaczenia SVG pozostają w katalogu głównym `plates/`.
+- Oznaczenia SVG pozostają w `assets/plates/`.
 - Ponieważ arkusze znajdują się teraz o poziom głębiej, lokalne ścieżki fontów i SVG zaczynają się od `../../`.
 - Zewnętrzne adresy flag z CDN nie wymagają zmiany.
 

@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.13
+Aktualizacja: 04.12.2026 — etap Beta 1.1.14
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -241,10 +241,10 @@ js/country-data/
 assets/fonts/
   Fonty tablicowe i dodatkowe kroje używane przez CSS/renderery.
 
-plates/
+assets/plates/
   Zasoby oznaczeń (eu-stars.svg, pl-mark.svg), opisowa specyfikacja TXT,
   strukturalna specyfikacja JSON v2 (52 kody) oraz katalogi materiałów.
-  Role plików opisuje plates/README.md.
+  Role plików opisuje assets/plates/README.md.
 
 reference-plates/
   Materiały referencyjne tablic. Przed usunięciem plików
@@ -268,7 +268,7 @@ sw.js
   Cache aplikacji, aktualizacje, tryb offline i powiadomienia.
   Po zmianie zasobów należy podnieść CACHE_NAME i sprawdzić
   APP_SHELL_FILES względem plików rzeczywiście potrzebnych offline.
-  Aktualny cache: album-tablic-v16.27-beta11-font-assets.
+  Aktualny cache: album-tablic-v16.28-beta11-plate-assets.
 
 Szczegółowa inwentaryzacja i plan bezpiecznej reorganizacji Beta 1.1:
   docs/BETA-1.1-INWENTARYZACJA.md

@@ -35,7 +35,7 @@
     pointer-events: none;
 }
 .plate .plate-country-mark--eu {
-    background-image: url("../../plates/eu-stars.svg");
+    background-image: url("../../assets/plates/eu-stars.svg");
 }
 .plate .plate-country-code {
     display: block;
