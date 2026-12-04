@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.6
+Aktualizacja: 04.12.2026 — etap Beta 1.1.7
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -126,50 +126,53 @@ js/services/distance.js
 js/services/README.md
   Opis usług aplikacji i modułu odległości.
 
-js/album-form.js
+js/album/album-form.js
   Pomocnicza obsługa pól formularza.
 
-js/album-form-controller.js
+js/album/album-form-controller.js
   Zdarzenia, walidacja i zapis formularza dodawania/edycji.
 
-js/album-private-photos.js
+js/album/album-private-photos.js
   Obsługa prywatnych zdjęć przypisanych do kart.
 
-js/album-country-lookup.js
+js/album/album-country-lookup.js
   Rozpoznawanie kraju/regionu na podstawie danych tablic.
 
-js/album-storage.js
+js/album/album-storage.js
   Odczyt i zapis kolekcji w Supabase.
 
-js/album-rarity.js
+js/album/album-rarity.js
   Reguły rzadkości i wartości gwiazdek.
 
-js/album-editing.js
+js/album/album-editing.js
   Wypełnianie i reset formularza edycji.
 
-js/album-collection.js
+js/album/album-collection.js
   Operacje na kolekcji i kontrola duplikatów.
 
-js/album-search.js
+js/album/album-search.js
   Wyszukiwanie i filtrowanie kolekcji.
 
-js/album-cards.js
+js/album/album-cards.js
   Budowanie kart kolekcjonerskich.
 
-js/album-stats.js
+js/album/album-stats.js
   Statystyki kolekcji.
 
-js/album-navigation.js
+js/album/album-navigation.js
   Spis treści, paginacja i nawigacja stron.
 
-js/album-renderer.js
+js/album/album-renderer.js
   Renderowanie stron albumu i kieszonek.
 
-js/paper.js
+js/album/paper.js
   Efekty i animacja przewracania stron.
 
-js/script.js
+js/album/script.js
   Główny koordynator widoku albumu i inicjalizacji modułów.
+
+js/album/README.md
+  Opis modułów albumu, kolejności ładowania i granic danych.
 
 js/community/community-data.js
   Wspólne zapytania zaakceptowanych relacji i pobieranie profili znajomych.
