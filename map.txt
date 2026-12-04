@@ -262,7 +262,7 @@ sw.js
   Cache aplikacji, aktualizacje, tryb offline i powiadomienia.
   Po zmianie zasobów należy podnieść CACHE_NAME i sprawdzić
   APP_SHELL_FILES względem plików rzeczywiście potrzebnych offline.
-  Aktualny cache: album-tablic-v16.23-beta11-css-pages.
+  Aktualny cache: album-tablic-v16.24-beta11-css-components.
 
 Szczegółowa inwentaryzacja i plan bezpiecznej reorganizacji Beta 1.1:
   docs/BETA-1.1-INWENTARYZACJA.md
