@@ -16,7 +16,7 @@ Są to klasyczne skrypty przeglądarkowe, nie moduły ES. Kolejność jest istot
 
 ## Granice odpowiedzialności
 
-- Moduły korzystają z klienta Supabase udostępnionego przez `js/auth.js`.
+- Moduły korzystają z klienta Supabase udostępnionego przez `js/core/auth.js`.
 - Nie przechowują własnych danych kolekcji poza bieżącym stanem widoku.
 - Nie zmieniają schematu bazy, polityk RLS, migracji ani sposobu przypisywania rekordów do kont.
 - Logika prywatnych wiadomości pozostaje w `messages/messages.js`, ponieważ jest bezpośrednio związana ze stroną wiadomości.
