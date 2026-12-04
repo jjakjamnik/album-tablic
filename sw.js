@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.22-beta11-shared";
+const CACHE_NAME = "album-tablic-v16.23-beta11-css-pages";
 
 const APP_SHELL_FILES = [
     "./",
@@ -17,7 +17,7 @@ const APP_SHELL_FILES = [
     "./messages/messages.js",
     "./manifest.json",
     "./css/style.css",
-    "./css/index.css",
+    "./css/pages/index.css",
     "./css/paper.css",
     "./css/stickers.css",
     "./css/plates.css",
@@ -25,13 +25,13 @@ const APP_SHELL_FILES = [
     "./css/plate-system.css",
     "./plates/eu-stars.svg",
     "./plates/pl-mark.svg",
-    "./css/album.css",
+    "./css/pages/album.css",
     "./css/account-settings.css",
     "./css/theme-global.css",
-    "./css/help.css",
-    "./css/friends.css",
-    "./css/messages.css",
-    "./css/scan.css",
+    "./css/pages/help.css",
+    "./css/pages/friends.css",
+    "./css/pages/messages.css",
+    "./css/pages/scan.css",
     "./js/album/album-country-lookup.js",
     "./js/shared/global-countries.js",
     "./js/album/album-search.js",
