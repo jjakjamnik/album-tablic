@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.9
+Aktualizacja: 04.12.2026 — etap Beta 1.1.10
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -44,8 +44,11 @@ plate-generator-preview.html
 css/style.css
   Wspólna baza i główne elementy oprawy aplikacji.
 
-css/stickers.css
+css/components/stickers.css
   Karty kolekcjonerskie, kieszonki i ich elementy.
+
+css/components/README.md
+  Opis arkuszy komponentów i miejsc ich użycia.
 
 css/plates.css
   Starsza/bazowa warstwa wyglądu tablic i fontów krajowych.
@@ -60,7 +63,7 @@ css/plate-system.css
   Style wspierające skonfigurowane tablice i wspólny renderer.
   Jest używany przez album.html oraz friends/index.html.
 
-css/paper.css
+css/components/paper.css
   Tekstury i efekty papieru albumowego.
 
 css/pages/album.css
@@ -69,7 +72,7 @@ css/pages/album.css
 css/pages/index.css
   Okładka i ekran logowania.
 
-css/account-settings.css
+css/components/account-settings.css
   Ustawienia konta i modal profilu.
 
 css/theme-global.css
@@ -259,7 +262,7 @@ sw.js
   Cache aplikacji, aktualizacje, tryb offline i powiadomienia.
   Po zmianie zasobów należy podnieść CACHE_NAME i sprawdzić
   APP_SHELL_FILES względem plików rzeczywiście potrzebnych offline.
-  Aktualny cache: album-tablic-v16.23-beta11-css-pages.
+  Aktualny cache: album-tablic-v16.24-beta11-css-components.
 
 Szczegółowa inwentaryzacja i plan bezpiecznej reorganizacji Beta 1.1:
   docs/BETA-1.1-INWENTARYZACJA.md

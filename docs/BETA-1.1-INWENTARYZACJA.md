@@ -46,12 +46,12 @@ Wszystkie arkusze pozostają na razie w `css/`. Najpierw należy wydzielić ich 
 | `style.css` | Wspólna baza i główna oprawa aplikacji | Zostawić jako wspólną bazę |
 | `css/pages/index.css` | Okładka i ekran logowania | Przeniesiono do `css/pages/` w Beta 1.1.9 |
 | `css/pages/album.css` | Układ głównego albumu | Przeniesiono do `css/pages/` w Beta 1.1.9 |
-| `paper.css` | Papier, strony i efekty albumu | Zostawić; kandydat do `css/components/` |
-| `stickers.css` | Karty kolekcjonerskie i kieszonki | Zostawić; kandydat do `css/components/` |
+| `css/components/paper.css` | Papier, strony i efekty albumu | Przeniesiono do `css/components/` w Beta 1.1.10 |
+| `css/components/stickers.css` | Karty kolekcjonerskie i kieszonki | Przeniesiono do `css/components/` w Beta 1.1.10 |
 | `plates.css` | Bazowa/starsza warstwa tablic i fontów | Zachować; nie usuwać bez migracji i testów wizualnych |
 | `plates-redesign-v2.css` | Warstwa redesignu tablic | Zachować; kolejność nadpisywania ma znaczenie |
 | `plate-system.css` | Style wspólnego systemu renderowania tablic | Zachować; używany w albumie i społeczności |
-| `account-settings.css` | Modal i ustawienia konta | Zostawić; kandydat do `css/components/` |
+| `css/components/account-settings.css` | Modal i ustawienia konta | Przeniesiono do `css/components/` w Beta 1.1.10 |
 | `theme-global.css` | Tokeny i wspólne reguły motywów | Zostawić jako wspólny arkusz |
 | `css/pages/help.css` | Strona pomocy | Przeniesiono do `css/pages/` w Beta 1.1.9 |
 | `css/pages/friends.css` | Widok społeczności | Przeniesiono do `css/pages/` w Beta 1.1.9 |
@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`). Żaden z tych etapów nie usuwał logiki aplikacji.
+**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`). Żaden z tych etapów nie usuwał logiki aplikacji.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -311,23 +311,23 @@ Wszystkie poniższe pliki są klasycznymi skryptami danych, a nie niezależnymi 
 | `js/country-data/uzbekistan.js` | Kody uzbeckie i funkcja rozpoznawania miasta | Zostawić w `js/country-data/` |
 | `js/country-data/wielkabrytania.js` | Kody brytyjskie | Zostawić w `js/country-data/` |
 
-### CSS — warstwy i style stron
+### CSS — warstwy i style stron oraz komponentów
 
 Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery można wykonać dopiero po zamrożeniu i zapisaniu kolejności ładowania na każdej stronie.
 
-- `css/account-settings.css` — ustawienia konta; kandydat: `components/`.
+- `css/components/account-settings.css` — ustawienia konta; przeniesiono do `css/components/` w Beta 1.1.10.
 - `css/pages/album.css` — układ albumu; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/pages/friends.css` — społeczność; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/pages/help.css` — pomoc; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/pages/index.css` — okładka i logowanie; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/pages/messages.css` — wiadomości; przeniesiono do `css/pages/` w Beta 1.1.9.
-- `css/paper.css` — papier i animacja stron; kandydat: `components/`.
+- `css/components/paper.css` — papier i animacja stron; przeniesiono do `css/components/` w Beta 1.1.10.
 - `css/pages/plate-generator-preview.css` — generator preview; przeniesiono do `css/pages/` w Beta 1.1.9; nadal poza app shell PWA.
 - `css/plate-system.css` — system tablic; kandydat: `plates/`.
 - `css/plates-redesign-v2.css` — redesign tablic; kandydat: `plates/`; zachować jako warstwę.
 - `css/plates.css` — baza tablic; kandydat: `plates/`; zachować jako warstwę.
 - `css/pages/scan.css` — skaner; przeniesiono do `css/pages/` w Beta 1.1.9.
-- `css/stickers.css` — karty i kieszonki; kandydat: `components/`.
+- `css/components/stickers.css` — karty i kieszonki; przeniesiono do `css/components/` w Beta 1.1.10.
 - `css/style.css` — wspólna baza; pozostawić jako arkusz bazowy.
 - `css/theme-global.css` — tokeny i motywy; pozostawić jako arkusz globalny.
 
