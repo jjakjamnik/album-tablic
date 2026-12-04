@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.15-beta11-country-data";
+const CACHE_NAME = "album-tablic-v16.16-beta11-community-modules";
 
 const APP_SHELL_FILES = [
     "./",
@@ -65,8 +65,8 @@ const APP_SHELL_FILES = [
     "./js/account-settings.js",
     "./js/theme.js",
     "./js/plate-scanner.js",
-    "./js/community-data.js",
-    "./js/friends.js",
+    "./js/community/community-data.js",
+    "./js/community/friends.js",
     "./js/paper.js",
     "./js/distance.js",
     "./js/country-data/austria.js",
