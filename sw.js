@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.33-poland-frame-switzerland-flag";
+const CACHE_NAME = "album-tablic-v16.34-unified-theme-system";
 
 const APP_SHELL_FILES = [
     "./",
@@ -27,7 +27,7 @@ const APP_SHELL_FILES = [
     "./assets/plates/pl-mark.svg",
     "./css/pages/album.css",
     "./css/components/account-settings.css",
-    "./css/base/theme-global.css",
+    "./css/base/theme-global.css",\n    "./css/base/theme-system.css",
     "./css/pages/help.css",
     "./css/pages/friends.css",
     "./css/pages/messages.css",
