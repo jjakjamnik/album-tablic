@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.27-beta11-font-assets";
+const CACHE_NAME = "album-tablic-v16.28-beta11-plate-assets";
 
 const APP_SHELL_FILES = [
     "./",
@@ -23,8 +23,8 @@ const APP_SHELL_FILES = [
     "./css/plates/plates.css",
     "./css/plates/plates-redesign-v2.css",
     "./css/plates/plate-system.css",
-    "./plates/eu-stars.svg",
-    "./plates/pl-mark.svg",
+    "./assets/plates/eu-stars.svg",
+    "./assets/plates/pl-mark.svg",
     "./css/pages/album.css",
     "./css/components/account-settings.css",
     "./css/base/theme-global.css",
