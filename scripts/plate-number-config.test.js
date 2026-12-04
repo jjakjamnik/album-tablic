@@ -51,7 +51,7 @@ test("TR number typography is fully defined in its country config", () => {
 
 test("renderer supports configured transforms and legacy CSS has no GB/CH/TR number overrides", () => {
   const renderer = fs.readFileSync(path.join(root, "js/plate-system/renderer.js"), "utf8");
-  const legacyCss = ["plates.css", "plates-redesign-v2.css", "plate-system.css"]
+  const legacyCss = ["plates/plates.css", "plates/plates-redesign-v2.css", "plates/plate-system.css"]
     .map(file => fs.readFileSync(path.join(root, "css", file), "utf8"))
     .join("\n");
   assert.match(renderer, /if \(numberStyle\.transform\) setImportant\(number, "transform", numberStyle\.transform\);/);

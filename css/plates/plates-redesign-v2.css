@@ -39,7 +39,7 @@
     height: 16px !important;
     flex: 0 0 16px !important;
     margin: 0 auto 1px !important;
-    background: url("../plates/eu-stars.svg") center / contain no-repeat !important;
+    background: url("../../plates/eu-stars.svg") center / contain no-repeat !important;
 }
 .sticker .plate .plate-country.plate-eu-strip::after {
     display: none !important;
