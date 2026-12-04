@@ -123,12 +123,12 @@ Nie scalać generatora z rendererem albumu. To dwa różne zastosowania i dwa ni
 | `assets/plates/tablice_europejskie_szczegoly (1).txt` | Czytelna specyfikacja dla człowieka | Zachować jako źródło dokumentacyjne |
 | `assets/plates/tablice_europejskie_szczegoly_v2.json` | Ustrukturyzowane dane 52 kodów | Zachować; nie jest duplikatem pliku TXT |
 | `assets/plates/backgrounds/`, `assets/plates/fonts/`, `assets/plates/templates/` | Katalogi przygotowane na przyszłe zasoby; zawierają README | Zachować, nie usuwać pustych katalogów |
-| `reference-plates/*` | Oryginalne wzory referencyjne i katalogi krajów | Zachować pliki źródłowe; nie kompresować ani nie zmieniać nazw bez potrzeby |
+| `assets/reference-plates/*` | Oryginalne wzory referencyjne i katalogi krajów | Przeniesiono do `assets/reference-plates/` w Beta 1.1.15; zachować oryginały |
 | `icons/*` | Ikony aplikacji i powiadomień | Zachować; ścieżki występują w manifeście i Service Workerze |
 | `sounds/effects/`, `sounds/music/` | Rezerwowe katalogi przyszłych dźwięków | Zachować README i katalogi |
 | `friends/README.md`, `assets/plates/README.md`, `js/plate-system/README.md` | Dokumentacja odpowiednich obszarów | Zachować i aktualizować po każdej zmianie struktury |
 
-Zdjęcia w `reference-plates/` służą do analizy wzorów, a nie do bezpośredniego renderowania kart. Przed publikacją nowych fotografii należy zasłonić rzeczywiste numery pojazdów lub użyć materiału, do którego projekt ma prawa.
+Zdjęcia w `assets/reference-plates/` służą do analizy wzorów, a nie do bezpośredniego renderowania kart. Przed publikacją nowych fotografii należy zasłonić rzeczywiste numery pojazdów lub użyć materiału, do którego projekt ma prawa.
 
 ## 6. PWA, publikacja i ścieżki krytyczne
 
@@ -211,7 +211,7 @@ Proponowany układ jest celem etapowym, a nie instrukcją do jednorazowego przen
 │   ├── fonts/
 │   ├── icons/
 │   ├── plates/
-│   ├── reference-plates/
+│   ├── assets/reference-plates/
 │   └── sounds/
 ├── supabase/
 ├── scripts/
@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`); Beta 1.1.11 — trzy warstwy tablic (`css/plates/`) z aktualizacją ścieżek fontów i SVG; Beta 1.1.12 — dwa arkusze bazowe i motywów (`css/base/`); Beta 1.1.13 — fonty aplikacji (`assets/fonts/`) z aktualizacją ścieżek `@font-face`; Beta 1.1.14 — zasoby i specyfikacje tablic (`assets/plates/`) z aktualizacją SVG i cache. Żaden z tych etapów nie usuwał logiki aplikacji.
+**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`); Beta 1.1.11 — trzy warstwy tablic (`css/plates/`) z aktualizacją ścieżek fontów i SVG; Beta 1.1.12 — dwa arkusze bazowe i motywów (`css/base/`); Beta 1.1.13 — fonty aplikacji (`assets/fonts/`) z aktualizacją ścieżek `@font-face`; Beta 1.1.14 — zasoby i specyfikacje tablic (`assets/plates/`) z aktualizacją SVG i cache; Beta 1.1.15 — zdjęcia referencyjne (`assets/reference-plates/`) bez zmian zawartości. Żaden z tych etapów nie usuwał logiki aplikacji.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -426,31 +426,31 @@ Ikony w `icons/`:
 ### Materiały referencyjne
 
 Pliki obrazów zachować w oryginalnych nazwach i bez modyfikacji:
-- `reference-plates/AT.webp`
-- `reference-plates/BE.webp`
-- `reference-plates/BY.webp`
-- `reference-plates/CH.webp`
-- `reference-plates/CZ.webp`
-- `reference-plates/DE.webp`
-- `reference-plates/DK.webp`
-- `reference-plates/ES.webp`
-- `reference-plates/F.webp`
-- `reference-plates/GB.webp`
-- `reference-plates/IRL.webp`
-- `reference-plates/IT.jpg`
-- `reference-plates/LT.webp`
-- `reference-plates/LU.webp`
-- `reference-plates/LV.webp`
-- `reference-plates/MD.webp`
-- `reference-plates/NL.webp`
-- `reference-plates/NO.webp`
-- `reference-plates/PL.webp`
-- `reference-plates/S.webp`
-- `reference-plates/SK.webp`
-- `reference-plates/TR.jpg`
-- `reference-plates/UA.webp`
-- `reference-plates/UZ.webp`
-- `reference-plates/INDEX.md`, `reference-plates/README.md` — indeks i zasady.
+- `assets/reference-plates/AT.webp`
+- `assets/reference-plates/BE.webp`
+- `assets/reference-plates/BY.webp`
+- `assets/reference-plates/CH.webp`
+- `assets/reference-plates/CZ.webp`
+- `assets/reference-plates/DE.webp`
+- `assets/reference-plates/DK.webp`
+- `assets/reference-plates/ES.webp`
+- `assets/reference-plates/F.webp`
+- `assets/reference-plates/GB.webp`
+- `assets/reference-plates/IRL.webp`
+- `assets/reference-plates/IT.jpg`
+- `assets/reference-plates/LT.webp`
+- `assets/reference-plates/LU.webp`
+- `assets/reference-plates/LV.webp`
+- `assets/reference-plates/MD.webp`
+- `assets/reference-plates/NL.webp`
+- `assets/reference-plates/NO.webp`
+- `assets/reference-plates/PL.webp`
+- `assets/reference-plates/S.webp`
+- `assets/reference-plates/SK.webp`
+- `assets/reference-plates/TR.jpg`
+- `assets/reference-plates/UA.webp`
+- `assets/reference-plates/UZ.webp`
+- `assets/reference-plates/INDEX.md`, `assets/reference-plates/README.md` — indeks i zasady.
 
 Znaczniki `.gitkeep` w katalogach `AT/`, `BE/`, `CH/`, `CZ/`, `DK/`, `DE/`, `ES/`, `FI/`, `FR/`, `GB/`, `IT/`, `LU/`, `NL/`, `NO/`, `PL/`, `SE/`, `SK/` i `pozostale/` utrzymują przygotowane foldery na przyszłe wzory. Zachować; nie są martwymi plikami aplikacji.
 
