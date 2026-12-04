@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.19-beta11-distance";
+const CACHE_NAME = "album-tablic-v16.20-beta11-account-settings";
 
 const APP_SHELL_FILES = [
     "./",
@@ -62,7 +62,7 @@ const APP_SHELL_FILES = [
     "./js/album-navigation.js",
     "./js/album-renderer.js",
     "./js/core/auth.js",
-    "./js/account-settings.js",
+    "./js/account/account-settings.js",
     "./js/core/theme.js",
     "./js/scanner/plate-scanner.js",
     "./js/community/community-data.js",

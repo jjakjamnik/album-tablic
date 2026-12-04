@@ -10,10 +10,10 @@
     let pushSubscription = null;
     let activeUser = null, currentProfile = null, selectedAvatarBlob = null, modal = null, form = null;
     const THEME_KEY = "albumTablicTheme";
-    // Jeden wspólny silnik motywów dla całej aplikacji (js/theme.js).
+    // Jeden wspólny silnik motywów dla całej aplikacji (js/core/theme.js).
     const applyAlbumTheme = window.applyAlbumTheme;
     if (typeof applyAlbumTheme !== "function") {
-        console.error("Brak wspólnego silnika motywów. Sprawdź kolejność ładowania js/theme.js.");
+        console.error("Brak wspólnego silnika motywów. Sprawdź kolejność ładowania js/core/theme.js.");
         return;
     }
     try { applyAlbumTheme(localStorage.getItem(THEME_KEY) || "light"); }

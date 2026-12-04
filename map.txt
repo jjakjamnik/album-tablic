@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.5
+Aktualizacja: 04.12.2026 — etap Beta 1.1.6
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -110,9 +110,12 @@ js/core/README.md
   Opis wspólnych modułów rdzenia i kolejności ładowania.
   Odczytuje ustawienie lokalne i motyw zapisany w metadanych konta.
 
-js/account-settings.js
+js/account/account-settings.js
   Modal ustawień konta, profil, preferencje i powiadomienia.
   Korzysta z window.applyAlbumTheme z js/core/theme.js.
+
+js/account/README.md
+  Opis modułu ustawień konta i jego zależności.
 
 js/global-countries.js
   Globalna lista państw i podpowiedzi wyboru kraju.
