@@ -260,7 +260,7 @@ Beta 1.1 można uznać za uporządkowaną dopiero wtedy, gdy:
 - wdrożenie GitHub Pages jest zielone;
 - właściciel potwierdzi ręcznie działanie kluczowych widoków i wygląd aplikacji.
 
-**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`). Żaden z tych etapów nie usuwał logiki aplikacji.
+**Status:** Beta 1.1.1 — dane krajowe (`js/country-data/`); Beta 1.1.2 — społeczność (`js/community/`); Beta 1.1.3 — rdzeń Auth i motywów (`js/core/`); Beta 1.1.4 — skaner (`js/scanner/`); Beta 1.1.5 — odległość (`js/services/`); Beta 1.1.6 — ustawienia konta (`js/account/`); Beta 1.1.7 — 15 modułów albumu (`js/album/`); Beta 1.1.8 — wspólna lista państw (`js/shared/`); Beta 1.1.9 — siedem arkuszy widoków (`css/pages/`); Beta 1.1.10 — trzy arkusze komponentów (`css/components/`); Beta 1.1.11 — trzy warstwy tablic (`css/plates/`) z aktualizacją ścieżek fontów i SVG. Żaden z tych etapów nie usuwał logiki aplikacji.
 
 
 ## 13. Rejestr śledzonych plików — dokładne ścieżki
@@ -323,9 +323,10 @@ Wszystkie 15 plików pozostaje obecnie w jednym katalogu. Podział na podfoldery
 - `css/pages/messages.css` — wiadomości; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/components/paper.css` — papier i animacja stron; przeniesiono do `css/components/` w Beta 1.1.10.
 - `css/pages/plate-generator-preview.css` — generator preview; przeniesiono do `css/pages/` w Beta 1.1.9; nadal poza app shell PWA.
-- `css/plate-system.css` — system tablic; kandydat: `plates/`.
-- `css/plates-redesign-v2.css` — redesign tablic; kandydat: `plates/`; zachować jako warstwę.
-- `css/plates.css` — baza tablic; kandydat: `plates/`; zachować jako warstwę.
+- `css/plates/plate-system.css` — system tablic; przeniesiono do `css/plates/` w Beta 1.1.11.
+- `css/plates/README.md` — opis warstw, kaskady i względnych ścieżek zasobów.
+- `css/plates/plates-redesign-v2.css` — redesign tablic; przeniesiono do `css/plates/` w Beta 1.1.11; zachować jako warstwę.
+- `css/plates/plates.css` — baza tablic; przeniesiono do `css/plates/` w Beta 1.1.11; zachować jako warstwę.
 - `css/pages/scan.css` — skaner; przeniesiono do `css/pages/` w Beta 1.1.9.
 - `css/components/stickers.css` — karty i kieszonki; przeniesiono do `css/components/` w Beta 1.1.10.
 - `css/style.css` — wspólna baza; pozostawić jako arkusz bazowy.
