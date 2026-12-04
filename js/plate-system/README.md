@@ -19,6 +19,10 @@ Pliki `countries/<kod>/plate.js` opisują wyłącznie wygląd numeru rejestracyj
 - `renderer.js` — wspólny DOM panelu, wybór gwiazd UE lub flagi i dopasowanie numeru.
 - `../../css/plates/plate-system.css` — wspólny wygląd panelu i oznaczeń.
 
+## Ramka i wymiary tablicy
+
+Wszystkie tablice mają wspólny czarny obrys 2 px. Wysokość zwiększono do 38 px na większych ekranach i 33 px na telefonach, aby zachować czytelne pole numeru mimo grubszej ramki.
+
 ## Geometria tablicy
 
 Każda tablica ma wspólny lewy panel, elastyczne białe pole numeru oraz opcjonalny prawy dodatek (np. departament lub prowincja). Dopasowanie numeru najpierw zmniejsza font do minimum z konfiguracji, a następnie proporcjonalnie zwęża zawartość. Dopasowanie ponawia się po zmianie szerokości tablicy i po załadowaniu fontów.
@@ -27,7 +31,7 @@ Nie dodawaj reguł `.plate-XX .plate-country` ani wyjątków panelu do starszych
 
 
 ## Zachowane wyjątki panelu
-- Białoruś: zachowany wcześniejszy rozmiar flagi i ciemniejszy odcień niebieskiego panelu.
+- Białoruś: flaga i kod BY na jasnym polu tablicy, bez niebieskiego panelu; kod jest czarny.
 - Wielka Brytania i Turcja: w panelu używają oznaczenia gwiazd UE zamiast flagi narodowej.
-- Uzbekistan: zachowany jasny panel po prawej stronie tablicy.
+- Uzbekistan: zachowany jasny panel po prawej stronie tablicy; kod UZ jest czarny.
 - Szwajcaria: bez lewego niebieskiego panelu.
