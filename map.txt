@@ -257,8 +257,10 @@ icons/README.md
   Opis zależności manifestu, Service Workera i Edge Function.
 
 sounds/
-  Katalog rezerwowy na przyszłe dźwięki; pusty katalog
-  nie jest sam w sobie błędem ani powodem do usunięcia.
+  Rezerwowy katalog na oryginalne efekty i muzykę; bez aktywnych odwołań runtime.
+
+sounds/README.md
+  Opis podkatalogów effects/ i music/ oraz zasad dodawania audio.
 
 ============================================================
 6. PWA I PUBLIKACJA
