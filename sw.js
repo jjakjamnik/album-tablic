@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.26-beta11-css-base";
+const CACHE_NAME = "album-tablic-v16.27-beta11-font-assets";
 
 const APP_SHELL_FILES = [
     "./",
