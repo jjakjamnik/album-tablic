@@ -35,8 +35,8 @@ html[data-album-theme] {
   --community-input-bg: var(--ui-input);
   --community-input-border: var(--ui-input-line);
   --community-control-bg: var(--ui-accent-soft);
-  --community-control-text: var(--ui-ink);
-  --community-action: var(--ui-accent);
+  --community-control-text: var(--ui-button-ink);
+  --community-action: var(--ui-button-bottom);
   --community-tab-bg: var(--ui-surface);
   --community-tab-border: var(--ui-line);
   --community-tab-text: var(--ui-ink);
