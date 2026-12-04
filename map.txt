@@ -1,6 +1,6 @@
 ALBUM TABLIC — MAPA PROJEKTU
 BETA 1.1 — MAPA PROJEKTU
-Aktualizacja: 04.12.2026 — etap Beta 1.1.7
+Aktualizacja: 04.12.2026 — etap Beta 1.1.8
 
 ============================================================
 1. PUNKTY WEJŚCIA I WIDOKI
@@ -117,8 +117,11 @@ js/account/account-settings.js
 js/account/README.md
   Opis modułu ustawień konta i jego zależności.
 
-js/global-countries.js
+js/shared/global-countries.js
   Globalna lista państw i podpowiedzi wyboru kraju.
+
+js/shared/README.md
+  Opis wspólnych danych i funkcji używanych w formularzach.
 
 js/services/distance.js
   Obliczanie odległości drogowej i obsługa usługi tras.
