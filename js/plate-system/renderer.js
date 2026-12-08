@@ -30,6 +30,13 @@
 
     /* Wyjątki historyczne zachowane świadomie po ujednoliceniu panelu. */
     const COUNTRY_PANEL_OVERRIDES = Object.freeze({
+        KZ: {
+            side: "left", width: 25, mobileWidth: 22,
+            markWidth: 15, markHeight: 11, gap: 1, codeFontSize: 8,
+            background: "linear-gradient(180deg,#ffffff 0%,#fafaf8 45%,#eeeeeb 100%)",
+            color: "#000", codeColor: "#000",
+            borderRight: "1px solid rgba(25,25,25,.45)"
+        },
         UA: {
             background: "linear-gradient(180deg,#0878bd 0%,#0065a8 50%,#00528f 100%)",
             color: "#fff", codeColor: "#fff"
@@ -372,9 +379,25 @@
         setImportant(number, "padding-right", "2px");
 
         const layout = config && config.layout;
-        if (layout && layout.kind === "region-prefix") {
+        if (countryCode === "KZ") {
+            const match = plateText.match(/^(\d{3})\s*([A-Z]{2})\s*(\d{2})$/i);
+            if (match) {
+                const digits = document.createElement("span");
+                digits.className = "plate-kz-digits";
+                digits.textContent = match[1];
+                const letters = document.createElement("span");
+                letters.className = "plate-kz-letters";
+                letters.textContent = match[2].toUpperCase();
+                const region = document.createElement("span");
+                region.className = "plate-kz-region";
+                region.textContent = match[3];
+                number.append(digits, letters, region);
+            } else {
+                number.textContent = plateText || "—";
+            }
+        } else if (layout && layout.kind === "region-prefix") {
             const digits = Number(layout.prefixDigits) || 2;
-            const match = plateText.match(new RegExp("^(\\d{" + digits + "})(\\s*)(.+)$"));
+            const match = plateText.match(new RegExp("^(\d{" + digits + "})(\s*)(.+)$"));
             if (match) {
                 const region = document.createElement("span");
                 region.className = "plate-region-prefix";
