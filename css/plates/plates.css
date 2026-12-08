@@ -1075,3 +1075,30 @@
         max-width: 18px !important;
     }
 }
+
+
+/* KAZACHSTAN — wzór z karty VIP. */
+.sticker .plate.plate-kz .plate-country {
+    background: linear-gradient(180deg, #ffffff 0%, #fafaf8 45%, #eeeeeb 100%) !important;
+    color: #000000 !important;
+    border-right: 1px solid rgba(25,25,25,.45) !important;
+}
+.sticker .plate.plate-kz .plate-country-code { color: #000000 !important; }
+.sticker .plate.plate-kz .plate-number {
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    gap: 2px !important; padding-left: 2px !important; padding-right: 2px !important;
+    color: #000000 !important; font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif !important;
+    font-size: 20px !important; font-weight: 900 !important; letter-spacing: -0.35px !important; line-height: 1 !important;
+}
+.sticker .plate.plate-kz .plate-kz-digits,
+.sticker .plate.plate-kz .plate-kz-region {
+    display: inline-block; font-size: 1em; font-weight: 900; line-height: 1; transform: scaleX(.91);
+}
+.sticker .plate.plate-kz .plate-kz-letters {
+    display: inline-block; align-self: flex-end; margin-bottom: 1px; font-size: .75em;
+    font-weight: 900; line-height: .75; letter-spacing: -0.2px;
+}
+@media (max-width: 520px) {
+    .sticker .plate.plate-kz .plate-number { font-size: 18px !important; gap: 1px !important; letter-spacing: -0.4px !important; }
+    .sticker .plate.plate-kz .plate-kz-letters { font-size: .75em; margin-bottom: 1px; }
+}
