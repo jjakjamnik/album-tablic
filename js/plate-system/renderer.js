@@ -380,7 +380,7 @@
 
         const layout = config && config.layout;
         if (countryCode === "KZ") {
-            const match = plateText.match(/^(\\d{3})\\s*([A-Z]{2})\\s*(\\d{2})$/i);
+            const match = plateText.match(/^(\d{3})\s*([A-Z]{2})\s*(\d{2})$/i);
             if (match) {
                 const digits = document.createElement("span");
                 digits.className = "plate-kz-digits";
@@ -397,7 +397,7 @@
             }
         } else if (layout && layout.kind === "region-prefix") {
             const digits = Number(layout.prefixDigits) || 2;
-            const match = plateText.match(new RegExp("^(\\d{" + digits + "})(\\s*)(.+)$"));
+            const match = plateText.match(new RegExp("^(\d{" + digits + "})(\s*)(.+)$"));
             if (match) {
                 const region = document.createElement("span");
                 region.className = "plate-region-prefix";
