@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.40-kazakhstan-vip-plate";
+const CACHE_NAME = "album-tablic-v16.41-kz-uzbekistan-fix";
 
 const APP_SHELL_FILES = [
     "./",
