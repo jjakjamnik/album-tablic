@@ -47,11 +47,9 @@
             background: "transparent", color: "#000", codeColor: "#000",
             borderRight: "0"
         },
+        /* Uzbekistan: bez bocznego panelu i flagi — sam czarny numer. */
         UZ: {
-            side: "right", width: 25, mobileWidth: 25,
-            markWidth: 13, markHeight: 8, gap: 5,
-            background: "linear-gradient(180deg,#ffffff 0%,#fafaf8 45%,#eeeeeb 100%)",
-            color: "#000", codeColor: "#000", borderLeft: "1px solid rgba(25,25,25,.32)"
+            enabled: false
         },
         CH: {
             side: "left", width: 25, mobileWidth: 22,
@@ -397,7 +395,7 @@
             }
         } else if (layout && layout.kind === "region-prefix") {
             const digits = Number(layout.prefixDigits) || 2;
-            const match = plateText.match(new RegExp("^(\d{" + digits + "})(\s*)(.+)$"));
+            const match = plateText.match(new RegExp("^(\\d{" + digits + "})(\\s*)(.+)$"));
             if (match) {
                 const region = document.createElement("span");
                 region.className = "plate-region-prefix";
