@@ -380,6 +380,7 @@
 
         const layout = config && config.layout;
         if (countryCode === "KZ") {
+            /* Kazachski układ jest niezależny od zwykłego flexowego numeru. */
             const match = plateText.match(/^(\d{3})\s*([A-Z]{2})\s*(\d{2})$/i);
             if (match) {
                 const digits = document.createElement("span");
@@ -459,10 +460,45 @@
             setImportant(number, "padding-right", "2px");
         }
 
-        if (hasCountryPanel) {
-            applyCountryConfig(plate, country, number, countryCode, config);
-        } else {
-            applyCountryConfig(plate, country, number, countryCode, config);
+        applyCountryConfig(plate, country, number, countryCode, config);
+
+        if (countryCode === "KZ") {
+            /* Stała siatka: dolne krawędzie wszystkich trzech pól są wspólne. */
+            setImportant(number, "display", "grid");
+            setImportant(number, "grid-template-columns", "max-content max-content max-content");
+            setImportant(number, "grid-template-rows", "1fr");
+            setImportant(number, "align-items", "end");
+            setImportant(number, "align-content", "center");
+            setImportant(number, "justify-content", "center");
+            setImportant(number, "column-gap", "3px");
+            setImportant(number, "white-space", "nowrap");
+            setImportant(number, "overflow", "hidden");
+            setImportant(number, "color", "#000");
+            setImportant(number, "font-family", '"DIN1451", "Arial Narrow", Arial, sans-serif');
+            setImportant(number, "font-size", "20px");
+            setImportant(number, "font-weight", "700");
+            setImportant(number, "letter-spacing", "-0.25px");
+            setImportant(number, "line-height", "1");
+            setImportant(number, "padding-left", "2px");
+            setImportant(number, "padding-right", "2px");
+            const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
+            if (mobile) {
+                setImportant(number, "font-size", "18px");
+                setImportant(number, "column-gap", "2px");
+            }
+            ["plate-kz-digits", "plate-kz-letters", "plate-kz-region"].forEach(className => {
+                const part = number.querySelector("." + className);
+                if (!part) return;
+                setImportant(part, "display", "block");
+                setImportant(part, "align-self", "end");
+                setImportant(part, "line-height", "1");
+                setImportant(part, "margin", "0");
+                setImportant(part, "padding", "0");
+                setImportant(part, "transform", "none");
+                setImportant(part, "white-space", "nowrap");
+            });
+            const letters = number.querySelector(".plate-kz-letters");
+            if (letters) setImportant(letters, "font-size", mobile ? "12px" : "13px");
         }
 
         return plate;
