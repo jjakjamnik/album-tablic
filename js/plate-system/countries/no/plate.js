@@ -1,7 +1,9 @@
 /* NORWEGIA — zaakceptowany krój z podglądu albumu znajomego. */
 window.PlateSystem.register("NO", {
     status: "approved",
-    number: {
+    
+    panel: {"mark":"flag"},
+number: {
         fontFamily: '"Trebuchet MS", Arial, sans-serif',
         fontSize: 20,
         mobileFontSize: 19,
