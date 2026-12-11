@@ -1,7 +1,9 @@
 /* WĘGRY — gwiazdy UE, flaga węgierska i pełny kod H. */
 window.PlateSystem.register("HU", {
     status: "approved",
-    number: {
+    
+    panel: {"mark":"eu"},
+number: {
             "fontFamily": "\"FE-Schrift\", Arial, sans-serif",
             "fontSize": 20,
             "minFontSize": 8,
