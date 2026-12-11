@@ -183,8 +183,15 @@
             .subscribe();
     }
 
-    auth.requireSession().then(function (user) {
-        if (user) start(user);
+    // Strona startowa jest dostępna także bez logowania.
+    // Nie używamy tutaj requireSession(), bo ta funkcja przekierowuje
+    // niezalogowanych ponownie na index.html i powoduje pętlę odświeżania.
+    client.auth.getSession().then(function (result) {
+        if (!result.error && result.data && result.data.session && result.data.session.user) {
+            start(result.data.session.user);
+        } else if (result.error) {
+            console.warn("Nie udało się sprawdzić sesji licznika wiadomości:", result.error);
+        }
     }).catch(function (error) {
         console.warn("Licznik wiadomości na stronie głównej niedostępny:", error);
     });
