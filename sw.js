@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.41-kz-uzbekistan-fix";
+const CACHE_NAME = "album-tablic-v16.45-kz-rebuild-toc-cleanup";
 
 const APP_SHELL_FILES = [
     "./",
