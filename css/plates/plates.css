@@ -1098,8 +1098,9 @@
 .sticker .plate.plate-kz .plate-kz-letters {
     display: inline-block; align-self: flex-end; margin-bottom: 0; font-size: .65em;
     font-weight: 900; line-height: 1; letter-spacing: -0.2px;
+    position: relative; top: -2px;
 }
 @media (max-width: 520px) {
     .sticker .plate.plate-kz .plate-number { font-size: 18px !important; gap: 1px !important; letter-spacing: -0.4px !important; }
-    .sticker .plate.plate-kz .plate-kz-letters { align-self: flex-end; font-size: .65em; margin-bottom: 0; line-height: 1; }
+    .sticker .plate.plate-kz .plate-kz-letters { align-self: flex-end; font-size: .65em; margin-bottom: 0; line-height: 1; top: -2px; }
 }
