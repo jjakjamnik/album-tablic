@@ -1,7 +1,9 @@
 /* WŁOCHY — gwiazdy UE, flaga włoska i pełny kod I; zachowany prawy panel. */
 window.PlateSystem.register("IT", {
     status: "legacy-layout",
-    number: {
+    
+    panel: {"mark":"eu"},
+number: {
             "fontFamily": "\"Arial Narrow\", \"Roboto Condensed\", \"Liberation Sans Narrow\", Arial, sans-serif",
             "fontSize": 20,
             "minFontSize": 8,
