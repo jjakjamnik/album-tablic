@@ -1,7 +1,9 @@
 /* POLSKA — zaakceptowany wzór: gwiazdy UE i pełny kod PL. */
 window.PlateSystem.register("PL", {
     status: "approved",
-    number: {
+    
+    panel: {"mark":"eu"},
+number: {
             "fontFamily": "\"Arial Narrow\", \"Roboto Condensed\", Arial, sans-serif",
             "fontSize": 20,
             "mobileFontSize": 20,
