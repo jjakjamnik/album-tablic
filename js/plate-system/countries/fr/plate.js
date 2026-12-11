@@ -1,7 +1,9 @@
 /* FRANCJA — gwiazdy UE, flaga francuska i pełny kod F. */
 window.PlateSystem.register("FR", {
     status: "legacy-layout",
-    number: {
+    
+    panel: {"mark":"eu"},
+number: {
             "fontFamily": "Arial, \"Helvetica Neue\", sans-serif",
             "fontSize": 18,
             "mobileFontSize": 18,
