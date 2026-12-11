@@ -43,7 +43,6 @@ function renderCurrentCountry() {
     const countryData = {
         AL: ["ALBANIA", "🇦🇱"],
         AD: ["ANDORA", "🇦🇩"],
-        AM: ["ARMENIA", "🇦🇲"],
         AT: ["AUSTRIA", "🇦🇹"],
         AZ: ["AZERBEJDŻAN", "🇦🇿"],
         BE: ["BELGIA", "🇧🇪"],
@@ -64,7 +63,6 @@ function renderCurrentCountry() {
         NL: ["HOLANDIA", "🇳🇱"],
         IE: ["IRLANDIA", "🇮🇪"],
         IS: ["ISLANDIA", "🇮🇸"],
-        KZ: ["KAZACHSTAN", "🇰🇿"],
         XK: ["KOSOWO", "🇽🇰"],
         LI: ["LIECHTENSTEIN", "🇱🇮"],
         LT: ["LITWA", "🇱🇹"],
@@ -135,17 +133,17 @@ function renderCurrentCountry() {
     }
 
     /* =====================================================
-       GŁÓWNY ALBUM — 51 KRAJÓW + GUEST + VIP
+       GŁÓWNY ALBUM — 49 KRAJÓW + GUEST + VIP
        ===================================================== */
 
     else {
         const countryOrder = [
-            "AL", "AD", "AM", "AT", "AZ",
+            "AL", "AD", "AT", "AZ",
             "BE", "BY", "BA", "BG",
             "HR", "ME", "CY", "CZ",
             "DK", "EE", "FI", "FR",
             "GR", "GE", "ES", "NL",
-            "IE", "IS", "KZ", "XK",
+            "IE", "IS", "XK",
             "LI", "LT", "LU", "LV",
             "MK", "MT", "MD", "MC",
             "DE", "NO", "PL", "PT",
