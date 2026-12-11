@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.43-kz-single-line";
+const CACHE_NAME = "album-tablic-v16.44-kz-zb-raised";
 
 const APP_SHELL_FILES = [
     "./",
