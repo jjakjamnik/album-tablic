@@ -1,7 +1,9 @@
 /* WIELKA BRYTANIA — flaga i kod UK na wspólnym panelu. */
 window.PlateSystem.register("GB", {
     status: "approved",
-    number: {
+    
+    panel: {"mark":"eu"},
+number: {
         fontFamily: "\"Arial Narrow\", \"DIN1451\", Arial, sans-serif",
         fontSize: 19,
         mobileFontSize: 18,
