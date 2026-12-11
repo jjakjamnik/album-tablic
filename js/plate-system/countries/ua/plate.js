@@ -1,7 +1,9 @@
 /* UKRAINA — zaakceptowany niebieski panel i krój Motor4F. */
 window.PlateSystem.register("UA", {
     status: "approved",
-    number: {
+    
+    panel: {"mark":"flag","background":"linear-gradient(180deg,#0878bd 0%,#0065a8 50%,#00528f 100%)","color":"#fff","codeColor":"#fff"},
+number: {
         fontFamily: '"Motor4F", "DIN1451", Arial, sans-serif',
         fontSize: 20,
         minFontSize: 8,
