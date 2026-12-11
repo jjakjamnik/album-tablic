@@ -392,6 +392,16 @@
                 region.className = "plate-kz-region";
                 region.textContent = match[3];
                 number.append(digits, letters, region);
+                /* Kazachstan: wszystkie trzy części rejestracji zawsze w jednym poziomym wierszu. */
+                setImportant(number, "display", "flex");
+                setImportant(number, "flex-direction", "row");
+                setImportant(number, "flex-wrap", "nowrap");
+                setImportant(number, "align-items", "flex-end");
+                setImportant(number, "white-space", "nowrap");
+                [digits, letters, region].forEach(function (part) {
+                    setImportant(part, "flex", "0 0 auto");
+                    setImportant(part, "white-space", "nowrap");
+                });
             } else {
                 number.textContent = plateText || "—";
             }
