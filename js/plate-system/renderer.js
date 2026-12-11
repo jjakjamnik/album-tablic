@@ -474,9 +474,9 @@
             setImportant(number, "white-space", "nowrap");
             setImportant(number, "overflow", "hidden");
             setImportant(number, "color", "#000");
-            setImportant(number, "font-family", '"Arial Narrow", "Roboto Condensed", Arial, sans-serif');
+            setImportant(number, "font-family", '"DIN1451", "Arial Narrow", Arial, sans-serif');
             setImportant(number, "font-size", "20px");
-            setImportant(number, "font-weight", "900");
+            setImportant(number, "font-weight", "700");
             setImportant(number, "letter-spacing", "-0.25px");
             setImportant(number, "line-height", "1");
             setImportant(number, "padding-left", "2px");
