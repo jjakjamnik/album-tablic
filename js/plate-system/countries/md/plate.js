@@ -1,7 +1,9 @@
 /* MOŁDAWIA — zaakceptowany szerszy panel flagi i FE-Schrift. */
 window.PlateSystem.register("MD", {
     status: "approved",
-    number: {
+    
+    panel: {"mark":"flag"},
+number: {
         fontFamily: '"FE-Schrift", Arial, sans-serif',
         fontSize: 20,
         minFontSize: 8,
