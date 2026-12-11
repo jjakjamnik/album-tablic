@@ -21,54 +21,16 @@
         IT: "I", UZ: "UZ"
     });
 
-    const EU_COUNTRIES = new Set([
-        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI",
-        "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
-        "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
-    ]);
-    const STAR_MARK_COUNTRIES = new Set(["GB", "TR"]);
-
-    /* Wyjątki historyczne zachowane świadomie po ujednoliceniu panelu. */
-    const COUNTRY_PANEL_OVERRIDES = Object.freeze({
-        KZ: {
-            side: "left", width: 25, mobileWidth: 22,
-            markWidth: 15, markHeight: 11, gap: 1, codeFontSize: 8,
-            background: "linear-gradient(180deg,#ffffff 0%,#fafaf8 45%,#eeeeeb 100%)",
-            color: "#000", codeColor: "#000",
-            borderRight: "1px solid rgba(25,25,25,.45)"
-        },
-        UA: {
-            background: "linear-gradient(180deg,#0878bd 0%,#0065a8 50%,#00528f 100%)",
-            color: "#fff", codeColor: "#fff"
-        },
-        BY: {
-            side: "left", width: 25, mobileWidth: 22,
-            markWidth: 13, markHeight: 8, gap: 3, codeFontSize: 9,
-            background: "transparent", color: "#000", codeColor: "#000",
-            borderRight: "0"
-        },
-        /* Uzbekistan: bez bocznego panelu i flagi — sam czarny numer. */
-        UZ: {
-            enabled: false
-        },
-        CH: {
-            side: "left", width: 25, mobileWidth: 22,
-            markWidth: 16, markHeight: 12, gap: 0,
-            background: "transparent", color: "#000",
-            showCode: false, borderRight: "0"
-        }
-    });
-
     function applySharedCountryPanel(plate, country, countryCode, sign) {
         const defaults = global.PlateSystem && global.PlateSystem.defaults;
         const base = defaults && defaults.panel ? defaults.panel : {};
-        const override = COUNTRY_PANEL_OVERRIDES[countryCode] || {};
-        const panel = Object.assign({}, base, override);
+        const countryConfig = global.PlateSystem && global.PlateSystem.get(countryCode);
+        const panel = Object.assign({}, base, countryConfig && countryConfig.panel || {});
         const mobile = global.matchMedia && global.matchMedia("(max-width: 520px)").matches;
         const width = mobile ? (panel.mobileWidth || 22) : (panel.width || 25);
         const markWidth = panel.markWidth || 14;
         const markHeight = panel.markHeight || 12;
-        const isStarMark = EU_COUNTRIES.has(countryCode) || STAR_MARK_COUNTRIES.has(countryCode);
+        const isStarMark = panel.mark === "eu";
 
         country.classList.add("plate-config-managed");
         country.classList.toggle("plate-eu-strip", isStarMark);
@@ -377,7 +339,7 @@
         setImportant(number, "padding-right", "2px");
 
         const layout = config && config.layout;
-        if (countryCode === "KZ") {
+        if (layout && layout.kind === "kazakhstan") {
             const match = plateText.match(/^(\d{3})\s*([A-Z]{2})\s*(\d{2})$/i);
             if (match) {
                 const digits = document.createElement("span");
