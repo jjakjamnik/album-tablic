@@ -15,13 +15,14 @@ window.PlateSystem.register("BE", {
         mobileWidth: 22
     },
     number: {
-        fontFamily: '"Arial Narrow", Arial, sans-serif',
+        /* Belgijski krój bazuje na DIN 1451, ale ma własne modyfikacje znaków. */
+        fontFamily: '"DIN1451", Arial, sans-serif',
         fontSize: 19,
         mobileFontSize: 18,
         minFontSize: 8,
-        fontWeight: 600,
-        letterSpacing: "0.2px",
-        color: "#a30d2d",
+        fontWeight: 400,
+        letterSpacing: "0.25px",
+        color: "#9b111e",
         horizontalPadding: 2
     }
 });
