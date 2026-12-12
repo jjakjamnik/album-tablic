@@ -20,7 +20,7 @@ window.PlateSystem.register("BE", {
         fontSize: 19,
         mobileFontSize: 18,
         minFontSize: 8,
-        fontWeight: 400,
+        fontWeight: 500,
         letterSpacing: "0.25px",
         color: "#9b111e",
         horizontalPadding: 2
