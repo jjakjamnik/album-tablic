@@ -6,11 +6,11 @@ window.PlateSystem.register("AT", {
         codeColor: "#ffffff"
     },
     number: {
-        fontFamily: '"Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif',
+        fontFamily: '"DIN1451", Arial, sans-serif',
         fontSize: 19,
         mobileFontSize: 19,
         minFontSize: 8,
-        fontWeight: 600,
+        fontWeight: 400,
         letterSpacing: "0.1px",
         color: "#101010",
         horizontalPadding: 2
