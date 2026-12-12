@@ -18,6 +18,7 @@ window.PlateSystem.register("KZ", {
         minFontSize: 8,
         fontWeight: 700,
         letterSpacing: "0.35px",
+        lettersOffsetY: -6,
         color: "#101010"
     }
 });
