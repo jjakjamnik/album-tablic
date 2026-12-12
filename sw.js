@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.41-country-plate-configs";
+const CACHE_NAME = "album-tablic-v16.42-kz-letter-alignment";
 
 const APP_SHELL_FILES = [
     "./",
