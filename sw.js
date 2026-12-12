@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.45-austria-font-reference";
+const CACHE_NAME = "album-tablic-v16.46-austria-double-red-stripes";
 
 const APP_SHELL_FILES = [
     "./",
