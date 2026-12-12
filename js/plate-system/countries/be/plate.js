@@ -1,8 +1,27 @@
-/* BE — indywidualna konfiguracja kraju; baza geometrii wspólna. */
+/* BE — indywidualna konfiguracja Belgii; baza geometrii wspólna. */
 window.PlateSystem.register("BE", {
     status: "base",
-    panel: {
-            "mark": "eu"
+    plateBackground: "#ffffff",
+    frame: {
+        border: "2px solid #a90f2b",
+        radius: "2px"
     },
-    number: { fontFamily: '"Arial Narrow", Arial, sans-serif', fontSize: 20, minFontSize: 8, fontWeight: 600, letterSpacing: "0.35px", color: "#101010" }
+    panel: {
+        mark: "eu",
+        background: "#06408f",
+        codeColor: "#ffffff",
+        codeFontSize: 8,
+        width: 25,
+        mobileWidth: 22
+    },
+    number: {
+        fontFamily: '"Arial Narrow", Arial, sans-serif',
+        fontSize: 19,
+        mobileFontSize: 18,
+        minFontSize: 8,
+        fontWeight: 600,
+        letterSpacing: "0.2px",
+        color: "#a30d2d",
+        horizontalPadding: 2
+    }
 });
