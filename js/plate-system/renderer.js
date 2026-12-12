@@ -348,6 +348,10 @@
                 const letters = document.createElement("span");
                 letters.className = "plate-kz-letters";
                 letters.textContent = match[2].toUpperCase();
+                if (config && config.number && config.number.lettersOffsetY) {
+                    setImportant(letters, "position", "relative");
+                    setImportant(letters, "top", config.number.lettersOffsetY + "px");
+                }
                 const region = document.createElement("span");
                 region.className = "plate-kz-region";
                 region.textContent = match[3];
