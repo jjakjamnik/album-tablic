@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.46-austria-double-red-stripes";
+const CACHE_NAME = "album-tablic-v16.47-belgium-plate";
 
 const APP_SHELL_FILES = [
     "./",
