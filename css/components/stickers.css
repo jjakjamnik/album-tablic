@@ -459,6 +459,36 @@
     text-shadow: 0 1px 3px rgba(70,45,5,0.45);
 }
 
+/* KOLOR GWIAZDEK WEDŁUG ŹRÓDŁA RZADKOŚCI */
+.sticker-stars--gold {
+    color: #ffd84d;
+    text-shadow:
+        0 1px 2px rgba(0,0,0,0.5),
+        0 0 8px rgba(255,210,55,0.55);
+}
+
+.sticker-stars--silver {
+    color: #d8e0ec;
+    text-shadow:
+        0 1px 2px rgba(0,0,0,0.5),
+        0 0 7px rgba(220,230,245,0.35);
+}
+
+/* GUEST zachowuje serduszka, VIP otrzymuje diament */
+.sticker-stars--guest {
+    color: #ffe1ff;
+}
+
+.sticker-stars--vip {
+    color: #fff4bd;
+    font-family: sans-serif;
+    font-size: 19px;
+    letter-spacing: 0;
+    text-shadow:
+        0 1px 3px rgba(70,45,5,0.55),
+        0 0 9px rgba(255,230,145,0.65);
+}
+
 /* PRZYCISKI */
 
 .sticker-actions {
