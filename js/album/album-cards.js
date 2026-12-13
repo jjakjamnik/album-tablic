@@ -182,7 +182,7 @@ function createStickerCard(sticker, cardNumber) {
     if (sticker.owner === "special") {
 
         stars.classList.add("sticker-stars--vip");
-        stars.textContent = "💎";
+        stars.textContent = "💎💎💎💎💎";
         stars.title = "Karta VIP";
 
     } else if (sticker.owner === "guest") {
