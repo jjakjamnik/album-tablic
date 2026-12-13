@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.51-found-city-flags";
+const CACHE_NAME = "album-tablic-v16.52-rarity-symbols";
 
 const APP_SHELL_FILES = [
     "./",
