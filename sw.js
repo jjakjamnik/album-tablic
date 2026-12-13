@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.49-belgium-medium-font";
+const CACHE_NAME = "album-tablic-v16.50-belgium-medium-font";
 
 const APP_SHELL_FILES = [
     "./",
