@@ -181,18 +181,45 @@ function createStickerCard(sticker, cardNumber) {
 
     if (sticker.owner === "special") {
 
-        stars.textContent = "★★★★★";
+        stars.classList.add("sticker-stars--vip");
+        stars.textContent = "💎";
+        stars.title = "Karta VIP";
 
     } else if (sticker.owner === "guest") {
 
+        stars.classList.add("sticker-stars--guest");
         stars.textContent = "❤️❤️❤️❤️❤️";
+        stars.title = "Karta GUEST";
 
     } else if (
         typeof sticker.stars === "number" &&
         sticker.stars > 0
     ) {
 
+        const country = String(sticker.country || "").toUpperCase();
+        const fixedStars = typeof getFixedCountryStars === "function"
+            ? getFixedCountryStars(country)
+            : null;
+        const fallbackStars = typeof getFallbackCountryStars === "function"
+            ? getFallbackCountryStars(country)
+            : null;
+        const hasCalculatedDistance =
+            sticker.kilometers !== null &&
+            sticker.kilometers !== undefined &&
+            String(sticker.kilometers).trim() !== "" &&
+            Number.isFinite(Number(sticker.kilometers)) &&
+            fixedStars === null &&
+            fallbackStars === null;
+
+        stars.classList.add(
+            hasCalculatedDistance
+                ? "sticker-stars--gold"
+                : "sticker-stars--silver"
+        );
         stars.textContent = "★".repeat(sticker.stars);
+        stars.title = hasCalculatedDistance
+            ? "Rzadkość obliczona na podstawie odległości"
+            : "Rzadkość przypisana ręcznie";
 
     } else {
 
