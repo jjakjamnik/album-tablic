@@ -130,7 +130,19 @@ function createStickerCard(sticker, cardNumber) {
 
     const foundValue = document.createElement("strong");
     foundValue.className = "sticker-meta-value";
-    foundValue.textContent = sticker.location || "—";
+
+    const foundLocation = String(sticker.location || "").trim();
+    const foundCountry = String(sticker.location_country || "").trim().toUpperCase();
+    const alreadyHasFlag = /[\\u{1F1E6}-\\u{1F1FF}]{2}/u.test(foundLocation);
+    const foundFlag = foundCountry && typeof getGlobalCountryFlag === "function"
+        ? getGlobalCountryFlag(foundCountry)
+        : "";
+
+    // Flaga dotyczy kraju znalezienia, nie kraju rejestracji tablicy.
+    // Zachowujemy emoji już wpisane w starszych rekordach.
+    foundValue.textContent = foundLocation
+        ? (alreadyHasFlag || !foundFlag ? foundLocation : foundLocation + " " + foundFlag)
+        : "—";
 
     found.appendChild(foundLabel);
     found.appendChild(foundValue);
