@@ -133,7 +133,7 @@ function createStickerCard(sticker, cardNumber) {
 
     const foundLocation = String(sticker.location || "").trim();
     const foundCountry = String(sticker.location_country || "").trim().toUpperCase();
-    const alreadyHasFlag = /[\\u{1F1E6}-\\u{1F1FF}]{2}/u.test(foundLocation);
+    const alreadyHasFlag = /[\u{1F1E6}-\u{1F1FF}]{2}/u.test(foundLocation);
     const foundFlag = foundCountry && typeof getGlobalCountryFlag === "function"
         ? getGlobalCountryFlag(foundCountry)
         : "";
