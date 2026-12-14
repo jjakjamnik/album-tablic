@@ -16,25 +16,25 @@ const FIXED_COUNTRY_STARS = {
     // 2 GWIAZDKI
     "BE": 2,
     "NL": 2,
-    "LV": 2,
     "LT": 2,
 
     // 3 GWIAZDKI
+    "LV": 3,
     "FI": 3,
     "ES": 3,
     "EE": 3,
     "LU": 3,
     "HU": 3,
     "IT": 3,
+    "PT": 3,
 
     // 4 GWIAZDKI
-    "PT": 4,
     "BA": 4,
     "MT": 4,
+    "MD": 4,
 
     // 5 GWIAZDEK
     "AL": 5,
-    "MD": 5,
     "IS": 5,
     "AD": 5,
     "AM": 5,
