@@ -43,7 +43,9 @@
 
         const mark = global.document.createElement("span");
         mark.className = "plate-country-mark";
-        if (isStarMark) {
+        if (panel.mark === "none") {
+            setImportant(mark, "display", "none");
+        } else if (isStarMark) {
             mark.classList.add("plate-country-mark--eu");
         } else {
             mark.classList.add("plate-country-mark--flag");
