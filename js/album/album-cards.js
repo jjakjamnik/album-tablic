@@ -191,10 +191,7 @@ function createStickerCard(sticker, cardNumber) {
         stars.textContent = "❤️❤️❤️❤️❤️";
         stars.title = "Karta GUEST";
 
-    } else if (
-        typeof sticker.stars === "number" &&
-        sticker.stars > 0
-    ) {
+    } else {
 
         const country = String(sticker.country || "").toUpperCase();
         const fixedStars = typeof getFixedCountryStars === "function"
@@ -203,6 +200,15 @@ function createStickerCard(sticker, cardNumber) {
         const fallbackStars = typeof getFallbackCountryStars === "function"
             ? getFallbackCountryStars(country)
             : null;
+
+        // Stałe poziomy krajów mają pierwszeństwo przed wartością
+        // zapisaną wcześniej na karcie. Nie wymaga to migracji Supabase.
+        const displayedStars = fixedStars !== null
+            ? fixedStars
+            : fallbackStars !== null
+                ? fallbackStars
+                : sticker.stars;
+
         const hasCalculatedDistance =
             sticker.kilometers !== null &&
             sticker.kilometers !== undefined &&
@@ -211,19 +217,25 @@ function createStickerCard(sticker, cardNumber) {
             fixedStars === null &&
             fallbackStars === null;
 
-        stars.classList.add(
-            hasCalculatedDistance
-                ? "sticker-stars--gold"
-                : "sticker-stars--silver"
-        );
-        stars.textContent = "★".repeat(sticker.stars);
-        stars.title = hasCalculatedDistance
-            ? "Rzadkość obliczona na podstawie odległości"
-            : "Rzadkość przypisana ręcznie";
+        if (
+            typeof displayedStars === "number" &&
+            displayedStars > 0
+        ) {
 
-    } else {
+            stars.classList.add(
+                hasCalculatedDistance
+                    ? "sticker-stars--gold"
+                    : "sticker-stars--silver"
+            );
+            stars.textContent = "★".repeat(displayedStars);
+            stars.title = hasCalculatedDistance
+                ? "Rzadkość obliczona na podstawie odległości"
+                : "Rzadkość przypisana ręcznie";
 
-        stars.textContent = "—";
+        } else {
+
+            stars.textContent = "—";
+        }
     }
 
     /* DOLNY RZĄD — EDYCJA, GWIAZDKI, USUWANIE */
