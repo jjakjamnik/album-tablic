@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.53-vip-five-diamonds";
+const CACHE_NAME = "album-tablic-v16.54-rarity-levels-lv-pt-md";
 
 const APP_SHELL_FILES = [
     "./",
