@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.54-rarity-levels-lv-pt-md";
+const CACHE_NAME = "album-tablic-v16.55-fixed-rarity-render";
 
 const APP_SHELL_FILES = [
     "./",
