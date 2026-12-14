@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.57-denmark-plate";
+const CACHE_NAME = "album-tablic-v16.58-pwa-icon-jpg";
 
 const APP_SHELL_FILES = [
     "./",
