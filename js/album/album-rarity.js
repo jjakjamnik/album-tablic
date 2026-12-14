@@ -12,10 +12,10 @@ const FIXED_COUNTRY_STARS = {
     // 1 GWIAZDKA
     "SE": 1,
     "DK": 1,
+    "BE": 1,
+    "NL": 1,
 
     // 2 GWIAZDKI
-    "BE": 2,
-    "NL": 2,
     "LT": 2,
 
     // 3 GWIAZDKI
