@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.56-silver-country-rarity";
+const CACHE_NAME = "album-tablic-v16.57-denmark-plate";
 
 const APP_SHELL_FILES = [
     "./",
