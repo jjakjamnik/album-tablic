@@ -1,15 +1,8 @@
-/* TURCJA — niebieski pas z oznaczeniem UE i kodem TR. */
+/* TURCJA — wspolny niebieski panel UE, indywidualna typografia numeru. */
 window.PlateSystem.register("TR", {
     status: "updated",
     panel: {
-        mark: "eu",
-        width: 23,
-        mobileWidth: 21,
-        background: "#06458f",
-        color: "#ffffff",
-        codeColor: "#ffffff",
-        codeFontSize: 8,
-        gap: 0
+        mark: "eu"
     },
     layout: {
         kind: "region-prefix",
