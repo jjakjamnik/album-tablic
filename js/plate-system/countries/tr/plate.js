@@ -16,12 +16,13 @@ window.PlateSystem.register("TR", {
         prefixDigits: 2
     },
     number: {
-        fontFamily: '"DIN1451", "Arial Narrow", Arial, sans-serif',
+        fontFamily: '"Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", "DIN1451", Arial, sans-serif',
         fontSize: 20,
         mobileFontSize: 18,
         minFontSize: 8,
         fontWeight: 700,
-        letterSpacing: "0.25px",
+        letterSpacing: "-0.45px",
+        transform: "scaleX(0.88)",
         color: "#101010",
         paddingLeft: 4,
         paddingRight: 3
