@@ -12,12 +12,12 @@
   let audio = null, musicTimer = null, nextBarTime = 0, barIndex = 0, musicGain = null, effectsGain = null;
   /* Spokojna, ciepła progresja z łagodną melodią w średnim rejestrze. */
   const progression = [
-    { chord: [53, 57, 60, 64], bass: 29, melody: [72, 76, 77, 76] }, // Fmaj7
-    { chord: [52, 55, 60, 64], bass: 28, melody: [72, 76, 79, 76] }, // C/E
-    { chord: [50, 53, 57, 60], bass: 38, melody: [69, 74, 77, 74] }, // Dm7
-    { chord: [55, 60, 62, 65], bass: 31, melody: [71, 74, 77, 74] }  // Gsus4
+    { chord: [48, 52, 55, 59, 62], bass: 36, melody: [76, 79, 81, 79] }, // Cmaj9
+    { chord: [45, 48, 52, 55, 59], bass: 33, melody: [76, 81, 79, 76] }, // Am9
+    { chord: [50, 53, 57, 60, 64], bass: 38, melody: [77, 81, 84, 81] }, // Dm9
+    { chord: [43, 47, 50, 53, 57, 62], bass: 31, melody: [74, 79, 81, 79] } // G13
   ];
-  const beat = 60 / 72;
+  const beat = 60 / 68;
   const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 
   function save() {
@@ -59,25 +59,19 @@
   }
   function scheduleBar(index, start) {
     const part = progression[index % progression.length];
+    // Ciepłe, miękkie akordy w stylu spokojnego jazzowego pianina.
     part.chord.forEach((m, i) => {
-      note(midi(m), start + i * .018, beat * 3.9, .019, "sine", musicGain, false);
+      const at = start + i * .035;
+      note(midi(m), at, beat * 3.8, .014, "sine", musicGain, false);
+      note(midi(m + 12), at, beat * 2.8, .0045, "triangle", musicGain, false);
     });
-    note(midi(part.bass), start, beat * 2.2, .055, "sine", musicGain, false);
-    note(midi(part.bass + 7), start + beat * 2, beat * 1.7, .025, "sine", musicGain, false);
+    note(midi(part.bass), start, beat * 2.7, .045, "sine", musicGain, false);
+    note(midi(part.bass + 7), start + beat * 2.1, beat * 1.55, .018, "sine", musicGain, false);
     part.melody.forEach((m, i) => {
-      note(midi(m), start + beat * (i + .72), beat * .62, .014, "triangle", musicGain, false);
+      note(midi(m), start + beat * (i * .88 + .45), beat * .72, .013, "triangle", musicGain, false);
     });
-    // Delikatny, niemal niesłyszalny puls pod spokojnym podkładem.
-    for (let i = 0; i < 8; i++) {
-      const at = start + i * beat / 2;
-      const osc = audio.createOscillator(), g = audio.createGain(), filter = audio.createBiquadFilter();
-      osc.type = "triangle"; osc.frequency.value = 7200;
-      filter.type = "highpass"; filter.frequency.value = 5200;
-      g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(i % 2 ? .0014 : .0022, at + .004);
-      g.gain.exponentialRampToValueAtTime(.0001, at + .045);
-      osc.connect(filter); filter.connect(g); g.connect(musicGain); osc.start(at); osc.stop(at + .05);
-    }
   }
+
   function startMusic() {
     if (!settings.music || !ensureAudio() || musicTimer) return;
     nextBarTime = audio.currentTime + .12; barIndex = 0;
