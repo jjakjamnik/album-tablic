@@ -367,6 +367,30 @@
             } else {
                 number.textContent = plateText || "—";
             }
+        } else if (layout && layout.kind === "romanian") {
+            /* Rumunia: județ (1–2 litery) + 2/3 cyfry + 3 litery.
+               Bukareszt używa pojedynczego B, np. B 888 BBB. */
+            const match = plateText.match(/^([A-Z]{1,2})\\s+(\\d{2,3})\\s+([A-Z]{3})$/i);
+            if (match) {
+                const parts = [
+                    ["plate-ro-region", match[1].toUpperCase()],
+                    ["plate-ro-separator", " "],
+                    ["plate-ro-digits", match[2]],
+                    ["plate-ro-separator", " "],
+                    ["plate-ro-suffix", match[3].toUpperCase()]
+                ];
+                parts.forEach(function (part) {
+                    const span = document.createElement("span");
+                    span.className = part[0];
+                    span.textContent = part[1];
+                    if (part[0] === "plate-ro-separator") {
+                        setImportant(span, "white-space", "pre");
+                    }
+                    number.appendChild(span);
+                });
+            } else {
+                number.textContent = plateText || "—";
+            }
         } else if (layout && layout.kind === "region-prefix") {
             const digits = Number(layout.prefixDigits) || 2;
             const match = plateText.match(new RegExp("^(\\d{" + digits + "})(\\s*)(.+)$"));
