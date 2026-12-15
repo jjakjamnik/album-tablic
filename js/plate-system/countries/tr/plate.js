@@ -6,7 +6,8 @@ window.PlateSystem.register("TR", {
     },
     layout: {
         kind: "region-prefix",
-        prefixDigits: 2
+        prefixDigits: 2,
+        separatorExtraSpaces: 1
     },
     number: {
         fontFamily: '"FE-Schrift", "DIN1451", Arial, sans-serif',
@@ -15,6 +16,7 @@ window.PlateSystem.register("TR", {
         minFontSize: 8,
         fontWeight: 700,
         letterSpacing: "-0.45px",
+        wordSpacing: "0.35em",
         transform: "scaleX(0.88)",
         color: "#101010",
         paddingLeft: 4,
