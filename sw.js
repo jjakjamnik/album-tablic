@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.61-turkey-typography";
+const CACHE_NAME = "album-tablic-v16.62-turkey-fe-schrift";
 
 const APP_SHELL_FILES = [
     "./",
