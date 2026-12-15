@@ -236,6 +236,9 @@
                 setImportant(registrationMain, "font-size", registrationFontSize + "px");
                 setImportant(registrationMain, "font-weight", numberStyle.fontWeight || 400);
                 setImportant(registrationMain, "letter-spacing", numberStyle.letterSpacing || "0");
+                if (numberStyle.wordSpacing !== undefined) {
+                    setImportant(registrationMain, "word-spacing", numberStyle.wordSpacing);
+                }
                 setImportant(registrationMain, "color", numberStyle.color || "#101010");
             }
 
@@ -378,7 +381,8 @@
                 if (match[2]) {
                     const separator = document.createElement("span");
                     separator.className = "plate-region-separator";
-                    separator.textContent = match[2];
+                    const extraSpaces = Math.max(0, Number(layout.separatorExtraSpaces) || 0);
+                    separator.textContent = match[2] + " ".repeat(extraSpaces);
                     setImportant(separator, "white-space", "pre");
                     number.appendChild(separator);
                 }
