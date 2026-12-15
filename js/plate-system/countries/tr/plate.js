@@ -16,7 +16,7 @@ window.PlateSystem.register("TR", {
         prefixDigits: 2
     },
     number: {
-        fontFamily: '"Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", "DIN1451", Arial, sans-serif',
+        fontFamily: '"FE-Schrift", "DIN1451", Arial, sans-serif',
         fontSize: 20,
         mobileFontSize: 18,
         minFontSize: 8,
