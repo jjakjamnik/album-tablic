@@ -47,6 +47,7 @@ test("TR number typography is fully defined in its country config", () => {
     minFontSize: 8,
     fontWeight: 700,
     letterSpacing: "-0.45px",
+    wordSpacing: "0.35em",
     transform: "scaleX(0.88)",
     color: "#101010",
     paddingLeft: 4,
