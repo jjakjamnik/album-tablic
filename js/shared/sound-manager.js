@@ -10,13 +10,14 @@
   let settings = Object.assign({}, defaults);
   try { settings = Object.assign(settings, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (_) {}
   let audio = null, musicTimer = null, nextBarTime = 0, barIndex = 0, musicGain = null, effectsGain = null;
+  /* Spokojna, ciepła progresja z łagodną melodią w średnim rejestrze. */
   const progression = [
-    { chord: [60, 64, 67, 71], bass: 36, melody: [76, 79, 83, 79] }, // Cmaj7
-    { chord: [57, 60, 64, 67], bass: 33, melody: [76, 79, 81, 79] }, // Am7
-    { chord: [50, 53, 57, 60], bass: 38, melody: [74, 77, 81, 77] }, // Dm7
-    { chord: [55, 59, 62, 65], bass: 31, melody: [74, 77, 79, 77] }  // G7
+    { chord: [53, 57, 60, 64], bass: 29, melody: [72, 76, 77, 76] }, // Fmaj7
+    { chord: [52, 55, 60, 64], bass: 28, melody: [72, 76, 79, 76] }, // C/E
+    { chord: [50, 53, 57, 60], bass: 38, melody: [69, 74, 77, 74] }, // Dm7
+    { chord: [55, 60, 62, 65], bass: 31, melody: [71, 74, 77, 74] }  // Gsus4
   ];
-  const beat = 60 / 78;
+  const beat = 60 / 72;
   const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 
   function save() {
@@ -59,14 +60,14 @@
   function scheduleBar(index, start) {
     const part = progression[index % progression.length];
     part.chord.forEach((m, i) => {
-      note(midi(m), start + i * .012, beat * 3.65, .025, "triangle", musicGain, true);
+      note(midi(m), start + i * .018, beat * 3.9, .019, "sine", musicGain, false);
     });
-    note(midi(part.bass), start, beat * 1.65, .085, "sine", musicGain, false);
-    note(midi(part.bass + 7), start + beat * 2, beat * 1.5, .045, "sine", musicGain, false);
+    note(midi(part.bass), start, beat * 2.2, .055, "sine", musicGain, false);
+    note(midi(part.bass + 7), start + beat * 2, beat * 1.7, .025, "sine", musicGain, false);
     part.melody.forEach((m, i) => {
-      note(midi(m), start + beat * (i + .52), beat * .38, .018, "sine", musicGain, true);
+      note(midi(m), start + beat * (i + .72), beat * .62, .014, "triangle", musicGain, false);
     });
-    // Bardzo cichy, szczotkowy puls zamiast wyraźnej perkusji.
+    // Delikatny, niemal niesłyszalny puls pod spokojnym podkładem.
     for (let i = 0; i < 8; i++) {
       const at = start + i * beat / 2;
       const osc = audio.createOscillator(), g = audio.createGain(), filter = audio.createBiquadFilter();
@@ -122,7 +123,7 @@
     root.className = "album-sound-widget";
     root.innerHTML = '<summary aria-label="Ustawienia dźwięku" title="Dźwięk i muzyka"><span class="sound-widget-icon">♫</span></summary>' +
       '<div class="sound-widget-panel"><div class="sound-widget-title">DŹWIĘK ALBUMU</div>' +
-      '<label class="sound-widget-toggle"><input type="checkbox" data-sound="music"><span>Muzyka jazzowa</span></label>' +
+      '<label class="sound-widget-toggle"><input type="checkbox" data-sound="music"><span>Spokojna muzyka w tle</span></label>' +
       '<label class="sound-widget-range"><span>Głośność muzyki</span><input type="range" min="0" max="0.35" step="0.01" data-volume="music"></label>' +
       '<label class="sound-widget-toggle"><input type="checkbox" data-sound="effects"><span>Efekty przycisków i kart</span></label>' +
       '<label class="sound-widget-range"><span>Głośność efektów</span><input type="range" min="0" max="0.8" step="0.02" data-volume="effects"></label>' +
