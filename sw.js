@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.68-romania-layout";
+const CACHE_NAME = "album-tablic-v16.69-global-number-size-8";
 
 const APP_SHELL_FILES = [
     "./",
