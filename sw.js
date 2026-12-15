@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.65-turkey-shared-eu-panel";
+const CACHE_NAME = "album-tablic-v16.66-turkey-spacing-panel";
 
 const APP_SHELL_FILES = [
     "./",
