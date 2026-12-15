@@ -230,7 +230,10 @@
             const registrationMain = number.querySelector(".plate-registration-main");
             if (registrationMain) {
                 setImportant(registrationMain, "font-family", numberStyle.fontFamily);
-                setImportant(registrationMain, "font-size", numberStyle.fontSize + "px");
+                const registrationFontSize = global.matchMedia && global.matchMedia("(max-width: 520px)").matches
+                    ? (numberStyle.mobileFontSize || numberStyle.fontSize)
+                    : numberStyle.fontSize;
+                setImportant(registrationMain, "font-size", registrationFontSize + "px");
                 setImportant(registrationMain, "font-weight", numberStyle.fontWeight || 400);
                 setImportant(registrationMain, "letter-spacing", numberStyle.letterSpacing || "0");
                 setImportant(registrationMain, "color", numberStyle.color || "#101010");
@@ -369,7 +372,16 @@
                 region.className = "plate-region-prefix";
                 region.textContent = match[1];
                 number.appendChild(region);
-                number.appendChild(document.createTextNode(match[2]));
+
+                /* Spacja musi być osobnym elementem flex — biały text node
+                   pomiędzy elementami flex jest przez przeglądarkę pomijany. */
+                if (match[2]) {
+                    const separator = document.createElement("span");
+                    separator.className = "plate-region-separator";
+                    separator.textContent = match[2];
+                    setImportant(separator, "white-space", "pre");
+                    number.appendChild(separator);
+                }
 
                 const registration = document.createElement("span");
                 registration.className = "plate-registration-main";
