@@ -6,12 +6,12 @@ window.PlateSystem.register("UZ", {
 layout: { kind: "region-prefix", prefixDigits: 2 },
     number: {
         fontFamily: '"FE-Schrift", Arial, sans-serif',
-        fontSize: 18.52,
+        fontSize: 20,
         minFontSize: 8,
         fontWeight: 400,
         letterSpacing: "0.45px",
         color: "#101010",
-        regionPrefixFontSize: 10.19,
+        regionPrefixFontSize: 11,
         regionPrefixLetterSpacing: "0.1px"
     }
 });
