@@ -151,7 +151,7 @@
                 global.getComputedStyle(number).transform || "none";
         }
 
-        const baseFontSize = Number(number.dataset.plateBaseFontSize);
+        const baseFontSize = Number(number.dataset.plateBaseFontSize) * 1.08;
         const baseScale = getTransformScale(number.dataset.plateBaseTransform);
         const minFontSize = Number(
             (config && config.number && config.number.minFontSize) ||
@@ -256,6 +256,16 @@
                 setImportant(number, "top", numberStyle.offsetY + "px");
             }
         }
+
+        /* Globalne powiększenie znaków rejestracji o 8%.
+           Obejmuje także fragmenty numeru z własnym font-size (np. prefiksy i sufiksy),
+           bez zmieniania kroju, grubości ani odstępów poszczególnych państw. */
+        number.querySelectorAll("*").forEach(function (part) {
+            const currentSize = parseFloat(global.getComputedStyle(part).fontSize);
+            if (Number.isFinite(currentSize) && currentSize > 0) {
+                setImportant(part, "font-size", (currentSize * 1.08).toFixed(2) + "px");
+            }
+        });
 
         if (config.plateBackground) {
             setImportant(plate, "background", config.plateBackground);
