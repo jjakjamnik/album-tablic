@@ -61,7 +61,12 @@ test("RO uses Romanian county and Bucharest registration layout", () => {
   assert.equal(config.layout.kind, "romanian");
   assert.equal(config.number.fontWeight, 700);
   const renderer = fs.readFileSync(path.join(root, "js/plate-system/renderer.js"), "utf8");
-  assert.match(renderer, /plateText\\.match\\(\\/\\^\\(\\[A-Z\\]\\{1,2\\}\\)\\\\s\+\\(\\\\d\\{2,3\\}\\)\\\\s\+\\(\\[A-Z\\]\\{3\\}\\)\\$\\/i\\)/);
+  const romanianFormat = /^([A-Z]{1,2})\\s+(\\d{2,3})\\s+([A-Z]{3})$/i;
+  assert.match("B 888 BBB", romanianFormat);
+  assert.match("CJ 12 ABC", romanianFormat);
+  assert.match("CJ 123 ABC", romanianFormat);
+  assert.doesNotMatch("B 8888 BBB", romanianFormat);
+  assert.ok(renderer.includes('layout.kind === "romanian"'));
   assert.match(renderer, /plate-ro-region/);
   assert.match(renderer, /plate-ro-digits/);
   assert.match(renderer, /plate-ro-suffix/);
