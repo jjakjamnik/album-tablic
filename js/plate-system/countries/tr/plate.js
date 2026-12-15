@@ -2,7 +2,7 @@
 window.PlateSystem.register("TR", {
     status: "updated",
     panel: {
-        mark: "none",
+        mark: "eu",
         width: 23,
         mobileWidth: 21,
         background: "#06458f",
