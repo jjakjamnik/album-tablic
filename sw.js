@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.69-global-number-size-8";
+const CACHE_NAME = "album-tablic-v16.70-toc-country-cleanup";
 
 const APP_SHELL_FILES = [
     "./",
