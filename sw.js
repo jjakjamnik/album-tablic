@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.67-turkey-sweden-panel";
+const CACHE_NAME = "album-tablic-v16.68-romania-layout";
 
 const APP_SHELL_FILES = [
     "./",
