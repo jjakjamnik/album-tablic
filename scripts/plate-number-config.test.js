@@ -10,7 +10,7 @@ const root = path.join(__dirname, "..");
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "js/plate-system/registry.js"), "utf8"), context);
 
-for (const code of ["gb", "ch", "tr"]) {
+for (const code of ["gb", "ch", "tr", "ro"]) {
   const file = path.join(root, "js/plate-system/countries", code, "plate.js");
   vm.runInNewContext(fs.readFileSync(file, "utf8"), context);
 }
@@ -53,6 +53,18 @@ test("TR number typography is fully defined in its country config", () => {
     paddingLeft: 4,
     paddingRight: 3
   });
+});
+
+test("RO uses Romanian county and Bucharest registration layout", () => {
+  const config = context.window.PlateSystem.get("RO");
+  assert.equal(config.status, "updated");
+  assert.equal(config.layout.kind, "romanian");
+  assert.equal(config.number.fontWeight, 700);
+  const renderer = fs.readFileSync(path.join(root, "js/plate-system/renderer.js"), "utf8");
+  assert.match(renderer, /plateText\\.match\\(\\/\\^\\(\\[A-Z\\]\\{1,2\\}\\)\\\\s\+\\(\\\\d\\{2,3\\}\\)\\\\s\+\\(\\[A-Z\\]\\{3\\}\\)\\$\\/i\\)/);
+  assert.match(renderer, /plate-ro-region/);
+  assert.match(renderer, /plate-ro-digits/);
+  assert.match(renderer, /plate-ro-suffix/);
 });
 
 test("renderer supports configured transforms and legacy CSS has no GB/CH/TR number overrides", () => {
