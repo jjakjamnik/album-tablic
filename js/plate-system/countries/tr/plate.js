@@ -1,4 +1,4 @@
-/* TURCJA — klasyczna tablica: niebieski pas TR, bez gwiazd UE. */
+/* TURCJA — niebieski pas z oznaczeniem UE i kodem TR. */
 window.PlateSystem.register("TR", {
     status: "updated",
     panel: {
