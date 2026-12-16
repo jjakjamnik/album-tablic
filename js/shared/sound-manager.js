@@ -11,12 +11,12 @@
   try { settings = Object.assign(settings, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (_) {}
   let audio = null, musicTimer = null, nextBarTime = 0, barIndex = 0, musicGain = null, effectsGain = null;
   const progression = [
-    { chord: [60, 64, 67, 71], bass: 36, melody: [76, 79, 83, 79] }, // Cmaj7
-    { chord: [57, 60, 64, 67], bass: 33, melody: [76, 79, 81, 79] }, // Am7
-    { chord: [50, 53, 57, 60], bass: 38, melody: [74, 77, 81, 77] }, // Dm7
-    { chord: [55, 59, 62, 65], bass: 31, melody: [74, 77, 79, 77] }  // G7
+    { chord: [48, 55, 59, 62, 64], bass: 36, melody: [71, 74, 76] }, // Cmaj9
+    { chord: [45, 52, 55, 59, 60], bass: 33, melody: [69, 72, 76] }, // Am9
+    { chord: [50, 57, 60, 64, 65], bass: 38, melody: [69, 72, 74] }, // Dm9
+    { chord: [43, 50, 53, 57, 59], bass: 31, melody: [67, 71, 74] }  // G13
   ];
-  const beat = 60 / 78;
+  const beat = 60 / 70;
   const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 
   function save() {
@@ -31,7 +31,7 @@
       audio = new Ctx();
       musicGain = audio.createGain(); musicGain.gain.value = 0;
       effectsGain = audio.createGain(); effectsGain.gain.value = 0;
-      const musicFilter = audio.createBiquadFilter(); musicFilter.type = "lowpass"; musicFilter.frequency.value = 3600;
+      const musicFilter = audio.createBiquadFilter(); musicFilter.type = "lowpass"; musicFilter.frequency.value = 1900;
       musicGain.connect(musicFilter); musicFilter.connect(audio.destination);
       effectsGain.connect(audio.destination);
       save();
@@ -44,7 +44,7 @@
     const osc = audio.createOscillator(), gain = audio.createGain();
     osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, start);
     gain.gain.setValueAtTime(.0001, start);
-    gain.gain.linearRampToValueAtTime(volume, start + .025);
+    gain.gain.linearRampToValueAtTime(volume, start + .075);
     gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
     osc.connect(gain); gain.connect(destination);
     osc.start(start); osc.stop(start + duration + .035);
@@ -59,22 +59,23 @@
   function scheduleBar(index, start) {
     const part = progression[index % progression.length];
     part.chord.forEach((m, i) => {
-      note(midi(m), start + i * .012, beat * 3.65, .025, "triangle", musicGain, true);
+      note(midi(m), start + i * .018, beat * 3.8, .014, "triangle", musicGain, true);
     });
-    note(midi(part.bass), start, beat * 1.65, .085, "sine", musicGain, false);
-    note(midi(part.bass + 7), start + beat * 2, beat * 1.5, .045, "sine", musicGain, false);
+    // Miękki, zaokrąglony bas i rzadkie akcenty — bez ostrej perkusji.
+    note(midi(part.bass), start, beat * 2.8, .052, "sine", musicGain, false);
+    note(midi(part.bass + 7), start + beat * 2.5, beat * 1.2, .018, "sine", musicGain, false);
     part.melody.forEach((m, i) => {
-      note(midi(m), start + beat * (i + .52), beat * .38, .018, "sine", musicGain, true);
+      note(midi(m), start + beat * (i * 1.15 + .8), beat * .72, .009, "sine", musicGain, false);
     });
-    // Bardzo cichy, szczotkowy puls zamiast wyraźnej perkusji.
-    for (let i = 0; i < 8; i++) {
-      const at = start + i * beat / 2;
+    // Delikatny, przytłumiony szelest w rytmie lo-fi.
+    for (let i = 0; i < 4; i++) {
+      const at = start + beat * (i + .5);
       const osc = audio.createOscillator(), g = audio.createGain(), filter = audio.createBiquadFilter();
-      osc.type = "triangle"; osc.frequency.value = 7200;
-      filter.type = "highpass"; filter.frequency.value = 5200;
-      g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(i % 2 ? .0014 : .0022, at + .004);
-      g.gain.exponentialRampToValueAtTime(.0001, at + .045);
-      osc.connect(filter); filter.connect(g); g.connect(musicGain); osc.start(at); osc.stop(at + .05);
+      osc.type = "triangle"; osc.frequency.value = 1250;
+      filter.type = "lowpass"; filter.frequency.value = 1500;
+      g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(.001, at + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, at + .11);
+      osc.connect(filter); filter.connect(g); g.connect(musicGain); osc.start(at); osc.stop(at + .12);
     }
   }
   function startMusic() {
@@ -122,7 +123,7 @@
     root.className = "album-sound-widget";
     root.innerHTML = '<summary aria-label="Ustawienia dźwięku" title="Dźwięk i muzyka"><span class="sound-widget-icon">♫</span></summary>' +
       '<div class="sound-widget-panel"><div class="sound-widget-title">DŹWIĘK ALBUMU</div>' +
-      '<label class="sound-widget-toggle"><input type="checkbox" data-sound="music"><span>Muzyka jazzowa</span></label>' +
+      '<label class="sound-widget-toggle"><input type="checkbox" data-sound="music"><span>Muzyka lo-fi chill</span></label>' +
       '<label class="sound-widget-range"><span>Głośność muzyki</span><input type="range" min="0" max="0.35" step="0.01" data-volume="music"></label>' +
       '<label class="sound-widget-toggle"><input type="checkbox" data-sound="effects"><span>Efekty przycisków i kart</span></label>' +
       '<label class="sound-widget-range"><span>Głośność efektów</span><input type="range" min="0" max="0.8" step="0.02" data-volume="effects"></label>' +
