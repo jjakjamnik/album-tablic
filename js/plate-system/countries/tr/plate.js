@@ -1,27 +1,33 @@
-/* TURCJA — klasyczna tablica: niebieski pas TR, bez gwiazd UE. */
+/* TURCJA — panel UE wzorowany na Szwecji, indywidualna typografia numeru. */
 window.PlateSystem.register("TR", {
     status: "updated",
     panel: {
-        mark: "none",
-        width: 23,
-        mobileWidth: 21,
-        background: "#06458f",
-        color: "#ffffff",
-        codeColor: "#ffffff",
+        mark: "eu",
+        side: "left",
+        width: 25,
+        mobileWidth: 22,
+        markWidth: 14,
+        markHeight: 12,
         codeFontSize: 8,
-        gap: 0
+        gap: 2,
+        background: "linear-gradient(180deg,#06408f 0%,#003477 52%,#00285f 100%)",
+        color: "#fff",
+        borderRight: "1px solid rgba(0,0,0,.32)"
     },
     layout: {
         kind: "region-prefix",
-        prefixDigits: 2
+        prefixDigits: 2,
+        separatorExtraSpaces: 1
     },
     number: {
-        fontFamily: '"DIN1451", "Arial Narrow", Arial, sans-serif',
+        fontFamily: '"FE-Schrift", "DIN1451", Arial, sans-serif',
         fontSize: 20,
         mobileFontSize: 18,
         minFontSize: 8,
-        fontWeight: 700,
-        letterSpacing: "0.25px",
+        fontWeight: 400,
+        letterSpacing: "-0.45px",
+        wordSpacing: "0.35em",
+        transform: "scaleX(0.88)",
         color: "#101010",
         paddingLeft: 4,
         paddingRight: 3
