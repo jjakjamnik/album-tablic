@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.72-uzbekistan-jazz-v2";
+const CACHE_NAME = "album-tablic-v16.73-uzbekistan-original-sizing";
 
 const APP_SHELL_FILES = [
     "./",
