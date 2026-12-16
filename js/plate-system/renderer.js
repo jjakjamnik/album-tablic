@@ -215,11 +215,7 @@
         plate.classList.add("plate-config-managed");
 
         if (numberStyle) {
-            const mobileNumberFontSize = global.matchMedia && global.matchMedia("(max-width: 520px)").matches
-                ? numberStyle.mobileFontSize : null;
-            const activeNumberFontSize = mobileNumberFontSize || numberStyle.fontSize || 20;
             setImportant(number, "font-family", numberStyle.fontFamily);
-            setImportant(number, "word-spacing", numberStyle.wordSpacing || "normal");
             const mobileFontSize = global.matchMedia && global.matchMedia("(max-width: 520px)").matches
                 ? numberStyle.mobileFontSize : null;
             setImportant(number, "font-size", (mobileFontSize || numberStyle.fontSize || 20) + "px");
@@ -234,7 +230,7 @@
             const registrationMain = number.querySelector(".plate-registration-main");
             if (registrationMain) {
                 setImportant(registrationMain, "font-family", numberStyle.fontFamily);
-                setImportant(registrationMain, "font-size", activeNumberFontSize + "px");
+                setImportant(registrationMain, "font-size", numberStyle.fontSize + "px");
                 setImportant(registrationMain, "font-weight", numberStyle.fontWeight || 400);
                 setImportant(registrationMain, "letter-spacing", numberStyle.letterSpacing || "0");
                 setImportant(registrationMain, "color", numberStyle.color || "#101010");
@@ -243,7 +239,7 @@
             if (numberStyle.regionPrefixFontSize) {
                 const prefix = number.querySelector(".plate-region-prefix");
                 if (prefix) {
-                    setImportant(prefix, "font-size", activeNumberFontSize + "px");
+                    setImportant(prefix, "font-size", numberStyle.regionPrefixFontSize + "px");
                     setImportant(prefix, "font-family", numberStyle.fontFamily);
                     setImportant(prefix, "letter-spacing", numberStyle.regionPrefixLetterSpacing || numberStyle.letterSpacing || "0");
                 }
@@ -373,8 +369,7 @@
                 region.className = "plate-region-prefix";
                 region.textContent = match[1];
                 number.appendChild(region);
-                const extraSeparatorSpaces = Math.max(0, Number(layout.separatorExtraSpaces) || 0);
-                number.appendChild(document.createTextNode(match[2] + " ".repeat(extraSeparatorSpaces)));
+                number.appendChild(document.createTextNode(match[2]));
 
                 const registration = document.createElement("span");
                 registration.className = "plate-registration-main";
