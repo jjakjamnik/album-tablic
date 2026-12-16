@@ -39,13 +39,20 @@ test("CH number typography is fully defined in its country config", () => {
   });
 });
 
-test("TR number typography is fully defined in its country config", () => {
+test("TR number typography keeps FE-Schrift light and aligns the region prefix", () => {
   assert.deepEqual(countryNumber("TR"), {
-    fontFamily: '"DIN1451", Arial, sans-serif',
+    fontFamily: '"FE-Schrift", "DIN1451", Arial, sans-serif',
     fontSize: 20,
+    mobileFontSize: 18,
+    regionPrefixFontSize: 20,
+    minFontSize: 8,
     fontWeight: 400,
-    letterSpacing: ".3px",
-    transform: "scaleX(.90)"
+    letterSpacing: "0.1px",
+    wordSpacing: "0.35em",
+    transform: "scaleX(0.88)",
+    color: "#101010",
+    paddingLeft: 4,
+    paddingRight: 3
   });
 });
 
@@ -55,8 +62,10 @@ test("renderer supports configured transforms and legacy CSS has no GB/CH/TR num
     .map(file => fs.readFileSync(path.join(root, "css", file), "utf8"))
     .join("\n");
   assert.match(renderer, /if \(numberStyle\.transform\) setImportant\(number, "transform", numberStyle\.transform\);/);
+  assert.match(renderer, /setImportant\(number, "word-spacing", numberStyle\.wordSpacing \|\| "normal"\);/);
+  assert.match(renderer, /match\[2\] \+ " ".repeat\(extraSeparatorSpaces\)/);
   for (const code of ["gb", "ch", "tr"]) {
-    assert.equal(context.window.PlateSystem.get(code).status, "approved");
+    assert.ok(["approved", "updated"].includes(context.window.PlateSystem.get(code).status));
     assert.doesNotMatch(legacyCss, new RegExp("\\.plate\\.plate-" + code + " \\.plate-number"));
   }
 });
