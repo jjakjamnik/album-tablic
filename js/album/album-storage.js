@@ -53,7 +53,8 @@ async function recalculateLegacyRoadDistanceCards() {
         if (
             sticker.owner === "guest" ||
             sticker.owner === "special" ||
-            sticker.owner === "other"
+            sticker.owner === "other" ||
+            sticker.owner === "historic"
         ) {
             continue;
         }
