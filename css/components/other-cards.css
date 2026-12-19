@@ -1,55 +1,67 @@
-/* Kolekcja INNE — całkowicie niezależny wygląd kart i podglądów tablic. */
-.sticker.sticker-other {
-    background: linear-gradient(145deg, #fff 0%, #f7f8f8 58%, #eceff0 100%) !important;
-    border: 1px solid #d5dadd !important;
-    color: #343a3e !important;
-    box-shadow: 0 3px 10px rgba(32,39,43,.11), inset 0 1px 0 rgba(255,255,255,.98) !important;
+/* Kolekcja INNE: karty korzystają z identycznego szablonu jak reszta albumu.
+   Indywidualny pozostaje wyłącznie wygląd historycznej tablicy. */
+
+.other-registration-plate {
+    width: 100%;
+    min-height: 48px;
+    aspect-ratio: 4.7 / 1;
+    margin: 7px 0 9px;
+    padding: 3px 7px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 3px;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.2), 0 1px 2px rgba(0,0,0,.13);
 }
-.sticker.sticker-other .sticker-header {
-    color: #737d83 !important;
-    border-bottom-color: rgba(130,140,146,.24) !important;
+.other-registration-number {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: clamp(18px, 5vw, 27px);
+    line-height: 1;
+    letter-spacing: 2px;
+    font-weight: 800;
 }
-.sticker.sticker-other .sticker-edition {
-    color: #879197 !important;
-    letter-spacing: 1.15px !important;
+.other-registration-plate--sweden {
+    background: linear-gradient(180deg,#fffef7 0%,#f4f1e4 100%);
+    border: 2px solid #c9c6b8;
+    color: #202a31;
 }
-.other-object-preview {
-    min-height: 48px; margin: 7px 0 9px; padding: 8px 10px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 5px; box-sizing: border-box; border: 1px solid #dfe3e5; border-radius: 4px;
-    background: linear-gradient(180deg,#fbfcfc 0%,#f0f2f3 100%);
-    box-shadow: inset 0 1px 0 #fff,0 1px 3px rgba(50,60,65,.07); text-align: center;
+.other-registration-plate--sweden .other-registration-number {
+    color: #202a31;
+    font-weight: 750;
 }
-.other-object-mark { color:#929ba0; font-size:7px; font-weight:800; letter-spacing:1.35px; }
-.other-object-period { color:#3e474c; font-size:11px; font-weight:750; letter-spacing:.15px; line-height:1.25; }
-.other-plate-preview {
-    width:100%; min-height:54px; margin:7px 0 9px; padding:5px 9px; box-sizing:border-box;
-    display:flex; align-items:center; justify-content:center; gap:7px; border-radius:4px;
-    font-family:Arial,Helvetica,sans-serif; font-weight:800; line-height:1; letter-spacing:1.5px;
-    box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.12);
+.other-registration-plate--sweden .other-plate-emblem {
+    width: 22px;
+    flex: 0 0 22px;
+    margin: 1px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #a7d6d0;
+    border-radius: 2px;
+    color: #d7f0e9;
+    background: linear-gradient(180deg,#a4e0d4 0%,#78c9c4 100%);
+    font-size: 13px;
+    text-shadow: 0 1px 1px rgba(0,0,0,.2);
 }
-.other-plate-main { font-size:clamp(20px,5vw,27px); white-space:nowrap; }
-.other-plate--sweden-1994 {
-    color:#202a31; background:linear-gradient(180deg,#f8f6e9 0%,#e8e5d7 100%);
-    border:2px solid #b7b7aa; border-radius:5px; gap:5px; letter-spacing:2px;
+.other-registration-plate--poland {
+    background: linear-gradient(180deg,#17191b 0%,#090a0b 100%);
+    border: 2px solid #383b3d;
+    color: #f5f4ed;
 }
-.other-plate--sweden-1994 .other-plate-emblem {
-    width:20px; height:31px; flex:0 0 20px; display:grid; place-items:center;
-    border:1px solid #8fc7c8; border-radius:2px; color:#b6e4dc;
-    background:linear-gradient(180deg,#73c6c6 0%,#42a8c0 100%);
-    font-size:13px; text-shadow:0 1px 1px rgba(0,0,0,.18);
+.other-registration-plate--poland .other-registration-number {
+    letter-spacing: 3px;
+    font-weight: 700;
 }
-.other-plate--poland-1976 {
-    color:#f1f1ed; background:linear-gradient(180deg,#17191b 0%,#090a0b 100%);
-    border:2px solid #333638; border-radius:2px; justify-content:space-evenly; gap:12px; letter-spacing:2px;
+.other-card-country-period {
+    text-align: center !important;
+    font-weight: 800 !important;
+    letter-spacing: .8px !important;
 }
-.other-plate--poland-1976 .other-plate-main { font-size:clamp(22px,5.3vw,29px); font-weight:700; }
-.sticker.sticker-other .sticker-meta { grid-template-columns:1fr !important; border-top-color:rgba(130,140,146,.22)!important; }
-.sticker.sticker-other .sticker-meta-label { color:#8a9499!important; }
-.sticker.sticker-other .sticker-meta-value { color:#4a555b!important; }
-.sticker.sticker-other .other-card-period {
-    grid-column:1 / -1; color:#68747a; font-size:10px; font-weight:700;
-    letter-spacing:.35px; text-align:center; padding:2px 0 5px;
-}
-.sticker.sticker-other .sticker-stars--other { color:#8b969c; font-size:15px; line-height:1; }
-.sticker.sticker-other .sticker-bottom-row { border-top-color:rgba(130,140,146,.2)!important; }
