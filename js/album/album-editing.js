@@ -66,6 +66,8 @@ function editSticker(
 
     const giftFromInput =
         document.getElementById("sticker-gift-from");
+    const otherPeriodField = document.getElementById("other-period-field");
+    const otherPeriodInput = document.getElementById("sticker-historical-period");
 
 
     if (countrySelect) {
@@ -138,6 +140,8 @@ function editSticker(
     if (giftFromField) {
         giftFromField.hidden = sticker.owner !== "guest";
     }
+    if (otherPeriodInput) otherPeriodInput.value = sticker.historical_period || "";
+    if (otherPeriodField) otherPeriodField.hidden = sticker.owner !== "other";
 
 
     // Formularz edycji znajduje się na pierwszej rozkładówce.
