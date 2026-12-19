@@ -397,7 +397,9 @@ function renderCurrentCountry() {
         if (subtitle) {
             subtitle.textContent = countryCode === "STATS"
                 ? "PODSUMOWANIE TWOJEJ KOLEKCJI"
-                : "EUROPEAN REGISTRATION PLATES";
+                : countryCode === "HISTORIC"
+                    ? "HISTORYCZNE ZAKRESY OBOWIĄZYWANIA TABLIC"
+                    : "EUROPEAN REGISTRATION PLATES";
         }
 
         const physicalPageNumber =
