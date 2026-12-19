@@ -28,6 +28,8 @@ function createStickerCard(sticker, cardNumber) {
         stickerClass = "sticker-gold";
     } else if (sticker.owner === "guest") {
         stickerClass = "sticker-purple";
+    } else if (sticker.owner === "other") {
+        stickerClass = "sticker-other";
     }
 
     article.className = "sticker " + stickerClass;
@@ -82,11 +84,30 @@ function createStickerCard(sticker, cardNumber) {
         edition.textContent = "COLLECTOR EDITION";
     }
 
-    /* TABLICA REJESTRACYJNA — wspólny renderer */
-    const plate = createRegistrationPlate(sticker, {
-        signMode: "international",
-        longNumberMode: "spacing"
-    });
+    /* KOLEKCJA INNE — celowo bez wspólnego renderera tablic.
+       Każdy historyczny egzemplarz dostanie później własny wzór. */
+    const plate = document.createElement("div");
+    if (sticker.owner === "other") {
+        plate.className = "other-object-preview";
+        plate.setAttribute("aria-label", "Indywidualny wygląd egzemplarza do uzupełnienia");
+        const mark = document.createElement("span");
+        mark.className = "other-object-mark";
+        mark.textContent = "EGZEMPLARZ HISTORYCZNY";
+        const details = document.createElement("strong");
+        details.className = "other-object-period";
+        const countryName = typeof getGlobalCountryLabel === "function"
+            ? getGlobalCountryLabel(sticker.country)
+            : sticker.country;
+        details.textContent = [countryName, sticker.historical_period].filter(Boolean).join(" · ");
+        plate.appendChild(mark);
+        plate.appendChild(details);
+    } else {
+        const renderedPlate = createRegistrationPlate(sticker, {
+            signMode: "international",
+            longNumberMode: "spacing"
+        });
+        plate = renderedPlate;
+    }
 
     /* MIEJSCE POCHODZENIA */
 
@@ -113,8 +134,10 @@ function createStickerCard(sticker, cardNumber) {
 
     origin.textContent = originText;
 
-    originSection.appendChild(originLabel);
-    originSection.appendChild(origin);
+    if (sticker.owner !== "other") {
+        originSection.appendChild(originLabel);
+        originSection.appendChild(origin);
+    }
 
     /* INFORMACJE O ZNALEZIENIU */
 
@@ -172,14 +195,18 @@ function createStickerCard(sticker, cardNumber) {
     distance.appendChild(distanceValue);
 
     meta.appendChild(found);
-    meta.appendChild(distance);
+    if (sticker.owner !== "other") meta.appendChild(distance);
 
     /* RZADKOŚĆ KARTY */
 
     const stars = document.createElement("div");
     stars.className = "sticker-stars";
 
-    if (sticker.owner === "special") {
+    if (sticker.owner === "other") {
+        stars.classList.add("sticker-stars--other");
+        stars.textContent = "🕰️";
+        stars.title = "Karta z kolekcji Inne";
+    } else if (sticker.owner === "special") {
 
         stars.classList.add("sticker-stars--vip");
         stars.textContent = "💎💎💎💎💎";
