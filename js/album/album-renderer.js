@@ -94,7 +94,6 @@ function renderCurrentCountry() {
         IT: ["WŁOCHY", "🇮🇹"],
         GUEST: ["GUEST", "👥"],
         VIP: ["VIP", "⭐"],
-        OTHER: ["INNE", "🕰️"],
         STATS: ["STATYSTYKI", "📊"]
     };
 
@@ -159,13 +158,12 @@ function renderCurrentCountry() {
         const stickersByCountry = new Map();
 
         allStickers.forEach(function (sticker) {
-            if (!sticker.country) return;
+            if (!sticker.country || sticker.owner === "other") return;
 
             // GUEST i VIP są dodawane osobno na końcu albumu.
             if (
                 sticker.owner === "guest" ||
-                sticker.owner === "special" ||
-                sticker.owner === "other"
+                sticker.owner === "special"
             ) {
                 return;
             }
@@ -210,13 +208,9 @@ function renderCurrentCountry() {
             }
         });
 
-        /* KOLEKCJE SPECJALNE — INNE, GUEST, A NASTĘPNIE VIP */
+        /* KOLEKCJE SPECJALNE — GUEST, A NASTĘPNIE VIP */
 
         const specialCollections = [
-            {
-                code: "OTHER",
-                owner: "other"
-            },
             {
                 code: "GUEST",
                 owner: "guest"

@@ -30,12 +30,6 @@ function createStickerCard(sticker, cardNumber) {
         stickerClass = "sticker-purple";
     }
 
-    if (sticker.owner === "other") {
-        // INNE korzysta z tego samego szablonu karty co GUEST.
-        stickerClass = "sticker-other";
-    }
-
-    // INNE korzysta bez dodatkowych klas ze wspólnego szablonu kart GUEST.
     article.className = "sticker " + stickerClass;
 
     /* GÓRNY NAGŁÓWEK */
@@ -49,7 +43,7 @@ function createStickerCard(sticker, cardNumber) {
 
     const countryCode = document.createElement("div");
     countryCode.className = "sticker-country-code";
-    countryCode.textContent = sticker.owner === "other" ? "🕰️" : sticker.country;
+    countryCode.textContent = sticker.country;
 
     // Każda karta może mieć własne, prywatne zdjęcie.
     const photoIndicator = document.createElement("button");
@@ -84,19 +78,14 @@ function createStickerCard(sticker, cardNumber) {
         edition.style.lineHeight = "1.35";
         edition.style.padding = "0 4px";
         edition.style.overflowWrap = "anywhere";
-    } else if (sticker.owner === "other") {
-        edition.textContent = "KOLEKCJA HISTORYCZNA";
     } else {
         edition.textContent = "COLLECTOR EDITION";
     }
 
-    /* KOLEKCJA INNE ma własny renderer i nie dotyka szablonów krajowych. */
-    const plate = sticker.owner === "other"
-        ? window.createOtherCollectionPlate(sticker)
-        : createRegistrationPlate(sticker, {
-            signMode: "international",
-            longNumberMode: "spacing"
-        });
+    const plate = createRegistrationPlate(sticker, {
+        signMode: "international",
+        longNumberMode: "spacing"
+    });
 
     /* MIEJSCE POCHODZENIA */
 
@@ -105,31 +94,21 @@ function createStickerCard(sticker, cardNumber) {
 
     const originLabel = document.createElement("div");
     originLabel.className = "sticker-section-label";
-    originLabel.textContent = sticker.owner === "other"
-        ? "KRAJ I OKRES"
-        : "MIEJSCE POCHODZENIA";
+    originLabel.textContent = "MIEJSCE POCHODZENIA";
 
     const origin = document.createElement("div");
     origin.className = "plate-origin";
 
     let originText;
 
-    if (sticker.owner === "other") {
-        const countryNames = { PL: "POLSKA", SE: "SZWECJA" };
-        const countryName = countryNames[String(sticker.country || "").toUpperCase()] ||
-            String(sticker.country || "INNE").toUpperCase();
-        originText = countryName + " · " + (sticker.historical_period || "OKRES NIEZNANY");
-    } else {
-        originText = sticker.origin;
+    originText = sticker.origin;
 
-        if (!originText) {
-            originText =
-                findCity(
-                    sticker.country,
-                    sticker.plate,
-                    sticker.department || ""
-                ) || "";
-        }
+    if (!originText) {
+        originText = findCity(
+            sticker.country,
+            sticker.plate,
+            sticker.department || ""
+        ) || "";
     }
 
     origin.textContent = originText;
@@ -193,9 +172,7 @@ function createStickerCard(sticker, cardNumber) {
     distance.appendChild(distanceValue);
 
     meta.appendChild(found);
-    if (sticker.owner !== "other") {
-        meta.appendChild(distance);
-    }
+    meta.appendChild(distance);
 
     /* RZADKOŚĆ KARTY */
 
@@ -214,12 +191,6 @@ function createStickerCard(sticker, cardNumber) {
         stars.textContent = "❤️❤️❤️❤️❤️";
         stars.title = "Karta GUEST";
 
-    } else if (sticker.owner === "other") {
-        const otherCountry = String(sticker.country || "").toUpperCase();
-        stars.textContent = otherCountry === "SE" ? "🕰️🕰️" : "🕰️";
-        stars.title = otherCountry === "SE"
-            ? "Kolekcja historyczna — dwa zegarki"
-            : "Kolekcja historyczna — jeden zegarek";
 
     } else {
 

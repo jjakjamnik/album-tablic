@@ -54,17 +54,11 @@ function initializeAlbumFormController() {
 
         const giftFromInput =
             document.getElementById("sticker-gift-from");
-        const otherPeriodField = document.getElementById("other-period-field");
-        const otherPeriodInput = document.getElementById("sticker-historical-period");
 
         function updateGuestSourceVisibility() {
             if (giftFromField) {
                 giftFromField.hidden =
                     !ownerSelect || ownerSelect.value !== "guest";
-            }
-            if (otherPeriodField) {
-                otherPeriodField.hidden =
-                    !ownerSelect || ownerSelect.value !== "other";
             }
         }
 
@@ -280,12 +274,7 @@ function initializeAlbumFormController() {
 
 
                     const selectedOwner = ownerSelect ? ownerSelect.value : "green";
-                    const owner = country === "UZ" && selectedOwner !== "other"
-                        ? "special"
-                        : selectedOwner;
-                    const historicalPeriod = owner === "other" && otherPeriodInput
-                        ? otherPeriodInput.value.trim()
-                        : "";
+                    const owner = country === "UZ" ? "special" : selectedOwner;
 
                     const giftFrom =
                         owner === "guest" && giftFromInput
@@ -343,18 +332,12 @@ function initializeAlbumFormController() {
 
                     }
 
-                    if (owner === "other" && !historicalPeriod) {
-                        alert("Podaj okres lub datę historycznej tablicy.");
-                        if (otherPeriodInput) otherPeriodInput.focus();
-                        return;
-                    }
-
 
                     /* -------------------------------------
                        WALIDACJA MIEJSCA
                        ------------------------------------- */
 
-                    if (!location && owner !== "other") {
+                    if (!location) {
 
                         alert(
                             "Wpisz miejsce, w którym znalazłeś tablicę."
@@ -368,7 +351,7 @@ function initializeAlbumFormController() {
 
                     }
 
-                    if (!locationCountry && owner !== "other") {
+                    if (!locationCountry) {
                         alert("Wybierz kraj, w którym znalazłeś tablicę.");
                         if (locationCountrySelect) locationCountrySelect.focus();
                         return;
@@ -517,21 +500,19 @@ function initializeAlbumFormController() {
 
 
                     saveButton.textContent =
-                        owner === "other" ? "ZAPISYWANIE..." : "OBLICZANIE ODLEGŁOŚCI...";
+                        "OBLICZANIE ODLEGŁOŚCI...";
 
 
                     /* =================================================
                        ODLEGŁOŚĆ
                        ================================================= */
 
-                    let distanceResult =
-                        owner === "other" ? { kilometers: null, stars: 0 } : null;
+                    let distanceResult = null;
 
                     // Przy kosmetycznej edycji numeru zachowujemy dokładnie
                     // dotychczasową odległość i gwiazdki, bez ponownego
                     // geokodowania i ryzyka wyzerowania danych przez błąd sieci.
                     if (
-                        owner !== "other" &&
                         sameDistanceInputs &&
                         typeof existingSticker.kilometers === "number" &&
                         Number.isFinite(existingSticker.kilometers)
@@ -550,7 +531,6 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     if (
-                        owner !== "other" &&
                         !distanceResult &&
                         !detectedCity &&
                         fixedStars !== null
@@ -582,7 +562,6 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     else if (
-                        owner !== "other" &&
                         !distanceResult &&
                         !detectedCity &&
                         fallbackStars !== null
@@ -614,7 +593,6 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     else if (
-                        owner !== "other" &&
                         !distanceResult &&
                         detectedCity
                     ) {
@@ -651,7 +629,6 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     if (
-                        owner !== "other" &&
                         detectedCity &&
                         distanceResult &&
                         fixedStars !== null
@@ -774,12 +751,9 @@ function initializeAlbumFormController() {
                                 gift_from:
                                     giftFrom || null,
 
-                                historical_period:
-                                    historicalPeriod || null,
+                                kilometers: distanceResult ? distanceResult.kilometers : null,
 
-                                kilometers: owner === "other" ? null : distanceResult ? distanceResult.kilometers : null,
-
-                                stars: owner === "other" ? 0 : distanceResult ? distanceResult.stars : 0
+                                stars: distanceResult ? distanceResult.stars : 0
 
                             };
 
@@ -931,16 +905,13 @@ function initializeAlbumFormController() {
                             gift_from:
                                 giftFrom || null,
 
-                                historical_period:
-                                    historicalPeriod || null,
-
-                            date:
+                                date:
                                 new Date()
                                     .toISOString(),
 
-                            kilometers: owner === "other" ? null : distanceResult ? distanceResult.kilometers : null,
+                            kilometers: distanceResult ? distanceResult.kilometers : null,
 
-                            stars: owner === "other" ? 0 : distanceResult ? distanceResult.stars : 0
+                            stars: distanceResult ? distanceResult.stars : 0
 
                         };
 
