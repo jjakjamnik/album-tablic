@@ -103,10 +103,11 @@ function initializeAlbumSearch() {
    }
    if(stars==="VIP")return sticker.owner==="special";
    if(stars==="GUEST")return sticker.owner==="guest";
+    if(stars==="HISTORIC")return sticker.owner==="historic";
    if(stars) {
     // Filtry gwiazdek dotyczą wyłącznie zwykłych kart kolekcjonerskich.
     // VIP ma osobny filtr, a GUEST używa serduszek zamiast gwiazdek.
-    if(sticker.owner==="special"||sticker.owner==="guest")return false;
+    if(sticker.owner==="special"||sticker.owner==="guest"||sticker.owner==="historic")return false;
     if(String(sticker.stars||"")!==stars)return false;
    }
    return true;
