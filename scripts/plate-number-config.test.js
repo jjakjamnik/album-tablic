@@ -41,14 +41,14 @@ test("CH number typography is fully defined in its country config", () => {
 
 test("TR number typography is fully defined in its country config", () => {
   assert.deepEqual(countryNumber("TR"), {
-    fontFamily: '"DIN1451", "FE-Schrift", Arial, sans-serif',
+    fontFamily: '"FE-Schrift", "DIN1451", Arial, sans-serif',
     fontSize: 20,
     mobileFontSize: 18,
     minFontSize: 8,
-    regionPrefixFontSize: 20,
-    fontWeight: 500,
-    letterSpacing: "0.1px",
-    wordSpacing: "0.25em",
+    fontWeight: 400,
+    letterSpacing: "-0.45px",
+    wordSpacing: "0.35em",
+    transform: "scaleX(0.88)",
     color: "#101010",
     paddingLeft: 4,
     paddingRight: 3
@@ -64,7 +64,7 @@ test("renderer supports configured transforms and legacy CSS has no GB/CH/TR num
   assert.match(renderer, /if \(numberStyle\.wordSpacing !== undefined\)/);
   assert.match(renderer, /layout\.separatorExtraSpaces/);
   for (const code of ["gb", "ch", "tr"]) {
-    assert.ok(["approved", "updated", "draft"].includes(context.window.PlateSystem.get(code).status));
+    assert.ok(["approved", "updated"].includes(context.window.PlateSystem.get(code).status));
     assert.doesNotMatch(legacyCss, new RegExp("\\.plate\\.plate-" + code + " \\.plate-number"));
   }
 });
