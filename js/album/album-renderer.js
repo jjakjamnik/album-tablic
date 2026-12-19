@@ -164,7 +164,8 @@ function renderCurrentCountry() {
             // GUEST i VIP są dodawane osobno na końcu albumu.
             if (
                 sticker.owner === "guest" ||
-                sticker.owner === "special"
+                sticker.owner === "special" ||
+                sticker.owner === "other"
             ) {
                 return;
             }
