@@ -54,11 +54,16 @@ function initializeAlbumFormController() {
 
         const giftFromInput =
             document.getElementById("sticker-gift-from");
+        const otherPeriodField = document.getElementById("other-period-field");
+        const otherPeriodInput = document.getElementById("sticker-historical-period");
 
         function updateGuestSourceVisibility() {
             if (giftFromField) {
                 giftFromField.hidden =
                     !ownerSelect || ownerSelect.value !== "guest";
+            }
+            if (otherPeriodField) {
+                otherPeriodField.hidden = !ownerSelect || ownerSelect.value !== "other";
             }
         }
 
@@ -284,6 +289,9 @@ function initializeAlbumFormController() {
                         owner === "guest" && giftFromInput
                             ? giftFromInput.value.trim()
                             : "";
+                    const historicalPeriod = owner === "other" && otherPeriodInput
+                        ? otherPeriodInput.value.trim()
+                        : "";
 
 
                     /* -------------------------------------
@@ -355,6 +363,12 @@ function initializeAlbumFormController() {
 
                     }
 
+                    if (owner === "other" && !historicalPeriod) {
+                        alert("Wpisz okres lub datę tablicy, np. 1900–1915.");
+                        if (otherPeriodInput) otherPeriodInput.focus();
+                        return;
+                    }
+
                     if (!locationCountry) {
                         alert("Wybierz kraj, w którym znalazłeś tablicę.");
                         if (locationCountrySelect) locationCountrySelect.focus();
@@ -420,12 +434,9 @@ function initializeAlbumFormController() {
                        POCHODZENIE
                        ================================================= */
 
-                    const detectedCity =
-                        findCity(
-                            country,
-                            plate,
-                            frenchDepartment
-                        );
+                    const detectedCity = owner === "other"
+                        ? ""
+                        : findCity(country, plate, frenchDepartment);
 
 
                     // Zmiana samego zapisu tablicy (np. usunięcie spacji)
@@ -467,6 +478,7 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     if (
+                        owner !== "other" &&
                         !detectedCity &&
                         fixedStars === null &&
                         fallbackStars === null
@@ -598,6 +610,7 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     else if (
+                        owner !== "other" &&
                         !distanceResult &&
                         detectedCity
                     ) {
@@ -670,6 +683,7 @@ function initializeAlbumFormController() {
                     // nie udało się uzyskać nowej odległości. W ten sposób
                     // chwilowy błąd Nominatim/OSRM nie skasuje poprzednich km.
                     if (
+                        owner !== "other" &&
                         detectedCity &&
                         !distanceResult &&
                         fixedStars === null &&
@@ -755,6 +769,9 @@ function initializeAlbumFormController() {
 
                                 gift_from:
                                     giftFrom || null,
+
+                                historical_period:
+                                    historicalPeriod || null,
 
                                 kilometers:
                                     distanceResult
@@ -916,19 +933,26 @@ function initializeAlbumFormController() {
                             gift_from:
                                 giftFrom || null,
 
+                            historical_period:
+                                historicalPeriod || null,
+
                             date:
                                 new Date()
                                     .toISOString(),
 
                             kilometers:
-                                distanceResult
-                                    ? distanceResult.kilometers
-                                    : null,
+                                owner === "other"
+                                    ? null
+                                    : distanceResult
+                                        ? distanceResult.kilometers
+                                        : null,
 
                             stars:
-                                distanceResult
-                                    ? distanceResult.stars
-                                    : 0
+                                owner === "other"
+                                    ? 0
+                                    : distanceResult
+                                        ? distanceResult.stars
+                                        : 0
 
                         };
 
