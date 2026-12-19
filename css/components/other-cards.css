@@ -1,18 +1,90 @@
-/* Kolekcja INNE: zmienia się wyłącznie indywidualny wygląd tablicy.
-   Geometria, wysokość, szerokość i pozycja pochodzą ze wspólnego
-   systemu .sticker .plate — identycznie jak na kartach GUEST. */
+/* KOLEKCJA INNE
+   Kształt i wymiary tablic pozostają z bazowego .plate.
+   Przywrócony pierwszy projekt wyglądu: skandynawski turkusowy emblemat,
+   kremowa powierzchnia Szwecji i głęboka czerń polskiej tablicy.
+*/
 
+/* MLECZNA KARTA — wyłącznie dział INNE, bez zmian w GUEST i krajach. */
+.sticker-other {
+    --card-light: #fbf8ee;
+    --card-mid: #eee9da;
+    --card-dark: #ddd5c1;
+    --card-metal: #b8ad94;
+    --card-text: #29271f;
+    color: var(--card-text);
+    background: linear-gradient(145deg, #fbf8ee 0%, #eee9da 54%, #ddd5c1 100%);
+    border-color: #c9bea6;
+    box-shadow:
+        0 8px 18px rgba(0,0,0,.20),
+        0 2px 4px rgba(0,0,0,.12),
+        inset 0 1px 0 rgba(255,255,255,.92),
+        inset 0 0 0 3px rgba(255,255,255,.22);
+}
+.sticker-other::before {
+    opacity: .42;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,.72), transparent 55%),
+        repeating-linear-gradient(135deg, transparent 0 6px, rgba(125,110,80,.035) 7px, transparent 8px);
+}
+.sticker-other::after {
+    border-color: #c9bea6;
+    outline-color: rgba(130,115,85,.18);
+}
+.sticker-other .sticker-header {
+    color: #39352c;
+    border-bottom-color: #c9bea6;
+}
+.sticker-other .sticker-collection-name,
+.sticker-other .sticker-country-code,
+.sticker-other .sticker-edit,
+.sticker-other .sticker-delete {
+    color: #39352c;
+    border-color: #c9bea6;
+    background: rgba(255,255,255,.35);
+}
+.sticker-other .sticker-edition,
+.sticker-other .sticker-section-label,
+.sticker-other .sticker-meta-label {
+    color: #81765f;
+}
+.sticker-other .plate-origin,
+.sticker-other .sticker-meta-value {
+    color: #302d25;
+    text-shadow: none;
+}
+.sticker-other .sticker-origin-section {
+    border-bottom-color: rgba(125,110,80,.25);
+}
+.sticker-other .sticker-meta {
+    grid-template-columns: minmax(0, 1fr);
+}
+.sticker-other .sticker-location {
+    width: 100%;
+    border-color: rgba(125,110,80,.28);
+    background: rgba(255,255,255,.32);
+}
+.sticker-other .sticker-stars {
+    color: #7a6d52;
+    text-shadow: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+.sticker-other .sticker-edit:hover,
+.sticker-other .sticker-delete:hover {
+    color: #211f1a;
+    background: rgba(255,255,255,.78);
+}
+
+/* WSPÓLNA GEOMETRIA TABLIC — tylko warstwa wizualna. */
 .sticker .other-registration-plate {
     box-sizing: border-box;
     overflow: hidden;
-    border-radius: 2px;
+    border-radius: 3px;
     font-family: Arial, Helvetica, sans-serif;
     box-shadow:
-        0 6px 12px rgba(0,0,0,.34),
-        0 1px 3px rgba(0,0,0,.22),
-        0 0 0 2px rgba(255,255,255,.28);
+        inset 0 1px 2px rgba(0,0,0,.20),
+        0 1px 2px rgba(0,0,0,.13);
 }
-
 .sticker .other-registration-number {
     display: flex;
     flex: 1 1 0;
@@ -21,60 +93,53 @@
     justify-content: center;
     white-space: nowrap;
     line-height: 1;
-    font-size: 20px;
-    letter-spacing: 1.2px;
+    font-size: clamp(18px, 5vw, 27px);
+    letter-spacing: 2px;
     font-weight: 800;
 }
-
 .sticker .other-registration-plate--sweden {
     background: linear-gradient(180deg,#fffef7 0%,#f4f1e4 100%);
-    border: 1px solid #c9c6b8;
+    border: 2px solid #c9c6b8;
     color: #202a31;
 }
-
 .sticker .other-registration-plate--sweden .other-registration-number {
     color: #202a31;
     font-weight: 750;
 }
-
 .sticker .other-registration-plate--sweden .other-plate-emblem {
     display: flex;
-    flex: 0 0 17px;
+    flex: 0 0 22px;
     align-items: center;
     justify-content: center;
-    margin: 0 2px;
-    border-left: 1px solid #d5cda9;
-    border-right: 1px solid #d5cda9;
-    color: #e2bd35;
-    background: linear-gradient(90deg,#4c9ac5 0 43%,#f4d34f 43% 58%,#4c9ac5 58% 100%);
-    font-size: 9px;
-    text-shadow: 0 1px 1px rgba(0,0,0,.25);
+    margin: 1px 4px;
+    border: 1px solid #a7d6d0;
+    border-radius: 2px;
+    color: #d7f0e9;
+    background: linear-gradient(180deg,#a4e0d4 0%,#78c9c4 100%);
+    font-size: 13px;
+    text-shadow: 0 1px 1px rgba(0,0,0,.2);
 }
-
 .sticker .other-registration-plate--poland {
     background: linear-gradient(180deg,#17191b 0%,#090a0b 100%);
-    border: 1px solid #383b3d;
+    border: 2px solid #383b3d;
     color: #f5f4ed;
 }
-
 .sticker .other-registration-plate--poland .other-registration-number {
     color: #f5f4ed;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     font-weight: 700;
 }
-
 .sticker .other-registration-plate--historic {
     background: linear-gradient(180deg,#f8f2df 0%,#dfd2ad 100%);
-    border: 1px solid #a99a73;
+    border: 2px solid #a99a73;
     color: #25231e;
 }
-
 @media (max-width: 520px) {
     .sticker .other-registration-number {
-        font-size: 12px;
-        letter-spacing: .7px;
+        font-size: 18px;
+        letter-spacing: 1.5px;
     }
     .sticker .other-registration-plate--poland .other-registration-number {
-        letter-spacing: 1px;
+        letter-spacing: 2px;
     }
 }

@@ -193,7 +193,9 @@ function createStickerCard(sticker, cardNumber) {
     distance.appendChild(distanceValue);
 
     meta.appendChild(found);
-    meta.appendChild(distance);
+    if (sticker.owner !== "other") {
+        meta.appendChild(distance);
+    }
 
     /* RZADKOŚĆ KARTY */
 
@@ -213,8 +215,11 @@ function createStickerCard(sticker, cardNumber) {
         stars.title = "Karta GUEST";
 
     } else if (sticker.owner === "other") {
-        stars.textContent = "🕰️";
-        stars.title = "Kolekcja historyczna";
+        const otherCountry = String(sticker.country || "").toUpperCase();
+        stars.textContent = otherCountry === "SE" ? "🕰️🕰️" : "🕰️";
+        stars.title = otherCountry === "SE"
+            ? "Kolekcja historyczna — dwa zegarki"
+            : "Kolekcja historyczna — jeden zegarek";
 
     } else {
 
