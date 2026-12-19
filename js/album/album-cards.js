@@ -101,14 +101,21 @@ function createStickerCard(sticker, cardNumber) {
 
     let originText;
 
-    originText = sticker.origin;
+    if (sticker.owner === "historic") {
+        const historicName = typeof getGlobalCountryName === "function"
+            ? getGlobalCountryName(sticker.country)
+            : sticker.country;
+        originText = historicName + " · " + (sticker.historical_period || "—");
+    } else {
+        originText = sticker.origin;
 
-    if (!originText) {
-        originText = findCity(
-            sticker.country,
-            sticker.plate,
-            sticker.department || ""
-        ) || "";
+        if (!originText) {
+            originText = findCity(
+                sticker.country,
+                sticker.plate,
+                sticker.department || ""
+            ) || "";
+        }
     }
 
     origin.textContent = originText;
