@@ -35,8 +35,8 @@ function createStickerCard(sticker, cardNumber) {
         stickerClass = "sticker-purple";
     }
 
-    article.className = "sticker " + stickerClass +
-        (sticker.owner === "other" ? " sticker-other" : "");
+    // INNE korzysta bez dodatkowych klas ze wspólnego szablonu kart GUEST.
+    article.className = "sticker " + stickerClass;
 
     /* GÓRNY NAGŁÓWEK */
 
