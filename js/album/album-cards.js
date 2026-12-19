@@ -24,7 +24,7 @@ function createStickerCard(sticker, cardNumber) {
 
     let stickerClass = getStickerColorClass(sticker);
 
-    if (sticker.owner === "special") {
+    if (sticker.owner === "historic") {\n        stickerClass = "sticker-historic";\n    } else if (sticker.owner === "special") {
         stickerClass = "sticker-gold";
     } else if (sticker.owner === "guest") {
         stickerClass = "sticker-purple";
@@ -94,7 +94,7 @@ function createStickerCard(sticker, cardNumber) {
 
     const originLabel = document.createElement("div");
     originLabel.className = "sticker-section-label";
-    originLabel.textContent = "MIEJSCE POCHODZENIA";
+    originLabel.textContent = sticker.owner === "historic" ? "KRAJ / OKRES" : "MIEJSCE POCHODZENIA";
 
     const origin = document.createElement("div");
     origin.className = "plate-origin";
