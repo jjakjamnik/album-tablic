@@ -278,12 +278,10 @@ function initializeAlbumFormController() {
                             : "";
 
 
-                    const owner =
-                        country === "UZ"
-                            ? "special"
-                            : ownerSelect
-                                ? ownerSelect.value
-                                : "green";
+                    const selectedOwner = ownerSelect ? ownerSelect.value : "green";
+                    const owner = country === "UZ" && selectedOwner !== "other"
+                        ? "special"
+                        : selectedOwner;
 
                     const giftFrom =
                         owner === "guest" && giftFromInput
@@ -779,9 +777,11 @@ function initializeAlbumFormController() {
                                         : null,
 
                                 stars:
-                                    distanceResult
-                                        ? distanceResult.stars
-                                        : 0
+                                    owner === "other"
+                                        ? 0
+                                        : distanceResult
+                                            ? distanceResult.stars
+                                            : 0
 
                             };
 
