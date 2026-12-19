@@ -208,7 +208,7 @@ function renderCurrentCountry() {
             }
         });
 
-        /* KOLEKCJE SPECJALNE — GUEST, A NASTĘPNIE VIP */
+        /* KOLEKCJE SPECJALNE — GUEST, VIP I KARTY HISTORYCZNE */
 
         const specialCollections = [
             {
