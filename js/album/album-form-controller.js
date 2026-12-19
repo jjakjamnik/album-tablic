@@ -557,6 +557,7 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     if (
+                        !isHistorical &&
                         !distanceResult &&
                         !detectedCity &&
                         fixedStars !== null
@@ -588,6 +589,7 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     else if (
+                        !isHistorical &&
                         !distanceResult &&
                         !detectedCity &&
                         fallbackStars !== null
