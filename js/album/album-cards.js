@@ -24,7 +24,9 @@ function createStickerCard(sticker, cardNumber) {
 
     let stickerClass = getStickerColorClass(sticker);
 
-    if (sticker.owner === "special") {
+    if (sticker.owner === "historic") {
+        stickerClass = "sticker-historic";
+    } else if (sticker.owner === "special") {
         stickerClass = "sticker-gold";
     } else if (sticker.owner === "guest") {
         stickerClass = "sticker-purple";
@@ -67,7 +69,9 @@ function createStickerCard(sticker, cardNumber) {
     const edition = document.createElement("div");
     edition.className = "sticker-edition";
 
-    if (sticker.owner === "special") {
+    if (sticker.owner === "historic") {
+        edition.textContent = "HISTORIC EDITION";
+    } else if (sticker.owner === "special") {
         edition.textContent = "VIP EDITION";
     } else if (sticker.owner === "guest") {
         edition.textContent = sticker.gift_from
@@ -94,21 +98,28 @@ function createStickerCard(sticker, cardNumber) {
 
     const originLabel = document.createElement("div");
     originLabel.className = "sticker-section-label";
-    originLabel.textContent = "MIEJSCE POCHODZENIA";
+    originLabel.textContent = sticker.owner === "historic" ? "KRAJ / OKRES" : "MIEJSCE POCHODZENIA";
 
     const origin = document.createElement("div");
     origin.className = "plate-origin";
 
     let originText;
 
-    originText = sticker.origin;
+    if (sticker.owner === "historic") {
+        const historicName = typeof getGlobalCountryName === "function"
+            ? getGlobalCountryName(sticker.country)
+            : sticker.country;
+        originText = historicName + " · " + (sticker.historical_period || "—");
+    } else {
+        originText = sticker.origin;
 
-    if (!originText) {
-        originText = findCity(
-            sticker.country,
-            sticker.plate,
-            sticker.department || ""
-        ) || "";
+        if (!originText) {
+            originText = findCity(
+                sticker.country,
+                sticker.plate,
+                sticker.department || ""
+            ) || "";
+        }
     }
 
     origin.textContent = originText;
@@ -172,14 +183,20 @@ function createStickerCard(sticker, cardNumber) {
     distance.appendChild(distanceValue);
 
     meta.appendChild(found);
-    meta.appendChild(distance);
+    if (sticker.owner !== "historic") meta.appendChild(distance);
 
     /* RZADKOŚĆ KARTY */
 
     const stars = document.createElement("div");
     stars.className = "sticker-stars";
 
-    if (sticker.owner === "special") {
+    if (sticker.owner === "historic") {
+
+        stars.classList.add("sticker-stars--historic");
+        stars.textContent = "🕰️".repeat(getHistoricalCardWatchCount(sticker.country));
+        stars.title = "Karta historyczna — oznaczenie okresu";
+
+    } else if (sticker.owner === "special") {
 
         stars.classList.add("sticker-stars--vip");
         stars.textContent = "💎💎💎💎💎";

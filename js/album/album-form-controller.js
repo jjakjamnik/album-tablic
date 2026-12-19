@@ -60,6 +60,9 @@ function initializeAlbumFormController() {
                 giftFromField.hidden =
                     !ownerSelect || ownerSelect.value !== "guest";
             }
+            if (typeof updateHistoricalFieldsVisibility === "function") {
+                updateHistoricalFieldsVisibility();
+            }
         }
 
         if (ownerSelect) {
@@ -192,6 +195,10 @@ function initializeAlbumFormController() {
                 "change",
                 function () {
 
+                    if (ownerSelect && ownerSelect.value === "historic" && typeof setHistoricalPeriodDefaults === "function") {
+                        setHistoricalPeriodDefaults(countrySelect.value, true);
+                    }
+
                     if (typeof createFrenchDepartmentSelect === "function") {
             createFrenchDepartmentSelect();
         }
@@ -274,13 +281,30 @@ function initializeAlbumFormController() {
 
 
                     const selectedOwner = ownerSelect ? ownerSelect.value : "green";
-                    const owner = country === "UZ" ? "special" : selectedOwner;
+                    const owner = country === "UZ" && selectedOwner !== "historic" ? "special" : selectedOwner;
+                    const isHistorical = owner === "historic";
+                    const historicalStart = document.getElementById("sticker-historical-start");
+                    const historicalEnd = document.getElementById("sticker-historical-end");
+                    const historicalPeriod = isHistorical
+                        ? formatHistoricalPeriod(historicalStart && historicalStart.value, historicalEnd && historicalEnd.value)
+                        : "";
 
                     const giftFrom =
                         owner === "guest" && giftFromInput
                             ? giftFromInput.value.trim()
                             : "";
 
+
+                    if (isHistorical && !getHistoricalCardCountry(country)) {
+                        alert("Wybierz kraj dostępny w katalogu kart historycznych.");
+                        return;
+                    }
+
+                    if (isHistorical && !historicalPeriod) {
+                        alert("Podaj prawidłowy zakres lat karty historycznej.");
+                        if (historicalStart) historicalStart.focus();
+                        return;
+                    }
 
                     /* -------------------------------------
                        FRANCJA
@@ -416,7 +440,7 @@ function initializeAlbumFormController() {
                        POCHODZENIE
                        ================================================= */
 
-                    const detectedCity =
+                    const detectedCity = isHistorical ? "" :
                         findCity(
                             country,
                             plate,
@@ -463,6 +487,7 @@ function initializeAlbumFormController() {
                        ================================================= */
 
                     if (
+                        !isHistorical &&
                         !detectedCity &&
                         fixedStars === null &&
                         fallbackStars === null
@@ -507,12 +532,13 @@ function initializeAlbumFormController() {
                        ODLEGŁOŚĆ
                        ================================================= */
 
-                    let distanceResult = null;
+                    let distanceResult = isHistorical ? { kilometers: null, stars: 0 } : null;
 
                     // Przy kosmetycznej edycji numeru zachowujemy dokładnie
                     // dotychczasową odległość i gwiazdki, bez ponownego
                     // geokodowania i ryzyka wyzerowania danych przez błąd sieci.
                     if (
+                        !isHistorical &&
                         sameDistanceInputs &&
                         typeof existingSticker.kilometers === "number" &&
                         Number.isFinite(existingSticker.kilometers)
@@ -737,8 +763,7 @@ function initializeAlbumFormController() {
                                     locationCountry,
 
                                 origin:
-                                    detectedCity ||
-                                    "",
+                                    isHistorical ? "" : detectedCity || "",
 
                                 department:
                                     country === "FR"
@@ -750,6 +775,8 @@ function initializeAlbumFormController() {
 
                                 gift_from:
                                     giftFrom || null,
+
+                                historical_period: isHistorical ? historicalPeriod : null,
 
                                 kilometers: distanceResult ? distanceResult.kilometers : null,
 
@@ -891,8 +918,7 @@ function initializeAlbumFormController() {
                                 locationCountry,
 
                             origin:
-                                detectedCity ||
-                                "",
+                                isHistorical ? "" : detectedCity || "",
 
                             department:
                                 country === "FR"
@@ -904,6 +930,8 @@ function initializeAlbumFormController() {
 
                             gift_from:
                                 giftFrom || null,
+
+                            historical_period: isHistorical ? historicalPeriod : null,
 
                                 date:
                                 new Date()

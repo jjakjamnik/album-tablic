@@ -94,6 +94,7 @@ function renderCurrentCountry() {
         IT: ["WŁOCHY", "🇮🇹"],
         GUEST: ["GUEST", "👥"],
         VIP: ["VIP", "⭐"],
+        HISTORIC: ["KARTY HISTORYCZNE", "🕰️"],
         STATS: ["STATYSTYKI", "📊"]
     };
 
@@ -163,7 +164,8 @@ function renderCurrentCountry() {
             // GUEST i VIP są dodawane osobno na końcu albumu.
             if (
                 sticker.owner === "guest" ||
-                sticker.owner === "special"
+                sticker.owner === "special" ||
+                sticker.owner === "historic"
             ) {
                 return;
             }
@@ -208,7 +210,7 @@ function renderCurrentCountry() {
             }
         });
 
-        /* KOLEKCJE SPECJALNE — GUEST, A NASTĘPNIE VIP */
+        /* KOLEKCJE SPECJALNE — GUEST, VIP I KARTY HISTORYCZNE */
 
         const specialCollections = [
             {
@@ -218,6 +220,10 @@ function renderCurrentCountry() {
             {
                 code: "VIP",
                 owner: "special"
+            },
+            {
+                code: "HISTORIC",
+                owner: "historic"
             }
         ];
 
@@ -332,7 +338,7 @@ function renderCurrentCountry() {
 
         const name = data[0];
         const emoji = data[1];
-        const displayCode = countryCode || "EU";
+        const displayCode = countryCode === "HISTORIC" ? "HIST" : countryCode || "EU";
 
         page.dataset.country =
             countryCode === "GUEST" || countryCode === "VIP"
@@ -361,6 +367,8 @@ function renderCurrentCountry() {
             pageColor = "#9870D8";
         } else if (countryCode === "VIP") {
             pageColor = "#D5AE38";
+        } else if (countryCode === "HISTORIC") {
+            pageColor = "#d9cdb5";
         } else if (countryCode === "STATS") {
             pageColor = "#4D746B";
         } else {
@@ -389,7 +397,9 @@ function renderCurrentCountry() {
         if (subtitle) {
             subtitle.textContent = countryCode === "STATS"
                 ? "PODSUMOWANIE TWOJEJ KOLEKCJI"
-                : "EUROPEAN REGISTRATION PLATES";
+                : countryCode === "HISTORIC"
+                    ? "HISTORYCZNE ZAKRESY OBOWIĄZYWANIA TABLIC"
+                    : "EUROPEAN REGISTRATION PLATES";
         }
 
         const physicalPageNumber =

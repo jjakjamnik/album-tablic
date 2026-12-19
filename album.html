@@ -92,6 +92,7 @@
                             <option value="5">★★★★★ 5 gwiazdek</option>
                             <option value="VIP">⭐ VIP</option>
                             <option value="GUEST">❤️ GUEST</option>
+                            <option value="HISTORIC">🕰️ Historyczne</option>
                         </select>
                     </label>
                     <button type="button" id="album-search-reset" class="album-search-reset">WYCZYŚĆ FILTRY</button>
@@ -169,7 +170,7 @@
 
                     <!-- KRAJ -->
 
-                    <div class="album-form-field">
+                    <div class="album-form-field" id="standard-country-field">
 
                         <label for="sticker-country-search">
                             KRAJ POCHODZENIA
@@ -268,6 +269,10 @@
                             <option value="special">
                                 ⭐ Kolekcja specjalna VIP
                             </option>
+
+                            <option value="historic" disabled>
+                                🕰️ Karta historyczna
+                            </option>
                         </select>
 
                     </div>
@@ -287,6 +292,14 @@
                             maxlength="80"
                             placeholder="np. Dawid i Dominika"
                         >
+                    </div>
+
+                    <div id="historical-period-fields" class="album-form-field" hidden>
+                        <label for="sticker-historical-start">OKRES HISTORYCZNY — OD</label>
+                        <input type="number" id="sticker-historical-start" min="1800" max="2100" step="1" inputmode="numeric" placeholder="np. 1976">
+                        <label for="sticker-historical-end">OKRES HISTORYCZNY — DO</label>
+                        <input type="number" id="sticker-historical-end" min="1800" max="2100" step="1" inputmode="numeric" placeholder="np. 2000">
+                        <small class="album-form-help-note">Daty domyślne są pobierane z katalogu kart historycznych. Możesz je zmienić.</small>
                     </div>
 
 
@@ -579,6 +592,11 @@
                         KOLEKCJE SPECJALNE
                     </div>
 
+                    <a href="#country-HISTORIC" class="album-toc-link" data-country-jump="HISTORIC">
+                        <span>🕰️ Karty historyczne</span>
+                        <span class="album-toc-code">HIST</span>
+                    </a>
+
                     <a href="#country-GUEST" class="album-toc-link" data-country-jump="GUEST">
                         <span>👥 Karty gościnne</span>
                         <span class="album-toc-code">GUEST</span>
@@ -818,6 +836,7 @@
 <script src="./js/shared/global-countries.js"></script>
 <script src="./js/account/account-settings.js"></script>
 <script src="./js/album/album-form.js"></script>
+<script src="./js/album/album-historical-cards.js"></script>
 <script src="./js/album/album-form-controller.js"></script>
 <script src="./js/album/album-private-photos.js"></script>
 <script src="./js/plate-system/registry.js"></script>

@@ -24,26 +24,27 @@ function renderStatsDashboard(container, stickers) {
         HU: "Węgry", GB: "Wielka Brytania", IT: "Włochy"
     };
 
-    const standard = stickers.filter(item =>
-        item.owner !== "guest" && item.owner !== "special" && item.owner !== "other"
+    const visibleStickers = stickers.filter(item => item.owner !== "other");
+    const standard = visibleStickers.filter(item =>
+        item.owner !== "guest" && item.owner !== "special" && item.owner !== "historic"
     );
-    const total = stickers.length;
+    const total = visibleStickers.length;
     const countries = new Set(standard.map(item => item.country).filter(Boolean));
     const counts = new Map();
     standard.forEach(item => {
         if (item.country) counts.set(item.country, (counts.get(item.country) || 0) + 1);
     });
     const leader = Array.from(counts.entries()).sort((a, b) => b[1] - a[1])[0];
-    const outsidePoland = stickers.filter(item =>
+    const outsidePoland = visibleStickers.filter(item =>
         item.location_country && item.location_country !== "PL"
     ).length;
-    const farthest = stickers.reduce((best, item) => {
+    const farthest = visibleStickers.reduce((best, item) => {
         const km = Number(item.kilometers);
         return Number.isFinite(km) && km > (best ? best.km : 0)
             ? { km, plate: (item.country || "") + " " + (item.plate || "") }
             : best;
     }, null);
-    const vip = stickers.filter(item => item.owner === "special").length;
+    const vip = visibleStickers.filter(item => item.owner === "special").length;
 
     const stats = [
         { label: "WSZYSTKIE TABLICE", value: total, note: "egzemplarzy w albumie", icon: "▣" },

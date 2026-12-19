@@ -66,8 +66,6 @@ function editSticker(
 
     const giftFromInput =
         document.getElementById("sticker-gift-from");
-    const otherPeriodField = document.getElementById("other-period-field");
-    const otherPeriodInput = document.getElementById("sticker-historical-period");
 
 
     if (countrySelect) {
@@ -130,6 +128,7 @@ function editSticker(
 
         ownerSelect.value =
             sticker.owner;
+        ownerSelect.dispatchEvent(new Event("change"));
 
     }
 
@@ -140,8 +139,11 @@ function editSticker(
     if (giftFromField) {
         giftFromField.hidden = sticker.owner !== "guest";
     }
-    if (otherPeriodInput) otherPeriodInput.value = sticker.historical_period || "";
-    if (otherPeriodField) otherPeriodField.hidden = sticker.owner !== "other";
+    if (sticker.owner === "historic") {
+        if (!setHistoricalPeriodFromString(sticker.historical_period)) {
+            setHistoricalPeriodDefaults(sticker.country, true);
+        }
+    }
 
 
     // Formularz edycji znajduje się na pierwszej rozkładówce.
@@ -247,6 +249,12 @@ function resetEditMode() {
 
     if (giftFromInput) giftFromInput.value = "";
     if (giftFromField) giftFromField.hidden = true;
+
+    const historicalStart = document.getElementById("sticker-historical-start");
+    const historicalEnd = document.getElementById("sticker-historical-end");
+    if (historicalStart) historicalStart.value = "";
+    if (historicalEnd) historicalEnd.value = "";
+    if (typeof updateHistoricalFieldsVisibility === "function") updateHistoricalFieldsVisibility();
 
 }
 
