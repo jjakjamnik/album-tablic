@@ -60,3 +60,20 @@ test("country-only spacing features are opt-in and do not require country branch
   assert.match(renderer, /layout\.separatorExtraSpaces/);
   assert.doesNotMatch(renderer, /countryCode\s*===\s*["'](?:BE|TR|RO|UZ)["']/);
 });
+
+test("BE, TR and RO drafts stay isolated in workshop and are not loaded by the album", () => {
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "js/plate-system/registry.js"), "utf8"), context);
+  const albumHtml = fs.readFileSync(path.join(root, "album.html"), "utf8");
+
+  for (const code of ["be", "tr", "ro"]) {
+    const file = path.join(root, "js/plate-system/workshop", code, "plate.js");
+    const source = fs.readFileSync(file, "utf8");
+    const registrations = [...source.matchAll(/PlateSystem\\.register\\(["']([A-Z]{2})["']/g)];
+    assert.equal(registrations.length, 1, code + " draft must have one registration");
+    assert.equal(registrations[0][1].toLowerCase(), code);
+    vm.runInNewContext(source, context, { filename: file });
+    assert.equal(context.window.PlateSystem.get(code.toUpperCase()).status, "draft");
+    assert.ok(!albumHtml.includes("plate-system/workshop/" + code + "/plate.js"));
+  }
+});
