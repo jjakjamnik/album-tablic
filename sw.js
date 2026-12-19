@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.65-other-default-template";
+const CACHE_NAME = "album-tablic-v16.66-sweden-plate-centering";
 
 const APP_SHELL_FILES = [
     "./",
@@ -30,7 +30,7 @@ const APP_SHELL_FILES = [
     "./assets/plates/eu-stars.svg",
     "./assets/plates/pl-mark.svg",
     "./css/pages/album.css",
-    "./css/components/other-cards.css?v=1.4",
+    "./css/components/other-cards.css?v=1.5",
     "./css/components/account-settings.css",
     "./css/base/theme-global.css",
     "./css/base/theme-system.css?v=1.1",
