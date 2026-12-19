@@ -69,7 +69,7 @@ test("BE, TR and RO drafts stay isolated in workshop and are not loaded by the a
   for (const code of ["be", "tr", "ro"]) {
     const file = path.join(root, "js/plate-system/workshop", code, "plate.js");
     const source = fs.readFileSync(file, "utf8");
-    const registrations = [...source.matchAll(/PlateSystem\\.register\\(["']([A-Z]{2})["']/g)];
+    const registrations = [...source.matchAll(/PlateSystem\.register\(["']([A-Z]{2})["']/g)];
     assert.equal(registrations.length, 1, code + " draft must have one registration");
     assert.equal(registrations[0][1].toLowerCase(), code);
     vm.runInNewContext(source, context, { filename: file });
