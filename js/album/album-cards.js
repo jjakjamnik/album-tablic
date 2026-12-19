@@ -86,7 +86,7 @@ function createStickerCard(sticker, cardNumber) {
 
     /* KOLEKCJA INNE — celowo bez wspólnego renderera tablic.
        Każdy historyczny egzemplarz dostanie później własny wzór. */
-    const plate = document.createElement("div");
+    let plate = document.createElement("div");
     if (sticker.owner === "other") {
         plate.className = "other-object-preview";
         plate.setAttribute("aria-label", "Indywidualny wygląd egzemplarza do uzupełnienia");
