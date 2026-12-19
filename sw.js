@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.71-remove-other-department";
+const CACHE_NAME = "album-tablic-v16.72-historical-card-type";
 
 const APP_SHELL_FILES = [
     "./",
@@ -47,6 +47,7 @@ const APP_SHELL_FILES = [
     "./js/album/album-collection.js",
     "./js/album/script.js",
     "./js/album/album-form.js",
+    "./js/album/album-historical-cards.js",
     "./js/album/album-form-controller.js",
     "./js/album/album-private-photos.js",
     "./js/plate-system/registry.js",
