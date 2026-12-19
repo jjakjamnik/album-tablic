@@ -176,10 +176,6 @@ function initializeAlbumFormController() {
                         frenchDepartment
                     );
 
-                    if (ownerSelect && ownerSelect.value === "historic" && typeof setHistoricalPeriodDefaults === "function") {
-                        setHistoricalPeriodDefaults(countrySelect.value, true);
-                    }
-
                 }
             );
 
