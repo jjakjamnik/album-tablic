@@ -30,7 +30,13 @@ function createStickerCard(sticker, cardNumber) {
         stickerClass = "sticker-purple";
     }
 
-    article.className = "sticker " + stickerClass;
+    if (sticker.owner === "other") {
+        // INNE korzysta z tego samego szablonu karty co GUEST.
+        stickerClass = "sticker-purple";
+    }
+
+    article.className = "sticker " + stickerClass +
+        (sticker.owner === "other" ? " sticker-other" : "");
 
     /* GÓRNY NAGŁÓWEK */
 
@@ -79,10 +85,7 @@ function createStickerCard(sticker, cardNumber) {
         edition.style.padding = "0 4px";
         edition.style.overflowWrap = "anywhere";
     } else if (sticker.owner === "other") {
-        const countryNames = { PL: "POLSKA", SE: "SZWECJA" };
-        edition.textContent = (countryNames[String(sticker.country || "").toUpperCase()] || sticker.country || "INNE") +
-            " · " + (sticker.historical_period || "OKRES NIEZNANY");
-        edition.classList.add("other-card-country-period");
+        edition.textContent = "KOLEKCJA HISTORYCZNA";
     } else {
         edition.textContent = "COLLECTOR EDITION";
     }
@@ -102,20 +105,31 @@ function createStickerCard(sticker, cardNumber) {
 
     const originLabel = document.createElement("div");
     originLabel.className = "sticker-section-label";
-    originLabel.textContent = "MIEJSCE POCHODZENIA";
+    originLabel.textContent = sticker.owner === "other"
+        ? "KRAJ I OKRES"
+        : "MIEJSCE POCHODZENIA";
 
     const origin = document.createElement("div");
     origin.className = "plate-origin";
 
-    let originText = sticker.origin;
+    let originText;
 
-    if (!originText) {
-        originText =
-            findCity(
-                sticker.country,
-                sticker.plate,
-                sticker.department || ""
-            ) || "";
+    if (sticker.owner === "other") {
+        const countryNames = { PL: "POLSKA", SE: "SZWECJA" };
+        const countryName = countryNames[String(sticker.country || "").toUpperCase()] ||
+            String(sticker.country || "INNE").toUpperCase();
+        originText = countryName + " · " + (sticker.historical_period || "OKRES NIEZNANY");
+    } else {
+        originText = sticker.origin;
+
+        if (!originText) {
+            originText =
+                findCity(
+                    sticker.country,
+                    sticker.plate,
+                    sticker.department || ""
+                ) || "";
+        }
     }
 
     origin.textContent = originText;
@@ -201,9 +215,8 @@ function createStickerCard(sticker, cardNumber) {
         stars.title = "Karta GUEST";
 
     } else if (sticker.owner === "other") {
-        stars.classList.add("sticker-stars--other");
-        stars.textContent = "—";
-        stars.title = "Kolekcja historyczna — bez punktacji dystansowej";
+        stars.textContent = "🕰️";
+        stars.title = "Kolekcja historyczna";
 
     } else {
 
