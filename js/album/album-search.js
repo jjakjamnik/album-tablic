@@ -88,7 +88,7 @@ function initializeAlbumSearch() {
   const matches=all.filter(sticker=>{
     if(sticker.owner==="other")return false;
    const originName=getGlobalCountryName(sticker.country);
-   const derivedOrigin=sticker.origin||findCity(sticker.country,sticker.plate,sticker.department||"")||"";
+   const derivedOrigin=sticker.owner==="historic"?(sticker.historical_period||""):sticker.origin||findCity(sticker.country,sticker.plate,sticker.department||"")||"";
    const originSearchable=[sticker.plate,derivedOrigin,sticker.department,sticker.country,originName].map(normalize).join(" ");
    const compactPlate=normalize(sticker.plate).replace(/[\s-]/g,"");
    const compactQuery=query.replace(/[\s-]/g,"");
