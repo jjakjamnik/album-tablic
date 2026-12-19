@@ -20,7 +20,7 @@
             plate.setAttribute("aria-label", "Szwedzka tablica JPT 289 z lat 1994–2001");
             const letters = document.createElement("span");
             letters.className = "other-plate-main";
-            letters.textContent = sticker.plate || "JPT";
+            letters.textContent = "JPT";
             const emblem = document.createElement("span");
             emblem.className = "other-plate-emblem";
             emblem.textContent = "✦";
