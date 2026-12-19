@@ -990,3 +990,83 @@ inset: 2px;
         letter-spacing: 0;
     }
 }
+
+
+/* =========================================================
+   KARTA HISTORYCZNA — MLECZNA EDYCJA
+   ========================================================= */
+
+.sticker-historic {
+    --card-light: #fbf7eb;
+    --card-mid: #eee5d2;
+    --card-dark: #d8c8a9;
+    --card-metal: #b7a17b;
+    --card-text: #493d2d;
+    color: #493d2d;
+    background: linear-gradient(145deg, #fbf7eb 0%, #eee5d2 52%, #d8c8a9 100%);
+    border-color: #fffaf0;
+    box-shadow: 0 8px 18px rgba(30,25,17,.2), inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.sticker-historic::before {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,.72), transparent 52%),
+        repeating-linear-gradient(135deg, transparent 0 7px, rgba(110,88,55,.025) 8px, transparent 9px);
+    opacity: 1;
+}
+
+.sticker-historic::after {
+    border-color: rgba(145,119,79,.58);
+    outline-color: rgba(145,119,79,.2);
+}
+
+.sticker-historic .sticker-header {
+    color: #493d2d;
+    border-bottom-color: #cdbb98;
+}
+
+.sticker-historic .sticker-collection-name,
+.sticker-historic .sticker-country-code {
+    color: #493d2d;
+    border-color: #cdbb98;
+    background: rgba(255,255,255,.38);
+}
+
+.sticker-historic .sticker-edition,
+.sticker-historic .sticker-section-label,
+.sticker-historic .sticker-meta-label {
+    color: #806b4e;
+}
+
+.sticker-historic .sticker-origin-section {
+    border-bottom-color: rgba(128,107,78,.32);
+}
+
+.sticker-historic .plate-origin,
+.sticker-historic .sticker-meta-value {
+    color: #493d2d;
+    text-shadow: none;
+}
+
+.sticker-historic .sticker-location {
+    background: rgba(255,255,255,.38);
+    border-color: rgba(128,107,78,.32);
+}
+
+.sticker-historic .sticker-meta {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sticker-historic .sticker-stars--historic {
+    color: #806b4e;
+    text-shadow: none;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.sticker-historic .sticker-edit,
+.sticker-historic .sticker-delete {
+    color: #493d2d;
+    border-color: rgba(128,107,78,.42);
+    background: rgba(255,255,255,.42);
+}
