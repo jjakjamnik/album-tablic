@@ -29,7 +29,7 @@
                 const emblem = document.createElement("span");
                 emblem.className = "other-plate-emblem";
                 emblem.setAttribute("aria-hidden", "true");
-                emblem.textContent = "✦";
+                emblem.textContent = "◉";
 
                 const digits = document.createElement("span");
                 digits.className = "plate-number other-registration-number";
