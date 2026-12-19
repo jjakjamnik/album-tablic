@@ -28,6 +28,8 @@ function createStickerCard(sticker, cardNumber) {
         stickerClass = "sticker-gold";
     } else if (sticker.owner === "guest") {
         stickerClass = "sticker-purple";
+    } else if (sticker.owner === "other") {
+        stickerClass = "sticker-other";
     }
 
     article.className = "sticker " + stickerClass;
@@ -82,11 +84,13 @@ function createStickerCard(sticker, cardNumber) {
         edition.textContent = "COLLECTOR EDITION";
     }
 
-    /* TABLICA REJESTRACYJNA — wspólny renderer */
-    const plate = createRegistrationPlate(sticker, {
-        signMode: "international",
-        longNumberMode: "spacing"
-    });
+    /* KOLEKCJA INNE ma własny renderer i nie dotyka szablonów krajowych. */
+    const plate = sticker.owner === "other"
+        ? window.createOtherCollectionPlate(sticker)
+        : createRegistrationPlate(sticker, {
+            signMode: "international",
+            longNumberMode: "spacing"
+        });
 
     /* MIEJSCE POCHODZENIA */
 
@@ -113,8 +117,10 @@ function createStickerCard(sticker, cardNumber) {
 
     origin.textContent = originText;
 
-    originSection.appendChild(originLabel);
-    originSection.appendChild(origin);
+    if (sticker.owner !== "other") {
+        originSection.appendChild(originLabel);
+        originSection.appendChild(origin);
+    }
 
     /* INFORMACJE O ZNALEZIENIU */
 
@@ -171,8 +177,16 @@ function createStickerCard(sticker, cardNumber) {
     distance.appendChild(distanceLabel);
     distance.appendChild(distanceValue);
 
+    if (sticker.owner === "other") {
+        const period = document.createElement("div");
+        period.className = "other-card-period";
+        period.textContent = sticker.historical_period || "OKRES NIEZNANY";
+        meta.appendChild(period);
+    }
     meta.appendChild(found);
-    meta.appendChild(distance);
+    if (sticker.owner !== "other") {
+        meta.appendChild(distance);
+    }
 
     /* RZADKOŚĆ KARTY */
 
@@ -190,6 +204,11 @@ function createStickerCard(sticker, cardNumber) {
         stars.classList.add("sticker-stars--guest");
         stars.textContent = "❤️❤️❤️❤️❤️";
         stars.title = "Karta GUEST";
+
+    } else if (sticker.owner === "other") {
+        stars.classList.add("sticker-stars--other");
+        stars.textContent = "—";
+        stars.title = "Kolekcja historyczna — bez punktacji dystansowej";
 
     } else {
 

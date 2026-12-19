@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="./css/plates/plates-redesign-v2.css">
     <link rel="stylesheet" href="./css/plates/plate-system.css">
     <link rel="stylesheet" href="./css/pages/album.css">
+    <link rel="stylesheet" href="./css/components/other-cards.css?v=1.0">
     <link rel="stylesheet" href="./css/components/account-settings.css">
         <link rel="stylesheet" href="./css/base/theme-global.css?v=8.7">
     <link rel="stylesheet" href="./css/base/theme-system.css?v=1.1">
@@ -261,6 +262,10 @@
                                 🟢 Moja kolekcja
                             </option>
 
+                            <option value="other">
+                                🕰️ Kolekcja historyczna / inne
+                            </option>
+
                             <option value="guest">
                                 👥 Karta gościnna
                             </option>
@@ -270,6 +275,11 @@
                             </option>
                         </select>
 
+                    </div>
+
+                    <div id="other-period-field" class="album-form-field" hidden>
+                        <label for="sticker-historical-period">OKRES / DATA TABLICY</label>
+                        <input type="text" id="sticker-historical-period" name="historical_period" maxlength="40" placeholder="np. 1900–1915">
                     </div>
 
                     <div
@@ -579,6 +589,11 @@
                         KOLEKCJE SPECJALNE
                     </div>
 
+                    <a href="#country-OTHER" class="album-toc-link" data-country-jump="OTHER">
+                        <span>🕰️ Kolekcja Inne</span>
+                        <span class="album-toc-code">INNE</span>
+                    </a>
+
                     <a href="#country-GUEST" class="album-toc-link" data-country-jump="GUEST">
                         <span>👥 Karty gościnne</span>
                         <span class="album-toc-code">GUEST</span>
@@ -874,6 +889,7 @@
 <script src="./js/plate-system/countries/it/plate.js"></script>
 <script src="./js/plate-system/countries/uz/plate.js"></script>
 <script src="./js/plate-system/renderer.js"></script>
+<script src="./js/album/album-other.js"></script>
 <script src="./js/album/album-cards.js"></script>
 <script src="./js/album/album-stats.js"></script>
 <script src="./js/album/album-navigation.js"></script>

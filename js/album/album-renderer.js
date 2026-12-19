@@ -94,6 +94,7 @@ function renderCurrentCountry() {
         IT: ["WŁOCHY", "🇮🇹"],
         GUEST: ["GUEST", "👥"],
         VIP: ["VIP", "⭐"],
+        OTHER: ["INNE", "🕰️"],
         STATS: ["STATYSTYKI", "📊"]
     };
 
@@ -163,7 +164,8 @@ function renderCurrentCountry() {
             // GUEST i VIP są dodawane osobno na końcu albumu.
             if (
                 sticker.owner === "guest" ||
-                sticker.owner === "special"
+                sticker.owner === "special" ||
+                sticker.owner === "other"
             ) {
                 return;
             }
@@ -208,9 +210,13 @@ function renderCurrentCountry() {
             }
         });
 
-        /* KOLEKCJE SPECJALNE — GUEST, A NASTĘPNIE VIP */
+        /* KOLEKCJE SPECJALNE — INNE, GUEST, A NASTĘPNIE VIP */
 
         const specialCollections = [
+            {
+                code: "OTHER",
+                owner: "other"
+            },
             {
                 code: "GUEST",
                 owner: "guest"
