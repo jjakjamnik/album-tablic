@@ -24,25 +24,34 @@
     font-weight: 800;
 }
 .sticker .other-registration-plate--sweden {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     background: linear-gradient(180deg,#fffef7 0%,#f4f1e4 100%);
     border: 2px solid #c9c6b8;
     color: #202a31;
 }
 .sticker .other-registration-plate--sweden .other-registration-number {
+    flex: 0 1 auto;
     color: #202a31;
     font-weight: 750;
 }
 .sticker .other-registration-plate--sweden .other-plate-emblem {
     display: flex;
-    flex: 0 0 22px;
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    box-sizing: border-box;
     align-items: center;
     justify-content: center;
-    margin: 1px 4px;
+    margin: 0;
     border: 1px solid #a7d6d0;
     border-radius: 2px;
     color: #d7f0e9;
     background: linear-gradient(180deg,#a4e0d4 0%,#78c9c4 100%);
-    font-size: 13px;
+    font-size: 9px;
+    line-height: 1;
     text-shadow: 0 1px 1px rgba(0,0,0,.2);
 }
 .sticker .other-registration-plate--poland {
