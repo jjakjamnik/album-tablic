@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.70-polish-plate-fix";
+const CACHE_NAME = "album-tablic-v16.71-remove-other-department";
 
 const APP_SHELL_FILES = [
     "./",
@@ -30,7 +30,6 @@ const APP_SHELL_FILES = [
     "./assets/plates/eu-stars.svg",
     "./assets/plates/pl-mark.svg",
     "./css/pages/album.css",
-    "./css/components/other-cards.css?v=1.9",
     "./css/components/account-settings.css",
     "./css/base/theme-global.css",
     "./css/base/theme-system.css?v=1.1",
@@ -119,7 +118,6 @@ const APP_SHELL_FILES = [
     "./js/album/album-stats.js",
     "./js/album/album-navigation.js",
     "./js/album/album-renderer.js",
-    "./js/album/album-other.js",
     "./js/core/auth.js",
     "./js/account/account-settings.js",
     "./js/core/theme.js",
