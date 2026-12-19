@@ -193,9 +193,7 @@ function createStickerCard(sticker, cardNumber) {
     distance.appendChild(distanceValue);
 
     meta.appendChild(found);
-    if (sticker.owner !== "other") {
-        meta.appendChild(distance);
-    }
+    meta.appendChild(distance);
 
     /* RZADKOŚĆ KARTY */
 
