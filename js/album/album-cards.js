@@ -90,19 +90,47 @@ function createStickerCard(sticker, cardNumber) {
        Każdy historyczny egzemplarz dostanie później własny wzór. */
     let plate = document.createElement("div");
     if (sticker.owner === "other") {
-        plate.className = "other-object-preview";
-        plate.setAttribute("aria-label", "Indywidualny wygląd egzemplarza do uzupełnienia");
-        const mark = document.createElement("span");
-        mark.className = "other-object-mark";
-        mark.textContent = "EGZEMPLARZ HISTORYCZNY";
-        const details = document.createElement("strong");
-        details.className = "other-object-period";
+        const country = String(sticker.country || "").toUpperCase();
+        const period = String(sticker.historical_period || "").replace(/\\s/g, "");
         const countryName = typeof getGlobalCountryLabel === "function"
-            ? getGlobalCountryLabel(sticker.country)
-            : sticker.country;
-        details.textContent = [countryName, sticker.historical_period].filter(Boolean).join(" · ");
-        plate.appendChild(mark);
-        plate.appendChild(details);
+            ? getGlobalCountryLabel(country)
+            : country;
+
+        // Dwa pierwsze, indywidualnie odwzorowane egzemplarze historyczne.
+        if (country === "SE" && period === "1994–2001") {
+            plate.className = "other-plate-preview other-plate--sweden-1994";
+            plate.setAttribute("aria-label", "Szwedzka tablica JPT 289 z lat 1994–2001");
+            const left = document.createElement("span");
+            left.className = "other-plate-main";
+            left.textContent = "JPT";
+            const emblem = document.createElement("span");
+            emblem.className = "other-plate-emblem";
+            emblem.textContent = "✦";
+            const right = document.createElement("span");
+            right.className = "other-plate-main";
+            right.textContent = "289";
+            plate.append(left, emblem, right);
+        } else if (country === "PL" && period === "1976–2000") {
+            plate.className = "other-plate-preview other-plate--poland-1976";
+            plate.setAttribute("aria-label", "Polska czarna tablica SMA 5666 z lat 1976–2000");
+            const letters = document.createElement("span");
+            letters.className = "other-plate-main";
+            letters.textContent = "SMA";
+            const numbers = document.createElement("span");
+            numbers.className = "other-plate-main";
+            numbers.textContent = "5666";
+            plate.append(letters, numbers);
+        } else {
+            plate.className = "other-object-preview";
+            plate.setAttribute("aria-label", "Indywidualny wygląd egzemplarza do uzupełnienia");
+            const mark = document.createElement("span");
+            mark.className = "other-object-mark";
+            mark.textContent = "EGZEMPLARZ HISTORYCZNY";
+            const details = document.createElement("strong");
+            details.className = "other-object-period";
+            details.textContent = [countryName, sticker.historical_period].filter(Boolean).join(" · ");
+            plate.append(mark, details);
+        }
     } else {
         const renderedPlate = createRegistrationPlate(sticker, {
             signMode: "international",
