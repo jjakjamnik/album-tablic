@@ -31,7 +31,7 @@ function getHistoricalCardCountry(countryCode) {
 function formatHistoricalPeriod(startYear, endYear) {
     const start = Number(startYear);
     const end = Number(endYear);
-    if (!Number.isInteger(start) || !Number.isInteger(end) || start > end) return "";
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1800 || end > 2100 || start > end) return "";
     return start + "–" + end;
 }
 
