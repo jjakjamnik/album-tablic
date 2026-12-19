@@ -25,7 +25,7 @@ function renderStatsDashboard(container, stickers) {
     };
 
     const standard = stickers.filter(item =>
-        item.owner !== "guest" && item.owner !== "special" && item.owner !== "other"
+        item.owner !== "guest" && item.owner !== "special" && item.owner !== "other" && item.owner !== "historic"
     );
     const total = stickers.length;
     const countries = new Set(standard.map(item => item.country).filter(Boolean));
