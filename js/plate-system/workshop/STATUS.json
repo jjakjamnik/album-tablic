@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-19",
+  "frozen": ["AT", "KZ", "MD", "NO", "PL", "UA", "UZ"],
+  "workshop": ["BE", "RO", "TR"],
+  "rule": "Do not edit frozen files without explicit user instruction. Workshop changes stay off main until verified and approved."
+}
