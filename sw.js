@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.62-standard-other-cards";
+const CACHE_NAME = "album-tablic-v16.63-individual-other-plates";
 
 const APP_SHELL_FILES = [
     "./",
