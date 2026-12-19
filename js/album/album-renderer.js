@@ -338,7 +338,7 @@ function renderCurrentCountry() {
 
         const name = data[0];
         const emoji = data[1];
-        const displayCode = countryCode || "EU";
+        const displayCode = countryCode === "HISTORIC" ? "HIST" : countryCode || "EU";
 
         page.dataset.country =
             countryCode === "GUEST" || countryCode === "VIP"
