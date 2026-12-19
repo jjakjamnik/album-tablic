@@ -58,7 +58,6 @@ function setHistoricalPeriodFromString(period) {
 function updateHistoricalFieldsVisibility() {
     const ownerSelect = document.getElementById("sticker-owner");
     const fields = document.getElementById("historical-period-fields");
-    const standardCountryField = document.getElementById("standard-country-field");
     const isHistorical = Boolean(ownerSelect && ownerSelect.value === "historic");
 
     if (fields) fields.hidden = !isHistorical;
@@ -71,5 +70,6 @@ function updateHistoricalFieldsVisibility() {
 
 function getHistoricalCardWatchCount(countryCode) {
     const country = getHistoricalCardCountry(countryCode);
-    return country ? Number(country.watch_count) || 1 : 1;
+    if (country) return Number(country.watch_count) || 1;
+    return String(countryCode || "").toUpperCase() === "SE" ? 2 : 1;
 }
