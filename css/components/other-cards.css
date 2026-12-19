@@ -65,3 +65,13 @@
     font-weight: 800 !important;
     letter-spacing: .8px !important;
 }
+
+/* INNE nie ma naliczanej odległości, więc pole znalezienia zajmuje
+   całą szerokość dokładnie w tym samym module co na zwykłej karcie. */
+.sticker-other .sticker-meta {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sticker-other .sticker-location {
+    width: 100%;
+}
