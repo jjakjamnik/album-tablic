@@ -343,6 +343,12 @@ function initializeAlbumFormController() {
 
                     }
 
+                    if (owner === "other" && !historicalPeriod) {
+                        alert("Podaj okres lub datę historycznej tablicy.");
+                        if (otherPeriodInput) otherPeriodInput.focus();
+                        return;
+                    }
+
 
                     /* -------------------------------------
                        WALIDACJA MIEJSCA
@@ -362,7 +368,7 @@ function initializeAlbumFormController() {
 
                     }
 
-                    if (!locationCountry) {
+                    if (!locationCountry && owner !== "other") {
                         alert("Wybierz kraj, w którym znalazłeś tablicę.");
                         if (locationCountrySelect) locationCountrySelect.focus();
                         return;
