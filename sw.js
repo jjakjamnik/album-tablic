@@ -30,7 +30,7 @@ const APP_SHELL_FILES = [
     "./assets/plates/eu-stars.svg",
     "./assets/plates/pl-mark.svg",
     "./css/pages/album.css",
-    "./css/components/other-cards.css?v=1.2",
+    "./css/components/other-cards.css?v=1.3",
     "./css/components/account-settings.css",
     "./css/base/theme-global.css",
     "./css/base/theme-system.css?v=1.1",
