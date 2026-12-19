@@ -1,0 +1,81 @@
+/* =========================================================
+   ALBUM TABLIC — KOLEKCJA INNE
+   Osobny, mleczny wygląd kart. Nie styluje nominalnych tablic.
+   ========================================================= */
+
+.sticker.sticker-other {
+    background: linear-gradient(145deg, #fff 0%, #f7f8f8 58%, #eceff0 100%) !important;
+    border: 1px solid #d5dadd !important;
+    color: #343a3e !important;
+    box-shadow: 0 3px 10px rgba(32, 39, 43, .11), inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+
+.sticker.sticker-other .sticker-header {
+    color: #737d83 !important;
+    border-bottom-color: rgba(130, 140, 146, .24) !important;
+}
+
+.sticker.sticker-other .sticker-edition {
+    color: #879197 !important;
+    letter-spacing: 1.15px !important;
+}
+
+.other-object-preview {
+    min-height: 48px;
+    margin: 7px 0 9px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-sizing: border-box;
+    border: 1px solid #dfe3e5;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fbfcfc 0%, #f0f2f3 100%);
+    box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(50,60,65,.07);
+    text-align: center;
+}
+
+.other-object-mark {
+    color: #929ba0;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1.35px;
+}
+
+.other-object-period {
+    color: #3e474c;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .15px;
+    line-height: 1.25;
+}
+
+.sticker.sticker-other .sticker-origin-section {
+    display: none !important;
+}
+
+.sticker.sticker-other .sticker-meta {
+    grid-template-columns: 1fr !important;
+    border-top-color: rgba(130, 140, 146, .22) !important;
+}
+
+.sticker.sticker-other .sticker-meta-label {
+    color: #8a9499 !important;
+}
+
+.sticker.sticker-other .sticker-meta-value {
+    color: #4a555b !important;
+}
+
+.sticker.sticker-other .sticker-stars--other {
+    color: #8b969c;
+    font-size: 15px;
+    line-height: 1;
+    filter: grayscale(.25);
+}
+
+.sticker.sticker-other .sticker-bottom-row {
+    border-top-color: rgba(130, 140, 146, .2) !important;
+}
