@@ -60,7 +60,8 @@ test("renderer supports configured transforms and legacy CSS has no GB/CH/TR num
   const legacyCss = ["plates/plates.css", "plates/plates-redesign-v2.css", "plates/plate-system.css"]
     .map(file => fs.readFileSync(path.join(root, "css", file), "utf8"))
     .join("\n");
-  assert.match(renderer, /if \(numberStyle\.transform\) setImportant\(number, "transform", numberStyle\.transform\);/);\n  assert.match(renderer, /if \(numberStyle\.wordSpacing !== undefined\)/);\n  assert.match(renderer, /layout\.separatorExtraSpaces/);
+  assert.match(renderer, /if \(numberStyle\.transform\) setImportant\(number, "transform", numberStyle\.transform\);/);
+  assert.match(renderer, /if \(numberStyle\.wordSpacing !== undefined\)/);\n  assert.match(renderer, /layout\.separatorExtraSpaces/);
   for (const code of ["gb", "ch", "tr"]) {
     assert.ok(["approved", "updated", "draft"].includes(context.window.PlateSystem.get(code).status));
     assert.doesNotMatch(legacyCss, new RegExp("\\.plate\\.plate-" + code + " \\.plate-number"));
