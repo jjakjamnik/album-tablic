@@ -1,6 +1,6 @@
-/* TURCJA — konfiguracja robocza odseparowana od pozostałych krajów. */
+/* TURCJA — panel UE wzorowany na Szwecji, indywidualna typografia numeru. */
 window.PlateSystem.register("TR", {
-    status: "draft",
+    status: "updated",
     panel: {
         mark: "eu",
         side: "left",
@@ -17,17 +17,17 @@ window.PlateSystem.register("TR", {
     layout: {
         kind: "region-prefix",
         prefixDigits: 2,
-        separatorExtraSpaces: 0
+        separatorExtraSpaces: 1
     },
     number: {
-        fontFamily: '"DIN1451", "FE-Schrift", Arial, sans-serif',
+        fontFamily: '"FE-Schrift", "DIN1451", Arial, sans-serif',
         fontSize: 20,
         mobileFontSize: 18,
         minFontSize: 8,
-        regionPrefixFontSize: 20,
-        fontWeight: 500,
-        letterSpacing: "0.1px",
-        wordSpacing: "0.25em",
+        fontWeight: 400,
+        letterSpacing: "-0.45px",
+        wordSpacing: "0.35em",
+        transform: "scaleX(0.88)",
         color: "#101010",
         paddingLeft: 4,
         paddingRight: 3
