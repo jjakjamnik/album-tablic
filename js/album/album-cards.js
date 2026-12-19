@@ -177,8 +177,16 @@ function createStickerCard(sticker, cardNumber) {
     distance.appendChild(distanceLabel);
     distance.appendChild(distanceValue);
 
+    if (sticker.owner === "other") {
+        const period = document.createElement("div");
+        period.className = "other-card-period";
+        period.textContent = sticker.historical_period || "OKRES NIEZNANY";
+        meta.appendChild(period);
+    }
     meta.appendChild(found);
-    meta.appendChild(distance);
+    if (sticker.owner !== "other") {
+        meta.appendChild(distance);
+    }
 
     /* RZADKOŚĆ KARTY */
 
@@ -196,6 +204,11 @@ function createStickerCard(sticker, cardNumber) {
         stars.classList.add("sticker-stars--guest");
         stars.textContent = "❤️❤️❤️❤️❤️";
         stars.title = "Karta GUEST";
+
+    } else if (sticker.owner === "other") {
+        stars.classList.add("sticker-stars--other");
+        stars.textContent = "—";
+        stars.title = "Kolekcja historyczna — bez punktacji dystansowej";
 
     } else {
 
