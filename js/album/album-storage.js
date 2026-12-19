@@ -236,6 +236,7 @@ async function updateStickerInSupabase(sticker) {
             department: sticker.department,
             owner: sticker.owner,
             gift_from: sticker.gift_from || null,
+            historical_period: sticker.historical_period || null,
             date: sticker.date,
             kilometers: sticker.kilometers,
             stars: sticker.stars
