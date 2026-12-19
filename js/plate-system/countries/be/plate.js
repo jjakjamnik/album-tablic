@@ -1,6 +1,6 @@
 /* BE — indywidualna konfiguracja Belgii; baza geometrii wspólna. */
 window.PlateSystem.register("BE", {
-    status: "base",
+    status: "draft",
     plateBackground: "#ffffff",
     frame: {
         border: "2px solid #a90f2b",
@@ -20,8 +20,8 @@ window.PlateSystem.register("BE", {
         fontSize: 19,
         mobileFontSize: 18,
         minFontSize: 8,
-        fontWeight: 500,
-        letterSpacing: "0.25px",
+        fontWeight: 600,
+        letterSpacing: "0.15px",
         color: "#9b111e",
         horizontalPadding: 2
     }
