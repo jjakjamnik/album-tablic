@@ -32,7 +32,7 @@ function createStickerCard(sticker, cardNumber) {
 
     if (sticker.owner === "other") {
         // INNE korzysta z tego samego szablonu karty co GUEST.
-        stickerClass = "sticker-brown";
+        stickerClass = "sticker-other";
     }
 
     // INNE korzysta bez dodatkowych klas ze wspólnego szablonu kart GUEST.

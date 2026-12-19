@@ -158,3 +158,60 @@
         height: 23px !important;
     }
 }
+
+
+/* KARTY KOLEKCJI INNE — mleczny wariant wspólnego szablonu kart. */
+.sticker-other {
+    --card-light: #f5eddd;
+    --card-mid: #e6d6b8;
+    --card-dark: #c8b18b;
+    --card-metal: #fff8e9;
+    --card-text: #493a2b;
+}
+.sticker-other .sticker-header {
+    color: #493a2b;
+    border-bottom-color: #bca783;
+}
+.sticker-other .sticker-edition,
+.sticker-other .sticker-section-label,
+.sticker-other .sticker-meta-label {
+    color: #766044;
+}
+.sticker-other .sticker-collection-name,
+.sticker-other .sticker-country-code,
+.sticker-other .sticker-location {
+    border-color: rgba(130,103,67,.42);
+    background: rgba(255,255,255,.28);
+}
+.sticker-other .sticker-meta-value,
+.sticker-other .plate-origin {
+    color: #493a2b;
+    text-shadow: none;
+}
+.sticker-other .sticker-origin-section {
+    border-bottom-color: rgba(130,103,67,.3);
+}
+.sticker-other .sticker-stars {
+    color: #806b4e;
+    text-shadow: none;
+}
+.sticker-other .sticker-edit,
+.sticker-other .sticker-delete {
+    color: #493a2b;
+    border-color: rgba(130,103,67,.45);
+    background: rgba(255,255,255,.3);
+}
+.sticker-other::after {
+    border-color: rgba(160,132,91,.58);
+    outline-color: rgba(130,103,67,.2);
+}
+
+/* Polska: ten sam przyrost wielkości znaków co na tablicy szwedzkiej. */
+.sticker .other-registration-plate--poland .other-registration-number {
+    font-size: 24px !important;
+}
+@media (max-width: 520px) {
+    .sticker .other-registration-plate--poland .other-registration-number {
+        font-size: 21px !important;
+    }
+}
