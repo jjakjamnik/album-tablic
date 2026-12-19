@@ -909,9 +909,9 @@ function initializeAlbumFormController() {
                                 new Date()
                                     .toISOString(),
 
-                            kilometers: owner === "other" ? null : distanceResult ? distanceResult.kilometers : null,
+                            kilometers: distanceResult ? distanceResult.kilometers : null,
 
-                            stars: owner === "other" ? 0 : distanceResult ? distanceResult.stars : 0
+                            stars: distanceResult ? distanceResult.stars : 0
 
                         };
 
