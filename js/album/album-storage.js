@@ -50,7 +50,11 @@ async function recalculateLegacyRoadDistanceCards() {
 
     for (const sticker of stickersCache) {
 
-        if (sticker.owner === "guest" || sticker.owner === "special") {
+        if (
+            sticker.owner === "guest" ||
+            sticker.owner === "special" ||
+            sticker.owner === "other"
+        ) {
             continue;
         }
 
