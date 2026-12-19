@@ -22,6 +22,8 @@ function createFrenchDepartmentSelect() {
             "sticker-plate"
         );
 
+    const ownerSelect = document.getElementById("sticker-owner");
+
 
     if (
         !countrySelect ||
@@ -40,7 +42,8 @@ function createFrenchDepartmentSelect() {
 
 
     if (
-        countrySelect.value !== "FR"
+        countrySelect.value !== "FR" ||
+        (ownerSelect && ownerSelect.value === "other")
     ) {
 
         if (existing) {
