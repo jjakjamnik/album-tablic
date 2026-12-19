@@ -28,8 +28,6 @@ function createStickerCard(sticker, cardNumber) {
         stickerClass = "sticker-gold";
     } else if (sticker.owner === "guest") {
         stickerClass = "sticker-purple";
-    } else if (sticker.owner === "other") {
-        stickerClass = "sticker-other";
     }
 
     article.className = "sticker " + stickerClass;
@@ -45,7 +43,7 @@ function createStickerCard(sticker, cardNumber) {
 
     const countryCode = document.createElement("div");
     countryCode.className = "sticker-country-code";
-    countryCode.textContent = sticker.country;
+    countryCode.textContent = sticker.owner === "other" ? "🕰️" : sticker.country;
 
     // Każda karta może mieć własne, prywatne zdjęcie.
     const photoIndicator = document.createElement("button");
@@ -80,6 +78,11 @@ function createStickerCard(sticker, cardNumber) {
         edition.style.lineHeight = "1.35";
         edition.style.padding = "0 4px";
         edition.style.overflowWrap = "anywhere";
+    } else if (sticker.owner === "other") {
+        const countryNames = { PL: "POLSKA", SE: "SZWECJA" };
+        edition.textContent = (countryNames[String(sticker.country || "").toUpperCase()] || sticker.country || "INNE") +
+            " · " + (sticker.historical_period || "OKRES NIEZNANY");
+        edition.classList.add("other-card-country-period");
     } else {
         edition.textContent = "COLLECTOR EDITION";
     }
@@ -117,10 +120,8 @@ function createStickerCard(sticker, cardNumber) {
 
     origin.textContent = originText;
 
-    if (sticker.owner !== "other") {
-        originSection.appendChild(originLabel);
-        originSection.appendChild(origin);
-    }
+    originSection.appendChild(originLabel);
+    originSection.appendChild(origin);
 
     /* INFORMACJE O ZNALEZIENIU */
 
@@ -177,12 +178,6 @@ function createStickerCard(sticker, cardNumber) {
     distance.appendChild(distanceLabel);
     distance.appendChild(distanceValue);
 
-    if (sticker.owner === "other") {
-        const period = document.createElement("div");
-        period.className = "other-card-period";
-        period.textContent = sticker.historical_period || "OKRES NIEZNANY";
-        meta.appendChild(period);
-    }
     meta.appendChild(found);
     if (sticker.owner !== "other") {
         meta.appendChild(distance);
