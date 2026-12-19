@@ -149,6 +149,7 @@ document.addEventListener(
         try {
 
             await loadStickersFromSupabase();
+            await loadHistoricalCardCountries();
 
         }
 
