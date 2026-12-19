@@ -221,6 +221,9 @@
             setImportant(number, "font-size", (mobileFontSize || numberStyle.fontSize || 20) + "px");
             setImportant(number, "font-weight", numberStyle.fontWeight || 400);
             setImportant(number, "letter-spacing", numberStyle.letterSpacing || "0");
+            if (numberStyle.wordSpacing !== undefined) {
+                setImportant(number, "word-spacing", numberStyle.wordSpacing);
+            }
             if (numberStyle.transform) setImportant(number, "transform", numberStyle.transform);
             setImportant(number, "color", numberStyle.color || "#101010");
             setImportant(number, "text-shadow", "none");
@@ -369,7 +372,9 @@
                 region.className = "plate-region-prefix";
                 region.textContent = match[1];
                 number.appendChild(region);
-                number.appendChild(document.createTextNode(match[2]));
+                const separator = match[2] || " ";
+                const extraSpaces = Math.max(0, Number(layout.separatorExtraSpaces) || 0);
+                number.appendChild(document.createTextNode(separator + " ".repeat(extraSpaces)));
 
                 const registration = document.createElement("span");
                 registration.className = "plate-registration-main";
