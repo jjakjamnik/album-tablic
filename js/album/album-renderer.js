@@ -94,6 +94,7 @@ function renderCurrentCountry() {
         IT: ["WŁOCHY", "🇮🇹"],
         GUEST: ["GUEST", "👥"],
         VIP: ["VIP", "⭐"],
+        HISTORIC: ["KARTY HISTORYCZNE", "🕰️"],
         STATS: ["STATYSTYKI", "📊"]
     };
 
@@ -163,7 +164,8 @@ function renderCurrentCountry() {
             // GUEST i VIP są dodawane osobno na końcu albumu.
             if (
                 sticker.owner === "guest" ||
-                sticker.owner === "special"
+                sticker.owner === "special" ||
+                sticker.owner === "historic"
             ) {
                 return;
             }
@@ -218,6 +220,10 @@ function renderCurrentCountry() {
             {
                 code: "VIP",
                 owner: "special"
+            },
+            {
+                code: "HISTORIC",
+                owner: "historic"
             }
         ];
 
@@ -361,6 +367,8 @@ function renderCurrentCountry() {
             pageColor = "#9870D8";
         } else if (countryCode === "VIP") {
             pageColor = "#D5AE38";
+        } else if (countryCode === "HISTORIC") {
+            pageColor = "#d9cdb5";
         } else if (countryCode === "STATS") {
             pageColor = "#4D746B";
         } else {
