@@ -138,6 +138,8 @@ function editSticker(
     if (giftFromField) {
         giftFromField.hidden = sticker.owner !== "guest";
     }
+    if (otherPeriodInput) otherPeriodInput.value = sticker.historical_period || "";
+    if (otherPeriodField) otherPeriodField.hidden = sticker.owner !== "other";
 
 
     // Formularz edycji znajduje się na pierwszej rozkładówce.
