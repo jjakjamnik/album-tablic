@@ -199,6 +199,10 @@ function initializeAlbumFormController() {
                 "change",
                 function () {
 
+                    if (ownerSelect && ownerSelect.value === "historic" && typeof setHistoricalPeriodDefaults === "function") {
+                        setHistoricalPeriodDefaults(countrySelect.value, true);
+                    }
+
                     if (typeof createFrenchDepartmentSelect === "function") {
             createFrenchDepartmentSelect();
         }
