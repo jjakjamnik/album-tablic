@@ -62,7 +62,6 @@ function updateHistoricalFieldsVisibility() {
     const isHistorical = Boolean(ownerSelect && ownerSelect.value === "historic");
 
     if (fields) fields.hidden = !isHistorical;
-    if (standardCountryField) standardCountryField.classList.toggle("is-historical-country", isHistorical);
 
     if (isHistorical) {
         const countrySelect = document.getElementById("sticker-country");
