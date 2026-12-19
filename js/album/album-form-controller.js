@@ -65,6 +65,7 @@ function initializeAlbumFormController() {
             if (otherPeriodField) {
                 otherPeriodField.hidden = !ownerSelect || ownerSelect.value !== "other";
             }
+            if (typeof createFrenchDepartmentSelect === "function") createFrenchDepartmentSelect();
         }
 
         if (ownerSelect) {
@@ -154,7 +155,7 @@ function initializeAlbumFormController() {
                         plateInput.value.trim();
 
 
-                    if (!plate) {
+                    if (!plate || (ownerSelect && ownerSelect.value === "other")) {
                         return;
                     }
 
@@ -379,6 +380,7 @@ function initializeAlbumFormController() {
                        ------------------------------------- */
 
                     if (
+                        owner !== "other" &&
                         country === "FR" &&
                         !frenchDepartment
                     ) {
