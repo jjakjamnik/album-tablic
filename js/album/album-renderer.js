@@ -94,6 +94,7 @@ function renderCurrentCountry() {
         IT: ["WŁOCHY", "🇮🇹"],
         GUEST: ["GUEST", "👥"],
         VIP: ["VIP", "⭐"],
+        OTHER: ["INNE", "🕰️"],
         STATS: ["STATYSTYKI", "📊"]
     };
 
@@ -208,9 +209,13 @@ function renderCurrentCountry() {
             }
         });
 
-        /* KOLEKCJE SPECJALNE — GUEST, A NASTĘPNIE VIP */
+        /* KOLEKCJE SPECJALNE — INNE, GUEST, A NASTĘPNIE VIP */
 
         const specialCollections = [
+            {
+                code: "OTHER",
+                owner: "other"
+            },
             {
                 code: "GUEST",
                 owner: "guest"
