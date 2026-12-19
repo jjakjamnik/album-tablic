@@ -80,6 +80,8 @@ function createStickerCard(sticker, cardNumber) {
         edition.style.lineHeight = "1.35";
         edition.style.padding = "0 4px";
         edition.style.overflowWrap = "anywhere";
+    } else if (sticker.owner === "other") {
+        edition.textContent = "HISTORICAL COLLECTION";
     } else {
         edition.textContent = "COLLECTOR EDITION";
     }
