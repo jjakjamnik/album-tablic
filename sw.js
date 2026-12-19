@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.67-historic-plates-photo-match";
+const CACHE_NAME = "album-tablic-v16.68-historic-plate-size-card-color-fix";
 
 const APP_SHELL_FILES = [
     "./",
@@ -30,7 +30,7 @@ const APP_SHELL_FILES = [
     "./assets/plates/eu-stars.svg",
     "./assets/plates/pl-mark.svg",
     "./css/pages/album.css",
-    "./css/components/other-cards.css?v=1.6",
+    "./css/components/other-cards.css?v=1.7",
     "./css/components/account-settings.css",
     "./css/base/theme-global.css",
     "./css/base/theme-system.css?v=1.1",
