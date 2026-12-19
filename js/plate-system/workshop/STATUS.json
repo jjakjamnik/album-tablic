@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "updated": "2026-12-19",
   "frozen": ["AT", "KZ", "MD", "NO", "PL", "UA", "UZ"],
-  "workshop": ["BE", "RO", "TR"],
-  "rule": "Do not edit frozen files without explicit user instruction. Workshop changes stay off main until verified and approved."
+  "workshop": {
+    "BE": "workshop/be/plate.js",
+    "RO": "workshop/ro/plate.js",
+    "TR": "workshop/tr/plate.js"
+  },
+  "productionFilesChanged": [],
+  "rule": "Workshop drafts are not loaded by album.html. Promote one country at a time only after visual verification and approval."
 }
