@@ -997,15 +997,15 @@ inset: 2px;
    ========================================================= */
 
 .sticker-historic {
-    --card-light: #fbf7eb;
-    --card-mid: #eee5d2;
-    --card-dark: #d8c8a9;
-    --card-metal: #b7a17b;
-    --card-text: #493d2d;
-    color: #493d2d;
-    background: linear-gradient(145deg, #fbf7eb 0%, #eee5d2 52%, #d8c8a9 100%);
-    border-color: #fffaf0;
-    box-shadow: 0 8px 18px rgba(30,25,17,.2), inset 0 1px 0 rgba(255,255,255,.9);
+    --card-light: #ffffff;
+    --card-mid: #fbfbf9;
+    --card-dark: #f0f0ec;
+    --card-metal: #c9c9c2;
+    --card-text: #343434;
+    color: #343434;
+    background: linear-gradient(145deg, #ffffff 0%, #fdfdfb 58%, #f1f1ed 100%);
+    border-color: #ffffff;
+    box-shadow: 0 8px 18px rgba(30,25,17,.16), inset 0 1px 0 rgba(255,255,255,.98);
 }
 
 .sticker-historic::before {
@@ -1069,4 +1069,13 @@ inset: 2px;
     color: #493d2d;
     border-color: rgba(128,107,78,.42);
     background: rgba(255,255,255,.42);
+}
+
+
+/* HISTORYCZNE TABLICE — warianty tylko w kolekcji HISTORIC. */
+.sticker-historic .plate-historic-pl .plate-number {
+    color: #fff !important;
+}
+.sticker-historic .plate-historic-se .plate-number {
+    color: #111 !important;
 }

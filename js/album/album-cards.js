@@ -91,6 +91,62 @@ function createStickerCard(sticker, cardNumber) {
         longNumberMode: "spacing"
     });
 
+    // Karty historyczne mają własne, archiwalne warianty tablic.
+    // Nie zmieniamy konfiguracji współczesnych tablic PL ani SE.
+    if (sticker.owner === "historic") {
+        const historicCountry = String(sticker.country || "").toUpperCase();
+        const panel = plate.querySelector(".plate-country");
+        const number = plate.querySelector(".plate-number");
+        const setPlateStyle = (element, property, value) => {
+            if (element) element.style.setProperty(property, value, "important");
+        };
+
+        plate.classList.add("plate-historic", "plate-historic-" + historicCountry.toLowerCase());
+        setPlateStyle(plate, "border", "2px solid #252525");
+        setPlateStyle(plate, "border-radius", "3px");
+        setPlateStyle(plate, "box-shadow", "0 2px 5px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.8)");
+
+        if (historicCountry === "PL") {
+            // Dawna polska tablica: jednolite czarne pole, białe znaki, bez pasa UE.
+            if (panel) panel.remove();
+            setPlateStyle(plate, "background", "#080808");
+            setPlateStyle(plate, "border-color", "#080808");
+            setPlateStyle(number, "flex", "1 1 100%");
+            setPlateStyle(number, "width", "100%");
+            setPlateStyle(number, "background", "#080808");
+            setPlateStyle(number, "color", "#fff");
+            setPlateStyle(number, "font-weight", "700");
+            setPlateStyle(number, "text-shadow", "none");
+        } else if (historicCountry === "SE") {
+            // Dawna szwedzka tablica: jasne pole i błękitny owalny znak S.
+            setPlateStyle(plate, "background", "#fbfcfd");
+            setPlateStyle(plate, "border-color", "#aeb8c0");
+            setPlateStyle(number, "background", "#fbfcfd");
+            setPlateStyle(number, "color", "#111");
+            setPlateStyle(number, "text-shadow", "none");
+            if (panel) {
+                setPlateStyle(panel, "background", "#edf6fc");
+                setPlateStyle(panel, "border-right", "1px solid #c5dbe9");
+                const mark = panel.querySelector(".plate-country-mark");
+                const codeLabel = panel.querySelector(".plate-country-code");
+                if (mark) {
+                    mark.textContent = "S";
+                    setPlateStyle(mark, "display", "grid");
+                    setPlateStyle(mark, "place-items", "center");
+                    setPlateStyle(mark, "background", "#2385c7");
+                    setPlateStyle(mark, "background-image", "none");
+                    setPlateStyle(mark, "border-radius", "50%");
+                    setPlateStyle(mark, "color", "#fff");
+                    setPlateStyle(mark, "font-family", "Arial, sans-serif");
+                    setPlateStyle(mark, "font-size", "9px");
+                    setPlateStyle(mark, "font-weight", "700");
+                    setPlateStyle(mark, "line-height", "1");
+                }
+                if (codeLabel) codeLabel.remove();
+            }
+        }
+    }
+
     /* MIEJSCE POCHODZENIA */
 
     const originSection = document.createElement("div");
