@@ -287,7 +287,7 @@ function createStickerCard(sticker, cardNumber) {
     if (sticker.owner === "historic") {
 
         stars.classList.add("sticker-stars--historic");
-        stars.textContent = "🕰️".repeat(getHistoricalCardWatchCount(sticker.country));
+        stars.textContent = "🕰️".repeat(5);
         stars.title = "Karta historyczna — oznaczenie okresu";
 
     } else if (sticker.owner === "special") {

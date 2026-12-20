@@ -227,7 +227,11 @@
         } catch (error) {
             setStatus("Nie udało się zmienić ustawień Push: " + (error.message || "spróbuj ponownie."), "error");
         } finally {
-            await refreshPushStatus();
+            // Status Push sprawdzamy w tle. Nie może blokować zapisu profilu,
+        // ponieważ oczekiwanie na navigator.serviceWorker.ready bywa długie.
+        refreshPushStatus().catch(error => {
+            console.warn("Nie udało się odświeżyć statusu Push:", error);
+        });
         }
     }
 
