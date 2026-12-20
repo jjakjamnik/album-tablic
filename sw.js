@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.77-photo-replace-button";
+const CACHE_NAME = "album-tablic-v16.78-photo-replace-sea-teal";
 
 const APP_SHELL_FILES = [
     "./",
