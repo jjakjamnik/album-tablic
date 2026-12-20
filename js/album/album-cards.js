@@ -131,7 +131,7 @@ function createStickerCard(sticker, cardNumber) {
             setPlateStyle(number, "align-items", "center");
             setPlateStyle(number, "justify-content", "space-around");
             setPlateStyle(number, "gap", "3px");
-            const groups = String(sticker.plate || "").trim().match(/^([A-ZÅÄÖ]+)\s*(\d+)|(\d+)\s*([A-ZÅÄÖ]+)$/i);
+            const groups = String(sticker.plate || "").trim().match(/^(?:([A-ZÅÄÖ]+)\s*(\d+)|(\d+)\s*([A-ZÅÄÖ]+))$/i);
             if (groups) {
                 const first = document.createElement("span");
                 const second = document.createElement("span");
