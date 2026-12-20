@@ -967,6 +967,39 @@ inset: 2px;
     border-color: #9de0a9;
 }
 
+/* Widoczna opcja podmiany zdjęcia — pojawia się obok aparatu, gdy karta ma zdjęcie. */
+.sticker-photo-change {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 19px;
+    width: 19px;
+    height: 20px;
+    margin-left: 3px;
+    padding: 0;
+    border: 1px solid var(--card-metal);
+    border-radius: 4px;
+    background: rgba(0,0,0,.10);
+    color: var(--card-text);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+}
+.sticker-photo-change[hidden] {
+    display: none !important;
+}
+.sticker-photo-change:hover {
+    background: rgba(25,115,65,.2);
+    border-color: #9de0a9;
+}
+@media (max-width: 520px) {
+    .sticker-photo-change {
+        flex-basis: 18px;
+        width: 18px;
+        height: 18px;
+        font-size: 12px;
+    }
+}
+
 @media (max-width: 520px) {
     .sticker-photo-indicator {
         flex-basis: 19px;
