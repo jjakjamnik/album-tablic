@@ -227,11 +227,7 @@
         } catch (error) {
             setStatus("Nie udało się zmienić ustawień Push: " + (error.message || "spróbuj ponownie."), "error");
         } finally {
-            // Status Push sprawdzamy w tle. Nie może blokować zapisu profilu,
-        // ponieważ oczekiwanie na navigator.serviceWorker.ready bywa długie.
-        refreshPushStatus().catch(error => {
-            console.warn("Nie udało się odświeżyć statusu Push:", error);
-        });
+            await refreshPushStatus();
         }
     }
 
@@ -256,7 +252,11 @@
         modal.querySelector("#account-notify-online").checked = currentProfile.notify_friend_online === true;
         updateAvatarDisplays(currentProfile.avatar_path || "", currentProfile.home_country || "");
         selectedAvatarBlob = null;
-        await refreshPushStatus();
+        // Status Push odświeżamy niezależnie od ładowania formularza.
+        // navigator.serviceWorker.ready nie może blokować przycisku zapisu.
+        refreshPushStatus().catch(error => {
+            console.warn("Nie udało się odświeżyć statusu Push:", error);
+        });
     }
     async function openSettings() {
         createModal();
