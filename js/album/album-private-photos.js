@@ -124,8 +124,9 @@
         document.body.appendChild(fileInput);
     }
 
-    function showButtonAsEmpty(button, sticker) {
+    function showButtonAsEmpty(button, sticker, changeButton) {
         button.dataset.photoPath = "";
+        if (changeButton) changeButton.hidden = true;
         button.classList.remove("is-ready");
         button.classList.add("is-empty");
         button.textContent = "📷";
@@ -136,12 +137,13 @@
         );
     }
 
-    function showButtonAsReady(button, sticker, path) {
+    function showButtonAsReady(button, sticker, path, changeButton) {
         button.dataset.photoPath = path;
+        if (changeButton) changeButton.hidden = false;
         button.classList.remove("is-empty");
         button.classList.add("is-ready");
         button.textContent = "📷";
-        button.title = "Otwórz zdjęcie; przytrzymaj ikonę, aby je zmienić";
+        button.title = "Otwórz prywatne zdjęcie tej karty";
         button.setAttribute(
             "aria-label",
             "Otwórz prywatne zdjęcie tablicy " + sticker.country + " " + (sticker.plate || "")
@@ -161,7 +163,7 @@
 
             if (error || !data || !data.signedUrl) {
                 button.dataset.photoPath = "";
-                showButtonAsEmpty(button, sticker || { country: "", plate: "" });
+                showButtonAsEmpty(button, sticker || { country: "", plate: "" }, button._photoChangeButton);
                 alert("Nie udało się odnaleźć zdjęcia. Możesz dodać je ponownie.");
                 return;
             }
@@ -216,32 +218,37 @@
             await loadPhotoIndex();
 
             const oldPath = photoIndex.get(details.id);
-            if (oldPath) {
-                const { error: removeError } = await client.storage
-                    .from(BUCKET)
-                    .remove([oldPath]);
-
-                if (removeError) throw removeError;
-                photoIndex.delete(details.id);
-            }
-
             const newPath = getObjectPath(details, extension);
             const { error: uploadError } = await client.storage
                 .from(BUCKET)
                 .upload(newPath, file, {
                     contentType: file.type,
-                    upsert: false,
+                    upsert: oldPath === newPath,
                     cacheControl: "3600"
                 });
 
             if (uploadError) throw uploadError;
 
+            // Najpierw zapisujemy nowe zdjęcie. Dopiero po sukcesie usuwamy poprzednie,
+            // żeby błędny plik lub błąd uploadu nie pozbawił użytkownika starej fotografii.
+            if (oldPath && oldPath !== newPath) {
+                const { error: removeError } = await client.storage
+                    .from(BUCKET)
+                    .remove([oldPath]);
+                if (removeError) {
+                    await client.storage.from(BUCKET).remove([newPath]);
+                    throw removeError;
+                }
+            }
+
             photoIndex.set(details.id, newPath);
-            showButtonAsReady(button, sticker, newPath);
+            showButtonAsReady(button, sticker, newPath, button._photoChangeButton);
             alert("Prywatne zdjęcie zostało zapisane przy karcie " + sticker.country + " " + sticker.plate + ".");
         } catch (error) {
             console.error("Błąd prywatnego zdjęcia:", error);
-            showButtonAsEmpty(button, sticker);
+            const oldPath = photoIndex.get(details.id);
+            if (oldPath) showButtonAsReady(button, sticker, oldPath, button._photoChangeButton);
+            else showButtonAsEmpty(button, sticker, button._photoChangeButton);
             alert("Nie udało się zapisać zdjęcia: " + (error.message || "spróbuj ponownie."));
         } finally {
             button.disabled = false;
@@ -315,19 +322,21 @@
 
         await loadPhotoIndex();
         const oldPath = photoIndex.get(details.id);
-        if (oldPath) {
-            const { error } = await client.storage.from(BUCKET).remove([oldPath]);
-            if (error) throw error;
-            photoIndex.delete(details.id);
-        }
-
         const newPath = getObjectPath(details, extension);
-        const { error } = await client.storage.from(BUCKET).upload(newPath, file, {
+        const { error: uploadError } = await client.storage.from(BUCKET).upload(newPath, file, {
             contentType: file.type,
-            upsert: false,
+            upsert: oldPath === newPath,
             cacheControl: "3600"
         });
-        if (error) throw error;
+        if (uploadError) throw uploadError;
+
+        if (oldPath && oldPath !== newPath) {
+            const { error: removeError } = await client.storage.from(BUCKET).remove([oldPath]);
+            if (removeError) {
+                await client.storage.from(BUCKET).remove([newPath]);
+                throw removeError;
+            }
+        }
         photoIndex.set(details.id, newPath);
         return newPath;
     }
@@ -344,7 +353,7 @@
         return true;
     };
 
-    async function initializeButton(sticker, button) {
+    async function initializeButton(sticker, button, changeButton) {
         const details = getCardDetails(sticker);
         if (!details) {
             button.disabled = true;
@@ -357,17 +366,17 @@
             const path = photoIndex.get(details.id);
 
             if (path) {
-                showButtonAsReady(button, sticker, path);
+                showButtonAsReady(button, sticker, path, changeButton);
             } else {
-                showButtonAsEmpty(button, sticker);
+                showButtonAsEmpty(button, sticker, changeButton);
             }
         } catch (error) {
             console.warn("Nie udało się sprawdzić zdjęcia karty:", sticker.id, error);
-            showButtonAsEmpty(button, sticker);
+            showButtonAsEmpty(button, sticker, changeButton);
         }
     }
 
-    window.initializePrivateStickerPhoto = function (sticker, button) {
+    window.initializePrivateStickerPhoto = function (sticker, button, changeButton) {
         ensureFileInput();
 
         button.type = "button";
@@ -375,6 +384,19 @@
         button.classList.add("is-empty");
         button.textContent = "📷";
         button.disabled = false;
+        button._photoChangeButton = changeButton || null;
+
+        if (changeButton) {
+            changeButton.type = "button";
+            changeButton.classList.add("sticker-photo-change");
+            changeButton.textContent = "✎";
+            changeButton.title = "Zmień zdjęcie tej karty";
+            changeButton.setAttribute("aria-label", "Zmień prywatne zdjęcie tablicy " + sticker.country + " " + (sticker.plate || ""));
+            changeButton.hidden = true;
+            changeButton.addEventListener("click", function () {
+                openFilePicker(sticker, button);
+            });
+        }
 
         button.addEventListener("click", function () {
             if (button.dataset.photoPath) {
@@ -391,6 +413,6 @@
             openFilePicker(sticker, button);
         });
 
-        void initializeButton(sticker, button);
+        void initializeButton(sticker, button, changeButton);
     };
 })();

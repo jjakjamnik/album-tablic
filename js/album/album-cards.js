@@ -54,14 +54,24 @@ function createStickerCard(sticker, cardNumber) {
     photoIndicator.textContent = "📷";
     photoIndicator.title = "Prywatne zdjęcie tej karty";
     photoIndicator.setAttribute("aria-label", "Prywatne zdjęcie tablicy");
+
+    const photoChangeButton = document.createElement("button");
+    photoChangeButton.type = "button";
+    photoChangeButton.className = "sticker-photo-change";
+    photoChangeButton.textContent = "✎";
+    photoChangeButton.hidden = true;
+    photoChangeButton.title = "Zmień zdjęcie tej karty";
+
     if (typeof window.initializePrivateStickerPhoto === "function") {
-        window.initializePrivateStickerPhoto(sticker, photoIndicator);
+        window.initializePrivateStickerPhoto(sticker, photoIndicator, photoChangeButton);
     } else {
         photoIndicator.disabled = true;
+        photoChangeButton.disabled = true;
     }
 
     header.appendChild(collectionName);
     header.appendChild(photoIndicator);
+    header.appendChild(photoChangeButton);
     header.appendChild(countryCode);
 
     /* OZNACZENIE EDYCJI */
