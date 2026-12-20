@@ -129,8 +129,9 @@ function createStickerCard(sticker, cardNumber) {
             setPlateStyle(number, "text-shadow", "none");
             setPlateStyle(number, "display", "flex");
             setPlateStyle(number, "align-items", "center");
-            setPlateStyle(number, "justify-content", "space-around");
-            setPlateStyle(number, "gap", "3px");
+            setPlateStyle(number, "justify-content", "center");
+            setPlateStyle(number, "gap", "5px");
+            setPlateStyle(number, "font-weight", "800");
             const groups = String(sticker.plate || "").trim().match(/^(?:([A-ZÅÄÖ]+)\s*(\d+)|(\d+)\s*([A-ZÅÄÖ]+))$/i);
             if (groups) {
                 const first = document.createElement("span");
@@ -142,14 +143,14 @@ function createStickerCard(sticker, cardNumber) {
                 mark.textContent = "S";
                 setPlateStyle(mark, "display", "inline-grid");
                 setPlateStyle(mark, "place-items", "center");
-                setPlateStyle(mark, "flex", "0 0 17px");
-                setPlateStyle(mark, "width", "17px");
-                setPlateStyle(mark, "height", "17px");
+                setPlateStyle(mark, "flex", "0 0 13px");
+                setPlateStyle(mark, "width", "13px");
+                setPlateStyle(mark, "height", "13px");
                 setPlateStyle(mark, "border-radius", "50%");
                 setPlateStyle(mark, "background", "#2385c7");
                 setPlateStyle(mark, "color", "#fff");
                 setPlateStyle(mark, "font-family", "Arial, sans-serif");
-                setPlateStyle(mark, "font-size", "10px");
+                setPlateStyle(mark, "font-size", "8px");
                 setPlateStyle(mark, "font-weight", "700");
                 setPlateStyle(mark, "line-height", "1");
                 number.replaceChildren(first, mark, second);
