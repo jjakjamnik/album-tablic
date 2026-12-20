@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.74-historical-plate-center-mark";
+const CACHE_NAME = "album-tablic-v16.75-historical-se-mark-small";
 
 const APP_SHELL_FILES = [
     "./",
