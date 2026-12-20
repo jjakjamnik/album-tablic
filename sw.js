@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.72-historical-card-type";
+const CACHE_NAME = "album-tablic-v16.73-historical-plate-colors";
 
 const APP_SHELL_FILES = [
     "./",
