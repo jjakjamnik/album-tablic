@@ -1093,8 +1093,8 @@ inset: 2px;
 .sticker-historic .sticker-stars--historic {
     color: #806b4e;
     text-shadow: none;
-    font-size: 17px;
-    letter-spacing: 2px;
+    font-size: 10px;
+    letter-spacing: 0;
 }
 
 .sticker-historic .sticker-edit,

@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.79-historic-watches-settings-save";
+const CACHE_NAME = "album-tablic-v16.80-historic-clocks-smaller";
 
 const APP_SHELL_FILES = [
     "./",
