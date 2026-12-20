@@ -163,7 +163,7 @@
 
             if (error || !data || !data.signedUrl) {
                 button.dataset.photoPath = "";
-                showButtonAsEmpty(button, sticker || { country: "", plate: "" });
+                showButtonAsEmpty(button, sticker || { country: "", plate: "" }, button._photoChangeButton);
                 alert("Nie udało się odnaleźć zdjęcia. Możesz dodać je ponownie.");
                 return;
             }
@@ -322,19 +322,21 @@
 
         await loadPhotoIndex();
         const oldPath = photoIndex.get(details.id);
-        if (oldPath) {
-            const { error } = await client.storage.from(BUCKET).remove([oldPath]);
-            if (error) throw error;
-            photoIndex.delete(details.id);
-        }
-
         const newPath = getObjectPath(details, extension);
-        const { error } = await client.storage.from(BUCKET).upload(newPath, file, {
+        const { error: uploadError } = await client.storage.from(BUCKET).upload(newPath, file, {
             contentType: file.type,
-            upsert: false,
+            upsert: oldPath === newPath,
             cacheControl: "3600"
         });
-        if (error) throw error;
+        if (uploadError) throw uploadError;
+
+        if (oldPath && oldPath !== newPath) {
+            const { error: removeError } = await client.storage.from(BUCKET).remove([oldPath]);
+            if (removeError) {
+                await client.storage.from(BUCKET).remove([newPath]);
+                throw removeError;
+            }
+        }
         photoIndex.set(details.id, newPath);
         return newPath;
     }
