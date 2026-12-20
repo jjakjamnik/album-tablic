@@ -1079,3 +1079,25 @@ inset: 2px;
 .sticker-historic .plate-historic-se .plate-number {
     color: #111 !important;
 }
+
+
+/* HISTORYCZNA POLSKA — usuń jasne paski/warstwy dekoracyjne z samej tablicy. */
+.sticker-historic .plate-historic-pl::before,
+.sticker-historic .plate-historic-pl::after,
+.sticker-historic .plate-historic-pl .plate-number::before,
+.sticker-historic .plate-historic-pl .plate-number::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* HISTORYCZNA SZWECJA — znak S jest wstawiany centralnie między grupy znaków. */
+.sticker-historic .plate-historic-se .plate-number > span {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+}
+.sticker-historic .plate-historic-se .plate-number > .plate-historic-se-mark {
+    flex: 0 0 17px;
+}

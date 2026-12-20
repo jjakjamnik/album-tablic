@@ -107,42 +107,52 @@ function createStickerCard(sticker, cardNumber) {
         setPlateStyle(plate, "box-shadow", "0 2px 5px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.8)");
 
         if (historicCountry === "PL") {
-            // Dawna polska tablica: jednolite czarne pole, białe znaki, bez pasa UE.
+            // Dawna polska tablica: jednolite czarne pole, białe znaki, bez pasów i ozdobników.
             if (panel) panel.remove();
             setPlateStyle(plate, "background", "#080808");
+            setPlateStyle(plate, "background-image", "none");
             setPlateStyle(plate, "border-color", "#080808");
             setPlateStyle(number, "flex", "1 1 100%");
             setPlateStyle(number, "width", "100%");
             setPlateStyle(number, "background", "#080808");
+            setPlateStyle(number, "background-image", "none");
             setPlateStyle(number, "color", "#fff");
             setPlateStyle(number, "font-weight", "700");
             setPlateStyle(number, "text-shadow", "none");
         } else if (historicCountry === "SE") {
-            // Dawna szwedzka tablica: jasne pole i błękitny owalny znak S.
+            // Dawna szwedzka tablica: jasne pole, z niebieskim znakiem S pośrodku.
+            if (panel) panel.remove();
             setPlateStyle(plate, "background", "#fbfcfd");
             setPlateStyle(plate, "border-color", "#aeb8c0");
             setPlateStyle(number, "background", "#fbfcfd");
             setPlateStyle(number, "color", "#111");
             setPlateStyle(number, "text-shadow", "none");
-            if (panel) {
-                setPlateStyle(panel, "background", "#edf6fc");
-                setPlateStyle(panel, "border-right", "1px solid #c5dbe9");
-                const mark = panel.querySelector(".plate-country-mark");
-                const codeLabel = panel.querySelector(".plate-country-code");
-                if (mark) {
-                    mark.textContent = "S";
-                    setPlateStyle(mark, "display", "grid");
-                    setPlateStyle(mark, "place-items", "center");
-                    setPlateStyle(mark, "background", "#2385c7");
-                    setPlateStyle(mark, "background-image", "none");
-                    setPlateStyle(mark, "border-radius", "50%");
-                    setPlateStyle(mark, "color", "#fff");
-                    setPlateStyle(mark, "font-family", "Arial, sans-serif");
-                    setPlateStyle(mark, "font-size", "9px");
-                    setPlateStyle(mark, "font-weight", "700");
-                    setPlateStyle(mark, "line-height", "1");
-                }
-                if (codeLabel) codeLabel.remove();
+            setPlateStyle(number, "display", "flex");
+            setPlateStyle(number, "align-items", "center");
+            setPlateStyle(number, "justify-content", "space-around");
+            setPlateStyle(number, "gap", "3px");
+            const groups = String(sticker.plate || "").trim().match(/^(?:([A-ZÅÄÖ]+)\s*(\d+)|(\d+)\s*([A-ZÅÄÖ]+))$/i);
+            if (groups) {
+                const first = document.createElement("span");
+                const second = document.createElement("span");
+                first.textContent = groups[1] || groups[3];
+                second.textContent = groups[2] || groups[4];
+                const mark = document.createElement("span");
+                mark.className = "plate-historic-se-mark";
+                mark.textContent = "S";
+                setPlateStyle(mark, "display", "inline-grid");
+                setPlateStyle(mark, "place-items", "center");
+                setPlateStyle(mark, "flex", "0 0 17px");
+                setPlateStyle(mark, "width", "17px");
+                setPlateStyle(mark, "height", "17px");
+                setPlateStyle(mark, "border-radius", "50%");
+                setPlateStyle(mark, "background", "#2385c7");
+                setPlateStyle(mark, "color", "#fff");
+                setPlateStyle(mark, "font-family", "Arial, sans-serif");
+                setPlateStyle(mark, "font-size", "10px");
+                setPlateStyle(mark, "font-weight", "700");
+                setPlateStyle(mark, "line-height", "1");
+                number.replaceChildren(first, mark, second);
             }
         }
     }
