@@ -104,7 +104,7 @@ function createStickerCard(sticker, cardNumber) {
         plate.classList.add("plate-historic", "plate-historic-" + historicCountry.toLowerCase());
         setPlateStyle(plate, "border", "2px solid #252525");
         setPlateStyle(plate, "border-radius", "3px");
-        setPlateStyle(plate, "box-shadow", "0 2px 5px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.8)");
+        setPlateStyle(plate, "box-shadow", "0 2px 5px rgba(0,0,0,.2)");
 
         if (historicCountry === "PL") {
             // Dawna polska tablica: jednolite czarne pole, białe znaki, bez pasów i ozdobników.
@@ -120,7 +120,8 @@ function createStickerCard(sticker, cardNumber) {
             setPlateStyle(number, "font-weight", "700");
             setPlateStyle(number, "text-shadow", "none");
         } else if (historicCountry === "SE") {
-            // Dawna szwedzka tablica: jasne pole, z niebieskim znakiem S pośrodku.
+            // Dawna szwedzka tablica 1994–2001: płaska biała płyta,
+            // grubszy druk i pionowa naklejka kontrolna pośrodku.
             if (panel) panel.remove();
             setPlateStyle(plate, "background", "#fbfcfd");
             setPlateStyle(plate, "border-color", "#aeb8c0");
@@ -130,8 +131,10 @@ function createStickerCard(sticker, cardNumber) {
             setPlateStyle(number, "display", "flex");
             setPlateStyle(number, "align-items", "center");
             setPlateStyle(number, "justify-content", "center");
-            setPlateStyle(number, "gap", "5px");
+            setPlateStyle(number, "gap", "4px");
+            setPlateStyle(number, "font-family", "Tratex, Arial, sans-serif");
             setPlateStyle(number, "font-weight", "800");
+            setPlateStyle(number, "letter-spacing", "0");
             const groups = String(sticker.plate || "").trim().match(/^(?:([A-ZÅÄÖ]+)\s*(\d+)|(\d+)\s*([A-ZÅÄÖ]+))$/i);
             if (groups) {
                 const first = document.createElement("span");
@@ -140,19 +143,28 @@ function createStickerCard(sticker, cardNumber) {
                 second.textContent = groups[2] || groups[4];
                 const mark = document.createElement("span");
                 mark.className = "plate-historic-se-mark";
-                mark.textContent = "S";
-                setPlateStyle(mark, "display", "inline-grid");
-                setPlateStyle(mark, "place-items", "center");
+                mark.setAttribute("aria-label", "Szwedzki znak kontrolny");
+                const crowns = document.createElement("span");
+                crowns.className = "plate-historic-se-crowns";
+                crowns.textContent = "♛";
+                setPlateStyle(mark, "display", "inline-flex");
                 setPlateStyle(mark, "flex", "0 0 13px");
                 setPlateStyle(mark, "width", "13px");
-                setPlateStyle(mark, "height", "13px");
-                setPlateStyle(mark, "border-radius", "50%");
-                setPlateStyle(mark, "background", "#2385c7");
-                setPlateStyle(mark, "color", "#fff");
-                setPlateStyle(mark, "font-family", "Arial, sans-serif");
-                setPlateStyle(mark, "font-size", "8px");
+                setPlateStyle(mark, "height", "22px");
+                setPlateStyle(mark, "box-sizing", "border-box");
+                setPlateStyle(mark, "align-items", "center");
+                setPlateStyle(mark, "justify-content", "center");
+                setPlateStyle(mark, "border", "1px solid rgba(22,76,77,.42)");
+                setPlateStyle(mark, "border-radius", "1px");
+                setPlateStyle(mark, "background", "#79c9bd");
+                setPlateStyle(mark, "color", "#183f43");
+                setPlateStyle(mark, "font-family", "Georgia, serif");
+                setPlateStyle(mark, "font-size", "9px");
                 setPlateStyle(mark, "font-weight", "700");
                 setPlateStyle(mark, "line-height", "1");
+                setPlateStyle(crowns, "display", "block");
+                setPlateStyle(crowns, "transform", "scaleX(.9)");
+                mark.appendChild(crowns);
                 number.replaceChildren(first, mark, second);
             }
         }

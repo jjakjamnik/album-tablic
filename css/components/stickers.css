@@ -1101,5 +1101,22 @@ inset: 2px;
 }
 .sticker-historic .plate-historic-se .plate-number > .plate-historic-se-mark {
     flex: 0 0 13px;
+    width: 13px;
+    height: 22px;
     font-weight: 700 !important;
+}
+.sticker-historic .plate-historic-se .plate-number > .plate-historic-se-mark::before,
+.sticker-historic .plate-historic-se .plate-number > .plate-historic-se-mark::after {
+    content: none !important;
+}
+.sticker-historic .plate-historic-se .plate-historic-se-crowns {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 9px;
+    line-height: 1;
+    color: #183f43;
+}
+/* Polska: bez jasnej kreski odbicia na górnej krawędzi. */
+.sticker-historic .plate-historic-pl {
+    box-shadow: 0 2px 5px rgba(0,0,0,.2) !important;
 }

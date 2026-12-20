@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.75-historical-se-mark-small";
+const CACHE_NAME = "album-tablic-v16.76-historical-se-tax-sticker";
 
 const APP_SHELL_FILES = [
     "./",
