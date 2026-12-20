@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.80-historic-clocks-smaller";
+const CACHE_NAME = "album-tablic-v16.81-faq-refresh";
 
 const APP_SHELL_FILES = [
     "./",
