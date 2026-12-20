@@ -146,7 +146,7 @@ function createStickerCard(sticker, cardNumber) {
                 mark.setAttribute("aria-label", "Szwedzki znak kontrolny");
                 const crowns = document.createElement("span");
                 crowns.className = "plate-historic-se-crowns";
-                crowns.textContent = "♛";
+                crowns.textContent = "♛♛\n♛";
                 setPlateStyle(mark, "display", "inline-flex");
                 setPlateStyle(mark, "flex", "0 0 13px");
                 setPlateStyle(mark, "width", "13px");
@@ -163,6 +163,11 @@ function createStickerCard(sticker, cardNumber) {
                 setPlateStyle(mark, "font-weight", "700");
                 setPlateStyle(mark, "line-height", "1");
                 setPlateStyle(crowns, "display", "block");
+                setPlateStyle(crowns, "white-space", "pre-line");
+                setPlateStyle(crowns, "font-size", "4px");
+                setPlateStyle(crowns, "line-height", "4px");
+                setPlateStyle(crowns, "letter-spacing", "-1px");
+                setPlateStyle(crowns, "text-align", "center");
                 setPlateStyle(crowns, "transform", "scaleX(.9)");
                 mark.appendChild(crowns);
                 number.replaceChildren(first, mark, second);
