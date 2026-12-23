@@ -344,7 +344,7 @@
         if (layout && layout.kind === "swiss") {
             // Szwajcarski format: kod kantonu, kropka środkowa, numer.
             // Reguła działa wyłącznie dla CH; pozostałe kraje pozostają bez zmian.
-            const swissMatch = plateText.trim().match(/^([A-Z]{2})\\s*[·.]?\\s*(\\d{1,6})$/i);
+            const swissMatch = plateText.trim().match(/^([A-Z]{2})\s*[·.]?\s*(\d{1,6})$/i);
             if (swissMatch) {
                 const canton = document.createElement("span");
                 canton.className = "plate-swiss-canton";
@@ -381,7 +381,7 @@
             }
         } else if (layout && layout.kind === "region-prefix") {
             const digits = Number(layout.prefixDigits) || 2;
-            const match = plateText.match(new RegExp("^(\\d{" + digits + "})(\\s*)(.+)$"));
+            const match = plateText.match(new RegExp("^(\d{" + digits + "})(\s*)(.+)$"));
             if (match) {
                 const region = document.createElement("span");
                 region.className = "plate-region-prefix";
