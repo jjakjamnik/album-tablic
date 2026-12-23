@@ -341,7 +341,25 @@
         setImportant(number, "padding-right", "2px");
 
         const layout = config && config.layout;
-        if (layout && layout.kind === "kazakhstan") {
+        if (layout && layout.kind === "swiss") {
+            // Szwajcarski format: kod kantonu, kropka środkowa, numer.
+            // Reguła działa wyłącznie dla CH; pozostałe kraje pozostają bez zmian.
+            const swissMatch = plateText.trim().match(/^([A-Z]{2})\\s*[·.]?\\s*(\\d{1,6})$/i);
+            if (swissMatch) {
+                const canton = document.createElement("span");
+                canton.className = "plate-swiss-canton";
+                canton.textContent = swissMatch[1].toUpperCase();
+                const separator = document.createElement("span");
+                separator.className = "plate-swiss-separator";
+                separator.textContent = "·";
+                const serial = document.createElement("span");
+                serial.className = "plate-swiss-serial";
+                serial.textContent = swissMatch[2];
+                number.append(canton, separator, serial);
+            } else {
+                number.textContent = plateText || "—";
+            }
+        } else if (layout && layout.kind === "kazakhstan") {
             const match = plateText.match(/^(\d{3})\s*([A-Z]{2})\s*(\d{2})$/i);
             if (match) {
                 const digits = document.createElement("span");
