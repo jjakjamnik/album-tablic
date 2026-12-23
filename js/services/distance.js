@@ -59,6 +59,23 @@ async function geocodeLocation(
     let query =
         location.trim();
 
+    /*
+       Nazwy używane w albumie mogą być polskimi nazwami miast.
+       Nominatim lepiej rozpoznaje oficjalną nazwę lokalną.
+       Oryginalna nazwa pozostaje bez zmian na karcie.
+    */
+    const geocoderAliases = {
+        CH: {
+            "Solura": "Solothurn"
+        }
+    };
+
+    const countryAliases =
+        geocoderAliases[countryCode] || {};
+
+    query =
+        countryAliases[query] || query;
+
 
     /*
        Jeżeli znamy kraj, dopisujemy jego kod
