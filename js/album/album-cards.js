@@ -208,11 +208,13 @@ function createStickerCard(sticker, cardNumber) {
         originText = sticker.origin;
 
         if (!originText) {
-            originText = findCity(
-                sticker.country,
-                sticker.plate,
-                sticker.department || ""
-            ) || "";
+            originText = sticker.country === "EG"
+                ? "Egipt"
+                : findCity(
+                    sticker.country,
+                    sticker.plate,
+                    sticker.department || ""
+                ) || "";
         }
     }
 

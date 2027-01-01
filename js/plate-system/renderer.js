@@ -314,6 +314,103 @@
         const plateText = String(sticker.plate || "");
         const config = global.PlateSystem ? global.PlateSystem.get(countryCode) : null;
 
+        // Egipt: osobny układ z beżowym nagłówkiem i dwoma polami znaków.
+        if (countryCode === "EG" && config && config.layout && config.layout.kind === "egypt") {
+            const egyptPlate = document.createElement("div");
+            egyptPlate.className = "plate plate-eg plate-egypt";
+            const important = (el, prop, value) => setImportant(el, prop, value);
+
+            important(egyptPlate, "display", "flex");
+            important(egyptPlate, "flex-direction", "column");
+            important(egyptPlate, "height", "34px");
+            important(egyptPlate, "min-height", "34px");
+            important(egyptPlate, "flex", "0 0 34px");
+            important(egyptPlate, "width", "100%");
+            important(egyptPlate, "min-width", "0");
+            important(egyptPlate, "overflow", "hidden");
+            important(egyptPlate, "box-sizing", "border-box");
+            important(egyptPlate, "border", "1px solid #222");
+            important(egyptPlate, "border-radius", "3px");
+            important(egyptPlate, "background", "#fff");
+            important(egyptPlate, "box-shadow", "0 2px 5px rgba(15,20,17,.22)");
+
+            const top = document.createElement("div");
+            top.className = "plate-egypt-top";
+            important(top, "display", "flex");
+            important(top, "flex", "0 0 11px");
+            important(top, "height", "11px");
+            important(top, "align-items", "center");
+            important(top, "justify-content", "space-between");
+            important(top, "padding", "0 7%");
+            important(top, "box-sizing", "border-box");
+            important(top, "background", "#e7d6a5");
+            important(top, "color", "#171717");
+            important(top, "font-family", "Arial, sans-serif");
+            important(top, "font-size", "7px");
+            important(top, "font-weight", "700");
+            important(top, "line-height", "1");
+
+            const english = document.createElement("span");
+            english.textContent = "EGYPT";
+            const arabicCountry = document.createElement("span");
+            arabicCountry.textContent = "مصر";
+            arabicCountry.setAttribute("dir", "rtl");
+            important(arabicCountry, "font-family", '"Noto Naskh Arabic", "Arial", sans-serif');
+            important(arabicCountry, "font-size", "8px");
+            top.append(english, arabicCountry);
+
+            const body = document.createElement("div");
+            body.className = "plate-egypt-body";
+            important(body, "display", "flex");
+            important(body, "flex", "1 1 auto");
+            important(body, "min-height", "0");
+            important(body, "background", "#fff");
+            important(body, "color", "#111");
+
+            const raw = String(sticker.plate || "");
+            const split = raw.split("|");
+            const digitsText = (split[0] || "").trim();
+            const lettersText = (split[1] || "").trim();
+
+            const digits = document.createElement("div");
+            digits.className = "plate-egypt-digits";
+            digits.textContent = digitsText || "٥٨٧٥";
+            important(digits, "display", "flex");
+            important(digits, "flex", "1 1 50%");
+            important(digits, "min-width", "0");
+            important(digits, "align-items", "center");
+            important(digits, "justify-content", "center");
+            important(digits, "font-family", '"Noto Naskh Arabic", "Arial", sans-serif');
+            important(digits, "font-size", "15px");
+            important(digits, "font-weight", "700");
+            important(digits, "line-height", "1");
+            important(digits, "white-space", "nowrap");
+
+            const separator = document.createElement("span");
+            important(separator, "flex", "0 0 1px");
+            important(separator, "width", "1px");
+            important(separator, "background", "#222");
+
+            const letters = document.createElement("div");
+            letters.className = "plate-egypt-letters";
+            letters.textContent = lettersText || "ص د ن";
+            letters.setAttribute("dir", "rtl");
+            important(letters, "display", "flex");
+            important(letters, "flex", "1 1 50%");
+            important(letters, "min-width", "0");
+            important(letters, "align-items", "center");
+            important(letters, "justify-content", "center");
+            important(letters, "font-family", '"Noto Naskh Arabic", "Arial", sans-serif');
+            important(letters, "font-size", "14px");
+            important(letters, "font-weight", "700");
+            important(letters, "line-height", "1");
+            important(letters, "white-space", "nowrap");
+
+            body.append(digits, separator, letters);
+            egyptPlate.append(top, body);
+            return egyptPlate;
+        }
+
         const plate = document.createElement("div");
         plate.className = "plate plate-" + countryCode.toLowerCase();
         setImportant(plate, "display", "flex");
