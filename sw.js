@@ -4,7 +4,7 @@
    WERSJA 5.0
    ========================================================= */
 
-const CACHE_NAME = "album-tablic-v16.81-faq-refresh";
+const CACHE_NAME = "album-tablic-v16.81-faq-refresh-egypt-guest-test";
 
 const APP_SHELL_FILES = [
     "./",
@@ -51,6 +51,7 @@ const APP_SHELL_FILES = [
     "./js/album/album-form-controller.js",
     "./js/album/album-private-photos.js",
     "./js/plate-system/registry.js",
+    "./js/plate-system/countries/eg/plate.js",
     "./js/plate-system/countries/al/plate.js",
     "./js/plate-system/countries/ad/plate.js",
     "./js/plate-system/countries/am/plate.js",
